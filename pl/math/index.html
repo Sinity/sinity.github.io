@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Czternaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
+    <p>Piętnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
     <p>Główny wynik każdej pracy jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie podanym tylko w&nbsp;pracy albo na obliczeniach.</p>
     <nav aria-label="Tematy">
       <ul>
@@ -67,6 +67,7 @@
       <li><a href="#degree-two"><span class="plate sky"><img src="../../figures/ring-six.svg" alt=""></span><span>Zliczanie trans&shy;wersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy</span></a><span class="pdf"><a href="../../math/papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Zliczanie transwersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy">PDF</a></span></li>
       <li><a href="#union"><span class="plate sky"><img src="../../figures/union.svg" alt=""></span><span>Transwersale niezależne przy warunku na sumę mnogościową sąsiedztw</span></a><span class="pdf"><a href="../../math/papers/union-transversals.pdf" aria-label="PDF: Transwersale niezależne przy warunku na sumę mnogościową sąsiedztw">PDF</a></span></li>
       <li><a href="#free-rows"><span class="plate sky"><img src="../../figures/free-rows.svg" alt=""></span><span>Wiersze wolne od konfliktów: hipoteza o&nbsp;zliczaniu trans&shy;wersal niezależnych</span></a><span class="pdf"><a href="../../math/papers/clear-rows.pdf" aria-label="PDF: Wiersze wolne od konfliktów: hipoteza o&nbsp;zliczaniu transwersal niezależnych">PDF</a></span></li>
+      <li><a href="#soft"><span class="plate sky"><img src="../../figures/soft.svg" alt=""></span><span>Transwersale niezależne z&nbsp;miękkimi konfliktami: oszacowanie przez krąg dla słabych konfliktów</span></a><span class="pdf"><a href="../../math/papers/soft-conflicts.pdf" aria-label="PDF: Transwersale niezależne z&nbsp;miękkimi konfliktami: oszacowanie przez krąg dla słabych konfliktów">PDF</a></span></li>
       <li><a href="#one-half"><span class="plate sky"><img src="../../figures/table.svg" alt=""></span><span>Unikanie konfliktów przy obciążeniu nie większym niż jedna druga</span></a><span class="pdf"><a href="../../math/papers/local-lemma.pdf" aria-label="PDF: Unikanie konfliktów przy obciążeniu nie większym niż jedna druga">PDF</a></span></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../../figures/odd-counts.svg" alt=""></span><span>Zliczanie rodzin zbiorów o&nbsp;nieparzystych liczbach nadzbiorów</span></a><span class="pdf"><a href="../../math/papers/odd-upper-counts.pdf" aria-label="PDF: Zliczanie rodzin zbiorów o&nbsp;nieparzystych liczbach nadzbiorów">PDF</a></span></li>
       <li><a href="#open"><span class="plate slate" aria-hidden="true">?</span><span>Pytania otwarte</span></a></li>
@@ -300,6 +301,20 @@
           <a href="../../math/papers/clear-rows.pdf" aria-label="Praca (PDF): Clear rows: a counting conjecture for independent transversals">Praca (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: Clear rows: a counting conjecture for independent transversals">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/a35afc17-7925-4462-b3cb-9404069eb797" aria-label="Diderot: Clear rows: a counting conjecture for independent transversals">Diderot</a>
+        </p>
+      </div>
+    </article>
+    <article id="soft">
+      <figure><div class="plate sky"><img src="../../figures/soft.svg" alt="Sześć grup po cztery elementy ustawionych w&nbsp;krąg, w&nbsp;każdej wybrany jeden element. Trzy pary wybranych elementów są w&nbsp;konflikcie."></div><figcaption>Krąg sześciu grup. Czerwony wybór ma trzy konflikty, więc jego waga to (1&nbsp;−&nbsp;<i>u</i>)<sup>3</sup>.</figcaption></figure>
+      <div>
+        <h3><span lang="en">Independent transversals with soft conflicts: the ring bound for weak conflicts</span> <small>Transwersale niezależne z&nbsp;miękkimi konfliktami: oszacowanie przez krąg dla słabych konfliktów</small></h3>
+        <p class="claim">Ta praca dotyczy tylko słabych konfliktów. Nie dowodzi hipotezy, że wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>. Konflikt nie jest tu zakazany: każdy konflikt mnoży wagę wyboru przez 1&nbsp;−&nbsp;<i>u</i>. Jeśli <i>u</i> jest większe od 0 i&nbsp;nie większe niż 1/220, to łączna waga wszystkich wyborów jest najmniejsza dla kręgu i&nbsp;tylko dla niego.</p>
+        <p class="more">Wybór to po jednym elemencie z&nbsp;każdej z&nbsp;<i>n</i> grup po 2<i>d</i> elementów, a&nbsp;każdy element ma najwyżej <i>d</i> konfliktów. Wynik zachodzi dla każdego <i>n</i> od 3 wzwyż i&nbsp;dla każdego <i>d</i>. Hipoteza Buysa, Kanga i&nbsp;Ozekiego to przypadek <i>u</i>&nbsp;=&nbsp;1, w&nbsp;którym konflikty są zakazane. Nasza granica 1/220 jest od niego daleka.</p>
+        <p class="status"><b>Lean:</b> oba twierdzenia. <b>Otwarte:</b> w&nbsp;ogólności każde <i>u</i> większe niż 1/220, łącznie z&nbsp;hipotezą.</p>
+        <p class="links">
+          <a href="../../math/papers/soft-conflicts.pdf" aria-label="Praca (PDF): Independent transversals with soft conflicts: the ring bound for weak conflicts">Praca (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-soft-conflicts" aria-label="Kod w Leanie: Independent transversals with soft conflicts: the ring bound for weak conflicts">Kod w&nbsp;Leanie</a>
+          <a href="https://projectdiderot.com/papers/87458aa5-f117-449d-afe0-b0503b560614" aria-label="Diderot: Independent transversals with soft conflicts: the ring bound for weak conflicts">Diderot</a>
         </p>
       </div>
     </article>

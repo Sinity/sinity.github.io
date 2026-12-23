@@ -247,6 +247,24 @@ def rings():
     body = []
     for n, x, y in ((4, 0, 0), (5, 100, 0), (6, 0, 100), (7, 100, 100)): body += ring(n, 36, 0, (0, 0, 0, 0, 12, 10, 8.4, 7.2)[n], 2.7, x, y, lw=.8)
     save("rings", SKY, -49, -49, 198, 198, body)
+def soft():
+    """The ring of six groups again, with a choice that has three clashes. In the paper such a choice has the weight (1 - u)^3."""
+    n, R, half = 6, 90, 21; c = [3, 0, 2, 1, 3, 1]         # items 2, 3 of a group clash with items 0, 1 of the next group
+    hit = lambda c, i: c[i] > 1 and c[(i + 1) % n] < 2
+    assert Counter(sum(hit(x, i) for i in range(n)) for x in product(range(4), repeat=n)) == {0: 128, 1: 1920, 2: 1920, 3: 128}   # 2^6 ((1 + s)^6 + (1 - s)^6) with s^2 = 1 - u
+    assert [i for i in range(n) if hit(c, i)] == [0, 2, 4]
+    def at(i, k):
+        a = -math.pi / 2 + 2 * math.pi * i / n; t = (k - 1.5) * half
+        return R * math.cos(a) - t * math.sin(a), R * math.sin(a) + t * math.cos(a)
+    body = [f'<rect class="p" x="-44" y="{-R - 15}" width="88" height="30" transform="rotate({60 * i})"/>' for i in range(n)]
+    for red in (False, True):
+        for i in range(n):
+            for k in (2, 3):
+                for j in (0, 1):
+                    if (c[i] == k and c[(i + 1) % n] == j) == red: body.append(line(*at(i, k), *at((i + 1) % n, j), "r" if red else "q", 5 if red else 1.3))
+    for i in range(n):
+        for k in range(4): body.append(dot(*at(i, k), 10 if c[i] == k else 5, "b" if c[i] == k else "m"))
+    save("soft", SKY, -118, -118, 236, 236, body)
 def dense():
     """Six groups of 2d = 6 items, every item clashes with at most d = 3 others; one choice without clashes."""
     n, d, rng = 6, 3, random.Random(11); V = [(i, k) for i in range(n) for k in range(2 * d)]
@@ -373,7 +391,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, table, family): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, table, family): draw()
     one_square("one-square-wide", True); connected("connected-wide", -20, -64, 94, 66)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>main results checked in Lean", 104), opening)

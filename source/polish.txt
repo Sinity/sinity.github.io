@@ -15,8 +15,8 @@ Kwadrat o boku 112 podzielony na 21 kwadratów różnej wielkości. Kwadraty, kt
 Mathematics
 Matematyka
 
-Fourteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
-Czternaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
+Fifteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
+Piętnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
 
 One tile of each size
 Po jednym kafelku każdej wielkości
@@ -39,8 +39,8 @@ W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zo
 Choosing and counting
 Wybieranie i zliczanie
 
-One item from each group, and no two that clash. How many ways are there at least? Six papers.
-Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Sześć prac.
+One item from each group, and no two that clash. How many ways are there at least? Seven papers.
+Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Siedem prac.
 
 Open questions
 Pytania otwarte
@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Fourteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Czternaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Fifteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Piętnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 The main result of every paper is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
 Główny wynik każdej pracy jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie podanym tylko w pracy albo na obliczeniach.
@@ -440,6 +440,24 @@ Osiem osób wokół stołu, przy każdej strzałka w lewo lub w prawo. Dwie pary
 
 Everyone at a table looks left or right at random. Two neighbours who look at each other are in conflict (red).
 Każdy przy stole patrzy losowo w lewo albo w prawo. Dwoje sąsiadów, którzy patrzą na siebie, jest w konflikcie (czerwone).
+
+Six groups of four items in a ring, with one item chosen in each. Three pairs of chosen items clash.
+Sześć grup po cztery elementy ustawionych w krąg, w każdej wybrany jeden element. Trzy pary wybranych elementów są w konflikcie.
+
+The ring of six groups. The red choice has three clashes, so its weight is (1~−~<i>u</i>)<sup>3</sup>.
+Krąg sześciu grup. Czerwony wybór ma trzy konflikty, więc jego waga to (1~−~<i>u</i>)<sup>3</sup>.
+
+@Independent transversals with soft conflicts: the ring bound for weak conflicts
+Transwersale niezależne z miękkimi konfliktami: oszacowanie przez krąg dla słabych konfliktów
+
+This paper is about weak clashes only. It does not prove the conjecture that there are always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes. A clash is not forbidden here: every clash multiplies the weight of a choice by 1~−~<i>u</i>. If <i>u</i> is above 0 and at most 1/220, the total weight of all choices is smallest for the ring, and only for the ring.
+Ta praca dotyczy tylko słabych konfliktów. Nie dowodzi hipotezy, że wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>. Konflikt nie jest tu zakazany: każdy konflikt mnoży wagę wyboru przez 1~−~<i>u</i>. Jeśli <i>u</i> jest większe od 0 i nie większe niż 1/220, to łączna waga wszystkich wyborów jest najmniejsza dla kręgu i tylko dla niego.
+
+A choice takes one item from each of <i>n</i> groups of 2<i>d</i> items, and every item has at most <i>d</i> clashes. The result holds for every <i>n</i> from 3 on and every <i>d</i>. The conjecture, by Buys, Kang and Ozeki, is the case <i>u</i>~=~1, in which clashes are forbidden. Our limit 1/220 is far from it.
+Wybór to po jednym elemencie z każdej z <i>n</i> grup po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Wynik zachodzi dla każdego <i>n</i> od 3 wzwyż i dla każdego <i>d</i>. Hipoteza Buysa, Kanga i Ozekiego to przypadek <i>u</i>~=~1, w którym konflikty są zakazane. Nasza granica 1/220 jest od niego daleka.
+
+<b>Lean:</b> both theorems. <b>Open:</b> in general, every <i>u</i> above 1/220, the conjecture included.
+<b>Lean:</b> oba twierdzenia. <b>Otwarte:</b> w ogólności każde <i>u</i> większe niż 1/220, łącznie z hipotezą.
 
 @Avoiding conflicts up to load one half
 Unikanie konfliktów przy obciążeniu nie większym niż jedna druga
