@@ -462,11 +462,11 @@ Unikanie konfliktów przy obciążeniu nie większym niż jedna druga
 Make <i>n</i> random choices independently. If for every possible outcome of each choice the probabilities of a conflict with the others add up to at most 1/2, then there is no conflict at all with probability at least 1/20<sup><i>n</i></sup>.
 Dokonujemy niezależnie <i>n</i> losowych wyborów. Jeśli dla każdego wyboru i każdego jego możliwego wyniku suma prawdopodobieństw konfliktu z pozostałymi wyborami nie przekracza 1/2, to z prawdopodobieństwem co najmniej 1/20<sup><i>n</i></sup> nie ma żadnego konfliktu.
 
-If more than 1/2 is allowed, a conflict can be certain.
-Jeśli dopuścimy więcej niż 1/2, konflikt może być pewny.
+If more than 1/2 is allowed, a conflict can be certain. For at most seven choices the probability is at least 1/2<sup><i>n</i>−1</sup>, and that cannot be improved. If only the averages are bounded, by 1/4, it is at least 0.82<sup><i>n</i></sup>.
+Jeśli dopuścimy więcej niż 1/2, konflikt może być pewny. Przy najwyżej siedmiu wyborach prawdopodobieństwo wynosi co najmniej 1/2<sup><i>n</i>−1</sup> i tego nie da się poprawić. Gdy ograniczone są tylko średnie, przez 1/4, wynosi ono co najmniej 0,82<sup><i>n</i></sup>.
 
-<b>Lean:</b> the main theorem with 1/40<sup><i>n</i></sup>, and the limits beyond which it fails. <b>Written proofs, not in Lean:</b> the short step that gives 1/20<sup><i>n</i></sup> from two theorems in Lean, and a version for averages up to 1/4.
-<b>Lean:</b> główne twierdzenie z oszacowaniem 1/40<sup><i>n</i></sup> oraz granice, poza którymi zawodzi. <b>Dowody na piśmie, nie w Leanie:</b> krótki krok, który z dwóch twierdzeń w Leanie daje 1/20<sup><i>n</i></sup>, i wersja dla średnich do 1/4.
+<b>Lean:</b> the main theorem with 1/40<sup><i>n</i></sup>, and the limits beyond which it fails. <b>Written proofs, not in Lean:</b> the short step from theorems in Lean to 1/20<sup><i>n</i></sup> and, for four to seven choices, to 1/2<sup><i>n</i>−1</sup>; and the bound for averages.
+<b>Lean:</b> główne twierdzenie z oszacowaniem 1/40<sup><i>n</i></sup> oraz granice, poza którymi zawodzi. <b>Dowody na piśmie, nie w Leanie:</b> krótki krok od twierdzeń w Leanie do 1/20<sup><i>n</i></sup>, a gdy wyborów jest od czterech do siedmiu, także do 1/2<sup><i>n</i>−1</sup>; oraz oszacowanie dla średnich.
 
 The sixteen subsets of a four-element set as a diagram; nine are marked, with the counts 1, 3, 5 and 9.
 Diagram szesnastu podzbiorów zbioru czteroelementowego; dziewięć jest zaznaczonych, z liczbami 1, 3, 5 i 9.
