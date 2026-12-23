@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Seventeen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Sixteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p>The main result of every paper is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
     <nav aria-label="Subjects">
       <ul>
@@ -68,8 +68,7 @@
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Independent transversals at maximum degree two</span></a><span class="pdf"><a href="papers/degree-two-transversals.pdf" aria-label="PDF: Independent transversals at maximum degree two">PDF</a></span></li>
       <li><a href="#seven-rows"><span class="plate sky"><img src="../figures/rings.svg" alt=""></span><span>Counting independent transversals of up to seven rows</span></a><span class="pdf"><a href="papers/up-to-seven-rows.pdf" aria-label="PDF: Counting independent transversals of up to seven rows">PDF</a></span></li>
       <li><a href="#union"><span class="plate sky"><img src="../figures/union.svg" alt=""></span><span>Independent transversals under a union condition</span></a><span class="pdf"><a href="papers/union-transversals.pdf" aria-label="PDF: Independent transversals under a union condition">PDF</a></span></li>
-      <li><a href="#free-rows"><span class="plate sky"><img src="../figures/free-rows.svg" alt=""></span><span>Rows without conflicts</span></a><span class="pdf"><a href="papers/rows-without-conflicts.pdf" aria-label="PDF: Rows without conflicts">PDF</a></span></li>
-      <li><a href="#clear-sets"><span class="plate sky"><img src="../figures/clear-sets.svg" alt=""></span><span>Clear sets of rows</span></a><span class="pdf"><a href="papers/sets-of-rows.pdf" aria-label="PDF: Clear sets of rows">PDF</a></span></li>
+      <li><a href="#free-rows"><span class="plate sky"><img src="../figures/free-rows.svg" alt=""></span><span>Clear rows: a counting conjecture for independent transversals</span></a><span class="pdf"><a href="papers/clear-rows.pdf" aria-label="PDF: Clear rows: a counting conjecture for independent transversals">PDF</a></span></li>
       <li><a href="#one-half"><span class="plate sky"><img src="../figures/table.svg" alt=""></span><span>Avoiding conflicts up to load one half</span></a><span class="pdf"><a href="papers/local-lemma.pdf" aria-label="PDF: Avoiding conflicts up to load one half">PDF</a></span></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting set families with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-counts.pdf" aria-label="PDF: Counting set families with odd upper counts">PDF</a></span></li>
       <li><a href="#open"><span class="plate slate" aria-hidden="true">?</span><span>Open questions</span></a></li>
@@ -93,8 +92,8 @@
           <p class="links"><a href="papers/power-free-lists.pdf" aria-label="Paper (PDF): Power-free words from lists">Paper (PDF)</a></p></li>
         <li><h3>Can the loss of eight tiles more than double the common divisor?</h3><p>Remove eight tiles from a square cut into different squares. The greatest common divisor of the remaining sides is the same as before, or larger by a factor that is a power of two, at most 64. We know examples only for a factor of 2 and expect no larger one.</p>
           <p class="links"><a href="papers/tile-gcd.pdf" aria-label="Paper (PDF): The tile gcd of perfect squared rectangles under deletion">Paper (PDF)</a></p></li>
-        <li><h3>Are five random groups free of clashes at least once in 32 times?</h3><p>The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. This is proved for <i>m</i> up to 4, partly by computation, and whenever there are at least 6000<i>m</i> groups.</p>
-          <p class="links"><a href="papers/rows-without-conflicts.pdf" aria-label="Paper (PDF): Rows without conflicts">Rows without conflicts</a> <a href="papers/sets-of-rows.pdf" aria-label="Paper (PDF): Clear sets of rows">Clear sets of rows</a></p></li>
+        <li><h3>Are five random groups free of clashes at least once in 32 times?</h3><p>The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. This is proved for <i>m</i> up to 4 and whenever there are at least 3000<i>m</i> groups, both checked in Lean.</p>
+          <p class="links"><a href="papers/clear-rows.pdf" aria-label="Paper (PDF): Clear rows: a counting conjecture for independent transversals">Paper (PDF)</a></p></li>
         <li><h3>What if two clashing items together block at most one group?</h3><p>Take <i>n</i> groups of <i>r</i> items. For any two clashing items, let at most <i>r</i> items clash with at least one of them. We conjecture that there are at least <i>r</i><sup><i>n</i></sup>&nbsp;·&nbsp;<i>n</i>!/<i>n</i><sup><i>n</i></sup> choices without clashes. This is proved for up to five groups; six is the first open case.</p>
           <p class="links"><a href="papers/union-transversals.pdf" aria-label="Paper (PDF): Independent transversals under a union condition">Paper (PDF)</a></p></li>
         <li><h3>How many extra squares does it take to complete the squares 1 to <i>n</i>?</h3><p>For every large <i>n</i>, some large square can be cut into the squares of sides 1 to <i>n</i> and further, larger ones, all different. For <i>n</i>&nbsp;&gt;&nbsp;1 at least one further square is needed; our proof uses up to 4000<i>n</i><sup>0.95</sup>. We do not know whether some fixed number is always enough.</p>
@@ -321,30 +320,16 @@
       </div>
     </article>
     <article id="free-rows">
-      <figure><div class="plate sky"><img src="../figures/free-rows.svg" alt="Seven rows of four items with one chosen in each. The chosen items of rows two and three clash."></div><figcaption>One random choice from seven groups. Two chosen items clash (red); the other five groups are free of clashes.</figcaption></figure>
-      <div>
-        <h3>Rows without conflicts</h3>
-        <p class="claim">Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash.</p>
-        <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. We prove this for <i>m</i> up to 3 and in several special cases.</p>
-        <p class="status"><b>Lean:</b> all theorems. <b>Open:</b> the conjecture itself.</p>
+      <figure><div class="plate sky"><img src="../figures/free-rows.svg" alt="Seven rows of four items with one chosen in each. The chosen items of rows two and three clash."></div><figcaption>One random choice from seven groups. Two chosen items clash (red); the other five groups are free of clashes.</figcaption>
+        <div class="plate sky"><img src="../figures/clear-sets.svg" alt="Three groups of four items in a ring and two groups as a pair below it. Two dashed lines join the ring to the pair."></div><figcaption>Five groups of four items. Without the two dashed clashes they fall apart into a ring of three groups and a separate pair.</figcaption></figure>
+      <div id="clear-sets">
+        <h3>Clear rows: a counting conjecture for independent transversals</h3>
+        <p class="claim">Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. We prove this if <i>n</i> is at least 3000<i>m</i>, and for <i>m</i> up to 4.</p>
+        <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. If <i>n</i> is at least 3000<i>m</i> and <i>m</i> at least 2, equality holds exactly for unions of rings with more than <i>m</i> groups each. Another theorem, for every <i>n</i>, describes the systems with nearly the fewest clear groups. The case <i>m</i>&nbsp;=&nbsp;<i>n</i>&nbsp;−&nbsp;1, a form of the conjecture of Buys, Kang and Ozeki, stays open.</p>
+        <p class="status"><b>Lean:</b> the main theorems. <b>Written proofs:</b> the cases of equality for <i>m</i>&nbsp;=&nbsp;1, and for <i>m</i>&nbsp;=&nbsp;3 with <i>n</i> at least 10, and Proposition 7.3. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.</p>
         <p class="links">
-          <a href="papers/rows-without-conflicts.pdf" aria-label="Paper (PDF): Rows without conflicts">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-free-rows" aria-label="Lean code: Rows without conflicts">Lean code</a>
-          <a href="https://projectdiderot.com/papers/a291a87c-c3b2-4d39-be43-4211af28c9e7" aria-label="Diderot: Rows without conflicts">Diderot</a>
-        </p>
-      </div>
-    </article>
-    <article id="clear-sets">
-      <figure><div class="plate sky"><img src="../figures/clear-sets.svg" alt="Three groups of four items in a ring and two groups as a pair below it. Two dashed lines join the ring to the pair."></div><figcaption>Five groups of four items. Without the two dashed clashes they fall apart into a ring of three groups and a separate pair.</figcaption></figure>
-      <div>
-        <h3>Clear sets of rows</h3>
-        <p class="claim">Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random. If <i>n</i> is at least 6000<i>m</i>, then with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash.</p>
-        <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. For <i>m</i> from 2 on, equality holds exactly for unions of rings with more than <i>m</i> groups each. A second theorem, for every <i>n</i>, describes the systems with nearly the fewest clear groups. The case <i>m</i>&nbsp;=&nbsp;<i>n</i>&nbsp;−&nbsp;1, a form of the conjecture of Buys, Kang and Ozeki, stays open.</p>
-        <p class="status"><b>Lean:</b> the bound with its cases of equality, the second theorem, and <i>m</i>&nbsp;=&nbsp;4 with <i>n</i> at least 28. <b>Computation:</b> <i>m</i>&nbsp;=&nbsp;4 with <i>n</i> from 6 to 27. <b>Written proofs:</b> the cases of equality for <i>m</i>&nbsp;=&nbsp;1, and for <i>m</i>&nbsp;=&nbsp;3 with <i>n</i> at least 10. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.</p>
-        <p class="links">
-          <a href="papers/sets-of-rows.pdf" aria-label="Paper (PDF): Clear sets of rows">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-clear-sets" aria-label="Lean code: Clear sets of rows">Lean code</a>
-          <a href="https://projectdiderot.com/papers/61ff0785-47cf-47ca-8c8c-e76f323191cb" aria-label="Diderot: Clear sets of rows">Diderot</a>
+          <a href="papers/clear-rows.pdf" aria-label="Paper (PDF): Clear rows: a counting conjecture for independent transversals">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: Clear rows: a counting conjecture for independent transversals">Lean code</a>
         </p>
       </div>
     </article>

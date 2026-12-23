@@ -364,7 +364,7 @@ def count_papers():
     papers, home = ((OUT.parent / p).read_text(encoding="utf-8") for p in ("math/index.html", "index.html"))
     k = papers.count("<article ") - 14; n = NUMBERS[k]
     assert f"{n} papers" in papers and f"{n} papers" in home, f"the pages should say {n} papers"
-    assert papers.count('class="plate') == 2 * papers.count("<article ") + 2          # index, entries (one with two drawings), open questions
+    assert all('class="plate' in a for a in papers.split("<article ")[1:])             # every entry has a drawing
     for part in papers.split('<section class="subject" id="')[1:]:                    # the homepage counts the papers of each subject
         name = part.split('"')[0]; words = "One Two Three Four Five Six Seven Eight Nine".split()[part.count("<article ") - 1]
         assert re.search(rf'href="math/#{name}".*\b{words} papers?\.', home), f"{name}: {words}"

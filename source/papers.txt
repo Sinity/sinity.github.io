@@ -14,6 +14,7 @@ independent-transversals   independent-transversals paper/independent-transversa
 degree-two-transversals    independent-transversals paper/degree-two-transversals.pdf
 up-to-seven-rows           independent-transversals paper/up-to-seven-rows.pdf
 union-transversals         independent-transversals paper/union-transversals.pdf
+clear-rows                 independent-transversals paper/clear-rows.pdf
 rows-without-conflicts     independent-transversals paper/rows-without-conflicts.pdf
 sets-of-rows               independent-transversals paper/sets-of-rows.pdf
 local-lemma                local-lemma-one-half     paper/local-lemma.pdf

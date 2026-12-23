@@ -15,8 +15,8 @@ Kwadrat o boku 112 podzielony na 21 kwadratów różnej wielkości. Kwadraty, kt
 Mathematics
 Matematyka
 
-Seventeen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
-Siedemnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
+Sixteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
+Szesnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
 
 One tile of each size
 Po jednym kafelku każdej wielkości
@@ -39,8 +39,8 @@ W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zo
 Choosing and counting
 Wybieranie i zliczanie
 
-One item from each group, and no two that clash. How many ways are there at least? Eight papers.
-Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Osiem prac.
+One item from each group, and no two that clash. How many ways are there at least? Seven papers.
+Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Siedem prac.
 
 Open questions
 Pytania otwarte
@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Seventeen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Siedemnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Sixteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Szesnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 The main result of every paper is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
 Główny wynik każdej pracy jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie podanym tylko w pracy albo na obliczeniach.
@@ -163,8 +163,8 @@ Z kwadratu podzielonego na różne kwadraty usuwamy osiem. Największy wspólny 
 Are five random groups free of clashes at least once in 32 times?
 Czy pięć losowych grup jest wolnych od konfliktów co najmniej raz na 32 razy?
 
-The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. This is proved for <i>m</i> up to 4, partly by computation, and whenever there are at least 6000<i>m</i> groups.
-Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Z każdej grupy losujemy jeden element, a potem losujemy <i>m</i> grup, ale nie wszystkie. Stawiamy hipotezę: z prawdopodobieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z wylosowanych grup nie bierze udziału w konflikcie. Jest to udowodnione dla <i>m</i> nie większego niż 4, częściowo za pomocą obliczeń, a także zawsze, gdy grup jest co najmniej 6000<i>m</i>.
+The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. This is proved for <i>m</i> up to 4 and whenever there are at least 3000<i>m</i> groups, both checked in Lean.
+Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Z każdej grupy losujemy jeden element, a potem losujemy <i>m</i> grup, ale nie wszystkie. Stawiamy hipotezę: z prawdopodobieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z wylosowanych grup nie bierze udziału w konflikcie. Jest to udowodnione dla <i>m</i> nie większego niż 4, a także zawsze, gdy grup jest co najmniej 3000<i>m</i>; oba dowody sprawdził Lean.
 
 What if two clashing items together block at most one group?
 A jeśli dwa elementy w konflikcie blokują razem najwyżej tyle, ile liczy jedna grupa?
@@ -441,35 +441,23 @@ Siedem wierszy po cztery elementy, w każdym jeden wybrany. Elementy wybrane w d
 One random choice from seven groups. Two chosen items clash (red); the other five groups are free of clashes.
 Jeden losowy wybór z siedmiu grup. Dwa wybrane elementy są w konflikcie (czerwone); pozostałe pięć grup jest wolnych od konfliktów.
 
-@Rows without conflicts
-Wiersze bez konfliktów
-
-Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash.
-Z każdej grupy losujemy jeden element, a potem losujemy <i>m</i> grup, ale nie wszystkie. Stawiamy hipotezę: z prawdopodobieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z wylosowanych grup nie bierze udziału w konflikcie.
-
-The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. We prove this for <i>m</i> up to 3 and in several special cases.
-Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Dowodzimy hipotezy dla <i>m</i> nie większego niż 3 i w kilku przypadkach szczególnych.
-
-<b>Lean:</b> all theorems. <b>Open:</b> the conjecture itself.
-<b>Lean:</b> wszystkie twierdzenia. <b>Otwarte:</b> sama hipoteza.
-
 Three groups of four items in a ring and two groups as a pair below it. Two dashed lines join the ring to the pair.
 Trzy grupy po cztery elementy ustawione w krąg, a pod nimi dwie grupy tworzące parę. Dwie przerywane linie łączą krąg z parą.
 
 Five groups of four items. Without the two dashed clashes they fall apart into a ring of three groups and a separate pair.
 Pięć grup po cztery elementy. Bez dwóch konfliktów narysowanych linią przerywaną układ rozpada się na krąg trzech grup i osobną parę.
 
-@Clear sets of rows
-Zbiory wierszy wolne od konfliktów
+@Clear rows: a counting conjecture for independent transversals
+Wiersze wolne od konfliktów: hipoteza o zliczaniu transwersal niezależnych
 
-Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random. If <i>n</i> is at least 6000<i>m</i>, then with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash.
-Z każdej z <i>n</i> grup losujemy jeden element, a potem losujemy <i>m</i> grup. Jeśli <i>n</i> wynosi co najmniej 6000<i>m</i>, to z prawdopodobieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z wylosowanych grup nie bierze udziału w konflikcie.
+Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. We prove this if <i>n</i> is at least 3000<i>m</i>, and for <i>m</i> up to 4.
+Z każdej z <i>n</i> grup losujemy jeden element, a potem losujemy <i>m</i> grup, ale nie wszystkie. Stawiamy hipotezę: z prawdopodobieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z wylosowanych grup nie bierze udziału w konflikcie. Dowodzimy tego, gdy <i>n</i> wynosi co najmniej 3000<i>m</i>, oraz dla <i>m</i> nie większego niż 4.
 
-The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. For <i>m</i> from 2 on, equality holds exactly for unions of rings with more than <i>m</i> groups each. A second theorem, for every <i>n</i>, describes the systems with nearly the fewest clear groups. The case <i>m</i>~=~<i>n</i>~−~1, a form of the conjecture of Buys, Kang and Ozeki, stays open.
-Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Dla <i>m</i> od 2 wzwyż równość zachodzi dokładnie dla układów złożonych z osobnych kręgów, z których każdy ma więcej niż <i>m</i> grup. Drugie twierdzenie, dla każdego <i>n</i>, opisuje układy, w których grup bez konfliktu jest niemal tak mało, jak to możliwe. Przypadek <i>m</i>~=~<i>n</i>~−~1, czyli pewna postać hipotezy Buysa, Kanga i Ozekiego, pozostaje otwarty.
+The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. If <i>n</i> is at least 3000<i>m</i> and <i>m</i> at least 2, equality holds exactly for unions of rings with more than <i>m</i> groups each. Another theorem, for every <i>n</i>, describes the systems with nearly the fewest clear groups. The case <i>m</i>~=~<i>n</i>~−~1, a form of the conjecture of Buys, Kang and Ozeki, stays open.
+Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Gdy <i>n</i> wynosi co najmniej 3000<i>m</i>, a <i>m</i> co najmniej 2, równość zachodzi dokładnie dla układów złożonych z osobnych kręgów, z których każdy ma więcej niż <i>m</i> grup. Inne twierdzenie, dla każdego <i>n</i>, opisuje układy, w których grup bez konfliktu jest niemal tak mało, jak to możliwe. Przypadek <i>m</i>~=~<i>n</i>~−~1, czyli pewna postać hipotezy Buysa, Kanga i Ozekiego, pozostaje otwarty.
 
-<b>Lean:</b> the bound with its cases of equality, the second theorem, and <i>m</i>~=~4 with <i>n</i> at least 28. <b>Computation:</b> <i>m</i>~=~4 with <i>n</i> from 6 to 27. <b>Written proofs:</b> the cases of equality for <i>m</i>~=~1, and for <i>m</i>~=~3 with <i>n</i> at least 10. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.
-<b>Lean:</b> oszacowanie wraz z przypadkami równości, drugie twierdzenie oraz przypadek <i>m</i>~=~4 dla <i>n</i> równego co najmniej 28. <b>Obliczenia:</b> przypadek <i>m</i>~=~4 dla <i>n</i> od 6 do 27. <b>Dowody tylko w pracy:</b> przypadki równości dla <i>m</i>~=~1 oraz dla <i>m</i>~=~3 i <i>n</i> równego co najmniej 10. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.
+<b>Lean:</b> the main theorems. <b>Written proofs:</b> the cases of equality for <i>m</i>~=~1, and for <i>m</i>~=~3 with <i>n</i> at least 10, and Proposition 7.3. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.
+<b>Lean:</b> główne twierdzenia. <b>Dowody tylko w pracy:</b> przypadki równości dla <i>m</i>~=~1 oraz dla <i>m</i>~=~3 i <i>n</i> równego co najmniej 10, a także stwierdzenie 7.3. <b>Obliczenia:</b> kontrprzykład z 1002 grupami do silniejszej nierówności. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.
 
 Eight people around a table, each with an arrow to the left or right. Two pairs look at each other.
 Osiem osób wokół stołu, przy każdej strzałka w lewo lub w prawo. Dwie pary patrzą na siebie.
