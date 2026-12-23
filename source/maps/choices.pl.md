@@ -40,7 +40,7 @@ W pierwszych czterech przypadkach, od trzech grup wzwyż, tak mało wyborów ma 
 - **Każdy element należy do co najmniej** *d*^{*n*−1} **wyborów.** Stąd hipoteza wynikałaby od razu. Jednak w pewnym układzie trzech grup po cztery elementy jest element, który należy do 3 wyborów zamiast do 4. Przykład pochodzi od hjamet.
 - **Wystarczy ograniczyć średnią liczbę konfliktów.** Jeśli elementy mają najwyżej *d* konfliktów tylko średnio, może nie być ani jednego wyboru, co pokazali Groenland, Kaiser, Treffers i Wales.
 - **Każdą grupę można usunąć po uczciwej cenie.** Usuwamy grupę, a jej konflikty przekazujemy pozostałym. Przy liczeniu z wagami powinno to kosztować najwyżej czynnik *d*. Jest jednak kontrprzykład z siedmioma grupami po sześć elementów, znaleziony i udowodniony komputerowo.
-- **Pewna nierówność o ważonych zamianach.** Hipoteza wynikałaby z niej, co jest zasługą Cameron-Lyons. Nierówność zawodzi dla drzewa złożonego z 3953 grup, co sprawdził Lean. Samej hipotezy to nie podważa.
+- **Pewna nierówność o ważonych zamianach.** Cameron-Lyons pokazuje, że hipoteza by z niej wynikała. Nierówność zawodzi dla drzewa złożonego z 3953 grup, co sprawdził Lean. Samej hipotezy to nie podważa.
 
 ## Co by rozstrzygnęło sprawę
 

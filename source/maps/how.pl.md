@@ -34,4 +34,4 @@ Błędy poprawiamy w nowej wersji i piszemy, co się zmieniło.
 
 ## Co pozostaje niepewne
 
-W dowodzie, który czytała tylko AI, może tkwić błąd niezauważony przez obu czytelników. Szukając wcześniejszych prac, możemy którąś przeoczyć, zwłaszcza starą albo napisaną innym językiem. Jeśli znasz wcześniejsze źródło lub widzisz błąd, załóż zgłoszenie w [repozytorium](https://github.com/Sinity) danej pracy.
+W dowodzie, który czytała tylko AI, może tkwić błąd niezauważony przez obu czytelników. Szukając wcześniejszych prac, możemy którąś przeoczyć, zwłaszcza starą albo taką, która używa innych pojęć. Jeśli znasz wcześniejsze źródło lub widzisz błąd, załóż zgłoszenie w [repozytorium](https://github.com/Sinity) danej pracy.

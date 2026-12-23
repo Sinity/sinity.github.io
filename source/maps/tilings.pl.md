@@ -8,7 +8,7 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 
 - Czy całą płaszczyznę da się pokryć kwadratami o bokach 1, 2, 3, …, po jednym każdego rozmiaru, i jak blisko siebie mogą leżeć te małe?
 - Czy kwadraty 1, …, *n* mogą zawsze tworzyć jeden spójny kawałek?
-- Czy z kwadratów 1, …, *n* można ułożyć kilka prostokątów bez luk?
+- Czy wszystkie kwadraty 1, …, *n* można rozdzielić na kilka grup tak, żeby z każdej ułożyć prostokąt bez luk?
 - Ile boków w kwadracie pociętym na różne kwadraty może nie dzielić się przez daną liczbę?
 - Co się zmienia, gdy zamiast kwadratów weźmiemy trójkąty równoboczne?
 
@@ -25,7 +25,7 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 
 ## Jak to działa i gdzie się kończy
 
-- **Wypełnianie luk.** Jedno narzędzie pojawia się prawie wszędzie: duże prostokąty można wypełnić różnymi kwadratami, i to z zakazem używania wielu rozmiarów. Nikt jednak nie wie, jak duże muszą być. Dlatego większości tych parkietaży nie da się narysować.
+- **Wypełnianie luk.** Jedno narzędzie pojawia się prawie wszędzie: duże prostokąty można wypełnić różnymi kwadratami, nawet jeśli wiele rozmiarów jest zakazanych. Nikt jednak nie wie, jak duże muszą być. Dlatego większości tych parkietaży nie da się narysować.
 - **Regularne bloki.** Kolejne kwadraty pasują do kraty z wąskim marginesem, więc marnuje się mało miejsca. Kwadratów użytych na marginesach brakuje jednak potem gdzie indziej. Przy prostokątach pomogła rezerwa: niektóre części buduje się z góry tak, żeby później można było wyjąć z nich jeden kwadrat.
 - **Patrzenie na narożniki.** O tym, czy małe kwadraty mogą trzymać się razem, decyduje brzeg. Reguła dla jednego narożnika naraz nie wystarczyła. Reguły dla dwóch sąsiednich narożników dają dokładną wartość: 18.
 - **Liczenie reszt.** W pytaniu o dzielniki śledzi się boki od linii do linii. Jeden kierunek mówi za mało. Trzeba użyć razem linii poziomych i pionowych.
@@ -33,11 +33,11 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 ## Co okazało się fałszywe
 
 - **Skończenie wiele powtórzonych trójkątów nigdy nie wystarczy.** Znana spirala o bokach 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, … powtarza tylko boki 1 i 2. Pomija jednak większość rozmiarów. Jeśli używa się wszystkich rozmiarów, a żadnego więcej niż ustaloną liczbę razy, to powtarza się nieskończenie wiele z nich (na piśmie, nie w Leanie).
-- **Skoro poszukiwania nic nie dają, to nic nie ma.** Proste oszacowanie sugerowało, że z kwadratów 1, …, *n* nigdy nie da się ułożyć kilku prostokątów. Dla dużych *n* się da.
+- **Skoro poszukiwania nic nie dają, to nic nie ma.** Proste oszacowanie sugerowało, że ze wszystkich kwadratów 1, …, *n* nigdy nie da się ułożyć kilku prostokątów. Dla dużych *n* się da.
 
 ## Co pozostaje otwarte
 
-- Czy można wskazać konkretne *n*, dla którego z kwadratów 1, …, *n* da się ułożyć kilka prostokątów?
+- Czy można wskazać konkretne *n*, dla którego ze wszystkich kwadratów 1, …, *n* da się ułożyć kilka prostokątów?
 - Czy kwadraty 1, …, *n* mogą być spójne dla nieskończenie wielu *n*?
 - Czy ćwiartkę płaszczyzny można pokryć kwadratami, po jednym każdego rozmiaru, tak żeby pierwsze kilkaset dało się narysować?
 - Jaka jest najmniejsza liczba boków niepodzielnych przez 5?
