@@ -243,7 +243,7 @@
         <h3>Power-free words from lists</h3>
         <p class="claim">Forbid three equal blocks in a row and allow two, or forbid four and allow three, and so on. With at least three letters on offer, the same letters every time again leave the fewest words.</p>
         <p class="more">With two letters this is proved from four blocks on.</p>
-        <p class="status"><b>Lean:</b> the main theorem. <b>Written proofs:</b> several consequences. <b>Computation:</b> counterexamples for a related question with five letters.</p>
+        <p class="status"><b>Lean:</b> the main theorem and most of its consequences, among them those on random letters and on circular words. <b>Written proofs:</b> a lower bound and a lemma. <b>Computation:</b> some numbers, and three counterexamples for a related question with five letters.</p>
         <p class="links">
           <a href="https://github.com/Sinity/power-free-lists/blob/HEAD/paper/power-free-lists.pdf" aria-label="Paper (PDF): Power-free words from lists">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06314" aria-label="Hexagon: Power-free words from lists">Hexagon</a>
@@ -334,7 +334,7 @@
       <div>
         <h3>Clear sets of rows</h3>
         <p class="claim">Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random. If <i>n</i> is at least 6000<i>m</i>, then with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash.</p>
-        <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. For <i>m</i> from 2 on, equality holds exactly for unions of rings with more than <i>m</i> groups each. A second theorem, for every <i>n</i>, describes the systems with nearly the fewest clear groups. The case <i>m</i>&nbsp;=&nbsp;<i>n</i> − 1, a form of the conjecture of Buys, Kang and Ozeki, stays open.</p>
+        <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. For <i>m</i> from 2 on, equality holds exactly for unions of rings with more than <i>m</i> groups each. A second theorem, for every <i>n</i>, describes the systems with nearly the fewest clear groups. The case <i>m</i>&nbsp;=&nbsp;<i>n</i>&nbsp;−&nbsp;1, a form of the conjecture of Buys, Kang and Ozeki, stays open.</p>
         <p class="status"><b>Lean:</b> the bound with its cases of equality, the second theorem, and <i>m</i>&nbsp;=&nbsp;4 with <i>n</i> at least 28. <b>Computation:</b> <i>m</i>&nbsp;=&nbsp;4 with <i>n</i> from 6 to 27. <b>Written proofs:</b> the cases of equality for <i>m</i>&nbsp;=&nbsp;1, and for <i>m</i>&nbsp;=&nbsp;3 with <i>n</i> at least 10. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.</p>
         <p class="links">
           <a href="https://github.com/Sinity/independent-transversals/blob/HEAD/paper/sets-of-rows.pdf" aria-label="Paper (PDF): Clear sets of rows">Paper (PDF)</a>
