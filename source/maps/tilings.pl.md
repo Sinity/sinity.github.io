@@ -18,7 +18,7 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 |---|---|---|
 | płaszczyzna, po jednym kwadracie każdego rozmiaru | tak | opublikowane: Henle i Henle, 2008 |
 | małe kwadraty blisko siebie | tak, prawie tak blisko, jak pozwala ich pole | na piśmie, nie w Leanie; słabsze oszacowanie w Leanie |
-| 1, …, *n* spójne dla każdego *n* | nie, zawodzi najpóźniej przy 19; do 18 jest możliwe | w Leanie, dla kwadratów o bokach równoległych |
+| 1, …, *n* spójne dla każdego *n* | nie, zawodzi najpóźniej przy 19; do 18 jest możliwe | w Leanie |
 | 1, …, *n* w kilku prostokątach | tak, dla każdego dużego *n* | w Leanie |
 | boki niepodzielne przez liczbę *m* ≥ 2 | co najmniej 8, jeśli boki nie mają wspólnego dzielnika | w Leanie |
 | trójkąty, każdy rozmiar dokładnie dwa razy | tak; każdy rozmiar raz jest niemożliwy | w Leanie; niemożliwość była znana |

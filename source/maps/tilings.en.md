@@ -18,7 +18,7 @@ A square can be cut into smaller squares that all have different sizes. The one 
 |---|---|---|
 | plane, one square of each size | yes | published: Henle and Henle, 2008 |
 | small squares close together | yes, almost as close as their area allows | written proof; a weaker bound in Lean |
-| 1, …, *n* connected for every *n* | no, it fails at the latest at 19; up to 18 is possible | in Lean, for squares with parallel sides |
+| 1, …, *n* connected for every *n* | no, it fails at the latest at 19; up to 18 is possible | in Lean |
 | 1, …, *n* in several rectangles | yes, for every large *n* | in Lean |
 | sides not divisible by a number *m* ≥ 2 | at least 8, if the sides have no common divisor | in Lean |
 | triangles, every size exactly twice | yes; every size once is impossible | in Lean; the impossibility was known |

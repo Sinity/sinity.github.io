@@ -240,8 +240,8 @@ Małe kwadraty nie mogą trzymać się razem
 Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece, even if touching at a corner counts. There is a tiling in which they form one for every <i>n</i> up to 18.
 Pokryjmy płaszczyznę kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości. Wtedy dla pewnej liczby <i>n</i> nie większej niż 19 kwadraty od 1 do <i>n</i> nie tworzą jednej spójnej całości, nawet jeśli za połączenie uznamy styk samymi rogami. Istnieje parkietaż, w którym tworzą ją dla każdego <i>n</i> do 18 włącznie.
 
-<b>Lean:</b> both theorems, for squares with parallel sides. <b>Written proof, not in Lean:</b> the sides are always parallel.
-<b>Lean:</b> oba twierdzenia, dla kwadratów o bokach równoległych. <b>Dowód na piśmie, nie w Leanie:</b> boki są zawsze równoległe.
+<b>Lean:</b> both theorems.
+<b>Lean:</b> oba twierdzenia.
 
 Twenty-five squares with sides 46 to 70 packed closely in a larger square.
 Dwadzieścia pięć kwadratów o bokach od 46 do 70 ciasno upakowanych w większym kwadracie.
