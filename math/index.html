@@ -104,13 +104,13 @@
     <div class="head" style="--c:var(--sea)"><h2>One tile of each size</h2><p>Squares or triangles with sides 1, 2, 3 and so on, laid without gaps or overlaps.</p></div>
     <article id="one-square">
       <figure><div class="plate sea"><img src="../figures/one-square.svg" alt="A square board in a corner after four steps. It doubles each time; the tiles 1, 2, 3 and 4 sit in the middle of new squares."></div><figcaption>The plan: the board doubles at every step, and the smallest unused tile (white) goes into a new square. Not to scale.</figcaption>
-        <div class="plate sea"><img src="../figures/more-tilings.svg" alt="Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms."></div><figcaption>The plane outside a polygon can be tiled. An infinite cross cannot: its four arms are strips.</figcaption></figure>
+        <div class="plate sea"><img src="../figures/more-tilings.svg" alt="Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms."></div><figcaption>If a polygon has horizontal and vertical edges and whole-number corners, the plane outside it can be tiled once everything is enlarged enough. For an infinite cross no enlargement helps: its four arms are strips.</figcaption></figure>
       <div id="more-tilings">
         <h3>One square of each size, and other tilings by different squares</h3>
         <p class="claim">With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, or exactly half of it.</p>
         <p class="more">Every tile is used, without gaps or overlaps. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.</p>
         <p class="more">Take an infinite region bounded by finitely many horizontal and vertical edges with whole-number end points. Enlarged by any large enough whole number, it can be tiled in the same way if no end of it is a strip of constant width. If some end is such a strip, no enlargement helps.</p>
-        <p class="status"><b>Lean:</b> all eight theorems, four of them with slightly weaker bounds than in the paper, in two projects.</p>
+        <p class="status"><b>Lean:</b> Theorems 1, 2, 5 and 8, and Theorems 3, 4, 6 and 7 with slightly weaker bounds than in the paper, in two projects. Two parts are in Lean only for squares at whole-number positions: that no enlargement helps if an end is a strip (Theorem 5), and the lower bound in Theorem 4. <b>Written proofs, not in Lean:</b> the stronger bounds, and these two parts for all positions.</p>
         <p class="links">
           <a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size, and other tilings by different squares">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size, and other tilings by different squares">Hexagon</a>
@@ -141,8 +141,8 @@
       <div>
         <h3>The small squares cannot stay together</h3>
         <p class="claim">Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 25 the squares 1 to <i>n</i> do not form one connected piece.</p>
-        <p class="more">This holds even if touching at a corner counts.</p>
-        <p class="status"><b>Lean:</b> both theorems, including 1,277 computed case checks. The second theorem gives a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.</p>
+        <p class="more">The squares must have parallel sides. The statement holds even if touching at a corner counts.</p>
+        <p class="status"><b>Lean:</b> both theorems, for squares with parallel sides, including 1,277 computed case checks. The second theorem gives a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.</p>
         <p class="links">
           <a href="papers/connected-squares.pdf" aria-label="Paper (PDF): The small squares cannot stay together">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06334" aria-label="Hexagon: The small squares cannot stay together">Hexagon</a>
@@ -178,7 +178,7 @@
         <h3>Odd tiles and the gcd of a perfect squared square</h3>
         <p class="claim">Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same. Removing eight can at most double it.</p>
         <p class="more">If the sides have no common divisor greater than 1, at least eight of them are odd, and at least nine if the side of the large square is odd. Examples reach both numbers. At least nine sides are not divisible by 4, and for every prime number from 5 on, at least ten are not divisible by it.</p>
-        <p class="status"><b>Lean:</b> all numbered theorems and the examples. <b>Computation only:</b> searches through catalogues of squared squares.</p>
+        <p class="status"><b>Lean:</b> the numbered theorems and the examples. Not in Lean: that the example in Theorem 1.4(b) has 23 tiles, and the strict bound in Theorem 8.1(b) for rectangles. <b>Computation only:</b> searches through catalogues of squared squares.</p>
         <p class="links">
           <a href="papers/tile-gcd.pdf" aria-label="Paper (PDF): Odd tiles and the gcd of a perfect squared square">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: Odd tiles and the gcd of a perfect squared square">Hexagon</a>

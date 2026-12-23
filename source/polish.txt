@@ -204,11 +204,11 @@ Weźmy nieskończony obszar ograniczony skończenie wieloma krawędziami, poziom
 Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms.
 Dwa nieskończone obszary: płaszczyzna z dziurą w kształcie litery L i krzyż o czterech nieskończonych ramionach.
 
-The plane outside a polygon can be tiled. An infinite cross cannot: its four arms are strips.
-Płaszczyznę na zewnątrz wielokąta można pokryć. Nieskończonego krzyża nie można: jego cztery ramiona są pasami.
+If a polygon has horizontal and vertical edges and whole-number corners, the plane outside it can be tiled once everything is enlarged enough. For an infinite cross no enlargement helps: its four arms are strips.
+Jeśli wielokąt ma krawędzie poziome i pionowe oraz wierzchołki w punktach całkowitych, to po dostatecznym powiększeniu całości płaszczyznę na zewnątrz niego można pokryć. Nieskończonemu krzyżowi nie pomoże żadne powiększenie: jego cztery ramiona są pasami.
 
-<b>Lean:</b> all eight theorems, four of them with slightly weaker bounds than in the paper, in two projects.
-<b>Lean:</b> wszystkie osiem twierdzeń, cztery z nich z nieco słabszymi oszacowaniami niż w pracy, w dwóch projektach.
+<b>Lean:</b> Theorems 1, 2, 5 and 8, and Theorems 3, 4, 6 and 7 with slightly weaker bounds than in the paper, in two projects. Two parts are in Lean only for squares at whole-number positions: that no enlargement helps if an end is a strip (Theorem 5), and the lower bound in Theorem 4. <b>Written proofs, not in Lean:</b> the stronger bounds, and these two parts for all positions.
+<b>Lean:</b> twierdzenia 1, 2, 5 i 8 oraz twierdzenia 3, 4, 6 i 7 z nieco słabszymi oszacowaniami niż w pracy, w dwóch projektach. Dwie części są w Leanie tylko dla kwadratów w położeniach całkowitych: to, że żadne powiększenie nie pomoże, gdy któryś koniec jest pasem (twierdzenie 5), i oszacowanie dolne w twierdzeniu 4. <b>Dowody na piśmie, nie w Leanie:</b> mocniejsze oszacowania i te dwie części dla dowolnych położeń.
 
 A rhombus of 42 equilateral triangles in 21 sizes, two of each size.
 Romb z 42 trójkątów równobocznych w 21 wielkościach, po dwa każdej wielkości.
@@ -240,11 +240,11 @@ Małe kwadraty nie mogą trzymać się razem
 Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 25 the squares 1 to <i>n</i> do not form one connected piece.
 Pokryjmy płaszczyznę kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości. Wtedy dla pewnej liczby <i>n</i> nie większej niż 25 kwadraty od 1 do <i>n</i> nie tworzą jednej spójnej całości.
 
-This holds even if touching at a corner counts.
-Tak jest nawet wtedy, gdy za połączenie uznamy styk samymi rogami.
+The squares must have parallel sides. The statement holds even if touching at a corner counts.
+Boki kwadratów muszą być równoległe. Twierdzenie zachodzi nawet wtedy, gdy za połączenie uznamy styk samymi rogami.
 
-<b>Lean:</b> both theorems, including 1,277 computed case checks. The second theorem gives a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.
-<b>Lean:</b> oba twierdzenia, w tym 1277 przypadków sprawdzonych obliczeniowo. Drugie twierdzenie podaje parkietaż, w którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie.
+<b>Lean:</b> both theorems, for squares with parallel sides, including 1,277 computed case checks. The second theorem gives a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.
+<b>Lean:</b> oba twierdzenia, dla kwadratów o bokach równoległych, w tym 1277 przypadków sprawdzonych obliczeniowo. Drugie twierdzenie podaje parkietaż, w którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie.
 
 Twenty-five squares with sides 46 to 70 packed closely in a larger square.
 Dwadzieścia pięć kwadratów o bokach od 46 do 70 ciasno upakowanych w większym kwadracie.
@@ -284,8 +284,8 @@ Podzielmy kwadrat na co najmniej dwa różne kwadraty o bokach całkowitych. Usu
 If the sides have no common divisor greater than 1, at least eight of them are odd, and at least nine if the side of the large square is odd. Examples reach both numbers. At least nine sides are not divisible by 4, and for every prime number from 5 on, at least ten are not divisible by it.
 Jeśli boki nie mają wspólnego dzielnika większego niż 1, to co najmniej osiem z nich jest nieparzystych, a co najmniej dziewięć, gdy nieparzysty jest bok dużego kwadratu. Dla każdej z tych dwóch liczb jest przykład, w którym jest ona osiągana. Co najmniej dziewięć boków nie dzieli się przez 4, a dla każdej liczby pierwszej od 5 wzwyż co najmniej dziesięć boków nie dzieli się przez tę liczbę.
 
-<b>Lean:</b> all numbered theorems and the examples. <b>Computation only:</b> searches through catalogues of squared squares.
-<b>Lean:</b> wszystkie numerowane twierdzenia i przykłady. <b>Tylko obliczenia:</b> przeszukania katalogów kwadratów podzielonych na kwadraty.
+<b>Lean:</b> the numbered theorems and the examples. Not in Lean: that the example in Theorem 1.4(b) has 23 tiles, and the strict bound in Theorem 8.1(b) for rectangles. <b>Computation only:</b> searches through catalogues of squared squares.
+<b>Lean:</b> numerowane twierdzenia i przykłady. Nie ma w Leanie: że przykład w twierdzeniu 1.4(b) składa się z 23 kwadratów, i ostrego oszacowania w twierdzeniu 8.1(b) dla prostokątów. <b>Tylko obliczenia:</b> przeszukania katalogów kwadratów podzielonych na kwadraty.
 
 A square of side 110 cut into 22 different squares. The eight with an odd side are removed.
 Kwadrat o boku 110 podzielony na 22 różne kwadraty. Usunięto wszystkie osiem kwadratów o boku nieparzystym.

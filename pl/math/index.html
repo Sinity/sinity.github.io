@@ -104,13 +104,13 @@
     <div class="head" style="--c:var(--sea)"><h2>Po jednym kafelku każdej wielkości</h2><p>Kwadraty lub trójkąty o&nbsp;bokach 1, 2, 3 i&nbsp;tak dalej, ułożone bez luk i&nbsp;bez nakładania się.</p></div>
     <article id="one-square">
       <figure><div class="plate sea"><img src="../../figures/one-square.svg" alt="Kwadratowa plansza w&nbsp;rogu po czterech krokach. Za każdym razem się podwaja; kwadraty 1, 2, 3 i&nbsp;4 leżą w&nbsp;środku nowych kwadratów."></div><figcaption>Plan: w&nbsp;każdym kroku plansza się podwaja, a&nbsp;najmniejszy nieużyty jeszcze kwadrat (biały) trafia do nowego pola. Bez zachowania skali.</figcaption>
-        <div class="plate sea"><img src="../../figures/more-tilings.svg" alt="Dwa nieskończone obszary: płaszczyzna z&nbsp;dziurą w&nbsp;kształcie litery L i&nbsp;krzyż o&nbsp;czterech nieskończonych ramionach."></div><figcaption>Płaszczyznę na zewnątrz wielokąta można pokryć. Nieskończonego krzyża nie można: jego cztery ramiona są pasami.</figcaption></figure>
+        <div class="plate sea"><img src="../../figures/more-tilings.svg" alt="Dwa nieskończone obszary: płaszczyzna z&nbsp;dziurą w&nbsp;kształcie litery L i&nbsp;krzyż o&nbsp;czterech nieskończonych ramionach."></div><figcaption>Jeśli wielokąt ma krawędzie poziome i&nbsp;pionowe oraz wierzchołki w&nbsp;punktach całkowitych, to po dostatecznym powiększeniu całości płaszczyznę na zewnątrz niego można pokryć. Nieskończonemu krzyżowi nie pomoże żadne powiększenie: jego cztery ramiona są pasami.</figcaption></figure>
       <div id="more-tilings">
         <h3><span lang="en">One square of each size, and other tilings by different squares</span> <small>Po jednym kwadracie każdej wielkości i&nbsp;inne parkietaże z&nbsp;różnych kwadratów</small></h3>
         <p class="claim">Kwadratami o&nbsp;bokach 1, 2, 3, …, po jednym każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny albo dokładnie jej połowę.</p>
         <p class="more">Każdy kwadrat zostaje użyty, nie ma luk ani nakładania się. Frederick i&nbsp;James Henle pokryli wcześniej w&nbsp;ten sposób całą płaszczyznę i&nbsp;zapytali o&nbsp;połowę i&nbsp;ćwierć.</p>
         <p class="more">Weźmy nieskoń&shy;czony obszar ograniczony skończenie wieloma krawędziami, poziomymi i&nbsp;pionowymi, o&nbsp;końcach w&nbsp;punktach całkowitych. Jeśli żaden z&nbsp;jego końców nie jest pasem stałej szerokości, to po powiększeniu w&nbsp;dowolnej dostatecznie dużej skali całkowitej da się go pokryć w&nbsp;ten sam sposób. Jeśli któryś koniec jest takim pasem, żadne powiększenie nie pomoże.</p>
-        <p class="status"><b>Lean:</b> wszystkie osiem twierdzeń, cztery z&nbsp;nich z&nbsp;nieco słabszymi oszacowaniami niż w&nbsp;pracy, w&nbsp;dwóch projektach.</p>
+        <p class="status"><b>Lean:</b> twierdzenia 1, 2, 5 i&nbsp;8 oraz twierdzenia 3, 4, 6 i&nbsp;7 z&nbsp;nieco słabszymi oszacowaniami niż w&nbsp;pracy, w&nbsp;dwóch projektach. Dwie części są w&nbsp;Leanie tylko dla kwadratów w&nbsp;położeniach całkowitych: to, że żadne powiększenie nie pomoże, gdy któryś koniec jest pasem (twierdzenie 5), i&nbsp;oszacowanie dolne w&nbsp;twierdzeniu 4. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> mocniejsze oszacowania i&nbsp;te dwie części dla dowolnych położeń.</p>
         <p class="links">
           <a href="../../math/papers/one-square-of-each-size.pdf" aria-label="Praca (PDF): One square of each size, and other tilings by different squares">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size, and other tilings by different squares">Hexagon</a>
@@ -141,8 +141,8 @@
       <div>
         <h3><span lang="en">The small squares cannot stay together</span> <small>Małe kwadraty nie mogą trzymać się razem</small></h3>
         <p class="claim">Pokryjmy płaszczyznę kwadratami o&nbsp;bokach 1, 2, 3, …, po jednym każdej wielkości. Wtedy dla pewnej liczby <i>n</i> nie większej niż 25 kwadraty od 1 do <i>n</i> nie tworzą jednej spójnej całości.</p>
-        <p class="more">Tak jest nawet wtedy, gdy za połączenie uznamy styk samymi rogami.</p>
-        <p class="status"><b>Lean:</b> oba twierdzenia, w&nbsp;tym 1277 przypadków sprawdzonych obliczeniowo. Drugie twierdzenie podaje parkietaż, w&nbsp;którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie.</p>
+        <p class="more">Boki kwadratów muszą być równoległe. Twierdzenie zachodzi nawet wtedy, gdy za połączenie uznamy styk samymi rogami.</p>
+        <p class="status"><b>Lean:</b> oba twierdzenia, dla kwadratów o&nbsp;bokach równoległych, w&nbsp;tym 1277 przypadków sprawdzonych obliczeniowo. Drugie twierdzenie podaje parkietaż, w&nbsp;którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie.</p>
         <p class="links">
           <a href="../../math/papers/connected-squares.pdf" aria-label="Praca (PDF): The small squares cannot stay together">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06334" aria-label="Hexagon: The small squares cannot stay together">Hexagon</a>
@@ -178,7 +178,7 @@
         <h3><span lang="en">Odd tiles and the gcd of a perfect squared square</span> <small>Kwadraty nieparzyste i&nbsp;NWD boków w&nbsp;doskonałym rozkładzie kwadratu</small></h3>
         <p class="claim">Podzielmy kwadrat na co najmniej dwa różne kwadraty o&nbsp;bokach całkowitych. Usuńmy dowolnych siedem z&nbsp;nich: największy wspólny dzielnik (NWD) boków się nie zmieni. Usunięcie ośmiu może go najwyżej podwoić.</p>
         <p class="more">Jeśli boki nie mają wspólnego dzielnika większego niż 1, to co najmniej osiem z&nbsp;nich jest nieparzystych, a&nbsp;co najmniej dziewięć, gdy nieparzysty jest bok dużego kwadratu. Dla każdej z&nbsp;tych dwóch liczb jest przykład, w&nbsp;którym jest ona osiągana. Co najmniej dziewięć boków nie dzieli się przez 4, a&nbsp;dla każdej liczby pierwszej od 5 wzwyż co najmniej dziesięć boków nie dzieli się przez tę liczbę.</p>
-        <p class="status"><b>Lean:</b> wszystkie numerowane twierdzenia i&nbsp;przykłady. <b>Tylko obliczenia:</b> przeszukania katalogów kwadratów podzielonych na kwadraty.</p>
+        <p class="status"><b>Lean:</b> numerowane twierdzenia i&nbsp;przykłady. Nie ma w&nbsp;Leanie: że przykład w&nbsp;twierdzeniu 1.4(b) składa się z&nbsp;23 kwadratów, i&nbsp;ostrego oszacowania w&nbsp;twierdzeniu 8.1(b) dla prostokątów. <b>Tylko obliczenia:</b> przeszukania katalogów kwadratów podzielonych na kwadraty.</p>
         <p class="links">
           <a href="../../math/papers/tile-gcd.pdf" aria-label="Praca (PDF): Odd tiles and the gcd of a perfect squared square">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: Odd tiles and the gcd of a perfect squared square">Hexagon</a>
