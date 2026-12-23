@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sinity.github.io/"
-MAPS = {"choices": ("sky", "ring"), "words": ("ochre", "words-three"), "tilings": ("oxblood", "square"), "how": ("slate", None)}   # the colour and the drawing at the top
+MAPS = {"choices": ("sky", "ring"), "words": ("ochre", "word"), "tilings": ("oxblood", "square"), "how": ("slate", None)}   # the colour and the drawing at the top
 WORDS = {
     "en": dict(home="Mathematics", nav="Path", lang="Language", pdf="Full map (PDF)", date="As of", other="Polski"),
     "pl": dict(home="Matematyka", nav="Ścieżka", lang="Język", pdf="Pełna mapa (PDF, po angielsku)", date="Stan na", other="English"),
@@ -27,7 +27,15 @@ SQUARE = {
     "pl": dict(alt="Kwadrat o boku 110 podzielony na 22 różne kwadraty. Usunięto wszystkie osiem kwadratów o boku nieparzystym.", item="Usuń bok {s}", how="Usuwaj kwadraty: dotykaj ich na rysunku albo wybieraj ich boki poniżej.", sides="Boki 22 kwadratów",
                state="Usunięte: {n}. Największy wspólny dzielnik pozostałych boków: {g}.", few="Usunięcie najwyżej siedmiu nigdy go nie zmienia.", show="Usuń osiem nieparzystych", clear="Od nowa"),
 }
-TRY = {"ring": (RING, "ring-six"), "square": (SQUARE, "tile-gcd")}   # the drawings to try out: the words and the picture without the script
+WORD = {
+    "en": dict(alt="Two trees of words. The upper one, with constant offers, has fewer branches.", how="Write a word. A block must not stand twice in a row. Crossed-out letters would do that.", offer="Letters on offer", same="Offer 0, 1, 2 every time", fresh="Offer a new letter every time",
+               item="Letter {c}", no="would repeat a block", dead="With {c} the block {b} would stand twice in a row.", state="Length {n}.", left="Letters that still work: {k} of 3.", stuck="Dead end: none of the three letters works.", end="Long enough. A new letter never repeats a block, and with 0, 1, 2 there are endless words too.",
+               back="Take one back", show="Show a dead end", clear="Start again"),
+    "pl": dict(alt="Dwa drzewa słów. Górne, ze stałą listą, ma mniej gałęzi.", how="Pisz słowo. Żaden kawałek nie może wystąpić dwa razy z rzędu. Przekreślone litery by do tego doprowadziły.", offer="Litery do wyboru", same="Zawsze litery 0, 1, 2", fresh="Za każdym razem nowa litera",
+               item="Litera {c}", no="powtórzyłaby kawałek", dead="Po dopisaniu {c} kawałek {b} wystąpiłby dwa razy z rzędu.", state="Długość: {n}.", left="Pasujące litery: {k} z 3.", stuck="Ślepy zaułek: żadna z trzech liter nie pasuje.", end="Wystarczy. Nowa litera nigdy nie powtarza kawałka, a z liter 0, 1, 2 też powstają słowa bez końca.",
+               back="Cofnij", show="Pokaż ślepy zaułek", clear="Od nowa"),
+}
+TRY = {"ring": (RING, "ring-six"), "square": (SQUARE, "tile-gcd"), "word": (WORD, "words-three")}   # the drawings to try out: the words and the picture without the script
 
 def blocks(text): return [b.strip("\n") for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
 def kind(b): return next((k for k, p in (("#", r"# "), ("##", r"## "), ("figure", r"\[figure:"), ("list", r"- "), ("table", r"\|")) if re.match(p, b)), "p") + (f" {b.count(chr(10))}" if re.match(r"- |\|", b) else "")

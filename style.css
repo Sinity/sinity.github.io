@@ -53,7 +53,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outlin
 .tile span { font-size: max(.875rem, calc(var(--u) * (.36 + var(--s) * .027))); line-height: 1.18; font-weight: 500; }
 .tile:hover span { text-decoration: underline; text-decoration-thickness: 1px; }
 .title { padding: 0; justify-content: space-between; font-size: 1.25rem; }
-.title h1 { font-size: calc(var(--u) * 4.25); line-height: .9; letter-spacing: -.035em; padding-bottom: .1em; }
+.title h1 { font-size: calc(var(--u) * 4.25); line-height: .9; letter-spacing: -.035em; padding-bottom: .17em; }
 html:lang(pl) .title h1 { font-size: calc(var(--u) * 3.45); }
 .question { align-items: center; justify-content: center; padding: 0; }
 .question span { font-size: calc(var(--u) * 2.6); line-height: 1; }
@@ -145,7 +145,7 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
   .tile { width: calc(var(--s) * var(--u) - 3px); height: calc(var(--s) * var(--u) - 3px); padding: 2vw; }
   .tile:not(.question) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .title { padding: 0; font-size: min(1rem, calc(var(--u) * 2.5)); line-height: 1.2; }
-  .title h1 { font-size: calc(var(--u) * 3.95); }
+  .title h1 { font-size: calc(var(--u) * 3.6); }
   p, li, h2, h3, small { hyphens: auto; hyphenate-limit-chars: 12 4 4; }
   .about { gap: .6rem; }
   .about p, .about p:first-child { font-size: 1.0625rem; line-height: 1.38; }
@@ -257,6 +257,11 @@ th { font-weight: 700; }
 .square g:hover rect { fill: #f5cfc4; }
 .square .gone rect { fill: #8a2c36; }
 .square .gone text { fill: #eab0a0; }
+.written { min-height: 5.6rem; margin: 1rem 0 .8rem; font-size: 1.75rem; line-height: 1.6; font-weight: 600; overflow-wrap: anywhere; }
+.letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-bottom: .8rem; }
+.letters button { font: inherit; font-size: 1.75rem; font-weight: 700; min-height: 4.5rem; border: 2px solid #1f2b33; background: #1f2b33; color: #fff; cursor: pointer; }
+.letters button.dead { background: none; border: 2px dashed currentColor; color: inherit; font-weight: 400; text-decoration: line-through; }
+.keys button[aria-pressed="true"] { background: #1f2b33; color: #fff; }
 .sides { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: .3rem; margin-top: .6rem; }
 @media (min-width: 60.01rem) { .sides { grid-template-columns: repeat(11, minmax(0, 1fr)); } }
 .sides button { font: inherit; font-weight: 600; min-height: 2.75rem; padding: 0; border: 1px solid #eab0a0; background: #eab0a0; color: #4a1219; cursor: pointer; }

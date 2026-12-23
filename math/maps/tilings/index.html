@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilings by different squares – Sinity</title>
+<meta name="description" content="A map of five questions about squares and triangles of different sizes: what is proved, how it was done, where the methods stop, and what is open.">
+<link rel="canonical" href="https://sinity.github.io/math/maps/tilings/">
+<link rel="alternate" hreflang="en" href="https://sinity.github.io/math/maps/tilings/">
+<link rel="alternate" hreflang="pl" href="https://sinity.github.io/pl/math/maps/tilings/">
+<link rel="icon" href="../../../figures/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<script src="../../../math/maps/square.js" defer></script>
+</head>
+<body class="map" style="--c:var(--oxblood)">
+<header>
+  <nav class="path" aria-label="Path"><a href="../../../">Sinity</a><a href="../../../math/">Mathematics</a></nav>
+  <nav class="lang" aria-label="Language"><b>English</b><a href="../../../pl/math/maps/tilings/" lang="pl" hreflang="pl">Polski</a></nav>
+  <div class="intro"><h1>Tilings by different squares</h1><p>A map of five questions about squares and triangles of different sizes: what is proved, how it was done, where the methods stop, and what is open.</p><p class="links"><a href="../../../math/maps/tilings.pdf">Full map (PDF)</a></p></div>
+  <div class="try square oxblood" data-item="Remove side {s}" data-how="Remove squares: tap them in the drawing or tap their sides below." data-sides="Sides of the 22 squares" data-state="Removed: {n}. Greatest common divisor of the remaining sides: {g}." data-few="Up to seven never change it." data-show="Remove the eight odd ones" data-clear="Start again"><img src="../../../figures/tile-gcd.svg" width="600" height="600" alt="A square of side 110 cut into 22 different squares. The eight with an odd side are removed."></div>
+</header>
+<main>
+<section><h2>The questions</h2><div>
+<p>A square can be cut into smaller squares that all have different sizes. The one at the top of this page has side 110 and 22 pieces. How much freedom is there in such puzzles?</p>
+<ul><li>Can the whole plane be covered with one square of each size 1, 2, 3, …, and how close together can the small ones lie?</li><li>Can the squares 1, …, <i>n</i> always stay in one connected piece?</li><li>Can the squares 1, …, <i>n</i> be sorted into several rectangles without gaps?</li><li>In a square cut into different squares, how many sides can fail to be divisible by a given number?</li><li>What changes with equilateral triangles?</li></ul>
+</div></section>
+<section><h2>What is proved</h2><div>
+<table><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Status</th></tr></thead><tbody><tr><td data-label="Question">plane, one square of each size</td><td data-label="Answer">yes</td><td data-label="Status">published: Henle and Henle, 2008</td></tr><tr><td data-label="Question">small squares close together</td><td data-label="Answer">yes, almost as close as their area allows</td><td data-label="Status">written proof; a weaker bound in Lean</td></tr><tr><td data-label="Question">1, …, <i>n</i> connected for every <i>n</i></td><td data-label="Answer">no, it fails at the latest at 25; up to 17 is possible</td><td data-label="Status">in Lean</td></tr><tr><td data-label="Question">1, …, <i>n</i> in several rectangles</td><td data-label="Answer">yes, for every large <i>n</i></td><td data-label="Status">in Lean</td></tr><tr><td data-label="Question">sides not divisible by a number <i>m</i>&nbsp;≥ 2</td><td data-label="Answer">at least 8, if the sides have no common divisor</td><td data-label="Status">in Lean</td></tr><tr><td data-label="Question">triangles, every size exactly twice</td><td data-label="Answer">yes; every size once is impossible</td><td data-label="Status">in Lean; the impossibility was known</td></tr></tbody></table>
+</div></section>
+<section><h2>How it works and where it stops</h2><div>
+<ul><li><b>Filling gaps.</b> One tool appears almost everywhere: large rectangles can be filled with different squares, and one may forbid many sizes. But nobody knows how large they must be. So most of these tilings cannot be drawn.</li><li><b>Regular blocks.</b> Consecutive squares fit into a grid with thin margins, which wastes little area. But the squares that fill the margins are then missing elsewhere. For the rectangles a reserve solved this: some pieces are built in advance so that one square can be taken out later.</li><li><b>Looking at corners.</b> Whether the small squares can stay together is decided at the outline. The rule we use looks at one corner at a time, and that leaves the gap between 17 and 25.</li><li><b>Counting remainders.</b> For divisors one follows the sides from line to line. In one direction alone this does not say enough. Horizontal and vertical lines must be used together.</li></ul>
+</div></section>
+<section><h2>What turned out to be false</h2><div>
+<ul><li><b>Finitely many repeated triangles are never enough.</b> A known spiral with sides 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, … repeats only the sides 1 and 2. But it leaves out most sizes. If every size is used, and none more than a fixed number of times, infinitely many sizes are repeated (written proof, not in Lean).</li><li><b>If a search finds nothing, there is nothing.</b> A simple estimate suggested that the squares 1, …, <i>n</i> can never be sorted into rectangles. For large <i>n</i> they can.</li></ul>
+</div></section>
+<section><h2>What is still open</h2><div>
+<ul><li>Is there an <i>n</i> that one can name for which 1, …, <i>n</i> can be sorted into several rectangles?</li><li>Can the squares 1, …, <i>n</i> be connected for infinitely many <i>n</i>?</li><li>Is there a tiling with one square of each size whose first few hundred squares can be drawn, for a quarter of the plane?</li><li>What is the smallest number of sides not divisible by 5?</li><li>If triangles of all sizes are used, how many sizes must be repeated?</li></ul>
+<p>The <a href="../../../math/maps/tilings.pdf">full map (PDF)</a> has the exact statements, the approaches and the sources. Our own proofs come from AI systems, and no human mathematician has reviewed them.</p>
+</div></section>
+</main>
+</body>
+</html>
