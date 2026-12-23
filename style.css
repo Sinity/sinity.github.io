@@ -50,4 +50,21 @@ footer p:first-child a { margin-right: 1.25rem; }
   .lead { font-size: 1.18rem; }
   section { margin-top: 3.75rem; }
 }
+.name a { text-decoration: none; }
+.name a:hover { text-decoration: underline; }
+/* Homepage */
+.home { max-width: 68rem; padding-top: 3rem; padding-bottom: 2rem; font-size: 1.05rem; line-height: 1.5; }
+.home h1 { margin-bottom: .5rem; }
+.home h2 { font-size: 1.5rem; }
+.home h3 { margin-top: 1.5rem; font-size: 1.1rem; }
+.home section { margin-top: 2rem; }
+.home figure { margin: 1.4rem 0 1rem; }
+.home figcaption { margin-top: .5rem; }
+.projects { list-style: none; margin: 0; padding: 0; }
+.projects li { margin-bottom: .85rem; }
+.projects a { display: block; width: fit-content; font: 600 1.05rem/1.5 var(--sans); }
+.home footer { margin-top: 2rem; padding-top: 1rem; }
+@media (min-width: 56rem) {
+  .home main { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+}
 @media print { body { padding: 0; } nav { display: none; } article { break-inside: avoid; } }
