@@ -207,8 +207,8 @@ Dwa nieskończone obszary: płaszczyzna z dziurą w kształcie litery L i krzyż
 The plane outside a polygon can be tiled. An infinite cross cannot: its four arms are strips.
 Płaszczyznę na zewnątrz wielokąta można pokryć. Nieskończonego krzyża nie można: jego cztery ramiona są pasami.
 
-<b>Lean:</b> all eight theorems, in two projects.
-<b>Lean:</b> wszystkie osiem twierdzeń, w dwóch projektach.
+<b>Lean:</b> all eight theorems, four of them with slightly weaker bounds than in the paper, in two projects.
+<b>Lean:</b> wszystkie osiem twierdzeń, cztery z nich z nieco słabszymi oszacowaniami niż w pracy, w dwóch projektach.
 
 A rhombus of 42 equilateral triangles in 21 sizes, two of each size.
 Romb z 42 trójkątów równobocznych w 21 wielkościach, po dwa każdej wielkości.
