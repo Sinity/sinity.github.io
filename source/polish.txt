@@ -130,11 +130,11 @@ Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup
 Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/20)<sup><i>n</i></sup>, checked in Lean, and (<i>d</i>/10)<sup><i>n</i></sup> with a <a>written proof</a>.
 Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Taką hipotezę postawili Buys, Kang i Ozeki. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/20)<sup><i>n</i></sup>, co sprawdził Lean, oraz (<i>d</i>/10)<sup><i>n</i></sup>, na co jest <a>dowód na piśmie</a>.
 
-Are finitely many extra triangles enough?
-Czy wystarczy skończenie wiele dodatkowych trójkątów?
+How many triangle sides must be repeated?
+Ile boków trójkątów musi się powtarzać?
 
-Equilateral triangles with whole-number sides can tile the plane so that every side 1, 2, 3, … is used exactly twice. Using every side exactly once is impossible, as Pach and Tardos and, independently, Richter and Wirth proved. Now take one triangle of each side and finitely many extra ones, of any whole-number sides. Can they tile the plane? We know no such tiling. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once.
-Trójkątami równobocznymi o bokach całkowitych można pokryć płaszczyznę tak, że każda z długości 1, 2, 3, … występuje dokładnie dwa razy. Nie da się użyć każdej długości dokładnie raz; udowodnili to Pach i Tardos oraz, niezależnie, Richter i Wirth. Weźmy teraz po jednym trójkącie każdej wielkości i skończenie wiele dodatkowych, o dowolnych bokach całkowitych. Czy można nimi pokryć płaszczyznę? Nie znamy takiego parkietażu. W jednym z parkietaży każda długość występuje raz lub dwa razy i dla nieskończenie wielu <i>N</i> co najmniej <i>N</i>/69 długości od 1 do <i>N</i> występuje tylko raz.
+Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated; we have a written proof of this. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.
+Pokrywamy płaszczyznę trójkątami równobocznymi o bokach całkowitych tak, że każda z długości 1, 2, 3, … jest użyta, ale żadna więcej niż <i>M</i> razy. Wtedy nieskończenie wiele długości się powtarza; mamy na to dowód na piśmie. Ile z długości od 1 do <i>N</i> musi się powtarzać? Wiemy tylko, że ich liczba rośnie nieograniczenie. W jednym z parkietaży każda długość występuje raz lub dwa razy i dla nieskończenie wielu <i>N</i> co najmniej <i>N</i>/69 długości od 1 do <i>N</i> występuje tylko raz. Nie wiemy, czy ustalony ułamek tych długości może występować tylko raz dla każdego dużego <i>N</i>.
 
 How long can the small squares stay together?
 Jak długo małe kwadraty mogą trzymać się razem?
@@ -222,11 +222,11 @@ Każdy trójkąt dwa razy
 Equilateral triangles can tile the plane so that every side 1, 2, 3, … occurs exactly twice.
 Trójkątami równobocznymi o bokach 1, 2, 3, … można pokryć płaszczyznę tak, że trójkąt każdej wielkości występuje dokładnie dwa razy.
 
-Using every side just once is impossible, as others had proved.
-Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni.
+Using every side just once is impossible, as others had proved. If every side is used and there is a limit on how often a side may occur, then infinitely many sides are repeated. So one triangle of each side and finitely many extra ones never tile the plane.
+Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni. Jeśli użyta jest każda długość boku i istnieje ograniczenie, ile razy może ona wystąpić, to nieskończenie wiele długości się powtarza. Zatem trójkąty wszystkich wielkości, po jednym z każdej, i skończenie wiele dodatkowych nigdy nie pokryją płaszczyzny.
 
-<b>Lean:</b> all four theorems. The impossibility is quoted from the literature.
-<b>Lean:</b> wszystkie cztery twierdzenia. Wynik o niemożliwości cytujemy z literatury.
+<b>Lean:</b> Theorems 1 to 4, on tilings that exist. <b>Written proof:</b> infinitely many sides are repeated (Theorem 7). That no tiling uses every side just once is quoted from the literature.
+<b>Lean:</b> twierdzenia 1–4, o parkietażach, które istnieją. <b>Dowód tylko w pracy:</b> nieskończenie wiele długości się powtarza (twierdzenie 7). To, że żaden parkietaż nie używa każdej długości dokładnie raz, cytujemy z literatury.
 
 The squares of sides 1 to 17 lying together in the middle of larger squares, drawn to scale.
 Kwadraty o bokach od 1 do 17 leżące razem pośród większych kwadratów, narysowane w skali.
