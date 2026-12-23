@@ -67,9 +67,9 @@ CLASHES = {
 }
 OFFERS = {
     "en": dict(how="Try the other side: you make the offers. At each of six steps, tap the letter to leave out. The number behind it says how many words without a repeated block are possible up to there.", step="Step {i}", item="Leave out {c}",
-               state="Words of six letters: {n}. With the same three letters every time: {m}.", more="Can you get it down to that?", least="No offers leave fewer, for words of any length.", random="At random", same="The same every time"),
+               state="Words of six letters: {n}. With the same three letters every time: {m}.", more="Can you get it down to that?", least="No offers leave fewer. For every length, the same three letters every time leave the fewest words.", random="At random", same="The same every time"),
     "pl": dict(how="Spróbuj z drugiej strony: to ty podajesz litery. W każdym z sześciu kroków dotknij litery, którą chcesz pominąć. Liczba obok mówi, ile słów bez powtórzonego kawałka można ułożyć do tego kroku włącznie.", step="Krok {i}", item="Pomiń {c}",
-               state="Słowa z sześciu liter: {n}. Gdy za każdym razem są te same trzy litery: {m}.", more="Czy uda ci się zejść do tej liczby?", least="Mniej słów nie zostanie przy żadnym wyborze liter, i to dla każdej długości słowa.", random="Losowo", same="Zawsze te same"),
+               state="Słowa z sześciu liter: {n}. Gdy za każdym razem są te same trzy litery: {m}.", more="Czy uda ci się zejść do tej liczby?", least="Mniej się nie da. Dla każdej długości najmniej słów zostaje, gdy za każdym razem są te same trzy litery.", random="Losowo", same="Zawsze te same"),
 }
 TRY = {"grow": (GROW, "connected"), "clashes": (CLASHES, "rings"), "offers": (OFFERS, None), "ring": (RING, "ring-six"), "square": (SQUARE, "tile-gcd"), "word": (WORD, "words-three")}   # the drawings to try out: the words and the picture without the script
 
