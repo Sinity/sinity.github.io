@@ -338,7 +338,7 @@ def family():
 
 def preview(name, chrome, title, lines, figure):
     """A picture of 1200 x 630 for links to the page: the title beside an exact tiling."""
-    side = 566; page = f'''<style>@font-face{{font-family:F;font-weight:400 700;src:url({(OUT.parent / "fonts/familjen-grotesk.woff2").as_uri()})}}
+    side = 566; page = f'''<style>@font-face{{font-family:F;font-weight:400 700;src:url({(OUT.parent / "fonts/familjen-grotesk.woff2").as_uri()})}}@font-face{{font-family:F;font-weight:400 700;src:url({(OUT.parent / "fonts/familjen-grotesk-polish.woff2").as_uri()});unicode-range:U+104-17C}}
 body{{margin:0;width:1200px;height:630px;background:#fff;color:{INK};font-family:F;position:relative;overflow:hidden}}div,img{{position:absolute}}h1{{position:absolute;left:44px;bottom:112px;margin:0;font-size:{lines[1]}px;line-height:.92;letter-spacing:-.035em;font-weight:600;width:560px}}p{{position:absolute;left:48px;bottom:32px;margin:0;font-size:27px;line-height:1.25;width:520px}}</style>
 <h1>{title}</h1><p>{lines[0]}</p>{figure(1200 - side - 32, 32, side)}'''
     with tempfile.TemporaryDirectory() as d:
@@ -357,21 +357,24 @@ def opening(x, y, side):
         out.append(f'<div style="left:{x + u * k}px;top:{y + v * k}px;width:{q}px;height:{q}px;background:{c}">' + (f'<img src="{(OUT / fig).as_uri()}.svg" style="left:8%;top:8%;width:84%;height:84%;object-fit:contain">' if fig else "") + "</div>")
     return "".join(out)
 
+POLISH = "Szesnaście Siedemnaście Osiemnaście Dziewiętnaście Dwadzieścia".split()     # with "prac"; from 22 on the form changes
 NUMBERS = "Sixteen Seventeen Eighteen Nineteen Twenty Twenty-one Twenty-two Twenty-three Twenty-four Twenty-five".split()
 def count_papers():
     """The number of papers in words, counted in math/index.html; both pages must name the same number."""
     papers, home = ((OUT.parent / p).read_text(encoding="utf-8") for p in ("math/index.html", "index.html"))
-    n = NUMBERS[papers.count("<article ") - 16]
+    k = papers.count("<article ") - 16; n = NUMBERS[k]
     assert f"{n} papers" in papers and f"{n} papers" in home, f"the pages should say {n} papers"
     assert papers.count('class="plate') == 2 * papers.count("<article ") + 1          # index, entries, open questions
-    return n
+    return n, POLISH[k]
 
 if __name__ == "__main__":
-    count = count_papers()
+    count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
     for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, table, family): draw()
     one_square("one-square-wide", True); connected("connected-wide", -20, -64, 94, 66)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>main results checked in Lean", 104), opening)
-        preview("preview.png", sys.argv[1], "Sinity", ("Software and mathematics,<br>made with AI systems", 176),
-                lambda x, y, s: f'<img src="{(OUT / "square-112.svg").as_uri()}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px">')
+        preview("preview-math-pl.png", sys.argv[1], "Parkietaże, słowa i&nbsp;wybory", (f"{polish} prac matematycznych,<br>główne wyniki sprawdzone w&nbsp;Leanie", 92), opening)
+        square = lambda x, y, s: f'<img src="{(OUT / "square-112.svg").as_uri()}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px">'
+        preview("preview.png", sys.argv[1], "Sinity", ("Software and mathematics,<br>made with AI systems", 176), square)
+        preview("preview-pl.png", sys.argv[1], "Sinity", ("Oprogramowanie i&nbsp;matematyka<br>tworzone z&nbsp;pomocą systemów AI", 176), square)

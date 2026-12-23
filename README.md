@@ -1,7 +1,9 @@
 # sinity.github.io
 
-The homepage at https://sinity.github.io shows the software projects and links to the papers, which are listed at https://sinity.github.io/math/. The site consists of two HTML files, one stylesheet, a font and drawings, without scripts.
+The homepage at https://sinity.github.io shows the software projects and links to the papers, which are listed at https://sinity.github.io/math/. Both pages are also in Polish, at https://sinity.github.io/pl/ and https://sinity.github.io/pl/math/. The site consists of HTML files, one stylesheet, a font and drawings. The only script is one line that keeps the place on the page when the language is switched.
 
-`figures/source/draw.py` draws every figure and checks the tilings and the numbers in the captions. With the path of a headless Chrome as argument it also makes the two preview images.
+The Polish pages are made from the English ones: change `index.html` or `math/index.html`, put the Polish text into `source/polish.txt` and run `python3 source/polish.py`. Links, versions and the order of the entries are kept only in the English pages. The program stops if a text has no translation, or if the numbers, links or status labels in a translation differ from the English.
+
+`figures/source/draw.py` draws every figure and checks the tilings, the number of papers and the numbers in the captions. With the path of a headless Chrome as argument it also makes the four preview images.
 
 The font Familjen Grotesk is under the SIL Open Font License, see `fonts/OFL.txt`.

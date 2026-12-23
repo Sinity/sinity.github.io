@@ -1,0 +1,507 @@
+# Each paragraph: the English text and its Polish translation. '@' marks the title of a paper, ~ is a no-break space.
+# The space after words of one letter is made unbreakable by polish.py.
+
+# ---- Homepage
+
+Software and mathematics, made with AI systems directed by Sinity.
+Oprogramowanie i matematyka tworzone z pomocą systemów AI, którymi kieruje Sinity.
+
+Sinity. A square cut into 21 squares of different sizes.
+Sinity. Kwadrat podzielony na 21 kwadratów różnej wielkości.
+
+A square of side 112 cut into 21 squares of different sizes. Tiles that share an edge have different colours.
+Kwadrat o boku 112 podzielony na 21 kwadratów różnej wielkości. Kwadraty, które stykają się bokami, mają różne kolory.
+
+Mathematics
+Matematyka
+
+Eighteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
+Osiemnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
+
+One tile of each size
+Po jednym kafelku każdej wielkości
+
+One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together. Five papers.
+Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny, ale małe kwadraty nie mogą trzymać się razem. Pięć prac.
+
+Squares cut into different squares
+Kwadraty z różnych kwadratów
+
+How many tiles must have an odd side, and what happens when some are taken away. Two papers.
+Ile kwadratów musi mieć bok nieparzysty i co się dzieje, gdy kilka z nich usuniemy. Dwie prace.
+
+Words without repetitions
+Słowa bez powtórzeń
+
+Someone offers you letters at every step. Which offers leave the fewest words? Three papers.
+W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zostaje najmniej słów? Trzy prace.
+
+Choosing and counting
+Wybieranie i zliczanie
+
+One item from each group, and no two that clash. How many ways are there at least? Eight papers.
+Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Osiem prac.
+
+Open questions
+Pytania otwarte
+
+Six things we would like to know.
+Sześć rzeczy, które chcielibyśmy wiedzieć.
+
+Software
+Oprogramowanie
+
+Four larger projects and two small tools.
+Cztery większe projekty i dwa małe narzędzia. Opisy w repozytoriach są po angielsku.
+
+A local archive for your work with AI tools. It keeps your sessions with coding agents and web chats and lets you and your agents search, read and annotate them.
+Lokalne archiwum pracy z narzędziami AI. Przechowuje sesje z agentami programistycznymi i rozmowy z czatów internetowych; można je przeszukiwać, czytać i opatrywać notatkami, samodzielnie i z pomocą agentów.
+
+A record of one person’s digital life, from shell history and browsers to mail and files. Every event names its source, so results can be traced back and recomputed.
+Zapis cyfrowego życia jednej osoby, od historii powłoki i przeglądarek po pocztę i pliki. Każde zdarzenie ma podane źródło, więc wyniki można prześledzić wstecz i policzyć od nowa.
+
+Joins personal data from separate systems, such as activity, Git history and health records, into datasets that can be queried together. It is built for a single user.
+Łączy dane osobiste z osobnych systemów, na przykład o aktywności, historii Gita i zdrowiu, w zbiory, które można wspólnie odpytywać. Jest pomyślany dla jednego użytkownika.
+
+The NixOS configuration of a personal workstation, a server and a router, with services, backups and tools for coding agents in one place.
+Konfiguracja NixOS dla osobistej stacji roboczej, serwera i routera: usługi, kopie zapasowe i narzędzia dla agentów programistycznych w jednym miejscu.
+
+Small tools
+Małe narzędzia
+
+Removes the unwanted double key presses of a chattering keyboard on Linux and reports how often they happen.
+Usuwa w Linuksie niechciane podwójne naciśnięcia klawiszy, spowodowane drganiem styków klawiatury, i podaje, jak często się zdarzają.
+
+Writes your own typing and pointer activity on Linux to log files on your machine, so that a lost draft can be recovered.
+Zapisuje w Linuksie, w plikach dziennika na komputerze użytkownika, to, co użytkownik sam pisze, oraz aktywność wskaźnika. Dzięki temu można odzyskać utracony szkic.
+
+# ---- Mathematics page: opening
+
+Sinity: tilings, words and choices
+Sinity: parkietaże, słowa i wybory
+
+Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Main results checked in Lean.
+Wyniki o parkietażach, słowach i transwersalach niezależnych. Dowody, programy i teksty: systemy AI pod kierunkiem Sinity. Główne wyniki sprawdzone w Leanie.
+
+Tilings, words and choices. A rectangle cut into nine different squares, with drawings from the papers.
+Parkietaże, słowa i wybory. Prostokąt podzielony na dziewięć różnych kwadratów, z rysunkami z prac.
+
+Tilings, words and choices
+Parkietaże, słowa i wybory
+
+One square of each size can fill exactly a quarter of the plane.
+Kwadraty, po jednym każdej wielkości, mogą wypełnić dokładnie ćwierć płaszczyzny.
+
+Three letters on offer at every step: the same three every time leave the fewest words without repetitions.
+W każdym kroku trzy litery do wyboru: gdy zawsze są to te same trzy, zostaje najmniej słów bez powtórzeń.
+
+Six groups of four, at most two clashes for every item: at least 128 choices without a clash.
+Sześć grup po cztery elementy, dla każdego najwyżej dwa konflikty: co najmniej 128 wyborów bez konfliktu.
+
+A square cut into different squares: at least eight are odd, if the sides have no common divisor.
+Kwadrat z różnych kwadratów: co najmniej osiem jest nieparzystych, jeśli boki nie mają wspólnego dzielnika.
+
+Triangles of every size, each size exactly twice.
+Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
+
+The small squares cannot stay together.
+Małe kwadraty nie mogą trzymać się razem.
+
+Eighteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Osiemnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+
+The main result of every paper is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
+Główny wynik każdej pracy jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie podanym tylko w pracy albo na obliczeniach.
+
+Subjects
+Tematy
+
+All papers
+Wszystkie prace
+
+# ---- Open questions
+
+Six things we would like to know
+Sześć rzeczy, które chcielibyśmy wiedzieć
+
+Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?
+Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?
+
+Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this. We know it for up to seven groups and for <i>d</i> up to 2.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Taką hipotezę postawili Buys, Kang i Ozeki. Wiemy, że jest prawdziwa dla co najwyżej siedmiu grup oraz dla <i>d</i> nie większego niż 2.
+
+How many sizes of triangles must repeat?
+Ile wielkości trójkątów musi się powtórzyć?
+
+The plane is tiled by equilateral triangles with whole-number sides, and every side 1, 2, 3, … is used. We only know that at least one side must occur more than once.
+Płaszczyznę pokrywamy trójkątami równobocznymi o bokach całkowitych i używamy każdej z długości 1, 2, 3, … Wiemy tylko, że trójkąty co najmniej jednej wielkości muszą wystąpić więcej niż raz.
+
+How long can the small squares stay together?
+Jak długo małe kwadraty mogą trzymać się razem?
+
+In some tiling by different squares the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17. In none are they connected for every <i>n</i> up to 25.
+W pewnym parkietażu z różnych kwadratów kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie. W każdym takim parkietażu dla co najmniej jednego <i>n</i> nie większego niż 25 nie tworzą jej.
+
+When can consecutive squares first be sorted into rectangles?
+Kiedy po raz pierwszy da się z kolejnych kwadratów ułożyć prostokąty?
+
+We ask for the smallest <i>n</i> for which this works with the squares of sides 1 to <i>n</i>, as in the paper on consecutive squares.
+Pytamy o najmniejsze <i>n</i>, dla którego udaje się to z kwadratami o bokach od 1 do <i>n</i>, tak jak w pracy o kolejnych kwadratach.
+
+Do the same two letters every time leave the fewest words?
+Czy najmniej słów zostaje wtedy, gdy do wyboru są stale te same dwie litery?
+
+Two letters are on offer at every step, and three equal blocks in a row are forbidden.
+W każdym kroku do wyboru są dwie litery, a trzy jednakowe bloki z rzędu są zabronione.
+
+Can the loss of eight tiles more than double the common divisor?
+Czy po usunięciu ośmiu kwadratów wspólny dzielnik może wzrosnąć więcej niż dwukrotnie?
+
+Remove eight tiles from a square cut into different squares, and compare the greatest common divisor of the sides before and after.
+Z kwadratu podzielonego na różne kwadraty usuwamy osiem z nich i porównujemy największy wspólny dzielnik boków przed usunięciem i po nim.
+
+# ---- One tile of each size
+
+Squares or triangles with sides 1, 2, 3 and so on, laid without gaps or overlaps.
+Kwadraty lub trójkąty o bokach 1, 2, 3 i tak dalej, ułożone bez luk i bez nakładania się.
+
+A square board in a corner after four steps. It doubles each time; the tiles 1, 2, 3 and 4 sit in the middle of new squares.
+Kwadratowa plansza w rogu po czterech krokach. Za każdym razem się podwaja; kwadraty 1, 2, 3 i 4 leżą w środku nowych kwadratów.
+
+The plan: the board doubles at every step, and the smallest unused tile (white) goes into a new square. Not to scale.
+Plan: w każdym kroku plansza się podwaja, a najmniejszy nieużyty jeszcze kwadrat (biały) trafia do nowego pola. Bez zachowania skali.
+
+@One square of each size
+Po jednym kwadracie każdej wielkości
+
+With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, or exactly half of it.
+Kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny albo dokładnie jej połowę.
+
+Every tile is used, without gaps or overlaps. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.
+Każdy kwadrat zostaje użyty, nie ma luk ani nakładania się. Frederick i James Henle pokryli wcześniej w ten sposób całą płaszczyznę i zapytali o połowę i ćwierć.
+
+<b>Lean:</b> the main theorems.
+<b>Lean:</b> główne twierdzenia.
+
+Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms.
+Dwa nieskończone obszary: płaszczyzna z dziurą w kształcie litery L i krzyż o czterech nieskończonych ramionach.
+
+The plane outside a polygon can be tiled. An infinite cross cannot: its four arms are strips.
+Płaszczyznę na zewnątrz wielokąta można pokryć. Nieskończonego krzyża nie można: jego cztery ramiona są pasami.
+
+@More tilings by different squares
+Więcej parkietaży z różnych kwadratów
+
+An infinite region with finitely many edges, enlarged enough, can be tiled with one square of each side 1, 2, 3, … exactly when no end of it is a strip of constant width.
+Nieskończony obszar o skończenie wielu krawędziach, dostatecznie powiększony, można pokryć kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości, dokładnie wtedy, gdy żaden z jego końców nie jest pasem stałej szerokości.
+
+The edges are horizontal or vertical, with corners on a square grid. Any large enough whole number works as the enlargement.
+Krawędzie są poziome lub pionowe, a wierzchołki leżą na kratce kwadratowej. Skalą powiększenia może być każda dostatecznie duża liczba całkowita.
+
+<b>Lean:</b> all four theorems of the paper.
+<b>Lean:</b> wszystkie cztery twierdzenia pracy.
+
+A rhombus of 42 equilateral triangles in 21 sizes, two of each size.
+Romb z 42 trójkątów równobocznych w 21 wielkościach, po dwa każdej wielkości.
+
+A square of 21 different squares, slanted and cut along the diagonals: every triangle occurs twice.
+Kwadrat z 21 różnych kwadratów, pochylony i rozcięty wzdłuż przekątnych: każdy trójkąt występuje dwa razy.
+
+@Every triangle twice
+Każdy trójkąt dwa razy
+
+Equilateral triangles can tile the plane so that every side 1, 2, 3, … occurs exactly twice.
+Trójkątami równobocznymi o bokach 1, 2, 3, … można pokryć płaszczyznę tak, że trójkąt każdej wielkości występuje dokładnie dwa razy.
+
+Using every side just once is impossible, as others had proved.
+Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni.
+
+<b>Lean:</b> all four theorems. The impossibility is quoted from the literature.
+<b>Lean:</b> wszystkie cztery twierdzenia. Wynik o niemożliwości cytujemy z literatury.
+
+The squares of sides 1 to 17 lying together in the middle of larger squares, drawn to scale.
+Kwadraty o bokach od 1 do 17 leżące razem pośród większych kwadratów, narysowane w skali.
+
+The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.
+Środek parkietażu, w którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie.
+
+@The small squares cannot stay together
+Małe kwadraty nie mogą trzymać się razem
+
+Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 25 the squares 1 to <i>n</i> do not form one connected piece.
+Pokryjmy płaszczyznę kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości. Wtedy dla pewnej liczby <i>n</i> nie większej niż 25 kwadraty od 1 do <i>n</i> nie tworzą jednej spójnej całości.
+
+This holds even if touching at a corner counts.
+Tak jest nawet wtedy, gdy za połączenie uznamy styk samymi rogami.
+
+<b>Lean:</b> both theorems, including 1,277 computed case checks. The second theorem gives a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.
+<b>Lean:</b> oba twierdzenia, w tym 1277 przypadków sprawdzonych obliczeniowo. Drugie twierdzenie podaje parkietaż, w którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie.
+
+Twenty-five squares with sides 46 to 70 packed closely in a larger square.
+Dwadzieścia pięć kwadratów o bokach od 46 do 70 ciasno upakowanych w większym kwadracie.
+
+A building block: the squares of sides 46 to 70. In the proof the gaps around them are filled with other squares.
+Element konstrukcji: kwadraty o bokach od 46 do 70. W dowodzie luki wokół nich wypełniają inne kwadraty.
+
+@Consecutive squares in disjoint rectangles
+Kolejne kwadraty w rozłącznych prostokątach
+
+If <i>n</i> is large enough, the squares of sides 1 to <i>n</i> can be sorted into at least two groups, each of at least two squares, so that every group exactly fills a rectangle.
+Jeśli <i>n</i> jest dostatecznie duże, to kwadraty o bokach od 1 do <i>n</i> można podzielić na co najmniej dwie grupy, każda z co najmniej dwóch kwadratów, tak że każda grupa dokładnie wypełnia pewien prostokąt.
+
+The proof does not say how large is enough.
+Dowód nie mówi, od jakiej liczby to się udaje.
+
+<b>Lean:</b> the theorem.
+<b>Lean:</b> twierdzenie.
+
+# ---- Squares cut into different squares
+
+A large square can be cut into smaller squares that all have different whole-number sides. Every such square obeys the rules in these two papers.
+Duży kwadrat można podzielić na mniejsze kwadraty o parami różnych bokach całkowitych. Taki podział nazywa się doskonałym rozkładem kwadratu (perfect squared square). Każdy taki kwadrat spełnia reguły z tych dwóch prac.
+
+A square of side 139 cut into 23 different squares. The nine with an odd side are white.
+Kwadrat o boku 139 podzielony na 23 różne kwadraty. Wszystkie dziewięć kwadratów o boku nieparzystym jest białych.
+
+A square of side 139 with nine odd tiles (white), the least possible for an odd side.
+Kwadrat o boku 139 z dziewięcioma kwadratami nieparzystymi (białe); gdy bok dużego kwadratu jest nieparzysty, mniej być nie może.
+
+@Odd tiles in a perfect squared square
+Kwadraty nieparzyste w doskonałym rozkładzie kwadratu
+
+Cut a square into smaller squares with different whole-number sides that have no common divisor greater than 1. At least eight of them have an odd side.
+Podzielmy kwadrat na mniejsze kwadraty o różnych bokach całkowitych, które nie mają wspólnego dzielnika większego niż 1. Co najmniej osiem z nich ma bok nieparzysty.
+
+If the side of the large square is odd, at least nine. Examples reach both numbers.
+Jeśli bok dużego kwadratu jest nieparzysty, to co najmniej dziewięć. Dla każdej z tych liczb jest przykład, w którym jest ona osiągana.
+
+<b>Lean:</b> both bounds and the examples.
+<b>Lean:</b> oba oszacowania i przykłady.
+
+A square of side 110 cut into 22 different squares. The eight with an odd side are removed.
+Kwadrat o boku 110 podzielony na 22 różne kwadraty. Usunięto wszystkie osiem kwadratów o boku nieparzystym.
+
+Side 110: without the eight dashed tiles all remaining sides are even.
+Bok 110: bez ośmiu kwadratów narysowanych linią przerywaną wszystkie pozostałe boki są parzyste.
+
+@The tile gcd of perfect squared rectangles under deletion
+NWD boków w doskonałych rozkładach prostokątów po usunięciu kwadratów
+
+Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same.
+Podzielmy kwadrat na co najmniej dwa różne kwadraty o bokach całkowitych. Usuńmy dowolnych siedem z nich: największy wspólny dzielnik (NWD) boków się nie zmieni.
+
+Removing eight can change it.
+Usunięcie ośmiu może go zmienić.
+
+<b>Lean:</b> the main theorems and the examples. <b>Computation only:</b> some searches through catalogues of squared squares.
+<b>Lean:</b> główne twierdzenia i przykłady. <b>Tylko obliczenia:</b> niektóre przeszukania katalogów kwadratów podzielonych na kwadraty.
+
+# ---- Words without repetitions
+
+You write a word letter by letter. At every step someone offers you a list of letters, which may depend on what you have written, and you must take one of them.
+Piszemy słowo litera po literze. W każdym kroku ktoś podaje nam listę liter, która może zależeć od tego, co już napisaliśmy, i musimy wybrać jedną z nich.
+
+Two trees of words. The upper one, with constant offers, has fewer branches.
+Dwa drzewa słów. Górne, ze stałą listą, ma mniej gałęzi.
+
+Above, 0, 1, 2 are always offered: 18 words of four letters remain. Below, 0, 1, 3 are offered after a 2: 34 remain.
+U góry do wyboru są zawsze 0, 1, 2: zostaje 18 słów czteroliterowych. U dołu po literze 2 do wyboru są 0, 1, 3: zostają 34.
+
+@Square-free words from adaptive lists
+Słowa bezkwadratowe z list dobieranych na bieżąco
+
+Write a word letter by letter, never the same block twice in a row. If three letters are offered at every step, the same three every time leave you the fewest words, for every length.
+Piszemy słowo litera po literze tak, by ten sam blok (ciąg kolejnych liter) nigdy nie wystąpił dwa razy z rzędu; takie słowo nazywa się bezkwadratowym. Jeśli w każdym kroku do wyboru są trzy litery, to dla każdej długości najmniej słów zostaje wtedy, gdy są to stale te same trzy litery.
+
+A block twice in a row is what “hotshots” has.
+Na przykład w słowie „kuskus” ten sam blok, „kus”, występuje dwa razy z rzędu.
+
+<b>Lean:</b> the main theorems, including a very large computer-generated case check.
+<b>Lean:</b> główne twierdzenia, w tym wygenerowane komputerowo sprawdzenie bardzo wielu przypadków.
+
+A tree of words over four letters without repeated blocks, drawn outwards from the empty word.
+Drzewo słów nad alfabetem czteroliterowym bez powtórzonych bloków, narysowane od pustego słowa na zewnątrz.
+
+Four letters, always the same: 96 words of four letters remain. Dashed branches end in a repetition.
+Cztery litery, stale te same: zostaje 96 słów czteroliterowych. Przerywane gałęzie kończą się powtórzeniem.
+
+@Square-free words from large lists
+Słowa bezkwadratowe z dużych list
+
+The same holds if four letters are offered at every step, or five, or any larger fixed number: the same letters every time leave the fewest words without a repeated block.
+Tak samo jest, gdy w każdym kroku do wyboru są cztery litery albo pięć, albo dowolna większa ustalona liczba: najmniej słów bez powtórzonego bloku zostaje przy stale tych samych literach.
+
+<b>Lean:</b> all three theorems, including one on random letters.
+<b>Lean:</b> wszystkie trzy twierdzenia, w tym jedno o literach losowych.
+
+A tree of words over three letters without three equal blocks in a row, drawn outwards from the empty word.
+Drzewo słów nad alfabetem trzyliterowym bez trzech jednakowych bloków z rzędu, narysowane od pustego słowa na zewnątrz.
+
+Three letters, no block three times in a row: 66 words of four letters remain.
+Trzy litery, żaden blok trzy razy z rzędu: zostaje 66 słów czteroliterowych.
+
+@Power-free words from lists
+Słowa bez potęg tworzone z list
+
+Forbid three equal blocks in a row and allow two, or forbid four and allow three, and so on. With at least three letters on offer, the same letters every time again leave the fewest words.
+Zabrońmy trzech jednakowych bloków z rzędu, a dwa dopuśćmy, albo zabrońmy czterech, a trzy dopuśćmy, i tak dalej. Jeśli do wyboru są co najmniej trzy litery, to znów najmniej słów zostaje przy stale tych samych literach.
+
+With two letters this is proved from four blocks on.
+Dla dwóch liter jest to udowodnione przy zakazie czterech jednakowych bloków z rzędu, pięciu i tak dalej.
+
+<b>Lean:</b> the main theorem and most of its consequences, among them those on random letters and on circular words. <b>Written proofs:</b> a lower bound and a lemma. <b>Computation:</b> some numbers, and three counterexamples for a related question with five letters.
+<b>Lean:</b> główne twierdzenie i większość wniosków z niego, między innymi o literach losowych i o słowach cyklicznych. <b>Dowody tylko w pracy:</b> jedno oszacowanie z dołu i jeden lemat. <b>Obliczenia:</b> niektóre liczby oraz trzy kontrprzykłady do pokrewnego pytania dla pięciu liter.
+
+# ---- Choosing and counting
+
+Choose one item from each of several groups so that no two chosen items clash. Mathematicians call such a choice an independent transversal. How many are there at least?
+Z każdej z kilku grup wybieramy po jednym elemencie tak, żeby żadne dwa wybrane nie były w konflikcie. Taki wybór to transwersala niezależna (independent transversal). Ile ich musi być?
+
+Six rows of six dots with lines between clashing dots, and one circled dot in each row.
+Sześć wierszy po sześć kropek; linie łączą kropki będące w konflikcie, w każdym wierszu jedna kropka jest zaznaczona kółkiem.
+
+Six groups of six items; every item clashes with at most three others. One choice without clashes is circled.
+Sześć grup po sześć elementów; każdy jest w konflikcie z najwyżej trzema innymi. Kółkami zaznaczono jeden wybór bez konfliktów.
+
+@Counting independent transversals at twice the maximum degree
+Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia
+
+Take <i>n</i> groups of 2<i>d</i> items, where every item clashes with at most <i>d</i> others. There are at least (<i>d</i>/20)<sup><i>n</i></sup> ways to choose one item from each group without a clash.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Po jednym elemencie z każdej grupy można wybrać bez konfliktu na co najmniej (<i>d</i>/20)<sup><i>n</i></sup> sposobów.
+
+Penny Haxell proved that there is always one. For <i>d</i> up to 20 our bound says no more than that theorem.
+Penny Haxell udowodniła, że co najmniej jeden taki wybór zawsze istnieje. Dla <i>d</i> nie większego niż 20 nasze oszacowanie nie mówi nic ponad to twierdzenie.
+
+<b>Lean:</b> every theorem in the main table of the paper.
+<b>Lean:</b> wszystkie twierdzenia z głównej tabeli pracy.
+
+Six groups of four items in a ring. Facing halves of neighbouring groups clash completely.
+Sześć grup po cztery elementy ustawionych w krąg. Zwrócone ku sobie połowy sąsiednich grup są w pełnym konflikcie.
+
+The ring of six groups. It has 128 choices without clashes; one is circled.
+Krąg sześciu grup. Ma 128 wyborów bez konfliktów; jeden zakreślono.
+
+@Independent transversals at maximum degree two
+Transwersale niezależne przy maksymalnym stopniu dwa
+
+If each of <i>n</i> groups has four items and every item clashes with at most two others, there are at least 2<sup><i>n</i>+1</sup> choices without clashes.
+Jeśli każda z <i>n</i> grup ma cztery elementy i każdy element jest w konflikcie z najwyżej dwoma innymi, to wyborów bez konfliktów jest co najmniej 2<sup><i>n</i>+1</sup>.
+
+For three or more groups, only the ring has so few.
+Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring).
+
+<b>Lean:</b> the bound and the case of equality.
+<b>Lean:</b> oszacowanie i przypadek równości.
+
+Four rings of groups of four items, each with one choice without clashes circled.
+Cztery kręgi grup po cztery elementy, w każdym zakreślono jeden wybór bez konfliktów.
+
+The rings of four, five, six and seven groups, here with four items in each.
+Kręgi czterech, pięciu, sześciu i siedmiu grup, tutaj po cztery elementy w grupie.
+
+@Counting independent transversals of up to seven rows
+Zliczanie transwersal niezależnych dla co najwyżej siedmiu wierszy
+
+For four, five, six and seven groups of 2<i>d</i> items, with at most <i>d</i> clashes for every item, there are at least 2<i>d</i><sup><i>n</i></sup> choices without clashes.
+Dla czterech, pięciu, sześciu i siedmiu grup po 2<i>d</i> elementów, z których każdy ma najwyżej <i>d</i> konfliktów, wyborów bez konfliktów jest co najmniej 2<i>d</i><sup><i>n</i></sup>, gdzie <i>n</i> to liczba grup.
+
+Only the ring has so few. For four and five groups BeiningWu had proved the bound before.
+Tak mało ma ich tylko krąg. Dla czterech i pięciu grup oszacowanie było udowodnione już wcześniej (BeiningWu).
+
+Five rows of five items; the items of each column are joined. One item in each row and column is circled.
+Pięć wierszy po pięć elementów; elementy każdej kolumny są połączone. W każdym wierszu i w każdej kolumnie zakreślono jeden element.
+
+A case that reaches the bound: five groups (rows) of five, and items in the same column clash. 120 choices have no clash.
+Przypadek, w którym oszacowanie jest osiągane: pięć grup (wierszy) po pięć elementów, a elementy tej samej kolumny są w konflikcie. 120 wyborów nie ma konfliktu.
+
+@Independent transversals under a union condition
+Transwersale niezależne przy warunku na sumę sąsiedztw
+
+For any two clashing items, let the items that clash with at least one of them be at most as many as one group contains. For up to five groups we prove a lower bound for the number of choices without clashes that cannot be improved in general.
+Załóżmy, że dla dowolnych dwóch elementów będących w konflikcie liczba elementów, które są w konflikcie z co najmniej jednym z nich, nie przekracza liczebności jednej grupy. Dla co najwyżej pięciu grup dowodzimy oszacowania z dołu na liczbę wyborów bez konfliktów, którego w ogólności nie można poprawić.
+
+With more groups, choose from only three of them, or from only four. For the average number of choices without clashes, taken over all sets of three groups or of four, we also prove a lower bound that cannot be improved in general.
+Gdy grup jest więcej, wybierajmy tylko z trzech albo tylko z czterech z nich. Także dla średniej liczby wyborów bez konfliktów, liczonej po wszystkich trójkach albo po wszystkich czwórkach grup, dowodzimy oszacowania z dołu, którego w ogólności nie można poprawić.
+
+<b>Lean:</b> all theorems. <b>Written proof:</b> the case of equality in one of them, Theorem 8.1.
+<b>Lean:</b> wszystkie twierdzenia. <b>Dowód tylko w pracy:</b> przypadek równości w jednym z nich, twierdzeniu 8.1.
+
+Seven rows of four items with one chosen in each. The chosen items of rows two and three clash.
+Siedem wierszy po cztery elementy, w każdym jeden wybrany. Elementy wybrane w drugim i trzecim wierszu są w konflikcie.
+
+One random choice from seven groups. Two chosen items clash (red); the other five groups are free of clashes.
+Jeden losowy wybór z siedmiu grup. Dwa wybrane elementy są w konflikcie (czerwone); pozostałe pięć grup jest wolnych od konfliktów.
+
+@Rows without conflicts
+Wiersze bez konfliktów
+
+Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash.
+Z każdej grupy losujemy jeden element, a potem losujemy <i>m</i> grup, ale nie wszystkie. Stawiamy hipotezę: z prawdopodobieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z wylosowanych grup nie bierze udziału w konflikcie.
+
+The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. We prove this for <i>m</i> up to 3 and in several special cases.
+Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Dowodzimy hipotezy dla <i>m</i> nie większego niż 3 i w kilku przypadkach szczególnych.
+
+<b>Lean:</b> all theorems. <b>Open:</b> the conjecture itself.
+<b>Lean:</b> wszystkie twierdzenia. <b>Otwarte:</b> sama hipoteza.
+
+Three groups of four items in a ring and two groups as a pair below it. Two dashed lines join the ring to the pair.
+Trzy grupy po cztery elementy ustawione w krąg, a pod nimi dwie grupy tworzące parę. Dwie przerywane linie łączą krąg z parą.
+
+Five groups of four items. Without the two dashed clashes they fall apart into a ring of three groups and a separate pair.
+Pięć grup po cztery elementy. Bez dwóch konfliktów narysowanych linią przerywaną układ rozpada się na krąg trzech grup i osobną parę.
+
+@Clear sets of rows
+Zbiory wierszy wolne od konfliktów
+
+Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random. If <i>n</i> is at least 6000<i>m</i>, then with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash.
+Z każdej z <i>n</i> grup losujemy jeden element, a potem losujemy <i>m</i> grup. Jeśli <i>n</i> wynosi co najmniej 6000<i>m</i>, to z prawdopodobieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z wylosowanych grup nie bierze udziału w konflikcie.
+
+The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. For <i>m</i> from 2 on, equality holds exactly for unions of rings with more than <i>m</i> groups each. A second theorem, for every <i>n</i>, describes the systems with nearly the fewest clear groups. The case <i>m</i>~=~<i>n</i>~−~1, a form of the conjecture of Buys, Kang and Ozeki, stays open.
+Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Dla <i>m</i> od 2 wzwyż równość zachodzi dokładnie dla układów złożonych z osobnych kręgów, z których każdy ma więcej niż <i>m</i> grup. Drugie twierdzenie, dla każdego <i>n</i>, opisuje układy, w których grup bez konfliktu jest niemal tak mało, jak to możliwe. Przypadek <i>m</i>~=~<i>n</i>~−~1, czyli pewna postać hipotezy Buysa, Kanga i Ozekiego, pozostaje otwarty.
+
+<b>Lean:</b> the bound with its cases of equality, the second theorem, and <i>m</i>~=~4 with <i>n</i> at least 28. <b>Computation:</b> <i>m</i>~=~4 with <i>n</i> from 6 to 27. <b>Written proofs:</b> the cases of equality for <i>m</i>~=~1, and for <i>m</i>~=~3 with <i>n</i> at least 10. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.
+<b>Lean:</b> oszacowanie wraz z przypadkami równości, drugie twierdzenie oraz przypadek <i>m</i>~=~4 dla <i>n</i> równego co najmniej 28. <b>Obliczenia:</b> przypadek <i>m</i>~=~4 dla <i>n</i> od 6 do 27. <b>Dowody tylko w pracy:</b> przypadki równości dla <i>m</i>~=~1 oraz dla <i>m</i>~=~3 i <i>n</i> równego co najmniej 10. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.
+
+Eight people around a table, each with an arrow to the left or right. Two pairs look at each other.
+Osiem osób wokół stołu, przy każdej strzałka w lewo lub w prawo. Dwie pary patrzą na siebie.
+
+Everyone at a table looks left or right at random. Two neighbours who look at each other are in conflict (red).
+Każdy przy stole patrzy losowo w lewo albo w prawo. Dwoje sąsiadów, którzy patrzą na siebie, jest w konflikcie (czerwone).
+
+@Avoiding conflicts up to load one half
+Unikanie konfliktów przy obciążeniu nie większym niż jedna druga
+
+Make <i>n</i> random choices independently. If for every possible outcome of each choice the probabilities of a conflict with the others add up to at most 1/2, then there is no conflict at all with probability at least 1/40<sup><i>n</i></sup>.
+Dokonujemy niezależnie <i>n</i> losowych wyborów. Jeśli dla każdego wyboru i każdego jego możliwego wyniku suma prawdopodobieństw konfliktu z pozostałymi wyborami nie przekracza 1/2, to z prawdopodobieństwem co najmniej 1/40<sup><i>n</i></sup> nie ma żadnego konfliktu.
+
+If more than 1/2 is allowed, a conflict can be certain.
+Jeśli dopuścimy więcej niż 1/2, konflikt może być pewny.
+
+<b>Lean:</b> the main theorem and the limits beyond which it fails. <b>Written proof:</b> a version for averages up to 1/4.
+<b>Lean:</b> główne twierdzenie i granice, za którymi przestaje być prawdziwe. <b>Dowód tylko w pracy:</b> wersja dla średnich nie większych niż 1/4.
+
+The sixteen subsets of a four-element set as a diagram; nine are marked, with the counts 1, 3, 5 and 9.
+Diagram szesnastu podzbiorów zbioru czteroelementowego; dziewięć jest zaznaczonych, z liczbami 1, 3, 5 i 9.
+
+Nine subsets of a set of four, and for each the number of members that contain it. All nine numbers are odd.
+Dziewięć podzbiorów zbioru czteroelementowego i przy każdym liczba zbiorów rodziny, które go zawierają. Wszystkie dziewięć liczb jest nieparzystych.
+
+@Counting set families with odd upper counts
+Zliczanie rodzin zbiorów o nieparzystych liczbach nadzbiorów
+
+Collect subsets of a set with <i>n</i> elements so that every member of the collection is contained in an odd number of members, itself included. The logarithm of the number of such collections, divided by 2<sup><i>n</i></sup>, tends to the logarithm of 3/2.
+Rozważmy rodziny podzbiorów zbioru <i>n</i>-elementowego, w których każdy zbiór rodziny zawiera się w nieparzystej liczbie jej zbiorów, licząc jego samego. Logarytm liczby takich rodzin, podzielony przez 2<sup><i>n</i></sup>, dąży do logarytmu z 3/2.
+
+# ---- Links and footer
+
+Paper (PDF)
+Praca (PDF)
+
+Lean code
+Kod w Leanie
+
+Homepage
+Strona główna
+
+Papers: <a>CC BY 4.0</a>. Code: <a>Apache 2.0</a>.
+Prace: <a>CC BY 4.0</a>. Kod: <a>Apache 2.0</a>.
