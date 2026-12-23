@@ -518,7 +518,7 @@ How this is made
 Jak to powstaje
 
 Are equal lists of letters the worst? What is proved, why one proof is so large, and what is open.
-Czy jednakowe listy liter są najgorsze? Co udowodniono, dlaczego jeden z dowodów jest tak wielki i co pozostaje otwarte.
+Czy jednakowe listy liter są najgorsze? Co udowodniono, dlaczego jeden z dowodów jest tak duży i co pozostaje otwarte.
 
 Tilings by different squares
 Parkietaże z różnych kwadratów

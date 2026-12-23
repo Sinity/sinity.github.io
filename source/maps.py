@@ -32,7 +32,7 @@ WORD = {
                item="Letter {c}", no="would repeat a block", dead="With {c} the block {b} would stand twice in a row.", state="Length {n}.", left="Letters that still work: {k} of 3.", stuck="Dead end: none of the three letters works.", end="Long enough. A new letter never repeats a block, and with 0, 1, 2 there are endless words too.",
                back="Take one back", show="Show a dead end", clear="Start again"),
     "pl": dict(alt="Dwa drzewa słów. Górne, ze stałą listą, ma mniej gałęzi.", how="Pisz słowo. Żaden kawałek nie może wystąpić dwa razy z rzędu. Przekreślone litery by do tego doprowadziły.", offer="Litery do wyboru", same="Zawsze litery 0, 1, 2", fresh="Za każdym razem nowa litera",
-               item="Litera {c}", no="powtórzyłaby kawałek", dead="Po dopisaniu {c} kawałek {b} wystąpiłby dwa razy z rzędu.", state="Długość: {n}.", left="Pasujące litery: {k} z 3.", stuck="Ślepy zaułek: żadna z trzech liter nie pasuje.", end="Wystarczy. Nowa litera nigdy nie powtarza kawałka, a z liter 0, 1, 2 też powstają słowa bez końca.",
+               item="Litera {c}", no="powtórzyłaby kawałek", dead="Po dopisaniu {c} kawałek {b} wystąpiłby dwa razy z rzędu.", state="Długość: {n}.", left="Litery, które jeszcze pasują: {k} z 3.", stuck="Ślepy zaułek: żadna z trzech liter nie pasuje.", end="Wystarczy. Nowa litera nigdy nie powtarza kawałka, a z samych liter 0, 1, 2 też można pisać bez końca.",
                back="Cofnij", show="Pokaż ślepy zaułek", clear="Od nowa"),
 }
 TRY = {"ring": (RING, "ring-six"), "square": (SQUARE, "tile-gcd"), "word": (WORD, "words-three")}   # the drawings to try out: the words and the picture without the script
