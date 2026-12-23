@@ -111,7 +111,7 @@ Fifteen papers on tilings, on words without repetitions and on independent trans
 Piętnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 The main result of every paper is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
-Główny wynik każdej pracy jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie podanym tylko w pracy albo na obliczeniach.
+Główny wynik każdej pracy jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie na piśmie albo na obliczeniach.
 
 Subjects
 Tematy
@@ -225,8 +225,8 @@ Trójkątami równobocznymi o bokach 1, 2, 3, … można pokryć płaszczyznę t
 Using every side just once is impossible, as others had proved. If every side is used and there is a limit on how often a side may occur, then infinitely many sides are repeated. So one triangle of each side and finitely many extra ones never tile the plane.
 Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni. Jeśli użyta jest każda długość boku i istnieje ograniczenie, ile razy może ona wystąpić, to nieskończenie wiele długości się powtarza. Zatem trójkąty wszystkich wielkości, po jednym z każdej, i skończenie wiele dodatkowych nigdy nie pokryją płaszczyzny.
 
-<b>Lean:</b> Theorems 1 to 4, on tilings that exist. <b>Written proof:</b> infinitely many sides are repeated (Theorem 7). That no tiling uses every side just once is quoted from the literature.
-<b>Lean:</b> twierdzenia 1–4, o parkietażach, które istnieją. <b>Dowód tylko w pracy:</b> nieskończenie wiele długości się powtarza (twierdzenie 7). To, że żaden parkietaż nie używa każdej długości dokładnie raz, cytujemy z literatury.
+<b>Lean:</b> Theorems 1 to 4, on tilings that exist. <b>Written proof, not in Lean:</b> infinitely many sides are repeated (Theorem 7). That no tiling uses every side just once is quoted from the literature.
+<b>Lean:</b> twierdzenia 1–4, o parkietażach, które istnieją. <b>Dowód na piśmie, nie w Leanie:</b> nieskończenie wiele długości się powtarza (twierdzenie 7). To, że żaden parkietaż nie używa każdej długości dokładnie raz, cytujemy z literatury.
 
 The squares of sides 1 to 17 lying together in the middle of larger squares, drawn to scale.
 Kwadraty o bokach od 1 do 17 leżące razem pośród większych kwadratów, narysowane w skali.
@@ -346,8 +346,8 @@ Zabrońmy trzech jednakowych bloków z rzędu, a dwa dopuśćmy, albo zabrońmy 
 With two letters this is proved from four blocks on.
 Dla dwóch liter jest to udowodnione przy zakazie czterech jednakowych bloków z rzędu, pięciu i tak dalej.
 
-<b>Lean:</b> the main theorem and most of its consequences, among them those on random letters and on circular words. <b>Written proofs:</b> a lower bound and a lemma. <b>Computation:</b> some numbers, and three counterexamples for a related question with five letters.
-<b>Lean:</b> główne twierdzenie i większość wniosków z niego, między innymi o literach losowych i o słowach cyklicznych. <b>Dowody tylko w pracy:</b> jedno oszacowanie z dołu i jeden lemat. <b>Obliczenia:</b> niektóre liczby oraz trzy kontrprzykłady do pokrewnego pytania dla pięciu liter.
+<b>Lean:</b> the main theorem and most of its consequences, among them those on random letters and on circular words. <b>Written proofs, not in Lean:</b> a lower bound and a lemma. <b>Computation:</b> some numbers, and three counterexamples for a related question with five letters.
+<b>Lean:</b> główne twierdzenie i większość wniosków z niego, między innymi o literach losowych i o słowach cyklicznych. <b>Dowody na piśmie, nie w Leanie:</b> jedno oszacowanie z dołu i jeden lemat. <b>Obliczenia:</b> niektóre liczby oraz trzy kontrprzykłady do pokrewnego pytania dla pięciu liter.
 
 # ---- Choosing and counting
 
@@ -432,8 +432,8 @@ Z każdej z <i>n</i> grup losujemy jeden element, a potem losujemy <i>m</i> grup
 The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. If <i>n</i> is at least 3000<i>m</i> and <i>m</i> at least 2, equality holds exactly for unions of rings with more than <i>m</i> groups each. Another theorem, for every <i>n</i>, describes the systems in which the average number of groups without a clash is close to its minimum, <i>n</i>/2. The case <i>m</i>~=~<i>n</i>~−~1, a form of the conjecture of Buys, Kang and Ozeki, stays open in general.
 Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Gdy <i>n</i> wynosi co najmniej 3000<i>m</i>, a <i>m</i> co najmniej 2, równość zachodzi dokładnie dla układów złożonych z osobnych kręgów, z których każdy ma więcej niż <i>m</i> grup. Inne twierdzenie, dla każdego <i>n</i>, opisuje układy, w których średnia liczba grup bez konfliktu jest bliska najmniejszej możliwej, czyli <i>n</i>/2. Przypadek <i>m</i>~=~<i>n</i>~−~1, czyli pewna postać hipotezy Buysa, Kanga i Ozekiego, w ogólności pozostaje otwarty.
 
-<b>Lean:</b> the main theorems. <b>Written proofs:</b> the cases of equality for <i>m</i>~=~1, and for <i>m</i>~=~3 with <i>n</i> at least 10, and Proposition 7.3. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.
-<b>Lean:</b> główne twierdzenia. <b>Dowody tylko w pracy:</b> przypadki równości dla <i>m</i>~=~1 oraz dla <i>m</i>~=~3 i <i>n</i> równego co najmniej 10, a także stwierdzenie 7.3. <b>Obliczenia:</b> kontrprzykład z 1002 grupami do silniejszej nierówności. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.
+<b>Lean:</b> the main theorems. <b>Written proofs, not in Lean:</b> the cases of equality for <i>m</i>~=~1, and for <i>m</i>~=~3 with <i>n</i> at least 10, and Proposition 7.3. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.
+<b>Lean:</b> główne twierdzenia. <b>Dowody na piśmie, nie w Leanie:</b> przypadki równości dla <i>m</i>~=~1 oraz dla <i>m</i>~=~3 i <i>n</i> równego co najmniej 10, a także stwierdzenie 7.3. <b>Obliczenia:</b> kontrprzykład z 1002 grupami do silniejszej nierówności. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.
 
 Eight people around a table, each with an arrow to the left or right. Two pairs look at each other.
 Osiem osób wokół stołu, przy każdej strzałka w lewo lub w prawo. Dwie pary patrzą na siebie.
@@ -468,8 +468,8 @@ Dokonujemy niezależnie <i>n</i> losowych wyborów. Jeśli dla każdego wyboru i
 If more than 1/2 is allowed, a conflict can be certain.
 Jeśli dopuścimy więcej niż 1/2, konflikt może być pewny.
 
-<b>Lean:</b> the main theorem and the limits beyond which it fails. <b>Written proof:</b> a version for averages up to 1/4.
-<b>Lean:</b> główne twierdzenie i granice, za którymi przestaje być prawdziwe. <b>Dowód tylko w pracy:</b> wersja dla średnich nie większych niż 1/4.
+<b>Lean:</b> the main theorem and the limits beyond which it fails. <b>Written proof, not in Lean:</b> a version for averages up to 1/4.
+<b>Lean:</b> główne twierdzenie i granice, za którymi przestaje być prawdziwe. <b>Dowód na piśmie, nie w Leanie:</b> wersja dla średnich nie większych niż 1/4.
 
 The sixteen subsets of a four-element set as a diagram; nine are marked, with the counts 1, 3, 5 and 9.
 Diagram szesnastu podzbiorów zbioru czteroelementowego; dziewięć jest zaznaczonych, z liczbami 1, 3, 5 i 9.

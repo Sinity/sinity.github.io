@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sinity.github.io/"
-STATUS = {"Lean": "Lean", "Written proof": "Dowód tylko w pracy", "Written proofs": "Dowody tylko w pracy", "Computation": "Obliczenia",
+STATUS = {"Lean": "Lean", "Written proof, not in Lean": "Dowód na piśmie, nie w Leanie", "Written proofs, not in Lean": "Dowody na piśmie, nie w Leanie", "Computation": "Obliczenia",
           "Computation only": "Tylko obliczenia", "Open": "Otwarte"}
 NAMES = "PDF Sinity GitHub ORCID Lean Hexagon Diderot Palomar Polylogue Sinex Lynchpin Sinnix intercept-bounce scribe-tap".split()   # stay as they are
 

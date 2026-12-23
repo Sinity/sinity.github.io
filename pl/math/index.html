@@ -39,7 +39,7 @@
   </div>
   <div class="about">
     <p>Piętnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
-    <p>Główny wynik każdej pracy jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie podanym tylko w&nbsp;pracy albo na obliczeniach.</p>
+    <p>Główny wynik każdej pracy jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie na piśmie albo na obliczeniach.</p>
     <nav aria-label="Tematy">
       <ul>
         <li><a href="#tiles" style="--c:var(--sea)">Po jednym kafelku każdej wielkości</a></li>
@@ -128,7 +128,7 @@
         <h3><span lang="en">Every triangle twice</span> <small>Każdy trójkąt dwa razy</small></h3>
         <p class="claim">Trójkątami równobocznymi o&nbsp;bokach 1, 2, 3, … można pokryć płaszczyznę tak, że trójkąt każdej wielkości występuje dokładnie dwa razy.</p>
         <p class="more">Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni. Jeśli użyta jest każda długość boku i&nbsp;istnieje ograniczenie, ile razy może ona wystąpić, to nieskończenie wiele długości się powtarza. Zatem trójkąty wszystkich wielkości, po jednym z&nbsp;każdej, i&nbsp;skończenie wiele dodatkowych nigdy nie pokryją płaszczyzny.</p>
-        <p class="status"><b>Lean:</b> twierdzenia 1–4, o&nbsp;parkietażach, które istnieją. <b>Dowód tylko w&nbsp;pracy:</b> nieskończenie wiele długości się powtarza (twierdzenie 7). To, że żaden parkietaż nie używa każdej długości dokładnie raz, cytujemy z&nbsp;literatury.</p>
+        <p class="status"><b>Lean:</b> twierdzenia 1–4, o&nbsp;parkietażach, które istnieją. <b>Dowód na piśmie, nie w&nbsp;Leanie:</b> nieskończenie wiele długości się powtarza (twierdzenie 7). To, że żaden parkietaż nie używa każdej długości dokładnie raz, cytujemy z&nbsp;literatury.</p>
         <p class="links">
           <a href="../../math/papers/triangles.pdf" aria-label="Praca (PDF): Every triangle twice">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06327" aria-label="Hexagon: Every triangle twice">Hexagon</a>
@@ -230,7 +230,7 @@
         <h3><span lang="en">Power-free words from lists</span> <small>Słowa bez potęg tworzone z&nbsp;list</small></h3>
         <p class="claim">Zabrońmy trzech jednakowych bloków z&nbsp;rzędu, a&nbsp;dwa dopuśćmy, albo zabrońmy czterech, a&nbsp;trzy dopuśćmy, i&nbsp;tak dalej. Jeśli do wyboru są co najmniej trzy litery, to znów najmniej słów zostaje przy stale tych samych literach.</p>
         <p class="more">Dla dwóch liter jest to udowodnione przy zakazie czterech jednakowych bloków z&nbsp;rzędu, pięciu i&nbsp;tak dalej.</p>
-        <p class="status"><b>Lean:</b> główne twierdzenie i&nbsp;większość wniosków z&nbsp;niego, między innymi o&nbsp;literach losowych i&nbsp;o&nbsp;słowach cyklicznych. <b>Dowody tylko w&nbsp;pracy:</b> jedno oszacowanie z&nbsp;dołu i&nbsp;jeden lemat. <b>Obliczenia:</b> niektóre liczby oraz trzy kontr&shy;przykłady do pokrewnego pytania dla pięciu liter.</p>
+        <p class="status"><b>Lean:</b> główne twierdzenie i&nbsp;większość wniosków z&nbsp;niego, między innymi o&nbsp;literach losowych i&nbsp;o&nbsp;słowach cyklicznych. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> jedno oszacowanie z&nbsp;dołu i&nbsp;jeden lemat. <b>Obliczenia:</b> niektóre liczby oraz trzy kontr&shy;przykłady do pokrewnego pytania dla pięciu liter.</p>
         <p class="links">
           <a href="../../math/papers/power-free-lists.pdf" aria-label="Praca (PDF): Power-free words from lists">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06314" aria-label="Hexagon: Power-free words from lists">Hexagon</a>
@@ -296,7 +296,7 @@
         <h3><span lang="en">Clear rows: a counting conjecture for independent transversals</span> <small>Wiersze wolne od konfliktów: hipoteza o&nbsp;zliczaniu transwersal niezależnych</small></h3>
         <p class="claim">Z&nbsp;każdej z&nbsp;<i>n</i> grup losujemy jeden element, a&nbsp;potem losujemy <i>m</i> grup, ale nie wszystkie. Stawiamy hipotezę: z&nbsp;prawdopodo&shy;bieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z&nbsp;wylosowanych grup nie bierze udziału w&nbsp;konflikcie. Dowodzimy tego, gdy <i>n</i> wynosi co najmniej 3000<i>m</i>, oraz dla <i>m</i> nie większego niż 4.</p>
         <p class="more">Grupy mają po 2<i>d</i> elementów, a&nbsp;każdy element ma najwyżej <i>d</i> konfliktów. Gdy <i>n</i> wynosi co najmniej 3000<i>m</i>, a&nbsp;<i>m</i> co najmniej 2, równość zachodzi dokładnie dla układów złożonych z&nbsp;osobnych kręgów, z&nbsp;których każdy ma więcej niż <i>m</i> grup. Inne twierdzenie, dla każdego <i>n</i>, opisuje układy, w&nbsp;których średnia liczba grup bez konfliktu jest bliska najmniejszej możliwej, czyli <i>n</i>/2. Przypadek <i>m</i>&nbsp;=&nbsp;<i>n</i>&nbsp;−&nbsp;1, czyli pewna postać hipotezy Buysa, Kanga i&nbsp;Ozekiego, w&nbsp;ogólności pozostaje otwarty.</p>
-        <p class="status"><b>Lean:</b> główne twierdzenia. <b>Dowody tylko w&nbsp;pracy:</b> przypadki równości dla <i>m</i>&nbsp;=&nbsp;1 oraz dla <i>m</i>&nbsp;=&nbsp;3 i&nbsp;<i>n</i> równego co najmniej 10, a&nbsp;także stwierdzenie 7.3. <b>Obliczenia:</b> kontr&shy;przykład z&nbsp;1002 grupami do silniejszej nierówności. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.</p>
+        <p class="status"><b>Lean:</b> główne twierdzenia. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> przypadki równości dla <i>m</i>&nbsp;=&nbsp;1 oraz dla <i>m</i>&nbsp;=&nbsp;3 i&nbsp;<i>n</i> równego co najmniej 10, a&nbsp;także stwierdzenie 7.3. <b>Obliczenia:</b> kontr&shy;przykład z&nbsp;1002 grupami do silniejszej nierówności. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.</p>
         <p class="links">
           <a href="../../math/papers/clear-rows.pdf" aria-label="Praca (PDF): Clear rows: a counting conjecture for independent transversals">Praca (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: Clear rows: a counting conjecture for independent transversals">Kod w&nbsp;Leanie</a>
@@ -324,7 +324,7 @@
         <h3><span lang="en">Avoiding conflicts up to load one half</span> <small>Unikanie konfliktów przy obciążeniu nie większym niż jedna druga</small></h3>
         <p class="claim">Dokonujemy niezależnie <i>n</i> losowych wyborów. Jeśli dla każdego wyboru i&nbsp;każdego jego możliwego wyniku suma prawdopodo&shy;bieństw konfliktu z&nbsp;pozostałymi wyborami nie przekracza 1/2, to z&nbsp;prawdopodo&shy;bieństwem co najmniej 1/40<sup><i>n</i></sup> nie ma żadnego konfliktu.</p>
         <p class="more">Jeśli dopuścimy więcej niż 1/2, konflikt może być pewny.</p>
-        <p class="status"><b>Lean:</b> główne twierdzenie i&nbsp;granice, za którymi przestaje być prawdziwe. <b>Dowód tylko w&nbsp;pracy:</b> wersja dla średnich nie większych niż 1/4.</p>
+        <p class="status"><b>Lean:</b> główne twierdzenie i&nbsp;granice, za którymi przestaje być prawdziwe. <b>Dowód na piśmie, nie w&nbsp;Leanie:</b> wersja dla średnich nie większych niż 1/4.</p>
         <p class="links">
           <a href="../../math/papers/local-lemma.pdf" aria-label="Praca (PDF): Avoiding conflicts up to load one half">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06371" aria-label="Hexagon: Avoiding conflicts up to load one half">Hexagon</a>
