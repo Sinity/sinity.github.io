@@ -1,0 +1,350 @@
+"""Draws the figures of the two pages. Tilings are checked in exact integer arithmetic, and the numbers in the
+captions are counted and asserted here. The plan of a quarter-plane and the two infinite regions are sketches.
+Run: python3 -I draw.py [CHROME]   writes ../*.svg, and with the path of a headless Chrome also the preview images."""
+import math, random, subprocess, sys, tempfile
+from collections import Counter
+from itertools import combinations, product
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent; OUT = HERE.parent
+
+# Every theme has one glaze. g: the glaze itself, which also separates tiles; a-d and p (quiet): fills; l, m: lines, quiet lines;
+# t, u, w: numbers on a or b, on c, on p. Style sheets name the same colours.
+INK = "#1f2b33"
+SEA = dict(g="#12605f", a="#8fc9bd", b="#ffffff", c="#f3d58a", d="#ffffff", p="#1f7473", l="#ffffff", m="#8fc9bd", t="#0b4342", u=INK, w="#ffffff")
+OXBLOOD = dict(g="#8a2c36", a="#eab0a0", b="#ffffff", c="#f3d58a", d="#ffffff", p="#a0424a", l="#ffffff", m="#eab0a0", t="#6d1d27", u=INK, w="#ffffff")
+OCHRE = dict(g="#e0aa3e", a=INK, b="#8a2c36", c="#ffffff", d=INK, p="#f3d58a", l=INK, m="#6b5320", t="#ffffff", u=INK, w=INK)
+SKY = dict(g="#a9cbdc", a=INK, b="#8a2c36", c="#1b6a88", d=INK, p="#c9e0ea", l=INK, m="#527080", t="#ffffff", u="#ffffff", w=INK)
+MIXED = dict(g="#ffffff", a="#12605f", b="#8a2c36", c="#e0aa3e", d=INK, p="#a9cbdc", l=INK, m=INK, t="#ffffff", u=INK, w=INK)
+
+# The digits of Familjen Grotesk Bold (SIL Open Font License, see ../../fonts), as outlines: advance width, path; 1200 units to the em.
+DIGITS = [
+    (680, "M340 -14Q186 -14 110 93Q34 200 34 390Q34 580 110 687Q186 794 340 794Q495 794 570 687Q646 580 646 390Q646 200 570 93Q495 -14 340 -14ZM340 118Q411 118 444 186Q478 254 478 390Q478 526 444 594Q411 662 340 662Q269 662 236 594Q202 526 202 390Q202 254 236 186Q269 118 340 118Z"),
+    (680, "M82 0V122H267V532H99L98 640L146 644Q191 648 220 658Q250 669 268 697Q286 725 295 780H429V122H598V0Z"),
+    (680, "M54 0V132Q137 195 199 246Q261 296 305 338Q371 400 404 450Q438 500 438 555Q438 605 410 636Q381 668 327 668Q266 668 235 628Q204 589 204 524H54Q54 605 85 666Q116 727 178 760Q239 794 330 794Q459 794 530 728Q600 663 600 556Q600 479 560 414Q520 350 441 279Q407 248 366 216Q324 183 283 156V132H626V0Z"),
+    (680, "M338 -13Q262 -13 206 8Q149 29 112 65Q74 101 56 146Q38 191 38 240H196Q201 190 236 152Q270 113 338 113Q402 113 434 147Q466 181 466 229Q466 291 416 326Q366 360 281 360H246V470L334 564Q352 583 370 600Q389 617 409 630V654H82V780H592V648L414 473V449Q513 434 570 380Q628 326 628 232Q628 158 592 103Q556 48 491 18Q426 -13 338 -13Z"),
+    (680, "M35 179V313L361 780H535V774L280 414Q264 392 247 370Q230 348 207 325V301H645V179ZM391 0V240H395V432H536V239H540V0Z"),
+    (680, "M335 -12Q258 -12 205 10Q152 31 119 65Q86 99 70 138Q54 176 52 210H210Q213 188 228 166Q242 144 270 129Q299 114 340 114Q407 114 438 157Q470 200 470 267Q470 336 435 376Q400 416 338 416Q303 416 279 403Q255 390 240 372Q226 355 219 340H65L112 780H576V654H239L217 468H241Q261 497 296 514Q330 530 385 530Q461 530 516 498Q571 465 602 406Q632 347 632 269Q632 185 596 122Q560 59 494 24Q427 -12 335 -12Z"),
+    (680, "M345 -14Q251 -14 186 23Q120 60 86 124Q52 187 52 266Q52 329 71 384Q90 440 120 491Q150 542 183 588Q185 590 200 610Q214 630 236 660Q257 690 280 722Q304 754 325 780H514V774Q495 751 448 696Q401 640 342 565Q306 519 286 492Q267 465 264 460H288Q305 474 333 489Q361 504 407 504Q471 504 523 474Q575 445 606 390Q636 335 636 260Q636 183 602 120Q568 58 504 22Q439 -14 345 -14ZM347 106Q410 106 446 146Q483 185 483 254Q483 325 446 364Q409 402 347 402Q281 402 244 360Q206 319 206 255Q206 216 222 182Q237 148 268 127Q300 106 347 106Z"),
+    (680, "M120 0V6L376 496Q402 546 423 574Q444 602 472 624V648H60V780H620V642L300 0Z"),
+    (680, "M340 -14Q195 -14 116 48Q36 111 36 208Q36 280 79 328Q122 376 192 397V421Q136 441 102 482Q68 524 68 588Q68 646 98 692Q128 739 188 766Q248 794 338 794Q469 794 540 736Q612 678 612 586Q612 522 580 482Q547 441 488 421V397Q561 376 602 328Q644 279 644 208Q644 145 610 95Q575 45 508 16Q440 -14 340 -14ZM340 106Q408 106 444 140Q480 175 480 229Q480 284 444 318Q408 352 340 352Q273 352 236 318Q200 284 200 229Q200 175 236 140Q273 106 340 106ZM340 466Q397 466 428 494Q459 523 459 570Q459 617 428 646Q397 674 340 674Q284 674 252 646Q221 617 221 570Q221 523 252 494Q284 466 340 466Z"),
+    (680, "M166 0V6Q186 29 232 84Q279 140 338 215Q374 261 394 288Q413 316 416 320H392Q376 307 348 292Q320 276 273 276Q209 276 157 306Q105 336 74 390Q44 445 44 520Q44 598 78 660Q112 722 177 758Q242 794 335 794Q430 794 495 757Q560 720 594 656Q628 593 628 514Q628 452 609 396Q590 340 560 290Q530 239 497 192Q495 190 480 170Q466 150 444 120Q423 90 400 58Q376 26 355 0ZM333 378Q399 378 436 420Q474 461 474 525Q474 565 458 598Q443 632 412 653Q380 674 333 674Q270 674 234 634Q197 595 197 526Q197 455 234 416Q272 378 333 378Z"),
+]
+
+f = lambda v: f"{v:.2f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
+def save(name, pal, x, y, w, h, body, dark=None):
+    body = "".join(body)
+    rules = "".join(f".{k}{{fill:{pal[k]}}}" for k in "abcdpglmtuw") + f".s{{stroke:{pal['g']}}}.k,.q,.r,.n{{fill:none}}.k{{stroke:{pal['l']}}}.q{{stroke:{pal['m']}}}.r{{stroke:{pal['b']}}}.n{{stroke:{pal['a']}}}.o{{stroke:{pal['l']}}}.f{{stroke:{pal['l']};fill:{pal['g']}}}"
+    if dark: rules += f"@media(prefers-color-scheme:dark){{.s{{stroke:{dark}}}}}"
+    defs = "".join(f'<path id="n{d}" d="{p}"/>' for d, (_, p) in enumerate(DIGITS) if f'"#n{d}"' in body)
+    (OUT / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{f(x)} {f(y)} {f(w)} {f(h)}" width="{f(w * 600 / max(w, h))}" height="{f(h * 600 / max(w, h))}"><style>{rules}</style><defs>{defs}</defs>{body}</svg>\n')
+def sq(x, y, s, c, sw): return f'<rect class="{c} s" x="{f(x)}" y="{f(y)}" width="{f(s)}" height="{f(s)}" stroke-width="{f(sw)}"/>'
+def line(x, y, u, v, c, w, extra=""): return f'<path class="{c}" d="M{f(x)} {f(y)}L{f(u)} {f(v)}" stroke-width="{f(w)}" stroke-linecap="round"{extra}/>'
+def dot(x, y, r, c, sw=None): return f'<circle class="{c}" cx="{f(x)}" cy="{f(y)}" r="{f(r)}"' + (f' stroke-width="{f(sw)}"' if sw else "") + "/>"
+def num(x, y, s, n, c):
+    """The number n, centred at (x, y), with letters of size s."""
+    k = s / 1200; at, out = 0, []
+    for d in map(int, str(n)): out.append(f'<use href="#n{d}" x="{at}"/>'); at += DIGITS[d][0]
+    return f'<g class="{c}" transform="translate({f(x - at * k / 2)} {f(y + 390 * k)}) scale({k:.5f} {-k:.5f})">{"".join(out)}</g>'
+
+# ---------------------------------------------------------------- tilings
+def bouwkamp(side, sides, height=None):
+    h, out = [0] * side, []
+    for s in sides:
+        y = min(h); x = h.index(y)
+        assert h[x:x + s] == [y] * s
+        h[x:x + s] = [y + s] * s; out.append((s, x, y))
+    assert set(h) == {height or side}
+    return check(out, side, height or side)
+def check(tiles, w, h):
+    assert len({s for s, *_ in tiles}) == len(tiles) and sum(s * s for s, *_ in tiles) == w * h
+    assert all(0 <= x <= w - s and 0 <= y <= h - s for s, x, y in tiles)
+    disjoint(tiles); return tiles
+def disjoint(tiles):
+    for (s, x, y), (t, u, v) in combinations(tiles, 2):
+        assert x + s <= u or u + t <= x or y + s <= v or v + t <= y
+S112 = bouwkamp(112, [50, 35, 27, 8, 19, 15, 17, 11, 6, 24, 29, 25, 9, 2, 7, 18, 16, 42, 4, 37, 33])
+S110 = bouwkamp(110, [60, 50, 23, 27, 24, 22, 14, 7, 16, 8, 6, 12, 15, 13, 2, 28, 26, 4, 21, 3, 18, 17])
+S139 = check([(80, 0, 0), (59, 80, 0), (21, 80, 59), (38, 101, 59), (26, 0, 80), (19, 26, 80), (15, 45, 80), (14, 60, 80),
+    (27, 74, 80), (1, 60, 94), (13, 61, 94), (16, 45, 95), (18, 101, 97), (20, 119, 97), (7, 26, 99), (12, 33, 99), (33, 0, 106),
+    (32, 61, 107), (8, 93, 107), (28, 33, 111), (24, 93, 115), (2, 117, 115), (22, 117, 117)], 139, 139)
+ELL = [(1, 14, 21), (2, 12, 20), (3, 12, 22), (4, 15, 21), (5, 19, 21), (6, 19, 26), (7, 12, 25), (8, 17, 32), (9, 17, 40),
+    (10, 14, 11), (11, 14, 0), (12, 0, 20), (13, 26, 40), (14, 25, 26), (15, 24, 11), (16, 39, 11), (17, 0, 32), (20, -6, 0),
+    (26, 39, 27), (31, -6, -31), (39, 26, 53), (29, -29, 20), (51, -57, -31), (55, -29, 49), (84, -113, 20), (82, -57, -113),
+    (56, -113, -36), (65, 65, 27), (77, -134, -113), (21, -134, -36), (119, -232, -15), (104, 26, 92), (98, -232, -113),
+    (258, -232, 104), (166, 26, 196), (62, 130, 134), (424, -232, 362), (107, 130, 27), (45, 192, 134), (30, 25, -19),
+    (152, 237, 27), (46, 55, -19), (197, 192, 179), (76, 25, -95), (410, 192, 376), (213, 389, 163), (136, 389, 27),
+    (122, 101, -95), (302, 223, -275), (18, 25, -113), (180, 43, -275), (482, 43, -757), (644, -601, -757), (369, -601, -113),
+    (530, -762, 256), (161, -762, 95), (691, -1453, 95), (852, -1453, -757)]
+assert len({s for s, *_ in ELL}) == 58 and sum(s * s for s, *_ in ELL) == 2055 * 1543 - 77 * 920
+disjoint(ELL)
+
+def touch(a, b):
+    (s, x, y), (t, u, v) = a, b
+    dx, dy = min(x + s, u + t) - max(x, u), min(y + s, v + t) - max(y, v)
+    return min(dx, dy) == 0 < max(dx, dy)
+def colour(tiles, names, seed=0, weights=None):
+    """A colouring in which tiles that share a piece of an edge differ (search by backtracking, big tiles first)."""
+    order = sorted(tiles, reverse=True); nb = {a: [b for b in order if b != a and touch(a, b)] for a in order}; got = {}
+    rng = random.Random(seed)
+    def go(k):
+        if k == len(order): return True
+        for c in rng.sample(names, len(names)):
+            if all(got.get(b) != c for b in nb[order[k]]):
+                got[order[k]] = c
+                if go(k + 1): return True
+                del got[order[k]]
+        return False
+    assert go(0); assert all(got[a] != got[b] for a in order for b in nb[a])
+    return got
+ON = dict(a="t", b="t", c="u", d="t", p="w")
+def tiles(name, pal, T, w, col, sw=.8, least=9, holes=(), dark=None):
+    body = []
+    for s, x, y in sorted(T, reverse=True):
+        c = col[(s, x, y)]
+        if s in holes:
+            i = sw * 1.1
+            body.append(f'<rect class="r" x="{f(x + i)}" y="{f(y + i)}" width="{f(s - 2 * i)}" height="{f(s - 2 * i)}" stroke-width="{f(sw)}" stroke-dasharray="{f(sw * 2.4)} {f(sw * 2)}"/>')
+        else: body.append(sq(x, y, s, c, sw))
+        if s >= least: body.append(num(x + s / 2, y + s / 2, min(s * .42, w * .085), s, "b" if s in holes else ON[c]))
+    save(name, pal, 0, 0, w, w, body, dark)
+
+def one_square(name="one-square", wide=False):
+    """A plan, not to scale. The wide version shows the beginning of the next square too."""
+    body = [sq(160, 0, 160, "c", 1.3)] if wide else []
+    def pin(x, y, s, t):                       # a small square in the middle, its sides prolonged like a pinwheel
+        a, b = (s - t) / 2, (s + t) / 2
+        for r, c in (((0, 0, b, a), "a"), ((b, 0, s - b, b), "a"), ((a, b, s - a, s - b), "a"), ((0, a, a, s - a), "a")):
+            body.append(f'<rect class="{c} s" x="{f(x + r[0])}" y="{f(160 - y - r[1] - r[3])}" width="{f(r[2])}" height="{f(r[3])}" stroke-width="1.1"/>')
+        body.append(sq(x + a, 160 - y - b, t, "b", 1.1))
+    fills = {20: "a", 40: "c", 80: "p"}
+    for s, c in fills.items():
+        for x, y in ((s, 0), (0, s)): body.append(sq(x, 160 - y - s, s, c, 1.3))
+    pin(0, 0, 20, 5); pin(20, 20, 20, 6); pin(40, 40, 40, 9); pin(80, 80, 80, 13)
+    for c, s, n in ((60, 6, 3), (120, 8, 4)): body.append(num(c, 160 - c, s, n, "t"))
+    x, y = (240, 0) if wide else (168, -8)
+    body += [line(0, 160, x, 160, "k", 1.4), line(0, 160, 0, y, "k", 1.4)]
+    save(name, SEA, -.7, y, x, 161 - y, body)
+
+def more_tilings():
+    b = ['<path class="a" fill-rule="evenodd" d="M0 0H100V100H0Z M30 30V72H54V52H72V30Z"/>', '<path class="k" stroke-width="1.6" d="M30 30V72H54V52H72V30Z"/>',
+         '<g transform="translate(112)"><path class="b" d="M0 34H34V0H66V34H100V66H66V100H34V66H0Z"/>'
+         '<path class="k" stroke-width="1.6" d="M0 34H34V0M66 0V34H100M100 66H66V100M34 100V66H0"/></g>']
+    save("more-tilings", SEA, 0, 0, 212, 100, b)
+
+R3 = 3 ** .5 / 2
+def triangles():
+    """The square of side 112 slanted and cut: every side occurs exactly twice."""
+    body = []
+    P = lambda i, j: (i + j / 2, (112 - j) * R3)
+    for s, x, y0 in sorted(S112, reverse=True):
+        y = 112 - y0 - s
+        for t, c in (([(x, y), (x + s, y), (x, y + s)], "a"), ([(x + s, y + s), (x, y + s), (x + s, y)], "c")):
+            pts = [P(*p) for p in t]
+            body.append(f'<path class="{c} s" stroke-width=".9" stroke-linejoin="round" d="M' + "L".join(f"{f(a)} {f(b)}" for a, b in pts) + 'Z"/>')
+            if s > 15:
+                cx, cy = sum(p[0] for p in pts) / 3, sum(p[1] for p in pts) / 3
+                body.append(num(cx, cy, s * .25, s, ON[c]))
+    save("triangles", SEA, 0, 0, 168, 112 * R3, body)
+
+def connected(name="connected", x0=-10, y0=-64, w0=74, h0=74):
+    flip = lambda s, y: -y - s
+    w = sorted(ELL, reverse=True)
+    near = [(s, x, y) for s, x, y in w if x < x0 + w0 and x + s > x0 and flip(s, y) < y0 + h0 and y0 < -y]
+    assert all(any(touch(a, b) for b in ELL[:k]) for k, a in enumerate(ELL[:17]) if k)     # 1 to 17 are connected at every stage
+    body = []
+    for s, x, y in near:
+        c = "a" if s <= 17 else "p"
+        body.append(sq(x, flip(s, y), s, c, .5))
+        if s <= 17 and s > 2: body.append(num(x + s / 2, flip(s, y) + s / 2, max(1.9, s * .42), s, "t"))
+    save(name, SEA, x0, y0, w0, h0, body)
+
+def consecutive():
+    at = [(66,16,16),(65,17,82),(68,17,147),(55,30,215),(70,30,270),(69,82,16),(62,82,85),(59,85,147),(64,85,206),(49,100,270),
+          (56,151,29),(63,144,85),(58,144,148),(53,149,206),(60,149,259),(67,207,29),(52,207,96),(57,202,148),(54,202,205),(47,209,259),
+          (46,274,50),(61,259,96),(48,259,157),(51,256,205),(50,256,256)]
+    T = [(s, x, 356 - y - s) for s, x, y in at]
+    assert sorted(s for s, *_ in T) == list(range(46, 71)); disjoint(T)
+    assert all(0 <= x <= 356 - s and 0 <= y <= 356 - s for s, x, y in T)
+    body = [f'<rect class="p" width="356" height="356"/>']
+    for s, x, y in T:
+        c = "a" if (at.index((s, x, 356 - y - s)) // 5 + at.index((s, x, 356 - y - s)) % 5) % 2 == 0 else "c"
+        body += [sq(x, y, s, c, 2.4), num(x + s / 2, y + s / 2, 23, s, ON[c])]
+    save("consecutive", SEA, 0, 0, 356, 356, body)
+
+def odd():
+    assert sum(s % 2 for s, *_ in S139) == 9
+    tiles("odd-tiles", OXBLOOD, S139, 139, {t: "b" if t[0] % 2 else "p" for t in S139}, .9, 12)
+def gcds():
+    O = [s for s, *_ in S110 if s % 2]
+    assert len(O) == 8 and math.gcd(*[s for s, *_ in S110]) == 1 and math.gcd(*[s for s, *_ in S110 if s % 2 == 0]) == 2
+    tiles("tile-gcd", OXBLOOD, S110, 110, {t: "a" for t in S110}, .8, 12, O)
+
+# ---------------------------------------------------------------- words
+def ends_in_power(w, k): return any(all(w[-p * k:][i] == w[-p * k:][i + p] for i in range(p * (k - 1))) for p in range(1, len(w) // k + 1))
+def fan(offer, k, depth, a0, a1, radii, stub, W):
+    """Tree of words; a branch ends (dashed) as soon as k equal blocks stand in a row."""
+    size = {}
+    def weigh(w):
+        size[w] = sum(weigh(w + x) if not ends_in_power(w + x, k) else stub for x in offer(w)) if len(w) < depth else 1
+        return size[w]
+    weigh(""); back, body, count = [], [], [0] * (depth + 1)
+    pol = lambda r, a: (r * math.cos(a), r * math.sin(a))
+    def go(w, lo, hi):
+        n = len(w); mid = (lo + hi) / 2; at = pol(radii[n], mid); count[n] += 1
+        if n < depth:
+            for x in offer(w):
+                dead = ends_in_power(w + x, k); part = (hi - lo) * (stub if dead else size[w + x]) / size[w]; a = lo + part / 2
+                if dead:
+                    r = radii[n] + (radii[n + 1] - radii[n]) * .62; back.append(line(*at, *pol(r, a), "r", W[n] * .8, f' stroke-dasharray="{f(W[n] * 1.4)} {f(W[n] * 2.4)}"'))
+                else: back.append(line(*at, *pol(radii[n + 1], a), "k", W[n])); go(w + x, lo, lo + part)
+                lo += part
+        c = "d" if not w else {"0": "a", "1": "c", "2": "p", "3": "b", "4": "b"}[w[-1]]
+        body.append(dot(*at, W[n] * 2.5, c + " o", W[n] * .45))
+    go("", a0, a1); return back, body, count
+def words():
+    """The numbers in the captions are the leaves of these trees: every word is grown letter by letter from the letters
+    on offer, and a branch is dropped when its end is a square (or a cube). Independent check: all words are filtered."""
+    pi = math.pi; W = [2.6, 2.2, 1.7, 1.3, 1.15, 1.1, 1]; R = [6, 34, 62, 86, 106]
+    same = lambda w: "012"
+    other = lambda w: "013" if w[-1:] == "2" else "012"
+    b, t, n1 = fan(same, 2, 4, pi + .1, 2 * pi - .1, R, .55, W); c, u, n2 = fan(other, 2, 4, .1, pi - .1, R, .55, W)
+    assert n1 == [1, 3, 6, 12, 18] and n2 == [1, 3, 7, 17, 34]
+    free = lambda w, k: not any(w[i:i + p] * k == w[i:i + p * k] for i in range(len(w)) for p in range(1, len(w) // k + 1) if i + p * k <= len(w))
+    def every(letters, k, offered=lambda w: True): return sum(free("".join(w), k) and offered("".join(w)) for w in product(letters, repeat=4))
+    changed = lambda w: w[0] != "3" and all((y != "2" if x == "2" else y != "3") for x, y in zip(w, w[1:]))
+    assert (every("012", 2), every("0123", 2, changed), every("0123", 2), every("012", 3)) == (18, 34, 96, 66)
+    up, down = '<g transform="translate(0 -7)">', '<g transform="translate(0 7)">'
+    save("words-three", OCHRE, -112, -119, 224, 238, [up, *b, *t, "</g>", down, *c, *u, "</g>"])
+    b, t, n = fan(lambda w: "0123", 2, 4, -pi / 2, 1.5 * pi, [0, 28, 60, 88, 108], .45, [2.4, 2, 1.4, 1, .8])
+    assert n == [1, 4, 12, 36, 96]; save("words-large", OCHRE, -112, -112, 224, 224, b + t)
+    b, t, n = fan(same, 3, 4, -pi / 2, 1.5 * pi, [0, 30, 62, 89, 108], .6, [2.4, 2, 1.4, 1.1, .9])
+    assert n == [1, 3, 9, 24, 66]; save("words-power", OCHRE, -112, -112, 224, 224, b + t)
+
+# ---------------------------------------------------------------- choices
+def ring(n, R, gap, half, r, cx=0, cy=0, chosen=True, lw=.8):
+    """n groups of 4; the last two items of a group clash with the first two of the next group."""
+    P, body, top = {}, [], []
+    for i in range(n):
+        a = -math.pi / 2 + 2 * math.pi * i / n; ux, uy = -math.sin(a), math.cos(a)
+        for k in range(4):
+            d = (k - 1.5) * half
+            P[i, k] = (cx + R * math.cos(a) + d * ux, cy + R * math.sin(a) + d * uy)
+    E = [((i, k), ((i + 1) % n, j)) for i in range(n) for k in (2, 3) for j in (0, 1)]
+    deg = Counter(v for e in E for v in e); assert set(deg.values()) == {2}
+    S = set(map(frozenset, E))
+    count = sum(all(frozenset(((i, c[i]), ((i + 1) % n, c[(i + 1) % n]))) not in S for i in range(n)) for c in product(range(4), repeat=n))
+    assert count == 2 ** (n + 1)                         # all 4^n choices are tried; 128 for six groups
+    pick = {(i, (2, 3)[i * 5 % 3 % 2]) for i in range(n)}
+    assert all(not (a in pick and b in pick) for a, b in E)
+    for a, b in E: body.append(line(*P[a], *P[b], "q", lw))
+    for v, (x, y) in P.items():
+        if chosen and v in pick: top.append(dot(x, y, r * 1.85, "f", lw * 1.9))
+        top.append(dot(x, y, r, "a" if v[1] > 1 else "c"))
+    return body + top
+def rings():
+    save("ring-six", SKY, -112, -112, 224, 224, ring(6, 90, 0, 21, 7, lw=1.7))
+    body = []
+    for n, x, y in ((4, 0, 0), (5, 100, 0), (6, 0, 100), (7, 100, 100)): body += ring(n, 36, 0, (0, 0, 0, 0, 12, 10, 8.4, 7.2)[n], 2.7, x, y, lw=.8)
+    save("rings", SKY, -49, -49, 198, 198, body)
+def dense():
+    """Six groups of 2d = 6 items, every item clashes with at most d = 3 others; one choice without clashes."""
+    n, d, rng = 6, 3, random.Random(11); V = [(i, k) for i in range(n) for k in range(2 * d)]
+    deg, E = Counter(), []
+    cand = [(a, b) for a, b in combinations(V, 2) if b[0] - a[0] == 1]; rng.shuffle(cand)
+    for a, b in cand:
+        if deg[a] < d and deg[b] < d: E.append((a, b)); deg[a] += 1; deg[b] += 1
+    assert max(deg.values()) == d
+    S = set(E); good = [c for c in product(range(2 * d), repeat=n) if all(((i, c[i]), (i + 1, c[i + 1])) not in S for i in range(n - 1))]
+    c = max(good, key=lambda c: (sum(1 <= abs(c[i] - c[i + 1]) <= 3 for i in range(n - 1)) + len(set(c)), rng.random()))
+    at = lambda v: (v[1] * 40, v[0] * 40)
+    body = [line(*at(a), *at(b), "q", 1.1) for a, b in E]
+    for v in V:
+        if c[v[0]] == v[1]: body.append(dot(*at(v), 11, "f", 2.2))
+        body.append(dot(*at(v), 6, "a" if c[v[0]] == v[1] else "c"))
+    save("transversals", SKY, -14, -14, 228, 228, body)
+def union():
+    """Five groups of five; two items clash when they are in the same column. A choice has no clash when its columns differ."""
+    assert sum(len(set(c)) == 5 for c in product(range(5), repeat=5)) == 120      # all 5^5 choices are tried
+    body = []; pick = [1, 3, 0, 4, 2]; assert sorted(pick) == list(range(5))
+    for k in range(5): body.append(line(k * 46, 0, k * 46, 184, "q", 13))
+    for i in range(5):
+        for k in range(5):
+            on = pick[i] == k
+            if on: body.append(dot(k * 46, i * 46, 14.5, "f", 2.4))
+            body.append(dot(k * 46, i * 46, 8 if on else 5, "a" if on else "g"))
+    save("union", SKY, -20, -20, 224, 224, body)
+def free_rows():
+    """The ring of seven groups of four, unrolled. A random choice; groups whose item takes part in no clash are marked."""
+    n = 7; c = [2, 3, 0, 1, 0, 3, 2]                      # items 2, 3 of group i clash with items 0, 1 of group i + 1
+    bad = {i for i in range(n) if c[i] > 1 and c[(i + 1) % n] < 2}; bad |= {(i + 1) % n for i in bad}
+    assert bad == {1, 2}
+    body = []; X, Y = (lambda k: k * 44), (lambda i: i * 32)
+    for i in range(n):
+        ok = i not in bad
+        body.append(f'<rect class="{"p" if ok else "g"}" x="-15" y="{Y(i) - 12}" width="162" height="24"/>')
+    for i in range(n - 1):
+        for k in (2, 3):
+            for j in (0, 1): body.append(line(X(k), Y(i), X(j), Y(i + 1), "r" if c[i] == k and c[i + 1] == j else "q", 2.6 if c[i] == k and c[i + 1] == j else .8))
+    for i in range(n):
+        for k in range(4):
+            on = c[i] == k
+            body.append(dot(X(k), Y(i), 7.5 if on else 3.6, ("b" if i in bad else "a") if on else "m"))
+    save("free-rows", SKY, -48, -15, 228, 222, body)
+def table():
+    """Eight people look left or right; two neighbours who look at each other are in conflict."""
+    c = [1, 1, 0, 1, 0, 0, 1, 1]; n = 8
+    bad = {i for i in range(n) if c[i] == 1 and c[(i + 1) % n] == 0}; bad |= {(i + 1) % n for i in bad}
+    assert sum(all(not (w[i] == 1 and w[(i + 1) % n] == 0) for i in range(n)) for w in product((0, 1), repeat=n)) == 2
+    body = [dot(0, 0, 58, "p")]
+    for i in range(n):
+        a = -math.pi / 2 + 2 * math.pi * i / n; x, y = 86 * math.cos(a), 86 * math.sin(a); deg = math.degrees(a) + (90 if c[i] else -90)
+        body.append(f'<g transform="translate({f(x)} {f(y)}) rotate({f(deg)})"><circle class="{"b" if i in bad else "a"}" r="13"/><path class="{"r" if i in bad else "n"}" stroke-width="4" d="M12 0H28"/><path class="{"b" if i in bad else "a"}" d="M25 -7L36 0L25 7Z"/></g>')
+    save("table", SKY, -112, -112, 224, 224, body)
+def family():
+    """Subsets of a set of four; every marked subset lies in an odd number of marked subsets, itself included."""
+    A = list(range(16)); rng = random.Random(3); best = None
+    for _ in range(40000):
+        F = [s for s in A if rng.random() < .5]
+        if 8 <= len(F) <= 9 and all(sum(s & t == s for t in F) % 2 for s in F):
+            key = len({bin(s).count("1") for s in F}); best = max(best or (0, []), (key, F))
+    F = best[1]; up = {s: sum(s & t == s for t in F) for s in F}
+    assert len(F) == 9 and all(up[s] % 2 for s in F)
+    pos = {}
+    for r in range(5):
+        L = sorted((s for s in A if bin(s).count("1") == r), key=lambda s: [-(s >> k & 1) for k in range(4)])
+        for j, s in enumerate(L): pos[s] = ((j - (len(L) - 1) / 2) * 40, -r * 48)
+    body = [line(*pos[s], *pos[s | 1 << k], "k" if s in F and s | 1 << k in F else "q", 2.4 if s in F and s | 1 << k in F else 1) for s in A for k in range(4) if not s >> k & 1]
+    for s in A:
+        body += [dot(*pos[s], 12, "a"), num(*pos[s], 15, up[s], "t")] if s in F else [f'<circle class="g" cx="{f(pos[s][0])}" cy="{f(pos[s][1])}" r="6"/>', dot(*pos[s], 6, "q", 1.6)]
+    save("odd-counts", SKY, -114, -210, 228, 228, body)
+
+def preview(name, chrome, title, lines, figure):
+    """A picture of 1200 x 630 for links to the page: the title beside an exact tiling."""
+    side = 566; page = f'''<style>@font-face{{font-family:F;font-weight:400 700;src:url({(OUT.parent / "fonts/familjen-grotesk.woff2").as_uri()})}}
+body{{margin:0;width:1200px;height:630px;background:#fff;color:{INK};font-family:F;position:relative;overflow:hidden}}div,img{{position:absolute}}h1{{position:absolute;left:44px;bottom:112px;margin:0;font-size:{lines[1]}px;line-height:.92;letter-spacing:-.035em;font-weight:600;width:560px}}p{{position:absolute;left:48px;bottom:32px;margin:0;font-size:27px;line-height:1.25;width:520px}}</style>
+<h1>{title}</h1><p>{lines[0]}</p>{figure(1200 - side - 32, 32, side)}'''
+    with tempfile.TemporaryDirectory() as d:
+        src = Path(d) / "p.html"; src.write_text(page, encoding="utf-8")
+        subprocess.run([chrome, "--no-sandbox", "--hide-scrollbars", "--allow-file-access-from-files", "--window-size=1200,630", "--virtual-time-budget=2000",
+                        f"--screenshot={OUT / name}", src.as_uri()], check=True, stderr=subprocess.DEVNULL)
+
+# The opening of the mathematics page: 33 x 32, nine different squares. The same numbers stand in math/index.html.
+OPENING = check([(18, 0, 0), (15, 18, 0), (14, 0, 18), (10, 14, 22), (9, 24, 23), (8, 25, 15), (7, 18, 15), (4, 14, 18), (1, 24, 22)], 33, 32)
+def opening(x, y, side):
+    look = {18: ("#8a2c36", "odd-tiles"), 15: ("#12605f", "one-square"), 14: ("#e0aa3e", "words-three"), 10: ("#a9cbdc", "ring-six"), 9: ("#8a2c36", "tile-gcd"),
+            8: ("#12605f", "triangles"), 7: ("#12605f", "connected"), 4: (INK, None), 1: ("#e0aa3e", None)}
+    k, out = side / 33, []
+    for s, u, v in OPENING:
+        c, fig = look[s]; q = s * k - 5
+        out.append(f'<div style="left:{x + u * k}px;top:{y + v * k}px;width:{q}px;height:{q}px;background:{c}">' + (f'<img src="{(OUT / fig).as_uri()}.svg" style="left:8%;top:8%;width:84%;height:84%;object-fit:contain">' if fig else "") + "</div>")
+    return "".join(out)
+
+if __name__ == "__main__":
+    tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, table, family): draw()
+    one_square("one-square-wide", True); connected("connected-wide", -20, -64, 94, 66)
+    if len(sys.argv) > 1:
+        preview("preview-math.png", sys.argv[1], "Tilings, words and choices", ("Seventeen papers in mathematics,<br>main results checked in Lean", 104), opening)
+        preview("preview.png", sys.argv[1], "Sinity", ("Software and mathematics,<br>made with AI systems", 176),
+                lambda x, y, s: f'<img src="{(OUT / "square-112.svg").as_uri()}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px">')

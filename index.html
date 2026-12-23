@@ -6,48 +6,54 @@
 <title>Sinity</title>
 <meta name="description" content="Software and mathematics, made with AI systems directed by Sinity.">
 <meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sinity">
+<meta property="og:description" content="Software and mathematics, made with AI systems directed by Sinity.">
+<meta property="og:url" content="https://sinity.github.io/">
+<meta property="og:image" content="https://sinity.github.io/figures/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sinity. A square cut into 21 squares of different sizes.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="figures/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="home">
-<header>
-  <h1>Sinity</h1>
-  <p class="lead">Software and mathematics, made with AI systems directed by Sinity.</p>
+<body>
+<header class="front">
+  <div><h1>Sinity</h1><p>Software and mathematics, made with AI systems directed by Sinity.</p></div>
+  <img src="figures/square-112.svg" width="600" height="600" alt="A square of side 112 cut into 21 squares of different sizes. Tiles that share an edge have different colours.">
 </header>
-<main>
+<main class="halves">
   <section>
     <h2><a href="math/">Mathematics</a></h2>
     <p>Seventeen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.</p>
-    <figure>
-      <img src="figures/odd-tiles.svg" width="864" height="467" alt="Two squares cut into different squares. The one of side 110 has eight tiles with odd side, the one of side 139 has nine. Odd tiles are coloured.">
-      <figcaption>Two squares, each cut into smaller squares of different sizes. Squares with an odd side are coloured.</figcaption>
-    </figure>
-    <ul class="links">
-      <li><a href="math/">All papers</a></li>
-      <li id="tiles"><a href="math/#tiles">One tile of each size</a></li>
-      <li id="squared"><a href="math/#squared">Squares cut into squares</a></li>
-      <li id="words"><a href="math/#words">Words</a></li>
-      <li id="choices"><a href="math/#choices">Choosing and counting</a></li>
-      <li id="open"><a href="math/#open">Open questions</a></li>
+    <ul class="subjects">
+      <li id="tiles"><div class="plate sea"><img src="figures/one-square.svg" alt=""></div><div><a href="math/#tiles">One tile of each size</a><p>One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together. Five papers.</p></div></li>
+      <li id="squared"><div class="plate oxblood"><img src="figures/odd-tiles.svg" alt=""></div><div><a href="math/#squared">Squares cut into different squares</a><p>How many tiles must have an odd side, and what happens when some are taken away. Two papers.</p></div></li>
+      <li id="words"><div class="plate ochre"><img src="figures/words-three.svg" alt=""></div><div><a href="math/#words">Words without repetitions</a><p>Someone offers you letters at every step. Which offers leave the fewest words? Three papers.</p></div></li>
+      <li id="choices"><div class="plate sky"><img src="figures/ring-six.svg" alt=""></div><div><a href="math/#choices">Choosing and counting</a><p>One item from each group, and no two that clash. How many ways are there at least? Seven papers.</p></div></li>
+      <li id="open"><div class="plate slate" aria-hidden="true">?</div><div><a href="math/#open">Open questions</a><p>Six things we would like to know.</p></div></li>
     </ul>
   </section>
   <section>
     <h2>Software</h2>
-      <ul class="projects">
-        <li><a href="https://github.com/Sinity/polylogue">Polylogue</a> A local archive for your work with AI tools. It keeps your sessions with coding agents and web chats and lets you and your agents search, read and annotate them.</li>
-        <li><a href="https://github.com/Sinity/sinex">Sinex</a> A record of one person’s digital life, from shell history and browsers to mail and files. Every event names its source, so results can be traced back and recomputed.</li>
-        <li><a href="https://github.com/Sinity/sinity-lynchpin">Lynchpin</a> Joins personal data from separate systems, such as activity, Git history and health records, into datasets that can be queried together. It is built for a single user.</li>
-        <li><a href="https://github.com/Sinity/sinnix">Sinnix</a> The NixOS configuration of a personal workstation, a server and a router, with services, backups and tools for coding agents in one place.</li>
-      </ul>
+    <p>Four larger projects and two small tools.</p>
+    <ul>
+      <li><a href="https://github.com/Sinity/polylogue">Polylogue</a><p>A local archive for your work with AI tools. It keeps your sessions with coding agents and web chats and lets you and your agents search, read and annotate them.</p></li>
+      <li><a href="https://github.com/Sinity/sinex">Sinex</a><p>A record of one person’s digital life, from shell history and browsers to mail and files. Every event names its source, so results can be traced back and recomputed.</p></li>
+      <li><a href="https://github.com/Sinity/sinity-lynchpin">Lynchpin</a><p>Joins personal data from separate systems, such as activity, Git history and health records, into datasets that can be queried together. It is built for a single user.</p></li>
+      <li><a href="https://github.com/Sinity/sinnix">Sinnix</a><p>The NixOS configuration of a personal workstation, a server and a router, with services, backups and tools for coding agents in one place.</p></li>
+    </ul>
     <h3>Small tools</h3>
-      <ul class="projects">
-        <li><a href="https://github.com/Sinity/intercept-bounce">intercept-bounce</a> Removes the unwanted double key presses of a chattering keyboard on Linux and reports how often they happen.</li>
-        <li><a href="https://github.com/Sinity/scribe-tap">scribe-tap</a> Writes your own typing and pointer activity on Linux to log files on your machine, so that a lost draft can be recovered.</li>
-      </ul>
+    <ul>
+      <li><a href="https://github.com/Sinity/intercept-bounce">intercept-bounce</a><p>Removes the unwanted double key presses of a chattering keyboard on Linux and reports how often they happen.</p></li>
+      <li><a href="https://github.com/Sinity/scribe-tap">scribe-tap</a><p>Writes your own typing and pointer activity on Linux to log files on your machine, so that a lost draft can be recovered.</p></li>
+    </ul>
   </section>
 </main>
 <footer>
-  <p><a href="https://github.com/Sinity">GitHub</a> <a href="https://orcid.org/0009-0005-4767-9414">ORCID</a></p>
+  <p><a href="https://github.com/Sinity">GitHub</a><a href="https://orcid.org/0009-0005-4767-9414">ORCID</a></p>
 </footer>
 </body>
 </html>
