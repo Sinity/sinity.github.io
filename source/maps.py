@@ -47,13 +47,13 @@ GROW = {
                tiling="The middle of a tiling of the plane. The light squares 1 to 18 are in one piece, at every step from 1 to 18. The square 19, outlined in white, lies apart.",
                lay="Lay {k}", before="Previous place", after="Next place", back="Take one back", show="Show a tiling", clear="Start again"),
     "pl": dict(alt="Kwadraty o bokach od 1 do 18 leżące razem pośród większych kwadratów.", how="Spróbuj: układaj obok siebie kwadraty 1, 2, 3, …, po jednym każdej wielkości. Dotknij miejsca, a potem dotknij jeszcze raz, żeby położyć kwadrat. Jak daleko dojdziesz?",
-               first="Gdzie położysz kwadrat 2?", state="Kwadraty od 1 do {n} tworzą jedną całość, a test nie znajduje ślepego zaułka.", dead="Ślepy zaułek: to nie może być część parkietażu.",
+               first="Gdzie położysz kwadrat 2?", state="Kwadraty od 1 do {n} tworzą jedną całość, a test nie znajduje ślepego zaułka.", dead="Ślepy zaułek: to nie może być częścią parkietażu.",
                edge="Zaznaczony brzeg między dwoma narożnikami ma długość {a}, a zostały tylko kwadraty o boku {k} lub większym. Nie da się go nimi wypełnić.",
                step="Zaznaczone brzegi mają długości {a} i {b}. Jeden z nich trzeba wypełnić dokładnie, a zostały tylko kwadraty o boku {k} lub większym.",
                room="Kwadrat o boku {k} nie mieści się w zaznaczonym narożniku, a wszystkie mniejsze są już użyte.", corner="W zaznaczonym narożniku musi leżeć jakiś kwadrat. Każdy, bez względu na bok, od razu prowadzi do ślepego zaułka.",
                good="Miejsca dla {k}, które nie są od razu ślepym zaułkiem: {g} z {p}.", hint="Podpowiedz",
-               other="Jest całe 18, a test nie znajduje ślepego zaułka. Dłuższe obliczenia wykluczają jednak każde ułożenie tych 18 kwadratów poza jednym, a to jest inne.",
-               end="Jest całe 18! Poszukiwania komputerowe zostawiają tylko to jedno ułożenie, nie licząc obrotów i odbić. Żaden parkietaż nie trzyma kwadratów razem na każdym kroku od 1 do 19.",
+               other="Wszystkie 18 już leży, a test nie znajduje ślepego zaułka. Dłuższe obliczenia wykluczają jednak każde ułożenie tych 18 kwadratów poza jednym, a to jest inne.",
+               end="Wszystkie 18 już leży! Poszukiwania komputerowe wykluczyły wszystkie inne ułożenia, nie licząc obrotów i odbić tego jednego. W żadnym parkietażu kwadraty nie tworzą jednej całości na każdym kroku od 1 do 19.",
                tiling="Środek parkietażu płaszczyzny. Jasne kwadraty od 1 do 18 tworzą jedną całość, na każdym kroku od 1 do 18. Kwadrat 19, w białej ramce, leży osobno.",
                lay="Połóż {k}", before="Poprzednie miejsce", after="Następne miejsce", back="Cofnij", show="Pokaż parkietaż", clear="Od nowa"),
 }
@@ -61,15 +61,15 @@ CLASHES = {
     "en": dict(alt="Four rings of groups of four items, each with one choice without clashes circled.", how="Try it: four groups of four items. Join items of different groups to make them clash, at most two clashes for each item. Can you leave fewer than 32 choices?",
                item="Group {g}, item {i}, clashes: {c}", state="Clashes: {e}. Choices without a clash: {c} of 256.", least="It never falls below 32.", full="No further clash fits, and the number is still above 32.",
                ring="This is the ring. No other pattern goes down to 32, and none goes lower.", random="Fill at random", show="Show the ring", clear="Start again"),
-    "pl": dict(alt="Cztery kręgi grup po cztery elementy, w każdym zaznaczony jeden wybór bez konfliktów.", how="Spróbuj: cztery grupy po cztery elementy. Połącz elementy różnych grup, które mają być w konflikcie, najwyżej dwa z każdym. Czy uda się zostawić mniej niż 32 wybory?",
-               item="Grupa {g}, element {i}, konflikty: {c}", state="Konflikty: {e}. Wybory bez konfliktów: {c} z 256.", least="Nigdy nie spada poniżej 32.", full="Żaden konflikt już się nie zmieści, a liczba wciąż jest większa niż 32.",
+    "pl": dict(alt="Cztery kręgi grup po cztery elementy, w każdym zaznaczony jeden wybór bez konfliktów.", how="Spróbuj: cztery grupy po cztery elementy. Łącz elementy różnych grup, żeby były w konflikcie. Każdy element może mieć najwyżej dwa konflikty. Czy uda się zostawić mniej niż 32 wybory?",
+               item="Grupa {g}, element {i}, konflikty: {c}", state="Konflikty: {e}. Wybory bez konfliktów: {c} z 256.", least="Liczba wyborów nigdy nie spada poniżej 32.", full="Żaden konflikt już się nie zmieści, a wyborów wciąż jest więcej niż 32.",
                ring="To jest krąg. Żaden inny układ nie schodzi do 32 i żaden nie schodzi niżej.", random="Wypełnij losowo", show="Pokaż krąg", clear="Od nowa"),
 }
 OFFERS = {
-    "en": dict(how="Try the other side: you make the offers. At each of six steps, tap the letter to leave out. The number behind it says how many words are possible up to there.", step="Step {i}", item="Leave out {c}",
+    "en": dict(how="Try the other side: you make the offers. At each of six steps, tap the letter to leave out. The number behind it says how many words without a repeated block are possible up to there.", step="Step {i}", item="Leave out {c}",
                state="Words of six letters: {n}. With the same three letters every time: {m}.", more="Can you get it down to that?", least="No offers leave fewer, for words of any length.", random="At random", same="The same every time"),
-    "pl": dict(how="Spróbuj z drugiej strony: to ty podajesz litery. W każdym z sześciu kroków dotknij litery, którą chcesz pominąć. Liczba obok mówi, ile słów jest możliwych do tego miejsca.", step="Krok {i}", item="Pomiń {c}",
-               state="Słowa z sześciu liter: {n}. Przy stale tych samych trzech literach: {m}.", more="Czy uda ci się zejść do tej liczby?", least="Żadne listy nie zostawiają mniej słów, przy żadnej długości.", random="Losowo", same="Zawsze te same"),
+    "pl": dict(how="Spróbuj z drugiej strony: to ty podajesz litery. W każdym z sześciu kroków dotknij litery, którą chcesz pominąć. Liczba obok mówi, ile słów bez powtórzonego kawałka można ułożyć do tego kroku włącznie.", step="Krok {i}", item="Pomiń {c}",
+               state="Słowa z sześciu liter: {n}. Gdy za każdym razem są te same trzy litery: {m}.", more="Czy uda ci się zejść do tej liczby?", least="Mniej słów nie zostanie przy żadnym wyborze liter, i to dla każdej długości słowa.", random="Losowo", same="Zawsze te same"),
 }
 TRY = {"grow": (GROW, "connected"), "clashes": (CLASHES, "rings"), "offers": (OFFERS, None), "ring": (RING, "ring-six"), "square": (SQUARE, "tile-gcd"), "word": (WORD, "words-three")}   # the drawings to try out: the words and the picture without the script
 
