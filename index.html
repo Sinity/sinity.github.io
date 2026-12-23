@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinity: tilings, words and choices</title>
+<meta name="description" content="Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Main results checked in Lean.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="figures/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="name">Sinity</p>
+  <h1>Tilings, words and choices</h1>
+  <p class="lead">Seventeen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+  <p>The main result of every paper is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
+  <nav aria-label="Subjects">
+    <ul>
+      <li><a href="#tiles">One tile of each size</a></li>
+      <li><a href="#squared">Squares cut into different squares</a></li>
+      <li><a href="#words">Words without repetitions</a></li>
+      <li><a href="#choices">Choosing and counting</a></li>
+      <li><a href="#open">Open questions</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section id="tiles">
+    <h2>One tile of each size</h2>
+    <p class="intro">Squares or triangles with sides 1, 2, 3 and so on, laid without gaps or overlaps.</p>
+    <figure class="narrow">
+      <img src="figures/quarter-plane.svg" width="592" height="608" alt="A square board in a corner, shown after four doublings. The tiles 1, 2, 3 and 4 sit in the middle of new regions.">
+      <figcaption>Covering a quarter of the plane: the finished board doubles at every step, and the smallest unused tile goes into one of the new squares. Not to scale.</figcaption>
+    </figure>
+    <article>
+      <h3>One square of each size</h3>
+      <p>You have one square tile of side 1, one of side 2, one of side 3, and so on forever. With all of them you can cover exactly a quarter of the plane, or exactly half of it. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.</p>
+      <p class="status"><b>Lean:</b> the main theorems.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/one-square-of-each-size/blob/HEAD/paper/one-square-of-each-size.pdf" aria-label="PDF: One square of each size">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/one-square-of-each-size" aria-label="Lean code: One square of each size">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/779b2a18-cb27-4bf5-8583-3687e086e02a" aria-label="Diderot: One square of each size">Diderot</a></li>
+        <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar: One square of each size">Palomar</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>More tilings by different squares</h3>
+      <p>Take an infinite region with finitely many edges, all horizontal or vertical, and corners on a square grid. Enlarged by any large enough whole number, it can be tiled with one square of each side 1, 2, 3, … exactly when no end of it is a strip of constant width.</p>
+      <p class="status"><b>Lean:</b> all four theorems of the paper.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/more-square-tilings/blob/HEAD/paper/more-tilings.pdf" aria-label="PDF: More tilings by different squares">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06348" aria-label="Hexagon: More tilings by different squares">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/more-square-tilings" aria-label="Lean code: More tilings by different squares">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/5ec80a52-314a-4ee4-a6f6-f8a201825d38" aria-label="Diderot: More tilings by different squares">Diderot</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Every triangle twice</h3>
+      <p>The plane can be tiled by equilateral triangles so that every side 1, 2, 3, … occurs exactly twice. Using every side just once is impossible, as others had proved.</p>
+      <p class="status"><b>Lean:</b> all four theorems. The impossibility is quoted from the literature.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/triangle-tilings/blob/HEAD/paper/triangles.pdf" aria-label="PDF: Every triangle twice">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06327" aria-label="Hexagon: Every triangle twice">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/triangle-tilings" aria-label="Lean code: Every triangle twice">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/293cb4cb-16a7-4544-8ee2-a18e83e46808" aria-label="Diderot: Every triangle twice">Diderot</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>The small squares cannot stay together</h3>
+      <p>Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 25 the squares 1 to <i>n</i> do not form one connected piece, even if touching at a corner counts.</p>
+      <p class="status"><b>Lean:</b> the theorem, including its 1,277 computed case checks. An example that stays connected up to 17 is checked in Lean only in part.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/connected-squares/blob/HEAD/paper/connected-squares.pdf" aria-label="PDF: The small squares cannot stay together">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06334" aria-label="Hexagon: The small squares cannot stay together">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/connected-squares" aria-label="Lean code: The small squares cannot stay together">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/40972a56-49f7-492b-84b0-b17041c073fe" aria-label="Diderot: The small squares cannot stay together">Diderot</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Consecutive squares in disjoint rectangles</h3>
+      <p>Take one square of each side from 1 to <i>n</i>. If <i>n</i> is large enough, the squares can be sorted into at least two groups, each of at least two squares, so that every group exactly fills a rectangle. The proof does not say how large is enough.</p>
+      <p class="status"><b>Lean:</b> the theorem.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/consecutive-squares/blob/HEAD/paper/consecutive-squares.pdf" aria-label="PDF: Consecutive squares in disjoint rectangles">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.05604" aria-label="Hexagon: Consecutive squares in disjoint rectangles">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/consecutive-squares" aria-label="Lean code: Consecutive squares in disjoint rectangles">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/50d5556e-41c4-4dbe-96f1-a4bb39822382" aria-label="Diderot: Consecutive squares in disjoint rectangles">Diderot</a></li>
+        <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=1" aria-label="Palomar: Consecutive squares in disjoint rectangles">Palomar</a></li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="squared">
+    <h2>Squares cut into different squares</h2>
+    <p class="intro">A large square can be cut into smaller squares that all have different whole-number sides. Every such square obeys the rules in these two papers.</p>
+    <figure class="wide">
+      <img src="figures/odd-tiles.svg" width="864" height="467" alt="Two squares cut into different squares. The one of side 110 has eight tiles with odd side, the one of side 139 has nine. Odd tiles are coloured.">
+      <figcaption>Tiles with an odd side are coloured: eight in the square of side 110, nine in the square of side 139. If the sides have no common divisor, neither number can be smaller.</figcaption>
+    </figure>
+    <article>
+      <h3>Odd tiles in a perfect squared square</h3>
+      <p>Cut a square into at least two smaller squares with different whole-number sides that have no common divisor. At least eight of them have an odd side, and at least nine if the side of the large square is odd. Examples reach both numbers.</p>
+      <p class="status"><b>Lean:</b> both bounds and the examples.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/odd-tiles/blob/HEAD/paper/odd-tiles.pdf" aria-label="PDF: Odd tiles in a perfect squared square">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.05367" aria-label="Hexagon: Odd tiles in a perfect squared square">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/odd-tiles" aria-label="Lean code: Odd tiles in a perfect squared square">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/0eab08fe-ddab-454c-84c7-c8768328f042" aria-label="Diderot: Odd tiles in a perfect squared square">Diderot</a></li>
+        <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&amp;version=1" aria-label="Palomar: Odd tiles in a perfect squared square">Palomar</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>The tile gcd of perfect squared squares under deletion</h3>
+      <p>Cut a square into at least two different squares with whole-number sides, and take the greatest common divisor of these sides. Remove any seven of the small squares: the greatest common divisor of the remaining sides is still the same. Removing eight can change it.</p>
+      <p class="status"><b>Lean:</b> the main theorems and the examples. <b>Computation only:</b> some searches through catalogues of squared squares.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/tile-gcd/blob/HEAD/paper/tile-gcd.pdf" aria-label="PDF: The tile gcd of perfect squared squares under deletion">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: The tile gcd of perfect squared squares under deletion">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/tile-gcd" aria-label="Lean code: The tile gcd of perfect squared squares under deletion">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/95f589af-1a24-44a4-a80a-fd0239b32595" aria-label="Diderot: The tile gcd of perfect squared squares under deletion">Diderot</a></li>
+        <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar: The tile gcd of perfect squared squares under deletion">Palomar</a></li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="words">
+    <h2>Words without repetitions</h2>
+    <p class="intro">You write a word letter by letter. At every step someone offers you a list of letters, which may depend on what you have written, and you must take one of them.</p>
+    <figure class="wide">
+      <img src="figures/words.svg" width="834" height="216" alt="Two trees of words of two letters. If 0, 1, 2 are always offered, six words have no repetition. If 0, 1, 3 are offered after 2, seven have none.">
+      <figcaption>Words of two letters; dashed branches end in a repetition. Left: always 0, 1, 2 on offer, six words remain. Right: after 2 the offer is 0, 1, 3, and seven remain.</figcaption>
+    </figure>
+    <article>
+      <h3>Square-free words from adaptive lists</h3>
+      <p>Avoid writing any block twice in a row, as in &ldquo;hotshots&rdquo;. If three letters are offered at every step, then offering the same three every time leaves you the fewest words, for every length.</p>
+      <p class="status"><b>Lean:</b> the main theorems, including a very large computer-generated case check.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/square-free-lists/blob/HEAD/paper/v5/square-free-lists-v5.pdf" aria-label="PDF: Square-free words from adaptive lists">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.05606" aria-label="Hexagon: Square-free words from adaptive lists">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/square-free-lists" aria-label="Lean code: Square-free words from adaptive lists">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/946e9ea9-e3b7-4d6f-8490-79a5742e5b86" aria-label="Diderot: Square-free words from adaptive lists">Diderot</a></li>
+        <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&amp;version=2" aria-label="Palomar: Square-free words from adaptive lists">Palomar</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Square-free words from large lists</h3>
+      <p>Again no block may be written twice in a row. If four letters are offered at every step, or five, or any larger fixed number, then offering the same letters every time leaves the fewest words.</p>
+      <p class="status"><b>Lean:</b> the main theorems. <b>Written proof:</b> a result on random letters.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/square-free-large-lists/blob/HEAD/paper/square-free-large-lists.pdf" aria-label="PDF: Square-free words from large lists">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06026" aria-label="Hexagon: Square-free words from large lists">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/square-free-large-lists" aria-label="Lean code: Square-free words from large lists">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/0f5d39a9-69c3-46f3-a5d4-be5349991059" aria-label="Diderot: Square-free words from large lists">Diderot</a></li>
+        <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&amp;version=1" aria-label="Palomar: Square-free words from large lists">Palomar</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Power-free words from lists</h3>
+      <p>Now three equal blocks in a row are forbidden and two are allowed; or four are forbidden and three allowed, and so on. With at least three letters on offer, the same letters every time again leave the fewest words. With two letters this is proved from four blocks on.</p>
+      <p class="status"><b>Lean:</b> the main theorem. <b>Written proofs:</b> several consequences. <b>Computation:</b> counterexamples for a related question with five letters.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/power-free-lists/blob/HEAD/paper/power-free-lists.pdf" aria-label="PDF: Power-free words from lists">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06314" aria-label="Hexagon: Power-free words from lists">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/power-free-lists" aria-label="Lean code: Power-free words from lists">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/8aa677f3-23ad-43c6-a677-c3ae2935dc65" aria-label="Diderot: Power-free words from lists">Diderot</a></li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="choices">
+    <h2>Choosing and counting</h2>
+    <p class="intro">Choose one item from each of several groups so that no two chosen items clash. Mathematicians call such a choice an independent transversal. How many are there at least?</p>
+    <figure class="narrow">
+      <img src="figures/ring.svg" width="680" height="680" alt="Six groups of four items in a ring. Facing halves of neighbouring groups clash completely. One choice without clashes is circled.">
+      <figcaption>The ring: six groups of four items. A line joins two items that clash. One choice without clashes is circled.</figcaption>
+    </figure>
+    <article>
+      <h3>Counting independent transversals at twice the maximum degree</h3>
+      <p>There are <i>n</i> groups of 2<i>d</i> items, and every item clashes with at most <i>d</i> others. Penny Haxell proved that a choice without clashes always exists. We prove that there are at least (<i>d</i>/20)<sup><i>n</i></sup> of them.</p>
+      <p class="status"><b>Lean:</b> every theorem in the main table of the paper.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/independent-transversals/blob/HEAD/paper/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.05701" aria-label="Hexagon: Counting independent transversals at twice the maximum degree">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: Counting independent transversals at twice the maximum degree">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/2c862ec2-9ccb-47ee-849e-5ec50322390b" aria-label="Diderot: Counting independent transversals at twice the maximum degree">Diderot</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Independent transversals at maximum degree two</h3>
+      <p>If each group has four items and every item clashes with at most two others, there are at least 2<sup><i>n</i>+1</sup> choices without clashes. For three or more groups, only the ring has so few.</p>
+      <p class="status"><b>Lean:</b> the bound and the case of equality.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/independent-transversals/blob/HEAD/paper/degree-two-transversals.pdf" aria-label="PDF: Independent transversals at maximum degree two">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06326" aria-label="Hexagon: Independent transversals at maximum degree two">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/independent-transversals/tree/HEAD/DegreeTwo" aria-label="Lean code: Independent transversals at maximum degree two">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/9c9ea057-7c50-4a7f-8a72-565e2088a906" aria-label="Diderot: Independent transversals at maximum degree two">Diderot</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Counting independent transversals of up to seven rows</h3>
+      <p>For four, five, six and seven groups of 2<i>d</i> items, with at most <i>d</i> clashes for every item, there are at least 2<i>d</i><sup><i>n</i></sup> choices without clashes. Only the ring has so few.</p>
+      <p class="status"><b>Lean:</b> the bound and the case of equality.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/independent-transversals/blob/HEAD/paper/up-to-seven-rows.pdf" aria-label="PDF: Counting independent transversals of up to seven rows">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06302" aria-label="Hexagon: Counting independent transversals of up to seven rows">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-few-rows" aria-label="Lean code: Counting independent transversals of up to seven rows">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/9077af57-d428-44a6-be70-cfa71cfd37e8" aria-label="Diderot: Counting independent transversals of up to seven rows">Diderot</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Independent transversals under a union condition</h3>
+      <p>A different rule: any two clashing items together clash with at most as many items as one group contains. For up to five groups we prove a lower bound for the number of choices without clashes that cannot be improved in general.</p>
+      <p class="status"><b>Lean:</b> the main theorems.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/independent-transversals/blob/HEAD/paper/union-transversals.pdf" aria-label="PDF: Independent transversals under a union condition">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06339" aria-label="Hexagon: Independent transversals under a union condition">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-union" aria-label="Lean code: Independent transversals under a union condition">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/e1200212-ad99-4eb8-91fb-69713844a97b" aria-label="Diderot: Independent transversals under a union condition">Diderot</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Rows without conflicts</h3>
+      <p>Choose one item from each group at random, with groups of 2<i>d</i> items and at most <i>d</i> clashes for every item. Then pick some of the groups at random, but not all. We conjecture that with probability at least 1/2<sup><i>m</i></sup> none of the <i>m</i> picked groups takes part in a clash. We prove this for <i>m</i> up to 3 and in several special cases.</p>
+      <p class="status"><b>Lean:</b> most results. <b>Written proofs:</b> Theorems 4.4 and 7.3 and Lemma 7.4. <b>Open:</b> the conjecture itself.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/independent-transversals/blob/HEAD/paper/rows-without-conflicts.pdf" aria-label="PDF: Rows without conflicts">PDF</a></li>
+        <li><a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-free-rows" aria-label="Lean code: Rows without conflicts">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/3dbe5139-9762-495f-a7aa-fbfd00fc7c07" aria-label="Diderot: Rows without conflicts">Diderot</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Avoiding conflicts up to load one half</h3>
+      <p>Make <i>n</i> random choices independently of each other. Suppose that for every possible outcome of each choice, the probabilities of a conflict with the other choices add up to at most 1/2. Then there is no conflict at all with probability at least 1/40<sup><i>n</i></sup>. If more than 1/2 is allowed, a conflict can be certain.</p>
+      <p class="status"><b>Lean:</b> the main theorem. <b>Written proofs:</b> the limits beyond which it fails.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/local-lemma-one-half/blob/HEAD/paper/local-lemma.pdf" aria-label="PDF: Avoiding conflicts up to load one half">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.06371" aria-label="Hexagon: Avoiding conflicts up to load one half">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/local-lemma-one-half" aria-label="Lean code: Avoiding conflicts up to load one half">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/712bb81f-74fa-40cc-b43f-4df77b889958" aria-label="Diderot: Avoiding conflicts up to load one half">Diderot</a></li>
+      </ul>
+    </article>
+    <article>
+      <h3>Counting set families with odd upper counts</h3>
+      <p>Collect some subsets of a set with <i>n</i> elements. For each subset in the collection, count the members of the collection that contain it, itself included. We determine how fast the number of collections with only odd counts grows: its logarithm, divided by 2<sup><i>n</i></sup>, tends to the logarithm of 3/2.</p>
+      <p class="status"><b>Lean:</b> the theorem.</p>
+      <ul class="links">
+        <li><a href="https://github.com/Sinity/open-math-agents/raw/50fc67dfec90172cc7208f9dccc25de04fb7cf25/mo-420184.pdf" aria-label="PDF: Counting set families with odd upper counts">PDF</a></li>
+        <li><a href="https://hexagonmath.org/2612.05298" aria-label="Hexagon: Counting set families with odd upper counts">Hexagon</a></li>
+        <li><a href="https://github.com/Sinity/odd-upper-counts" aria-label="Lean code: Counting set families with odd upper counts">Lean code</a></li>
+        <li><a href="https://projectdiderot.com/papers/8061d675-23d6-4e65-86e7-f39c41a8aac2" aria-label="Diderot: Counting set families with odd upper counts">Diderot</a></li>
+        <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000034&amp;version=1" aria-label="Palomar: Counting set families with odd upper counts">Palomar</a></li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="open">
+    <h2>Open questions</h2>
+    <p class="intro">Some things that we would like to know and do not.</p>
+    <ul class="open">
+      <li>Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes? Buys, Kang and Ozeki conjectured this. We know it for up to seven groups and for <i>d</i> = 2.</li>
+      <li>If the plane is tiled by equilateral triangles and every side 1, 2, 3, … is used, how many sides must occur more than once? We only know that at least one must.</li>
+      <li>How long can the small squares stay together? In some tiling by different squares the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17. In none are they connected for every <i>n</i> up to 25.</li>
+      <li>What is the smallest <i>n</i> greater than 2 for which the squares of sides 1 to <i>n</i> can be sorted into rectangles, as in the paper on consecutive squares?</li>
+      <li>With two letters on offer at every step and three equal blocks in a row forbidden, do the same two letters every time leave the fewest words?</li>
+      <li>Remove eight tiles from a square cut into different squares. Can the greatest common divisor of the sides become more than twice as large?</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p><a href="https://github.com/Sinity">GitHub</a> <a href="https://orcid.org/0009-0005-4767-9414">ORCID</a></p>
+  <p>The papers are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. The repository of &ldquo;Counting set families with odd upper counts&rdquo; names only Apache 2.0. The figures on this page come from the papers.</p>
+</footer>
+</body>
+</html>
