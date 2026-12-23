@@ -19,7 +19,7 @@ listed = {name for name, _, _ in rows}
 assert len(listed) == len(rows), "a name is listed twice"
 page = (ROOT / "math/index.html").read_text(encoding="utf-8")
 linked = re.findall(r'href="papers/([^"]+)\.pdf"', page)
-assert len(set(linked)) == len(linked) == page.count("<article "), "not one paper for every entry"
+assert all(a.split("</article>")[0].count('href="papers/') == 1 for a in page.split("<article ")[1:]), "not one paper for every entry"
 assert set(linked) <= listed, f"not listed: {set(linked) - listed}"
 PAPERS.mkdir(exist_ok=True)
 assert {p.stem for p in PAPERS.glob("*.pdf")} <= listed, "a copy without a source"

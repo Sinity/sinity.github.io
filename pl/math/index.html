@@ -79,14 +79,26 @@
   <section class="open" id="open">
     <h2>Pytania otwarte</h2>
     <details>
-      <summary>Sześć rzeczy, które chcielibyśmy wiedzieć</summary>
+      <summary>Dziewięć rzeczy, które chcielibyśmy wiedzieć</summary>
       <ul>
-        <li><h3>Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?</h3><p>Mamy <i>n</i> grup po 2<i>d</i> elementów i&nbsp;każdy element jest w&nbsp;konflikcie z&nbsp;najwyżej <i>d</i> innymi. Taką hipotezę postawili Buys, Kang i&nbsp;Ozeki. Wiemy, że jest prawdziwa dla co najwyżej siedmiu grup oraz dla <i>d</i> nie większego niż 2.</p></li>
-        <li><h3>Ile wielkości trójkątów musi się powtórzyć?</h3><p>Płaszczyznę pokrywamy trójkątami równobocznymi o&nbsp;bokach całkowitych i&nbsp;używamy każdej z&nbsp;długości 1, 2, 3, … Wiemy tylko, że trójkąty co najmniej jednej wielkości muszą wystąpić więcej niż raz.</p></li>
-        <li><h3>Jak długo małe kwadraty mogą trzymać się razem?</h3><p>W&nbsp;pewnym parkietażu z&nbsp;różnych kwadratów kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie. W&nbsp;każdym takim parkietażu dla co najmniej jednego <i>n</i> nie większego niż 25 nie tworzą jej.</p></li>
-        <li><h3>Kiedy po raz pierwszy da się z&nbsp;kolejnych kwadratów ułożyć prostokąty?</h3><p>Pytamy o&nbsp;najmniejsze <i>n</i>, dla którego udaje się to z&nbsp;kwadratami o&nbsp;bokach od 1 do <i>n</i>, tak jak w&nbsp;pracy o&nbsp;kolejnych kwadratach.</p></li>
-        <li><h3>Czy najmniej słów zostaje wtedy, gdy do wyboru są stale te same dwie litery?</h3><p>W&nbsp;każdym kroku do wyboru są dwie litery, a&nbsp;trzy jednakowe bloki z&nbsp;rzędu są zabronione.</p></li>
-        <li><h3>Czy po usunięciu ośmiu kwadratów wspólny dzielnik może wzrosnąć więcej niż dwukrotnie?</h3><p>Z&nbsp;kwadratu podzielonego na różne kwadraty usuwamy osiem z&nbsp;nich i&nbsp;porównujemy największy wspólny dzielnik boków przed usunięciem i&nbsp;po nim.</p></li>
+        <li><h3>Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?</h3><p>Mamy <i>n</i> grup po 2<i>d</i> elementów i&nbsp;każdy element jest w&nbsp;konflikcie z&nbsp;najwyżej <i>d</i> innymi. Taką hipotezę postawili Buys, Kang i&nbsp;Ozeki. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i&nbsp;dla wielu układów konfliktów. W&nbsp;ogólności mamy (<i>d</i>/20)<sup><i>n</i></sup>, co sprawdził Lean, oraz (<i>d</i>/10)<sup><i>n</i></sup>, na co jest <a href="https://github.com/Sinity/independent-transversals/blob/HEAD/notes/two-helper-rows.md">dowód na piśmie</a>.</p>
+          <p class="links"><a href="../../math/papers/independent-transversals.pdf" aria-label="Praca (PDF): Counting independent transversals at twice the maximum degree">Praca (PDF)</a></p></li>
+        <li><h3>Czy wystarczy powtórzyć skończenie wiele wielkości trójkątów?</h3><p>Trójkątami równobocznymi o&nbsp;bokach całkowitych można pokryć płaszczyznę tak, że występuje każda z&nbsp;długości 1, 2, 3, …, każda dokładnie dwa razy. Pach i&nbsp;Tardos oraz, niezależnie, Richter i&nbsp;Wirth udowodnili, że co najmniej jedna musi wystąpić więcej niż raz. Nie znamy takiego parkietażu, w&nbsp;którym powtarza się tylko skończenie wiele długości, i&nbsp;nie umiemy go wykluczyć. W&nbsp;jednym z&nbsp;parkietaży każda długość występuje raz lub dwa razy i&nbsp;dla nieskończenie wielu <i>N</i> co najmniej <i>N</i>/69 długości od 1 do <i>N</i> występuje tylko raz.</p>
+          <p class="links"><a href="../../math/papers/triangles.pdf" aria-label="Praca (PDF): Every triangle twice">Praca (PDF)</a></p></li>
+        <li><h3>Jak długo małe kwadraty mogą trzymać się razem?</h3><p>Pokrywamy płaszczyznę kwadratami, po jednym każdej wielkości. W&nbsp;pewnym takim parkietażu kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie; w&nbsp;każdym dla co najmniej jednego <i>n</i> nie większego niż 25 nie tworzą jej. Największa możliwa liczba to więc jedna z&nbsp;liczb od 17 do 24.</p>
+          <p class="links"><a href="../../math/papers/connected-squares.pdf" aria-label="Praca (PDF): The small squares cannot stay together">Praca (PDF)</a></p></li>
+        <li><h3>Kiedy po raz pierwszy da się z&nbsp;kolejnych kwadratów ułożyć prostokąty?</h3><p>Dla każdego dostatecznie dużego <i>n</i> kwadraty o&nbsp;bokach od 1 do <i>n</i> można podzielić na co najmniej dwie grupy, każda z&nbsp;co najmniej dwóch kwadratów, które wypełniają prostokąt. Dowód nie daje praktycznego oszacowania, więc nie znamy najmniejszego takiego <i>n</i>.</p>
+          <p class="links"><a href="../../math/papers/consecutive-squares.pdf" aria-label="Praca (PDF): Consecutive squares in disjoint rectangles">Praca (PDF)</a></p></li>
+        <li><h3>Czy najmniej słów zostaje wtedy, gdy do wyboru są stale te same dwie litery?</h3><p>W&nbsp;każdym kroku do wyboru są dwie litery, a&nbsp;trzy jednakowe bloki z&nbsp;rzędu są zabronione. Jeśli zamiast tego zabronimy czterech lub więcej, odpowiedź brzmi: tak. Dla trzech mamy tylko obliczenia, dla słów o&nbsp;co najwyżej 14 literach i&nbsp;wszystkich sposobów podawania dwóch liter: na razie też tak.</p>
+          <p class="links"><a href="../../math/papers/power-free-lists.pdf" aria-label="Praca (PDF): Power-free words from lists">Praca (PDF)</a></p></li>
+        <li><h3>Czy po usunięciu ośmiu kwadratów wspólny dzielnik może wzrosnąć więcej niż dwukrotnie?</h3><p>Z&nbsp;kwadratu podzielonego na różne kwadraty usuwamy osiem. Największy wspólny dzielnik pozostałych boków jest taki sam jak przedtem albo pomnożony przez potęgę dwójki, nie większą niż 64. Znamy przykłady tylko dla mnożnika 2 i&nbsp;większego się nie spodziewamy.</p>
+          <p class="links"><a href="../../math/papers/tile-gcd.pdf" aria-label="Praca (PDF): The tile gcd of perfect squared rectangles under deletion">Praca (PDF)</a></p></li>
+        <li><h3>Czy pięć losowych grup jest wolnych od konfliktów co najmniej raz na 32 razy?</h3><p>Grupy mają po 2<i>d</i> elementów, a&nbsp;każdy element ma najwyżej <i>d</i> konfliktów. Z&nbsp;każdej grupy losujemy jeden element, a&nbsp;potem losujemy <i>m</i> grup, ale nie wszystkie. Stawiamy hipotezę: z&nbsp;prawdopodo&shy;bieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z&nbsp;wylosowanych grup nie bierze udziału w&nbsp;konflikcie. Jest to udowodnione dla <i>m</i> nie większego niż 4, częściowo za pomocą obliczeń, a&nbsp;także zawsze, gdy grup jest co najmniej 6000<i>m</i>.</p>
+          <p class="links"><a href="../../math/papers/rows-without-conflicts.pdf" aria-label="Praca (PDF): Rows without conflicts">Wiersze bez konfliktów</a> <a href="../../math/papers/sets-of-rows.pdf" aria-label="Praca (PDF): Clear sets of rows">Zbiory wierszy wolne od konfliktów</a></p></li>
+        <li><h3>A&nbsp;jeśli dwa elementy w&nbsp;konflikcie blokują razem najwyżej tyle, ile liczy jedna grupa?</h3><p>Mamy <i>n</i> grup po <i>r</i> elementów. Załóżmy, że dla dowolnych dwóch elementów w&nbsp;konflikcie co najwyżej <i>r</i> elementów jest w&nbsp;konflikcie z&nbsp;co najmniej jednym z&nbsp;nich. Stawiamy hipotezę, że wyborów bez konfliktów jest co najmniej <i>r</i><sup><i>n</i></sup>&nbsp;·&nbsp;<i>n</i>!/<i>n</i><sup><i>n</i></sup>. Jest to udowodnione dla co najwyżej pięciu grup; pierwszy otwarty przypadek to sześć.</p>
+          <p class="links"><a href="../../math/papers/union-transversals.pdf" aria-label="Praca (PDF): Independent transversals under a union condition">Praca (PDF)</a></p></li>
+        <li><h3>Ile dodatkowych kwadratów trzeba, żeby uzupełnić kwadraty od 1 do <i>n</i>?</h3><p>Dla każdego dużego <i>n</i> pewien duży kwadrat można podzielić na kwadraty o&nbsp;bokach od 1 do <i>n</i> i&nbsp;dalsze, większe, wszystkie różne. Dla <i>n</i>&nbsp;&gt;&nbsp;1 potrzebny jest co najmniej jeden dalszy; nasz dowód używa ich najwyżej 4000<i>n</i><sup>0,95</sup>. Nie wiemy, czy istnieje stała liczba, która zawsze wystarcza.</p>
+          <p class="links"><a href="../../math/papers/one-square-of-each-size.pdf" aria-label="Praca (PDF): One square of each size, and other tilings by different squares">Praca (PDF)</a></p></li>
       </ul>
     </details>
   </section>
@@ -94,12 +106,13 @@
   <section class="subject" id="tiles">
     <div class="head" style="--c:var(--sea)"><h2>Po jednym kafelku każdej wielkości</h2><p>Kwadraty lub trójkąty o&nbsp;bokach 1, 2, 3 i&nbsp;tak dalej, ułożone bez luk i&nbsp;bez nakładania się.</p></div>
     <article id="one-square">
-      <figure><div class="plate sea"><img src="../../figures/one-square.svg" alt="Kwadratowa plansza w&nbsp;rogu po czterech krokach. Za każdym razem się podwaja; kwadraty 1, 2, 3 i&nbsp;4 leżą w&nbsp;środku nowych kwadratów."></div><figcaption>Plan: w&nbsp;każdym kroku plansza się podwaja, a&nbsp;najmniejszy nieużyty jeszcze kwadrat (biały) trafia do nowego pola. Bez zachowania skali.</figcaption></figure>
+      <figure><div class="plate sea"><img src="../../figures/one-square.svg" alt="Kwadratowa plansza w&nbsp;rogu po czterech krokach. Za każdym razem się podwaja; kwadraty 1, 2, 3 i&nbsp;4 leżą w&nbsp;środku nowych kwadratów."></div><figcaption>Plan: w&nbsp;każdym kroku plansza się podwaja, a&nbsp;najmniejszy nieużyty jeszcze kwadrat (biały) trafia do nowego pola. Bez zachowania skali.</figcaption>
+        <div class="plate sea"><img src="../../figures/more-tilings.svg" alt="Dwa nieskończone obszary: płaszczyzna z&nbsp;dziurą w&nbsp;kształcie litery L i&nbsp;krzyż o&nbsp;czterech nieskończonych ramionach."></div><figcaption>Płaszczyznę na zewnątrz wielokąta można pokryć. Nieskończonego krzyża nie można: jego cztery ramiona są pasami.</figcaption></figure>
       <div id="more-tilings">
         <h3><span lang="en">One square of each size, and other tilings by different squares</span> <small>Po jednym kwadracie każdej wielkości i&nbsp;inne parkietaże z&nbsp;różnych kwadratów</small></h3>
         <p class="claim">Kwadratami o&nbsp;bokach 1, 2, 3, …, po jednym każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny albo dokładnie jej połowę.</p>
         <p class="more">Każdy kwadrat zostaje użyty, nie ma luk ani nakładania się. Frederick i&nbsp;James Henle pokryli wcześniej w&nbsp;ten sposób całą płaszczyznę i&nbsp;zapytali o&nbsp;połowę i&nbsp;ćwierć.</p>
-        <p class="more">Inne nieskoń&shy;czone obszary o&nbsp;skończenie wielu krawędziach, poziomych lub pionowych i&nbsp;leżących na kratce kwadratowej, można po dostatecznie dużym powiększeniu pokryć w&nbsp;ten sam sposób dokładnie wtedy, gdy żaden koniec obszaru nie jest pasem stałej szerokości. Można pokryć płaszczyznę na zewnątrz takiego wielokąta; nieskoń&shy;czonego krzyża nie można.</p>
+        <p class="more">Weźmy nieskoń&shy;czony obszar ograniczony skończenie wieloma krawędziami, poziomymi i&nbsp;pionowymi, o&nbsp;końcach w&nbsp;punktach całkowitych. Jeśli żaden z&nbsp;jego końców nie jest pasem stałej szerokości, to po powiększeniu w&nbsp;dowolnej dostatecznie dużej skali całkowitej da się go pokryć w&nbsp;ten sam sposób. Jeśli któryś koniec jest takim pasem, żadne powiększenie nie pomoże.</p>
         <p class="status"><b>Lean:</b> wszystkie osiem twierdzeń, w&nbsp;dwóch projektach.</p>
         <p class="links">
           <a href="../../math/papers/one-square-of-each-size.pdf" aria-label="Praca (PDF): One square of each size, and other tilings by different squares">Praca (PDF)</a>
@@ -153,7 +166,7 @@
           <a href="https://hexagonmath.org/2612.05604" aria-label="Hexagon: Consecutive squares in disjoint rectangles">Hexagon</a>
           <a href="https://github.com/Sinity/consecutive-squares" aria-label="Kod w Leanie: Consecutive squares in disjoint rectangles">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b" aria-label="Diderot: Consecutive squares in disjoint rectangles">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=1" aria-label="Palomar: Consecutive squares in disjoint rectangles">Palomar</a>
+          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=2" aria-label="Palomar: Consecutive squares in disjoint rectangles">Palomar</a>
         </p>
       </div>
     </article>
@@ -303,7 +316,7 @@
           <a href="../../math/papers/union-transversals.pdf" aria-label="Praca (PDF): Independent transversals under a union condition">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06339" aria-label="Hexagon: Independent transversals under a union condition">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-union" aria-label="Kod w Leanie: Independent transversals under a union condition">Kod w&nbsp;Leanie</a>
-          <a href="https://projectdiderot.com/papers/37ddda76-2768-4aca-86b3-49269bf5cb42" aria-label="Diderot: Independent transversals under a union condition">Diderot</a>
+          <a href="https://projectdiderot.com/papers/4a1c38a8-60fb-4fa2-b81f-e7a5fddfdf5a" aria-label="Diderot: Independent transversals under a union condition">Diderot</a>
         </p>
       </div>
     </article>

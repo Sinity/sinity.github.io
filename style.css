@@ -90,6 +90,7 @@ html:lang(pl) .title h1 { font-size: calc(var(--u) * 3.45); }
 .open ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2.5rem; margin-top: 1.4rem; }
 .open h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
 .open li p { margin-top: .35rem; color: var(--quiet); }
+.open li .links { margin-top: .35rem; }
 .open details::details-content { content-visibility: visible; display: block; block-size: auto; }
 
 /* Subjects and papers */
@@ -98,6 +99,7 @@ html:lang(pl) .title h1 { font-size: calc(var(--u) * 3.45); }
 .head p { margin-top: .8rem; max-width: 40rem; font-size: 1.25rem; line-height: 1.38; color: var(--quiet); }
 .head:nth-last-child(odd) { grid-column: 1 / -1; }
 article { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 0 1.4rem; align-items: start; }
+figcaption + .plate { margin-top: 1rem; }
 figcaption { margin-top: .5rem; font-size: 1rem; line-height: 1.32; color: var(--quiet); }
 .claim { margin-top: .3rem; font-size: 1.25rem; line-height: 1.32; }
 .more { margin-top: .45rem; color: var(--quiet); }
@@ -163,6 +165,7 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
   article { display: block; }
   article figure { float: left; width: min(6rem, 26vw); margin: .2rem .9rem .3rem 0; }
   figcaption { display: none; }
+  figcaption + .plate { margin-top: .4rem; }
   .claim { font-size: 1.0625rem; line-height: 1.32; margin-top: .15rem; }
   .more, .status { font-size: 1rem; line-height: 1.32; margin-top: .3rem; }
   .links { gap: 0 1rem; }
