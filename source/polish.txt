@@ -415,7 +415,7 @@ A case that reaches the bound: five groups (rows) of five, and items in the same
 Przypadek, w którym oszacowanie jest osiągane: pięć grup (wierszy) po pięć elementów, a elementy tej samej kolumny są w konflikcie. 120 wyborów nie ma konfliktu.
 
 @Independent transversals under a union condition
-Transwersale niezależne przy warunku na sumę sąsiedztw
+Transwersale niezależne przy warunku na sumę mnogościową sąsiedztw
 
 For any two clashing items, let the items that clash with at least one of them be at most as many as one group contains. For up to five groups we prove a lower bound for the number of choices without clashes that cannot be improved in general.
 Załóżmy, że dla dowolnych dwóch elementów będących w konflikcie liczba elementów, które są w konflikcie z co najmniej jednym z nich, nie przekracza liczebności jednej grupy. Dla co najwyżej pięciu grup dowodzimy oszacowania z dołu na liczbę wyborów bez konfliktów, którego w ogólności nie można poprawić.

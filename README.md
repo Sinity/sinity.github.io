@@ -4,6 +4,8 @@ The homepage at https://sinity.github.io shows the software projects and links t
 
 The Polish pages are made from the English ones: change `index.html` or `math/index.html`, put the Polish text into `source/polish.txt` and run `python3 source/polish.py`. Links, versions and the order of the entries are kept only in the English pages. The program stops if a text has no translation, or if the numbers, links or status labels in a translation differ from the English.
 
+The papers in `math/papers` are copies of the PDFs in their repositories, listed in `source/papers.txt`. Run `python3 source/papers.py` with every change of the site: it compares checksums with the public repositories and fetches what is new. The addresses stay the same between versions.
+
 `figures/source/draw.py` draws every figure and checks the tilings, the number of papers and the numbers in the captions. With the path of a headless Chrome as argument it also makes the four preview images.
 
 The font Familjen Grotesk is under the SIL Open Font License, see `fonts/OFL.txt`.

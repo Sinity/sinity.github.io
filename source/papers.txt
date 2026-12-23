@@ -1,0 +1,20 @@
+# The address math/papers/NAME.pdf, the repository and the file in it. Addresses stay: when a paper is merged into
+# another, or its file moves, change only the source.
+one-square-of-each-size    one-square-of-each-size  paper/one-square-of-each-size.pdf
+more-tilings               more-square-tilings      paper/more-tilings.pdf
+triangles                  triangle-tilings         paper/triangles.pdf
+connected-squares          connected-squares        paper/connected-squares.pdf
+consecutive-squares        consecutive-squares      paper/consecutive-squares.pdf
+odd-tiles                  odd-tiles                paper/odd-tiles.pdf
+tile-gcd                   tile-gcd                 paper/tile-gcd.pdf
+square-free-lists          square-free-lists        paper/v6/square-free-lists-v6.pdf
+square-free-large-lists    square-free-large-lists  paper/square-free-large-lists.pdf
+power-free-lists           power-free-lists         paper/power-free-lists.pdf
+independent-transversals   independent-transversals paper/independent-transversals.pdf
+degree-two-transversals    independent-transversals paper/degree-two-transversals.pdf
+up-to-seven-rows           independent-transversals paper/up-to-seven-rows.pdf
+union-transversals         independent-transversals paper/union-transversals.pdf
+rows-without-conflicts     independent-transversals paper/rows-without-conflicts.pdf
+sets-of-rows               independent-transversals paper/sets-of-rows.pdf
+local-lemma                local-lemma-one-half     paper/local-lemma.pdf
+odd-upper-counts           odd-upper-counts         paper/odd-upper-counts.pdf
