@@ -74,22 +74,14 @@ html:lang(pl) .title h1 { font-size: calc(var(--u) * 3.45); }
 .plate { display: grid; place-items: center; aspect-ratio: 1; padding: 9%; }
 .plate img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 /* The PDF link stands to the right of the title, on narrower screens below it. */
-.index li:not(:last-child) { display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; column-gap: .6rem; }
-.index li:not(:last-child) > a { grid-area: 1 / 1 / 3 / 3; display: grid; grid-template: subgrid / subgrid; }
+.index li { display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; column-gap: .6rem; }
+.index li > a { grid-area: 1 / 1 / 3 / 3; display: grid; grid-template: subgrid / subgrid; }
 .index a > .plate { grid-column: 1 / 3; }
 .index .pdf { grid-area: 2 / 2; margin-top: .5rem; }
 .index .pdf a { color: var(--quiet); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .index .plate { aspect-ratio: 3 / 2; padding: 5%; }
-@media (min-width: 44.01rem) {                                  /* the last tile fills the row of five */
-  .index li:nth-child(5n+1):last-child { grid-column: span 5; }
-  .index li:nth-child(5n+1):last-child .plate { height: auto; padding: .7rem; }
-  .index li:nth-child(5n+2):last-child { grid-column: span 4; }
-  .index li:nth-child(5n+3):last-child { grid-column: span 3; }
-  .index li:nth-child(5n+4):last-child { grid-column: span 2; }
-}
-.index li:last-child .plate { aspect-ratio: auto; height: calc(100% - 1.75rem); }
-.index li:last-child a { height: 100%; }
-.index .slate { font-size: 5rem; line-height: 1; }
+/* No paper stands alone in the last row. */
+@media (min-width: 44.01rem) { .index ul:has(> :nth-child(5n+1):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Open questions */
 .open { margin-top: 5rem; border-top: 4px solid var(--text); padding-top: 1.1rem; }
@@ -135,7 +127,7 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
 .halves h3 { margin-top: 1.6rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
 
 @media (max-width: 77rem) {
-  .index li:not(:last-child), .index li:not(:last-child) > a { display: block; }
+  .index li, .index li > a { display: block; }
   .index .pdf { display: block; margin-top: 0; }
   .index .pdf a { display: inline-block; min-width: 3rem; padding: .8rem 0; }
   .index ul { row-gap: .8rem; }
@@ -162,9 +154,6 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
   .index ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.4rem), 1fr)); gap: .6rem .9rem; margin-top: 1rem; }
   .index a { line-height: 1.2; }
   .index a > :last-child { margin-top: .35rem; }
-  .index li:last-child { grid-column: 1 / -1; }
-  .index li:last-child .plate { height: auto; padding: .7rem; }
-  .index .slate { font-size: 2.5rem; }
   .open { margin-top: 2.5rem; padding-top: .8rem; }
   .open summary { display: list-item; cursor: pointer; margin-top: .2rem; padding: .7rem 0; font-size: 1.125rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
   .open details:not([open])::details-content { content-visibility: hidden; block-size: 0; }
@@ -188,6 +177,12 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
   .halves { grid-template-columns: minmax(0, 1fr); margin-top: 2.2rem; }
   .halves section > p { min-height: 0; font-size: 1.0625rem; }
   .halves li a { font-size: 1.25rem; }
+}
+@media (min-width: 19.8rem) and (max-width: 28.9rem) {          /* two columns: a last paper without a neighbour has its title beside the drawing */
+  .index li:nth-child(odd):last-child { grid-column: 1 / -1; display: grid; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); column-gap: .9rem; }
+  .index li:nth-child(odd):last-child > a { display: grid; }
+  .index li:nth-child(odd):last-child .plate { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+  .index li:nth-child(odd):last-child .plate + span { grid-area: 1 / 2; margin-top: 0; }
 }
 /* On touch screens every link is about 44 px high. */
 @media (pointer: coarse) {

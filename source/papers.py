@@ -30,7 +30,7 @@ def tile(entry):
     return (f'      <li><a href="#{find(r'id="([^"]*)"')}"><span class="{find(r'class="(plate [^"]*)"')}"><img src="{find(r'<img src="([^"]*)"')}" alt=""></span><span>{title}</span></a>'
             f'<span class="pdf"><a href="{find(r'href="(papers/[^"]*)"')}" aria-label="PDF: {title}">PDF</a></span></li>\n')
 before, rest = page.split('<section class="index"'); index, after = rest.split("</section>", 1)
-start = index.index("<ul>\n") + 5; end = index.index('      <li><a href="#open">')
+start = index.index("<ul>\n") + 5; end = index.index("    </ul>")
 new = before + '<section class="index"' + index[:start] + "".join(tile(a.split("</article>")[0]) for a in page.split("<article ")[1:]) + index[end:] + "</section>" + after
 if new != page:
     assert "--check" not in sys.argv, "the overview differs from the entries"
