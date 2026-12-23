@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Piętnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
+    <p>Czternaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
     <p>Główny wynik każdej pracy jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie podanym tylko w&nbsp;pracy albo na obliczeniach.</p>
     <nav aria-label="Tematy">
       <ul>
@@ -59,8 +59,7 @@
       <li><a href="#triangles"><span class="plate sea"><img src="../../figures/triangles.svg" alt=""></span><span>Każdy trójkąt dwa razy</span></a><span class="pdf"><a href="../../math/papers/triangles.pdf" aria-label="PDF: Każdy trójkąt dwa razy">PDF</a></span></li>
       <li><a href="#connected"><span class="plate sea"><img src="../../figures/connected.svg" alt=""></span><span>Małe kwadraty nie mogą trzymać się razem</span></a><span class="pdf"><a href="../../math/papers/connected-squares.pdf" aria-label="PDF: Małe kwadraty nie mogą trzymać się razem">PDF</a></span></li>
       <li><a href="#consecutive"><span class="plate sea"><img src="../../figures/consecutive.svg" alt=""></span><span>Kolejne kwadraty w&nbsp;rozłącznych prostokątach</span></a><span class="pdf"><a href="../../math/papers/consecutive-squares.pdf" aria-label="PDF: Kolejne kwadraty w&nbsp;rozłącznych prostokątach">PDF</a></span></li>
-      <li><a href="#odd-tiles"><span class="plate oxblood"><img src="../../figures/odd-tiles.svg" alt=""></span><span>Kwadraty nieparzyste w&nbsp;doskonałym rozkładzie kwadratu</span></a><span class="pdf"><a href="../../math/papers/odd-tiles.pdf" aria-label="PDF: Kwadraty nieparzyste w&nbsp;doskonałym rozkładzie kwadratu">PDF</a></span></li>
-      <li><a href="#tile-gcd"><span class="plate oxblood"><img src="../../figures/tile-gcd.svg" alt=""></span><span>NWD boków w&nbsp;doskonałych rozkładach prostokątów po usunięciu kwadratów</span></a><span class="pdf"><a href="../../math/papers/tile-gcd.pdf" aria-label="PDF: NWD boków w&nbsp;doskonałych rozkładach prostokątów po usunięciu kwadratów">PDF</a></span></li>
+      <li><a href="#odd-tiles"><span class="plate oxblood"><img src="../../figures/odd-tiles.svg" alt=""></span><span>Kwadraty nieparzyste i&nbsp;NWD boków w&nbsp;doskonałym rozkładzie kwadratu</span></a><span class="pdf"><a href="../../math/papers/tile-gcd.pdf" aria-label="PDF: Kwadraty nieparzyste i&nbsp;NWD boków w&nbsp;doskonałym rozkładzie kwadratu">PDF</a></span></li>
       <li><a href="#words-three"><span class="plate ochre"><img src="../../figures/words-three.svg" alt=""></span><span>Słowa bezkwadra&shy;towe z&nbsp;list dobieranych na bieżąco</span></a><span class="pdf"><a href="../../math/papers/square-free-lists.pdf" aria-label="PDF: Słowa bezkwadratowe z&nbsp;list dobieranych na bieżąco">PDF</a></span></li>
       <li><a href="#words-large"><span class="plate ochre"><img src="../../figures/words-large.svg" alt=""></span><span>Słowa bezkwadra&shy;towe z&nbsp;dużych list</span></a><span class="pdf"><a href="../../math/papers/square-free-large-lists.pdf" aria-label="PDF: Słowa bezkwadratowe z&nbsp;dużych list">PDF</a></span></li>
       <li><a href="#words-power"><span class="plate ochre"><img src="../../figures/words-power.svg" alt=""></span><span>Słowa bez potęg tworzone z&nbsp;list</span></a><span class="pdf"><a href="../../math/papers/power-free-lists.pdf" aria-label="PDF: Słowa bez potęg tworzone z&nbsp;list">PDF</a></span></li>
@@ -89,8 +88,8 @@
           <p class="links"><a href="../../math/papers/consecutive-squares.pdf" aria-label="Praca (PDF): Consecutive squares in disjoint rectangles">Praca (PDF)</a></p></li>
         <li><h3>Czy najmniej słów zostaje wtedy, gdy do wyboru są stale te same dwie litery?</h3><p>W&nbsp;każdym kroku do wyboru są dwie litery, a&nbsp;trzy jednakowe bloki z&nbsp;rzędu są zabronione. Jeśli zamiast tego zabronimy czterech lub więcej, odpowiedź brzmi: tak. Dla trzech mamy tylko obliczenia, dla słów o&nbsp;co najwyżej 14 literach i&nbsp;wszystkich sposobów podawania dwóch liter: na razie też tak.</p>
           <p class="links"><a href="../../math/papers/power-free-lists.pdf" aria-label="Praca (PDF): Power-free words from lists">Praca (PDF)</a></p></li>
-        <li><h3>Czy po usunięciu ośmiu kwadratów wspólny dzielnik może wzrosnąć więcej niż dwukrotnie?</h3><p>Z&nbsp;kwadratu podzielonego na różne kwadraty usuwamy osiem. Największy wspólny dzielnik pozostałych boków jest taki sam jak przedtem albo pomnożony przez potęgę dwójki, nie większą niż 64. Znamy przykłady tylko dla mnożnika 2 i&nbsp;większego się nie spodziewamy.</p>
-          <p class="links"><a href="../../math/papers/tile-gcd.pdf" aria-label="Praca (PDF): The tile gcd of perfect squared rectangles under deletion">Praca (PDF)</a></p></li>
+        <li><h3>Ile co najmniej boków nie dzieli się przez 5?</h3><p>Dzielimy kwadrat na różne kwadraty, których boki nie mają wspólnego dzielnika większego niż 1. Co najmniej dziesięć boków nie dzieli się przez 5, co udowodniliśmy w&nbsp;Leanie. W&nbsp;przeszukanych przez nas katalogach żaden kwadrat nie ma ich mniej niż 14. Najmniejszej możliwej liczby nie znamy ani dla 5, ani dla żadnej większej liczby pierwszej.</p>
+          <p class="links"><a href="../../math/papers/tile-gcd.pdf" aria-label="Praca (PDF): Odd tiles and the gcd of a perfect squared square">Praca (PDF)</a></p></li>
         <li><h3>Czy pięć losowych grup jest wolnych od konfliktów co najmniej raz na 32 razy?</h3><p>Grupy mają po 2<i>d</i> elementów, a&nbsp;każdy element ma najwyżej <i>d</i> konfliktów. Z&nbsp;każdej grupy losujemy jeden element, a&nbsp;potem losujemy <i>m</i> grup, ale nie wszystkie. Stawiamy hipotezę: z&nbsp;prawdopodo&shy;bieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z&nbsp;wylosowanych grup nie bierze udziału w&nbsp;konflikcie. Jest to udowodnione dla <i>m</i> nie większego niż 4, a&nbsp;także zawsze, gdy grup jest co najmniej 3000<i>m</i>; oba dowody sprawdził Lean.</p>
           <p class="links"><a href="../../math/papers/clear-rows.pdf" aria-label="Praca (PDF): Clear rows: a counting conjecture for independent transversals">Praca (PDF)</a></p></li>
         <li><h3>A&nbsp;jeśli dwa elementy w&nbsp;konflikcie blokują razem najwyżej tyle, ile liczy jedna grupa?</h3><p>Mamy <i>n</i> grup po <i>r</i> elementów. Załóżmy, że dla dowolnych dwóch elementów w&nbsp;konflikcie co najwyżej <i>r</i> elementów jest w&nbsp;konflikcie z&nbsp;co najmniej jednym z&nbsp;nich. Stawiamy hipotezę, że wyborów bez konfliktów jest co najmniej <i>r</i><sup><i>n</i></sup>&nbsp;·&nbsp;<i>n</i>!/<i>n</i><sup><i>n</i></sup>. Jest to udowodnione dla co najwyżej pięciu grup; pierwszy otwarty przypadek to sześć.</p>
@@ -172,36 +171,21 @@
   </section>
 
   <section class="subject" id="squared">
-    <div class="head" style="--c:var(--oxblood)"><h2>Kwadraty z&nbsp;różnych kwadratów</h2><p>Duży kwadrat można podzielić na mniejsze kwadraty o&nbsp;parami różnych bokach całkowitych. Taki podział nazywa się doskonałym rozkładem kwadratu (perfect squared square). Każdy taki kwadrat spełnia reguły z&nbsp;tych dwóch prac.</p></div>
+    <div class="head" style="--c:var(--oxblood)"><h2>Kwadraty z&nbsp;różnych kwadratów</h2><p>Duży kwadrat można podzielić na mniejsze kwadraty o&nbsp;parami różnych bokach całkowitych. Taki podział nazywa się doskonałym rozkładem kwadratu (perfect squared square). Każdy taki kwadrat spełnia reguły z&nbsp;tej pracy.</p></div>
     <article id="odd-tiles">
-      <figure><div class="plate oxblood"><img src="../../figures/odd-tiles.svg" alt="Kwadrat o&nbsp;boku 139 podzielony na 23 różne kwadraty. Wszystkie dziewięć kwadratów o&nbsp;boku nieparzystym jest białych."></div><figcaption>Kwadrat o&nbsp;boku 139 z&nbsp;dziewięcioma kwadratami nieparzystymi (białe); gdy bok dużego kwadratu jest nieparzysty, mniej być nie może.</figcaption></figure>
-      <div>
-        <h3><span lang="en">Odd tiles in a perfect squared square</span> <small>Kwadraty nieparzyste w&nbsp;doskonałym rozkładzie kwadratu</small></h3>
-        <p class="claim">Podzielmy kwadrat na mniejsze kwadraty o&nbsp;różnych bokach całkowitych, które nie mają wspólnego dzielnika większego niż 1. Co najmniej osiem z&nbsp;nich ma bok nieparzysty.</p>
-        <p class="more">Jeśli bok dużego kwadratu jest nieparzysty, to co najmniej dziewięć. Dla każdej z&nbsp;tych liczb jest przykład, w&nbsp;którym jest ona osiągana.</p>
-        <p class="status"><b>Lean:</b> oba oszacowania i&nbsp;przykłady.</p>
+      <figure><div class="plate oxblood"><img src="../../figures/odd-tiles.svg" alt="Kwadrat o&nbsp;boku 139 podzielony na 23 różne kwadraty. Wszystkie dziewięć kwadratów o&nbsp;boku nieparzystym jest białych."></div><figcaption>Kwadrat o&nbsp;boku 139 z&nbsp;dziewięcioma kwadratami nieparzystymi (białe); gdy bok dużego kwadratu jest nieparzysty, mniej być nie może.</figcaption>
+        <div class="plate oxblood"><img src="../../figures/tile-gcd.svg" alt="Kwadrat o&nbsp;boku 110 podzielony na 22 różne kwadraty. Usunięto wszystkie osiem kwadratów o&nbsp;boku nieparzystym."></div><figcaption>Bok 110: bez ośmiu kwadratów narysowanych linią przerywaną wszystkie pozostałe boki są parzyste.</figcaption></figure>
+      <div id="tile-gcd">
+        <h3><span lang="en">Odd tiles and the gcd of a perfect squared square</span> <small>Kwadraty nieparzyste i&nbsp;NWD boków w&nbsp;doskonałym rozkładzie kwadratu</small></h3>
+        <p class="claim">Podzielmy kwadrat na co najmniej dwa różne kwadraty o&nbsp;bokach całkowitych. Usuńmy dowolnych siedem z&nbsp;nich: największy wspólny dzielnik (NWD) boków się nie zmieni. Usunięcie ośmiu może go najwyżej podwoić.</p>
+        <p class="more">Jeśli boki nie mają wspólnego dzielnika większego niż 1, to co najmniej osiem z&nbsp;nich jest nieparzystych, a&nbsp;co najmniej dziewięć, gdy nieparzysty jest bok dużego kwadratu. Dla każdej z&nbsp;tych dwóch liczb jest przykład, w&nbsp;którym jest ona osiągana. Co najmniej dziewięć boków nie dzieli się przez 4, a&nbsp;dla każdej liczby pierwszej od 5 wzwyż co najmniej dziesięć boków nie dzieli się przez tę liczbę.</p>
+        <p class="status"><b>Lean:</b> wszystkie numerowane twierdzenia i&nbsp;przykłady. <b>Tylko obliczenia:</b> przeszukania katalogów kwadratów podzielonych na kwadraty.</p>
         <p class="links">
-          <a href="../../math/papers/odd-tiles.pdf" aria-label="Praca (PDF): Odd tiles in a perfect squared square">Praca (PDF)</a>
-          <a href="https://hexagonmath.org/2612.05367" aria-label="Hexagon: Odd tiles in a perfect squared square">Hexagon</a>
-          <a href="https://github.com/Sinity/odd-tiles" aria-label="Kod w Leanie: Odd tiles in a perfect squared square">Kod w&nbsp;Leanie</a>
-          <a href="https://projectdiderot.com/papers/0eab08fe-ddab-454c-84c7-c8768328f042" aria-label="Diderot: Odd tiles in a perfect squared square">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&amp;version=1" aria-label="Palomar: Odd tiles in a perfect squared square">Palomar</a>
-        </p>
-      </div>
-    </article>
-    <article id="tile-gcd">
-      <figure><div class="plate oxblood"><img src="../../figures/tile-gcd.svg" alt="Kwadrat o&nbsp;boku 110 podzielony na 22 różne kwadraty. Usunięto wszystkie osiem kwadratów o&nbsp;boku nieparzystym."></div><figcaption>Bok 110: bez ośmiu kwadratów narysowanych linią przerywaną wszystkie pozostałe boki są parzyste.</figcaption></figure>
-      <div>
-        <h3><span lang="en">The tile gcd of perfect squared rectangles under deletion</span> <small>NWD boków w&nbsp;doskonałych rozkładach prostokątów po usunięciu kwadratów</small></h3>
-        <p class="claim">Podzielmy kwadrat na co najmniej dwa różne kwadraty o&nbsp;bokach całkowitych. Usuńmy dowolnych siedem z&nbsp;nich: największy wspólny dzielnik (NWD) boków się nie zmieni.</p>
-        <p class="more">Usunięcie ośmiu może go zmienić.</p>
-        <p class="status"><b>Lean:</b> główne twierdzenia i&nbsp;przykłady. <b>Tylko obliczenia:</b> niektóre przeszukania katalogów kwadratów podzielonych na kwadraty.</p>
-        <p class="links">
-          <a href="../../math/papers/tile-gcd.pdf" aria-label="Praca (PDF): The tile gcd of perfect squared rectangles under deletion">Praca (PDF)</a>
-          <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: The tile gcd of perfect squared rectangles under deletion">Hexagon</a>
-          <a href="https://github.com/Sinity/tile-gcd" aria-label="Kod w Leanie: The tile gcd of perfect squared rectangles under deletion">Kod w&nbsp;Leanie</a>
-          <a href="https://projectdiderot.com/papers/95f589af-1a24-44a4-a80a-fd0239b32595" aria-label="Diderot: The tile gcd of perfect squared rectangles under deletion">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar: The tile gcd of perfect squared rectangles under deletion">Palomar</a>
+          <a href="../../math/papers/tile-gcd.pdf" aria-label="Praca (PDF): Odd tiles and the gcd of a perfect squared square">Praca (PDF)</a>
+          <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: Odd tiles and the gcd of a perfect squared square">Hexagon</a>
+          <a href="https://github.com/Sinity/tile-gcd" aria-label="Kod w Leanie: Odd tiles and the gcd of a perfect squared square">Kod w&nbsp;Leanie</a>
+          <a href="https://projectdiderot.com/papers/0e38c5e4-4469-4ef5-ac6c-c1a34dea7b72" aria-label="Diderot: Odd tiles and the gcd of a perfect squared square">Diderot</a>
+          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar: Odd tiles and the gcd of a perfect squared square">Palomar</a>
         </p>
       </div>
     </article>

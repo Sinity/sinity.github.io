@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Fifteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Fourteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p>The main result of every paper is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
     <nav aria-label="Subjects">
       <ul>
@@ -59,8 +59,7 @@
       <li><a href="#triangles"><span class="plate sea"><img src="../figures/triangles.svg" alt=""></span><span>Every triangle twice</span></a><span class="pdf"><a href="papers/triangles.pdf" aria-label="PDF: Every triangle twice">PDF</a></span></li>
       <li><a href="#connected"><span class="plate sea"><img src="../figures/connected.svg" alt=""></span><span>The small squares cannot stay together</span></a><span class="pdf"><a href="papers/connected-squares.pdf" aria-label="PDF: The small squares cannot stay together">PDF</a></span></li>
       <li><a href="#consecutive"><span class="plate sea"><img src="../figures/consecutive.svg" alt=""></span><span>Consecutive squares in disjoint rectangles</span></a><span class="pdf"><a href="papers/consecutive-squares.pdf" aria-label="PDF: Consecutive squares in disjoint rectangles">PDF</a></span></li>
-      <li><a href="#odd-tiles"><span class="plate oxblood"><img src="../figures/odd-tiles.svg" alt=""></span><span>Odd tiles in a perfect squared square</span></a><span class="pdf"><a href="papers/odd-tiles.pdf" aria-label="PDF: Odd tiles in a perfect squared square">PDF</a></span></li>
-      <li><a href="#tile-gcd"><span class="plate oxblood"><img src="../figures/tile-gcd.svg" alt=""></span><span>The tile gcd of perfect squared rectangles under deletion</span></a><span class="pdf"><a href="papers/tile-gcd.pdf" aria-label="PDF: The tile gcd of perfect squared rectangles under deletion">PDF</a></span></li>
+      <li><a href="#odd-tiles"><span class="plate oxblood"><img src="../figures/odd-tiles.svg" alt=""></span><span>Odd tiles and the gcd of a perfect squared square</span></a><span class="pdf"><a href="papers/tile-gcd.pdf" aria-label="PDF: Odd tiles and the gcd of a perfect squared square">PDF</a></span></li>
       <li><a href="#words-three"><span class="plate ochre"><img src="../figures/words-three.svg" alt=""></span><span>Square-free words from adaptive lists</span></a><span class="pdf"><a href="papers/square-free-lists.pdf" aria-label="PDF: Square-free words from adaptive lists">PDF</a></span></li>
       <li><a href="#words-large"><span class="plate ochre"><img src="../figures/words-large.svg" alt=""></span><span>Square-free words from large lists</span></a><span class="pdf"><a href="papers/square-free-large-lists.pdf" aria-label="PDF: Square-free words from large lists">PDF</a></span></li>
       <li><a href="#words-power"><span class="plate ochre"><img src="../figures/words-power.svg" alt=""></span><span>Power-free words from lists</span></a><span class="pdf"><a href="papers/power-free-lists.pdf" aria-label="PDF: Power-free words from lists">PDF</a></span></li>
@@ -89,8 +88,8 @@
           <p class="links"><a href="papers/consecutive-squares.pdf" aria-label="Paper (PDF): Consecutive squares in disjoint rectangles">Paper (PDF)</a></p></li>
         <li><h3>Do the same two letters every time leave the fewest words?</h3><p>Two letters are on offer at every step, and three equal blocks in a row are forbidden. If four or more are forbidden instead, the answer is yes. For three we have only computed it, for words of up to 14 letters and every way of offering two letters: yes so far.</p>
           <p class="links"><a href="papers/power-free-lists.pdf" aria-label="Paper (PDF): Power-free words from lists">Paper (PDF)</a></p></li>
-        <li><h3>Can the loss of eight tiles more than double the common divisor?</h3><p>Remove eight tiles from a square cut into different squares. The greatest common divisor of the remaining sides is the same as before, or larger by a factor that is a power of two, at most 64. We know examples only for a factor of 2 and expect no larger one.</p>
-          <p class="links"><a href="papers/tile-gcd.pdf" aria-label="Paper (PDF): The tile gcd of perfect squared rectangles under deletion">Paper (PDF)</a></p></li>
+        <li><h3>At least how many sides are not divisible by 5?</h3><p>Cut a square into different squares whose sides have no common divisor greater than 1. At least ten of the sides are not divisible by 5, as we have proved in Lean. In the catalogues we searched, no square has fewer than 14. We do not know the smallest possible number, for 5 or for any larger prime number.</p>
+          <p class="links"><a href="papers/tile-gcd.pdf" aria-label="Paper (PDF): Odd tiles and the gcd of a perfect squared square">Paper (PDF)</a></p></li>
         <li><h3>Are five random groups free of clashes at least once in 32 times?</h3><p>The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. This is proved for <i>m</i> up to 4 and whenever there are at least 3000<i>m</i> groups, both checked in Lean.</p>
           <p class="links"><a href="papers/clear-rows.pdf" aria-label="Paper (PDF): Clear rows: a counting conjecture for independent transversals">Paper (PDF)</a></p></li>
         <li><h3>What if two clashing items together block at most one group?</h3><p>Take <i>n</i> groups of <i>r</i> items. For any two clashing items, let at most <i>r</i> items clash with at least one of them. We conjecture that there are at least <i>r</i><sup><i>n</i></sup>&nbsp;·&nbsp;<i>n</i>!/<i>n</i><sup><i>n</i></sup> choices without clashes. This is proved for up to five groups; six is the first open case.</p>
@@ -172,36 +171,21 @@
   </section>
 
   <section class="subject" id="squared">
-    <div class="head" style="--c:var(--oxblood)"><h2>Squares cut into different squares</h2><p>A large square can be cut into smaller squares that all have different whole-number sides. Every such square obeys the rules in these two papers.</p></div>
+    <div class="head" style="--c:var(--oxblood)"><h2>Squares cut into different squares</h2><p>A large square can be cut into smaller squares that all have different whole-number sides. Every such square obeys the rules in this paper.</p></div>
     <article id="odd-tiles">
-      <figure><div class="plate oxblood"><img src="../figures/odd-tiles.svg" alt="A square of side 139 cut into 23 different squares. The nine with an odd side are white."></div><figcaption>A square of side 139 with nine odd tiles (white), the least possible for an odd side.</figcaption></figure>
-      <div>
-        <h3>Odd tiles in a perfect squared square</h3>
-        <p class="claim">Cut a square into smaller squares with different whole-number sides that have no common divisor greater than 1. At least eight of them have an odd side.</p>
-        <p class="more">If the side of the large square is odd, at least nine. Examples reach both numbers.</p>
-        <p class="status"><b>Lean:</b> both bounds and the examples.</p>
+      <figure><div class="plate oxblood"><img src="../figures/odd-tiles.svg" alt="A square of side 139 cut into 23 different squares. The nine with an odd side are white."></div><figcaption>A square of side 139 with nine odd tiles (white), the least possible for an odd side.</figcaption>
+        <div class="plate oxblood"><img src="../figures/tile-gcd.svg" alt="A square of side 110 cut into 22 different squares. The eight with an odd side are removed."></div><figcaption>Side 110: without the eight dashed tiles all remaining sides are even.</figcaption></figure>
+      <div id="tile-gcd">
+        <h3>Odd tiles and the gcd of a perfect squared square</h3>
+        <p class="claim">Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same. Removing eight can at most double it.</p>
+        <p class="more">If the sides have no common divisor greater than 1, at least eight of them are odd, and at least nine if the side of the large square is odd. Examples reach both numbers. At least nine sides are not divisible by 4, and for every prime number from 5 on, at least ten are not divisible by it.</p>
+        <p class="status"><b>Lean:</b> all numbered theorems and the examples. <b>Computation only:</b> searches through catalogues of squared squares.</p>
         <p class="links">
-          <a href="papers/odd-tiles.pdf" aria-label="Paper (PDF): Odd tiles in a perfect squared square">Paper (PDF)</a>
-          <a href="https://hexagonmath.org/2612.05367" aria-label="Hexagon: Odd tiles in a perfect squared square">Hexagon</a>
-          <a href="https://github.com/Sinity/odd-tiles" aria-label="Lean code: Odd tiles in a perfect squared square">Lean code</a>
-          <a href="https://projectdiderot.com/papers/0eab08fe-ddab-454c-84c7-c8768328f042" aria-label="Diderot: Odd tiles in a perfect squared square">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&amp;version=1" aria-label="Palomar: Odd tiles in a perfect squared square">Palomar</a>
-        </p>
-      </div>
-    </article>
-    <article id="tile-gcd">
-      <figure><div class="plate oxblood"><img src="../figures/tile-gcd.svg" alt="A square of side 110 cut into 22 different squares. The eight with an odd side are removed."></div><figcaption>Side 110: without the eight dashed tiles all remaining sides are even.</figcaption></figure>
-      <div>
-        <h3>The tile gcd of perfect squared rectangles under deletion</h3>
-        <p class="claim">Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same.</p>
-        <p class="more">Removing eight can change it.</p>
-        <p class="status"><b>Lean:</b> the main theorems and the examples. <b>Computation only:</b> some searches through catalogues of squared squares.</p>
-        <p class="links">
-          <a href="papers/tile-gcd.pdf" aria-label="Paper (PDF): The tile gcd of perfect squared rectangles under deletion">Paper (PDF)</a>
-          <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: The tile gcd of perfect squared rectangles under deletion">Hexagon</a>
-          <a href="https://github.com/Sinity/tile-gcd" aria-label="Lean code: The tile gcd of perfect squared rectangles under deletion">Lean code</a>
-          <a href="https://projectdiderot.com/papers/95f589af-1a24-44a4-a80a-fd0239b32595" aria-label="Diderot: The tile gcd of perfect squared rectangles under deletion">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar: The tile gcd of perfect squared rectangles under deletion">Palomar</a>
+          <a href="papers/tile-gcd.pdf" aria-label="Paper (PDF): Odd tiles and the gcd of a perfect squared square">Paper (PDF)</a>
+          <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: Odd tiles and the gcd of a perfect squared square">Hexagon</a>
+          <a href="https://github.com/Sinity/tile-gcd" aria-label="Lean code: Odd tiles and the gcd of a perfect squared square">Lean code</a>
+          <a href="https://projectdiderot.com/papers/0e38c5e4-4469-4ef5-ac6c-c1a34dea7b72" aria-label="Diderot: Odd tiles and the gcd of a perfect squared square">Diderot</a>
+          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar: Odd tiles and the gcd of a perfect squared square">Palomar</a>
         </p>
       </div>
     </article>

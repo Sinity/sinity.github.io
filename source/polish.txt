@@ -15,8 +15,8 @@ Kwadrat o boku 112 podzielony na 21 kwadratów różnej wielkości. Kwadraty, kt
 Mathematics
 Matematyka
 
-Fifteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
-Piętnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
+Fourteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
+Czternaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
 
 One tile of each size
 Po jednym kafelku każdej wielkości
@@ -27,8 +27,8 @@ Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwier
 Squares cut into different squares
 Kwadraty z różnych kwadratów
 
-How many tiles must have an odd side, and what happens when some are taken away. Two papers.
-Ile kwadratów musi mieć bok nieparzysty i co się dzieje, gdy kilka z nich usuniemy. Dwie prace.
+How many tiles must have an odd side, and what happens when some are taken away. One paper.
+Ile kwadratów musi mieć bok nieparzysty i co się dzieje, gdy kilka z nich usuniemy. Jedna praca.
 
 Words without repetitions
 Słowa bez powtórzeń
@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Fifteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Piętnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Fourteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Czternaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 The main result of every paper is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
 Główny wynik każdej pracy jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie podanym tylko w pracy albo na obliczeniach.
@@ -154,11 +154,11 @@ Czy najmniej słów zostaje wtedy, gdy do wyboru są stale te same dwie litery?
 Two letters are on offer at every step, and three equal blocks in a row are forbidden. If four or more are forbidden instead, the answer is yes. For three we have only computed it, for words of up to 14 letters and every way of offering two letters: yes so far.
 W każdym kroku do wyboru są dwie litery, a trzy jednakowe bloki z rzędu są zabronione. Jeśli zamiast tego zabronimy czterech lub więcej, odpowiedź brzmi: tak. Dla trzech mamy tylko obliczenia, dla słów o co najwyżej 14 literach i wszystkich sposobów podawania dwóch liter: na razie też tak.
 
-Can the loss of eight tiles more than double the common divisor?
-Czy po usunięciu ośmiu kwadratów wspólny dzielnik może wzrosnąć więcej niż dwukrotnie?
+At least how many sides are not divisible by 5?
+Ile co najmniej boków nie dzieli się przez 5?
 
-Remove eight tiles from a square cut into different squares. The greatest common divisor of the remaining sides is the same as before, or larger by a factor that is a power of two, at most 64. We know examples only for a factor of 2 and expect no larger one.
-Z kwadratu podzielonego na różne kwadraty usuwamy osiem. Największy wspólny dzielnik pozostałych boków jest taki sam jak przedtem albo pomnożony przez potęgę dwójki, nie większą niż 64. Znamy przykłady tylko dla mnożnika 2 i większego się nie spodziewamy.
+Cut a square into different squares whose sides have no common divisor greater than 1. At least ten of the sides are not divisible by 5, as we have proved in Lean. In the catalogues we searched, no square has fewer than 14. We do not know the smallest possible number, for 5 or for any larger prime number.
+Dzielimy kwadrat na różne kwadraty, których boki nie mają wspólnego dzielnika większego niż 1. Co najmniej dziesięć boków nie dzieli się przez 5, co udowodniliśmy w Leanie. W przeszukanych przez nas katalogach żaden kwadrat nie ma ich mniej niż 14. Najmniejszej możliwej liczby nie znamy ani dla 5, ani dla żadnej większej liczby pierwszej.
 
 Are five random groups free of clashes at least once in 32 times?
 Czy pięć losowych grup jest wolnych od konfliktów co najmniej raz na 32 razy?
@@ -269,8 +269,8 @@ Dowód nie mówi, od jakiej liczby to się udaje.
 
 # ---- Squares cut into different squares
 
-A large square can be cut into smaller squares that all have different whole-number sides. Every such square obeys the rules in these two papers.
-Duży kwadrat można podzielić na mniejsze kwadraty o parami różnych bokach całkowitych. Taki podział nazywa się doskonałym rozkładem kwadratu (perfect squared square). Każdy taki kwadrat spełnia reguły z tych dwóch prac.
+A large square can be cut into smaller squares that all have different whole-number sides. Every such square obeys the rules in this paper.
+Duży kwadrat można podzielić na mniejsze kwadraty o parami różnych bokach całkowitych. Taki podział nazywa się doskonałym rozkładem kwadratu (perfect squared square). Każdy taki kwadrat spełnia reguły z tej pracy.
 
 A square of side 139 cut into 23 different squares. The nine with an odd side are white.
 Kwadrat o boku 139 podzielony na 23 różne kwadraty. Wszystkie dziewięć kwadratów o boku nieparzystym jest białych.
@@ -278,35 +278,23 @@ Kwadrat o boku 139 podzielony na 23 różne kwadraty. Wszystkie dziewięć kwadr
 A square of side 139 with nine odd tiles (white), the least possible for an odd side.
 Kwadrat o boku 139 z dziewięcioma kwadratami nieparzystymi (białe); gdy bok dużego kwadratu jest nieparzysty, mniej być nie może.
 
-@Odd tiles in a perfect squared square
-Kwadraty nieparzyste w doskonałym rozkładzie kwadratu
+@Odd tiles and the gcd of a perfect squared square
+Kwadraty nieparzyste i NWD boków w doskonałym rozkładzie kwadratu
 
-Cut a square into smaller squares with different whole-number sides that have no common divisor greater than 1. At least eight of them have an odd side.
-Podzielmy kwadrat na mniejsze kwadraty o różnych bokach całkowitych, które nie mają wspólnego dzielnika większego niż 1. Co najmniej osiem z nich ma bok nieparzysty.
+Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same. Removing eight can at most double it.
+Podzielmy kwadrat na co najmniej dwa różne kwadraty o bokach całkowitych. Usuńmy dowolnych siedem z nich: największy wspólny dzielnik (NWD) boków się nie zmieni. Usunięcie ośmiu może go najwyżej podwoić.
 
-If the side of the large square is odd, at least nine. Examples reach both numbers.
-Jeśli bok dużego kwadratu jest nieparzysty, to co najmniej dziewięć. Dla każdej z tych liczb jest przykład, w którym jest ona osiągana.
+If the sides have no common divisor greater than 1, at least eight of them are odd, and at least nine if the side of the large square is odd. Examples reach both numbers. At least nine sides are not divisible by 4, and for every prime number from 5 on, at least ten are not divisible by it.
+Jeśli boki nie mają wspólnego dzielnika większego niż 1, to co najmniej osiem z nich jest nieparzystych, a co najmniej dziewięć, gdy nieparzysty jest bok dużego kwadratu. Dla każdej z tych dwóch liczb jest przykład, w którym jest ona osiągana. Co najmniej dziewięć boków nie dzieli się przez 4, a dla każdej liczby pierwszej od 5 wzwyż co najmniej dziesięć boków nie dzieli się przez tę liczbę.
 
-<b>Lean:</b> both bounds and the examples.
-<b>Lean:</b> oba oszacowania i przykłady.
+<b>Lean:</b> all numbered theorems and the examples. <b>Computation only:</b> searches through catalogues of squared squares.
+<b>Lean:</b> wszystkie numerowane twierdzenia i przykłady. <b>Tylko obliczenia:</b> przeszukania katalogów kwadratów podzielonych na kwadraty.
 
 A square of side 110 cut into 22 different squares. The eight with an odd side are removed.
 Kwadrat o boku 110 podzielony na 22 różne kwadraty. Usunięto wszystkie osiem kwadratów o boku nieparzystym.
 
 Side 110: without the eight dashed tiles all remaining sides are even.
 Bok 110: bez ośmiu kwadratów narysowanych linią przerywaną wszystkie pozostałe boki są parzyste.
-
-@The tile gcd of perfect squared rectangles under deletion
-NWD boków w doskonałych rozkładach prostokątów po usunięciu kwadratów
-
-Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same.
-Podzielmy kwadrat na co najmniej dwa różne kwadraty o bokach całkowitych. Usuńmy dowolnych siedem z nich: największy wspólny dzielnik (NWD) boków się nie zmieni.
-
-Removing eight can change it.
-Usunięcie ośmiu może go zmienić.
-
-<b>Lean:</b> the main theorems and the examples. <b>Computation only:</b> some searches through catalogues of squared squares.
-<b>Lean:</b> główne twierdzenia i przykłady. <b>Tylko obliczenia:</b> niektóre przeszukania katalogów kwadratów podzielonych na kwadraty.
 
 # ---- Words without repetitions
 
