@@ -198,9 +198,6 @@ Kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości, można pokryć d
 Every tile is used, without gaps or overlaps. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.
 Każdy kwadrat zostaje użyty, nie ma luk ani nakładania się. Frederick i James Henle pokryli wcześniej w ten sposób całą płaszczyznę i zapytali o połowę i ćwierć.
 
-Emma Hartman’s honors thesis of 2014, <a>Tiling the half-plane with squares of integral sides</a>, was not available to us. Its abstract does not say whether every size is used, and we claim no priority over it for the half-plane.
-Nie mieliśmy dostępu do pracy dyplomowej Emmy Hartman z 2014 roku, <a>Tiling the half-plane with squares of integral sides</a>. Jej streszczenie nie mówi, czy użyty jest kwadrat każdej wielkości, i co do półpłaszczyzny nie twierdzimy, że byliśmy pierwsi.
-
 Take an infinite region bounded by finitely many horizontal and vertical edges with whole-number end points. Enlarged by any large enough whole number, it can be tiled in the same way if no end of it is a strip of constant width. If some end is such a strip, no enlargement helps.
 Weźmy nieskończony obszar ograniczony skończenie wieloma krawędziami, poziomymi i pionowymi, o końcach w punktach całkowitych. Jeśli żaden z jego końców nie jest pasem stałej szerokości, to po powiększeniu w dowolnej dostatecznie dużej skali całkowitej da się go pokryć w ten sam sposób. Jeśli któryś koniec jest takim pasem, żadne powiększenie nie pomoże.
 
