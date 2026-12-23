@@ -459,14 +459,14 @@ Wybór to po jednym elemencie z każdej z <i>n</i> grup po 2<i>d</i> elementów,
 @Avoiding conflicts up to load one half
 Unikanie konfliktów przy obciążeniu nie większym niż jedna druga
 
-Make <i>n</i> random choices independently. If for every possible outcome of each choice the probabilities of a conflict with the others add up to at most 1/2, then there is no conflict at all with probability at least 1/40<sup><i>n</i></sup>.
-Dokonujemy niezależnie <i>n</i> losowych wyborów. Jeśli dla każdego wyboru i każdego jego możliwego wyniku suma prawdopodobieństw konfliktu z pozostałymi wyborami nie przekracza 1/2, to z prawdopodobieństwem co najmniej 1/40<sup><i>n</i></sup> nie ma żadnego konfliktu.
+Make <i>n</i> random choices independently. If for every possible outcome of each choice the probabilities of a conflict with the others add up to at most 1/2, then there is no conflict at all with probability at least 1/20<sup><i>n</i></sup>.
+Dokonujemy niezależnie <i>n</i> losowych wyborów. Jeśli dla każdego wyboru i każdego jego możliwego wyniku suma prawdopodobieństw konfliktu z pozostałymi wyborami nie przekracza 1/2, to z prawdopodobieństwem co najmniej 1/20<sup><i>n</i></sup> nie ma żadnego konfliktu.
 
 If more than 1/2 is allowed, a conflict can be certain.
 Jeśli dopuścimy więcej niż 1/2, konflikt może być pewny.
 
-<b>Lean:</b> the main theorem and the limits beyond which it fails. <b>Written proof, not in Lean:</b> a version for averages up to 1/4.
-<b>Lean:</b> główne twierdzenie i granice, za którymi przestaje być prawdziwe. <b>Dowód na piśmie, nie w Leanie:</b> wersja dla średnich nie większych niż 1/4.
+<b>Lean:</b> the main theorem with 1/40<sup><i>n</i></sup>, and the limits beyond which it fails. <b>Written proofs, not in Lean:</b> the short step that gives 1/20<sup><i>n</i></sup> from two theorems in Lean, and a version for averages up to 1/4.
+<b>Lean:</b> główne twierdzenie z oszacowaniem 1/40<sup><i>n</i></sup> oraz granice, poza którymi zawodzi. <b>Dowody na piśmie, nie w Leanie:</b> krótki krok, który z dwóch twierdzeń w Leanie daje 1/20<sup><i>n</i></sup>, i wersja dla średnich do 1/4.
 
 The sixteen subsets of a four-element set as a diagram; nine are marked, with the counts 1, 3, 5 and 9.
 Diagram szesnastu podzbiorów zbioru czteroelementowego; dziewięć jest zaznaczonych, z liczbami 1, 3, 5 i 9.
