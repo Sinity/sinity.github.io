@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sinity.github.io/"
 STATUS = {"Lean": "Lean", "Written proof": "Dowód tylko w pracy", "Written proofs": "Dowody tylko w pracy", "Computation": "Obliczenia",
           "Computation only": "Tylko obliczenia", "Open": "Otwarte"}
-NAMES = "Sinity GitHub ORCID Lean Hexagon Diderot Palomar Polylogue Sinex Lynchpin Sinnix intercept-bounce scribe-tap".split()   # stay as they are
+NAMES = "PDF Sinity GitHub ORCID Lean Hexagon Diderot Palomar Polylogue Sinex Lynchpin Sinnix intercept-bounce scribe-tap".split()   # stay as they are
 
 def texts():
     """polish.txt: paragraphs of two lines, English and Polish. '#' starts a comment, '@' marks the title of a paper, ~ is a no-break space."""
@@ -62,7 +62,7 @@ def translate(page):
     def attribute(m):
         name, value = m[1], m[2]
         if name == "aria-label" and ": " in value and value.split(": ", 1)[1] in TITLES:
-            kind, title = value.split(": ", 1); return f'{name}="{look(kind)}: {title}"'
+            kind, title = value.split(": ", 1); return f'{name}="{look(kind)}: {typeset(look(title)) if kind == "PDF" else title}"'   # PDF: next to a Polish title
         return f'{name}="{typeset(look(value))}"' if value else m[0]
     # The switch, the addresses and the language of the document.
     html = re.sub(r'(<nav class="lang".*?</nav>)', "\0", html, flags=re.S)

@@ -73,6 +73,12 @@ html:lang(pl) .title h1 { font-size: calc(var(--u) * 3.45); }
 .index a:hover > :last-child { text-decoration: underline; text-decoration-thickness: 1px; }
 .plate { display: grid; place-items: center; aspect-ratio: 1; padding: 9%; }
 .plate img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+/* The PDF link stands to the right of the title, on narrower screens below it. */
+.index li:not(:last-child) { display: grid; grid-template: auto 1fr / minmax(0, 1fr) auto; column-gap: .6rem; }
+.index li:not(:last-child) > a { grid-area: 1 / 1 / 3 / 3; display: grid; grid-template: subgrid / subgrid; }
+.index a > .plate { grid-column: 1 / 3; }
+.index .pdf { grid-area: 2 / 2; margin-top: .5rem; }
+.index .pdf a { color: var(--quiet); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .index .plate { aspect-ratio: 3 / 2; padding: 5%; }
 @media (min-width: 44.01rem) {                                  /* the last tile fills the row of five */
   .index li:nth-child(5n+1):last-child { grid-column: span 5; }
@@ -128,6 +134,10 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
 .halves h3 { margin-top: 1.6rem; padding-top: .7rem; border-top: 1px solid var(--rule); }
 
 @media (max-width: 77rem) {
+  .index li:not(:last-child), .index li:not(:last-child) > a { display: block; }
+  .index .pdf { display: block; margin-top: 0; }
+  .index .pdf a { display: inline-block; min-width: 3rem; padding: .8rem 0; }
+  .index ul { row-gap: .8rem; }
   .opening { --u: calc((100vw - 2 * var(--pad)) / 33); grid-template: none / minmax(0, 1fr); gap: 1.5rem; }
   .opening .lang, .opening .tiling { grid-area: auto; }
   .about { max-width: 44rem; }
@@ -148,7 +158,7 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
   .about p, .about p:first-child { font-size: 1.0625rem; line-height: 1.38; }
   .about nav { display: none; }
   .index { margin-top: 1.6rem; }
-  .index ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.4rem), 1fr)); gap: 1.1rem .9rem; margin-top: 1rem; }
+  .index ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.4rem), 1fr)); gap: .6rem .9rem; margin-top: 1rem; }
   .index a { line-height: 1.2; }
   .index a > :last-child { margin-top: .35rem; }
   .index li:last-child { grid-column: 1 / -1; }
@@ -183,6 +193,7 @@ footer p:first-child { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
   .title a { margin-bottom: -1.2rem; padding-bottom: 1.6rem; }
   .links { margin-top: 0; }
   .links a, footer p:first-child a { padding: .75rem 0; }
+  .index .pdf a { padding-block: .8rem; }
   .halves h2 a, .halves li a { display: inline-block; max-width: 100%; margin: -.7rem 0; padding: .7rem 0; }
   .about nav a { padding: .6rem 0; }
 }
