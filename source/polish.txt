@@ -157,8 +157,8 @@ W każdym kroku do wyboru są dwie litery, a trzy jednakowe bloki z rzędu są z
 At least how many sides are not divisible by 5?
 Ile co najmniej boków nie dzieli się przez 5?
 
-Cut a square into different squares whose sides have no common divisor greater than 1. At least ten of the sides are not divisible by 5, as we have proved in Lean. In the catalogues we searched, no square has fewer than 14. We do not know the smallest possible number, for 5 or for any larger prime number.
-Dzielimy kwadrat na różne kwadraty, których boki nie mają wspólnego dzielnika większego niż 1. Co najmniej dziesięć boków nie dzieli się przez 5, co udowodniliśmy w Leanie. W przeszukanych przez nas katalogach żaden kwadrat nie ma ich mniej niż 14. Najmniejszej możliwej liczby nie znamy ani dla 5, ani dla żadnej większej liczby pierwszej.
+Cut a square into different squares whose sides have no common divisor greater than 1. At least ten of the sides are not divisible by 5, as we have proved in Lean. A computation that is not in Lean gives at least twelve. In the catalogues we searched, no square has fewer than 14. We do not know the smallest possible number, for 5 or for any larger prime number.
+Dzielimy kwadrat na różne kwadraty, których boki nie mają wspólnego dzielnika większego niż 1. Co najmniej dziesięć boków nie dzieli się przez 5, co udowodniliśmy w Leanie. Obliczenia, których nie ma w Leanie, dają co najmniej dwanaście. W przeszukanych przez nas katalogach żaden kwadrat nie ma ich mniej niż 14. Najmniejszej możliwej liczby nie znamy ani dla 5, ani dla żadnej większej liczby pierwszej.
 
 Are five random groups free of clashes at least once in 32 times?
 Czy pięć losowych grup jest wolnych od konfliktów co najmniej raz na 32 razy?
@@ -278,11 +278,11 @@ Kwadraty nieparzyste i NWD boków w doskonałym rozkładzie kwadratu
 Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same. Removing eight can at most double it.
 Podzielmy kwadrat na co najmniej dwa różne kwadraty o bokach całkowitych. Usuńmy dowolnych siedem z nich: największy wspólny dzielnik (NWD) boków się nie zmieni. Usunięcie ośmiu może go najwyżej podwoić.
 
-If the sides have no common divisor greater than 1, at least eight of them are odd, and at least nine if the side of the large square is odd. Examples reach both numbers. At least nine sides are not divisible by 4, and for every prime number from 5 on, at least ten are not divisible by it.
-Jeśli boki nie mają wspólnego dzielnika większego niż 1, to co najmniej osiem z nich jest nieparzystych, a co najmniej dziewięć, gdy nieparzysty jest bok dużego kwadratu. Dla każdej z tych dwóch liczb jest przykład, w którym jest ona osiągana. Co najmniej dziewięć boków nie dzieli się przez 4, a dla każdej liczby pierwszej od 5 wzwyż co najmniej dziesięć boków nie dzieli się przez tę liczbę.
+If the sides have no common divisor greater than 1, at least eight of them are odd, and at least nine if the side of the large square is odd. Examples reach both numbers. At least ten sides are not divisible by 4, and for every prime number from 5 on, at least ten are not divisible by it. If a prime number divides some of the sides but not all, and <i>k</i> of the squares have a side it does not divide, then it is less than 2<sup><i>k</i></sup>. This also holds for rectangles cut into squares.
+Jeśli boki nie mają wspólnego dzielnika większego niż 1, to co najmniej osiem z nich jest nieparzystych, a co najmniej dziewięć, gdy nieparzysty jest bok dużego kwadratu. Dla każdej z tych dwóch liczb jest przykład, w którym jest ona osiągana. Co najmniej dziesięć boków nie dzieli się przez 4, a dla każdej liczby pierwszej od 5 wzwyż co najmniej dziesięć boków nie dzieli się przez tę liczbę. Jeśli liczba pierwsza dzieli niektóre boki, ale nie wszystkie, a <i>k</i> kwadratów ma bok, który się przez nią nie dzieli, to jest ona mniejsza niż 2<sup><i>k</i></sup>. Dotyczy to także prostokątów podzielonych na kwadraty.
 
-<b>Lean:</b> the numbered theorems and the examples. Not in Lean: that the example in Theorem 1.4(b) has 23 tiles, and the strict bound in Theorem 8.1(b) for rectangles. <b>Computation only:</b> searches through catalogues of squared squares.
-<b>Lean:</b> numerowane twierdzenia i przykłady. Nie ma w Leanie: że przykład w twierdzeniu 1.4(b) składa się z 23 kwadratów, i ostrego oszacowania w twierdzeniu 8.1(b) dla prostokątów. <b>Tylko obliczenia:</b> przeszukania katalogów kwadratów podzielonych na kwadraty.
+<b>Lean:</b> all numbered theorems, and the examples. <b>Computation only:</b> at least twelve sides not divisible by a prime number from 5 on, and searches through catalogues of squared squares.
+<b>Lean:</b> wszystkie numerowane twierdzenia i przykłady. <b>Tylko obliczenia:</b> co najmniej dwanaście boków niepodzielnych przez liczbę pierwszą od 5 wzwyż oraz przeszukania katalogów kwadratów podzielonych na kwadraty.
 
 A square of side 110 cut into 22 different squares. The eight with an odd side are removed.
 Kwadrat o boku 110 podzielony na 22 różne kwadraty. Usunięto wszystkie osiem kwadratów o boku nieparzystym.
