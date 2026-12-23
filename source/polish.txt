@@ -378,8 +378,8 @@ Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymal
 Take <i>n</i> groups of 2<i>d</i> items, where every item clashes with at most <i>d</i> others. There are at least (<i>d</i>/20)<sup><i>n</i></sup> ways to choose one item from each group without a clash.
 Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Po jednym elemencie z każdej grupy można wybrać bez konfliktu na co najmniej (<i>d</i>/20)<sup><i>n</i></sup> sposobów.
 
-Penny Haxell proved that there is always one. For <i>d</i> up to 20 our bound says no more than that theorem.
-Penny Haxell udowodniła, że co najmniej jeden taki wybór zawsze istnieje. Dla <i>d</i> nie większego niż 20 nasze oszacowanie nie mówi nic ponad to twierdzenie.
+Penny Haxell proved that there is always one. For <i>d</i> up to 20 our bound says no more than that theorem. For many groups and <i>d</i> below about 800, the <a>general bound of Cames van Batenburg, Haxell, Kang and Wdowinski</a> is larger than ours. Ours has the full growth in <i>d</i>, as <i>d</i><sup><i>n</i></sup>, and is better for larger <i>d</i>.
+Penny Haxell udowodniła, że co najmniej jeden taki wybór zawsze istnieje. Dla <i>d</i> nie większego niż 20 nasze oszacowanie nie mówi nic ponad to twierdzenie. Gdy grup jest dużo, a <i>d</i> jest mniejsze niż około 800, większe od naszego jest <a>ogólne oszacowanie, które podali Cames van Batenburg, Haxell, Kang i Wdowinski</a>. Nasze rośnie z <i>d</i> w pełnym tempie, jak <i>d</i><sup><i>n</i></sup>, i dla większych <i>d</i> jest lepsze.
 
 <b>Lean:</b> every theorem in the main table of the paper.
 <b>Lean:</b> wszystkie twierdzenia z głównej tabeli pracy.
