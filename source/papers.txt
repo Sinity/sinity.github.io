@@ -11,6 +11,7 @@ square-free-lists          square-free-lists        paper/v6/square-free-lists-v
 square-free-large-lists    square-free-large-lists  paper/square-free-large-lists.pdf
 power-free-lists           power-free-lists         paper/power-free-lists.pdf
 independent-transversals   independent-transversals paper/independent-transversals.pdf
+degree-two-or-seven-rows   independent-transversals paper/degree-two-or-seven-rows.pdf
 degree-two-transversals    independent-transversals paper/degree-two-transversals.pdf
 up-to-seven-rows           independent-transversals paper/up-to-seven-rows.pdf
 union-transversals         independent-transversals paper/union-transversals.pdf

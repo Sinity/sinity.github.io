@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Szesnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
+    <p>Piętnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
     <p>Główny wynik każdej pracy jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie podanym tylko w&nbsp;pracy albo na obliczeniach.</p>
     <nav aria-label="Tematy">
       <ul>
@@ -65,8 +65,7 @@
       <li><a href="#words-large"><span class="plate ochre"><img src="../../figures/words-large.svg" alt=""></span><span>Słowa bezkwadra&shy;towe z&nbsp;dużych list</span></a><span class="pdf"><a href="../../math/papers/square-free-large-lists.pdf" aria-label="PDF: Słowa bezkwadratowe z&nbsp;dużych list">PDF</a></span></li>
       <li><a href="#words-power"><span class="plate ochre"><img src="../../figures/words-power.svg" alt=""></span><span>Słowa bez potęg tworzone z&nbsp;list</span></a><span class="pdf"><a href="../../math/papers/power-free-lists.pdf" aria-label="PDF: Słowa bez potęg tworzone z&nbsp;list">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../../figures/transversals.svg" alt=""></span><span>Zliczanie trans&shy;wersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia</span></a><span class="pdf"><a href="../../math/papers/independent-transversals.pdf" aria-label="PDF: Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia">PDF</a></span></li>
-      <li><a href="#degree-two"><span class="plate sky"><img src="../../figures/ring-six.svg" alt=""></span><span>Transwersale niezależne przy maksymalnym stopniu dwa</span></a><span class="pdf"><a href="../../math/papers/degree-two-transversals.pdf" aria-label="PDF: Transwersale niezależne przy maksymalnym stopniu dwa">PDF</a></span></li>
-      <li><a href="#seven-rows"><span class="plate sky"><img src="../../figures/rings.svg" alt=""></span><span>Zliczanie trans&shy;wersal niezależnych dla co najwyżej siedmiu wierszy</span></a><span class="pdf"><a href="../../math/papers/up-to-seven-rows.pdf" aria-label="PDF: Zliczanie transwersal niezależnych dla co najwyżej siedmiu wierszy">PDF</a></span></li>
+      <li><a href="#degree-two"><span class="plate sky"><img src="../../figures/ring-six.svg" alt=""></span><span>Zliczanie trans&shy;wersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy</span></a><span class="pdf"><a href="../../math/papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Zliczanie transwersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy">PDF</a></span></li>
       <li><a href="#union"><span class="plate sky"><img src="../../figures/union.svg" alt=""></span><span>Transwersale niezależne przy warunku na sumę mnogościową sąsiedztw</span></a><span class="pdf"><a href="../../math/papers/union-transversals.pdf" aria-label="PDF: Transwersale niezależne przy warunku na sumę mnogościową sąsiedztw">PDF</a></span></li>
       <li><a href="#free-rows"><span class="plate sky"><img src="../../figures/free-rows.svg" alt=""></span><span>Wiersze wolne od konfliktów: hipoteza o&nbsp;zliczaniu trans&shy;wersal niezależnych</span></a><span class="pdf"><a href="../../math/papers/clear-rows.pdf" aria-label="PDF: Wiersze wolne od konfliktów: hipoteza o&nbsp;zliczaniu transwersal niezależnych">PDF</a></span></li>
       <li><a href="#one-half"><span class="plate sky"><img src="../../figures/table.svg" alt=""></span><span>Unikanie konfliktów przy obciążeniu nie większym niż jedna druga</span></a><span class="pdf"><a href="../../math/papers/local-lemma.pdf" aria-label="PDF: Unikanie konfliktów przy obciążeniu nie większym niż jedna druga">PDF</a></span></li>
@@ -275,32 +274,17 @@
       </div>
     </article>
     <article id="degree-two">
-      <figure><div class="plate sky"><img src="../../figures/ring-six.svg" alt="Sześć grup po cztery elementy ustawionych w&nbsp;krąg. Zwrócone ku sobie połowy sąsiednich grup są w&nbsp;pełnym konflikcie."></div><figcaption>Krąg sześciu grup. Ma 128 wyborów bez konfliktów; jeden zakreślono.</figcaption></figure>
-      <div>
-        <h3><span lang="en">Independent transversals at maximum degree two</span> <small>Transwersale niezależne przy maksymalnym stopniu dwa</small></h3>
-        <p class="claim">Jeśli każda z&nbsp;<i>n</i> grup ma cztery elementy i&nbsp;każdy element jest w&nbsp;konflikcie z&nbsp;najwyżej dwoma innymi, to wyborów bez konfliktów jest co najmniej 2<sup><i>n</i>+1</sup>.</p>
-        <p class="more">Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring).</p>
-        <p class="status"><b>Lean:</b> oszacowanie i&nbsp;przypadek równości.</p>
+      <figure><div class="plate sky"><img src="../../figures/ring-six.svg" alt="Sześć grup po cztery elementy ustawionych w&nbsp;krąg. Zwrócone ku sobie połowy sąsiednich grup są w&nbsp;pełnym konflikcie."></div><figcaption>Krąg sześciu grup. Ma 128 wyborów bez konfliktów; jeden zakreślono.</figcaption>
+        <div class="plate sky"><img src="../../figures/rings.svg" alt="Cztery kręgi grup po cztery elementy, w&nbsp;każdym zakreślono jeden wybór bez konfliktów."></div><figcaption>Kręgi czterech, pięciu, sześciu i&nbsp;siedmiu grup, tutaj po cztery elementy w&nbsp;grupie.</figcaption></figure>
+      <div id="seven-rows">
+        <h3><span lang="en">Counting independent transversals: maximum degree two, or at most seven rows</span> <small>Zliczanie transwersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy</small></h3>
+        <p class="claim">Mamy <i>n</i> grup po 2<i>d</i> elementów i&nbsp;każdy element jest w&nbsp;konflikcie z&nbsp;najwyżej <i>d</i> innymi. Jeśli <i>d</i>&nbsp;=&nbsp;2 albo jeśli grup jest cztery, pięć, sześć lub siedem, to wyborów bez konfliktów jest co najmniej 2<i>d</i><sup><i>n</i></sup>.</p>
+        <p class="more">Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring). Jeśli <i>d</i>&nbsp;=&nbsp;2, to każdy inny układ co najmniej trzech grup ma ich więcej, co najmniej 1&nbsp;+&nbsp;1/2<sup>13</sup> razy tyle. Dla czterech i&nbsp;pięciu grup udowodnione już wcześniej było i&nbsp;oszacowanie (BeiningWu), i&nbsp;to, że osiąga je tylko krąg (science-prince).</p>
+        <p class="status"><b>Lean:</b> wszystkie twierdzenia.</p>
         <p class="links">
-          <a href="../../math/papers/degree-two-transversals.pdf" aria-label="Praca (PDF): Independent transversals at maximum degree two">Praca (PDF)</a>
-          <a href="https://hexagonmath.org/2612.06326" aria-label="Hexagon: Independent transversals at maximum degree two">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/DegreeTwo" aria-label="Kod w Leanie: Independent transversals at maximum degree two">Kod w&nbsp;Leanie</a>
-          <a href="https://projectdiderot.com/papers/b1d438a6-d10c-4958-aebb-2c64b608409b" aria-label="Diderot: Independent transversals at maximum degree two">Diderot</a>
-        </p>
-      </div>
-    </article>
-    <article id="seven-rows">
-      <figure><div class="plate sky"><img src="../../figures/rings.svg" alt="Cztery kręgi grup po cztery elementy, w&nbsp;każdym zakreślono jeden wybór bez konfliktów."></div><figcaption>Kręgi czterech, pięciu, sześciu i&nbsp;siedmiu grup, tutaj po cztery elementy w&nbsp;grupie.</figcaption></figure>
-      <div>
-        <h3><span lang="en">Counting independent transversals of up to seven rows</span> <small>Zliczanie transwersal niezależnych dla co najwyżej siedmiu wierszy</small></h3>
-        <p class="claim">Dla czterech, pięciu, sześciu i&nbsp;siedmiu grup po 2<i>d</i> elementów, z&nbsp;których każdy ma najwyżej <i>d</i> konfliktów, wyborów bez konfliktów jest co najmniej 2<i>d</i><sup><i>n</i></sup>, gdzie <i>n</i> to liczba grup.</p>
-        <p class="more">Tak mało ma ich tylko krąg. Dla czterech i&nbsp;pięciu grup oszacowanie było udowodnione już wcześniej (BeiningWu).</p>
-        <p class="status"><b>Lean:</b> oszacowanie i&nbsp;przypadek równości.</p>
-        <p class="links">
-          <a href="../../math/papers/up-to-seven-rows.pdf" aria-label="Praca (PDF): Counting independent transversals of up to seven rows">Praca (PDF)</a>
-          <a href="https://hexagonmath.org/2612.06302" aria-label="Hexagon: Counting independent transversals of up to seven rows">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-few-rows" aria-label="Kod w Leanie: Counting independent transversals of up to seven rows">Kod w&nbsp;Leanie</a>
-          <a href="https://projectdiderot.com/papers/9077af57-d428-44a6-be70-cfa71cfd37e8" aria-label="Diderot: Counting independent transversals of up to seven rows">Diderot</a>
+          <a href="../../math/papers/degree-two-or-seven-rows.pdf" aria-label="Praca (PDF): Counting independent transversals: maximum degree two, or at most seven rows">Praca (PDF)</a>
+          <a href="https://hexagonmath.org/2612.06302" aria-label="Hexagon: Counting independent transversals: maximum degree two, or at most seven rows">Hexagon</a>
+          <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: Counting independent transversals: maximum degree two, or at most seven rows">Kod w&nbsp;Leanie</a>
         </p>
       </div>
     </article>

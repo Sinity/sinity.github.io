@@ -15,8 +15,8 @@ Kwadrat o boku 112 podzielony na 21 kwadratów różnej wielkości. Kwadraty, kt
 Mathematics
 Matematyka
 
-Sixteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
-Szesnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
+Fifteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
+Piętnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
 
 One tile of each size
 Po jednym kafelku każdej wielkości
@@ -39,8 +39,8 @@ W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zo
 Choosing and counting
 Wybieranie i zliczanie
 
-One item from each group, and no two that clash. How many ways are there at least? Seven papers.
-Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Siedem prac.
+One item from each group, and no two that clash. How many ways are there at least? Six papers.
+Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Sześć prac.
 
 Open questions
 Pytania otwarte
@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Sixteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Szesnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Fifteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Piętnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 The main result of every paper is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
 Główny wynik każdej pracy jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie podanym tylko w pracy albo na obliczeniach.
@@ -384,38 +384,26 @@ Penny Haxell udowodniła, że co najmniej jeden taki wybór zawsze istnieje. Dla
 <b>Lean:</b> every theorem in the main table of the paper.
 <b>Lean:</b> wszystkie twierdzenia z głównej tabeli pracy.
 
+@Counting independent transversals: maximum degree two, or at most seven rows
+Zliczanie transwersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy
+
+Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. If <i>d</i>~=~2, or if there are four, five, six or seven groups, there are at least 2<i>d</i><sup><i>n</i></sup> choices without clashes.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Jeśli <i>d</i>~=~2 albo jeśli grup jest cztery, pięć, sześć lub siedem, to wyborów bez konfliktów jest co najmniej 2<i>d</i><sup><i>n</i></sup>.
+
+With three or more groups, only the ring has so few. If <i>d</i>~=~2, all other arrangements of three or more groups have more by a factor of at least 1~+~1/2<sup>13</sup>. For four and five groups BeiningWu had proved the bound before, and science-prince that only the ring reaches it.
+Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring). Jeśli <i>d</i>~=~2, to każdy inny układ co najmniej trzech grup ma ich więcej, co najmniej 1~+~1/2<sup>13</sup> razy tyle. Dla czterech i pięciu grup udowodnione już wcześniej było i oszacowanie (BeiningWu), i to, że osiąga je tylko krąg (science-prince).
+
 Six groups of four items in a ring. Facing halves of neighbouring groups clash completely.
 Sześć grup po cztery elementy ustawionych w krąg. Zwrócone ku sobie połowy sąsiednich grup są w pełnym konflikcie.
 
 The ring of six groups. It has 128 choices without clashes; one is circled.
 Krąg sześciu grup. Ma 128 wyborów bez konfliktów; jeden zakreślono.
 
-@Independent transversals at maximum degree two
-Transwersale niezależne przy maksymalnym stopniu dwa
-
-If each of <i>n</i> groups has four items and every item clashes with at most two others, there are at least 2<sup><i>n</i>+1</sup> choices without clashes.
-Jeśli każda z <i>n</i> grup ma cztery elementy i każdy element jest w konflikcie z najwyżej dwoma innymi, to wyborów bez konfliktów jest co najmniej 2<sup><i>n</i>+1</sup>.
-
-For three or more groups, only the ring has so few.
-Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring).
-
-<b>Lean:</b> the bound and the case of equality.
-<b>Lean:</b> oszacowanie i przypadek równości.
-
 Four rings of groups of four items, each with one choice without clashes circled.
 Cztery kręgi grup po cztery elementy, w każdym zakreślono jeden wybór bez konfliktów.
 
 The rings of four, five, six and seven groups, here with four items in each.
 Kręgi czterech, pięciu, sześciu i siedmiu grup, tutaj po cztery elementy w grupie.
-
-@Counting independent transversals of up to seven rows
-Zliczanie transwersal niezależnych dla co najwyżej siedmiu wierszy
-
-For four, five, six and seven groups of 2<i>d</i> items, with at most <i>d</i> clashes for every item, there are at least 2<i>d</i><sup><i>n</i></sup> choices without clashes.
-Dla czterech, pięciu, sześciu i siedmiu grup po 2<i>d</i> elementów, z których każdy ma najwyżej <i>d</i> konfliktów, wyborów bez konfliktów jest co najmniej 2<i>d</i><sup><i>n</i></sup>, gdzie <i>n</i> to liczba grup.
-
-Only the ring has so few. For four and five groups BeiningWu had proved the bound before.
-Tak mało ma ich tylko krąg. Dla czterech i pięciu grup oszacowanie było udowodnione już wcześniej (BeiningWu).
 
 Five rows of five items; the items of each column are joined. One item in each row and column is circled.
 Pięć wierszy po pięć elementów; elementy każdej kolumny są połączone. W każdym wierszu i w każdej kolumnie zakreślono jeden element.

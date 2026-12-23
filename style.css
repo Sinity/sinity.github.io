@@ -82,6 +82,7 @@ html:lang(pl) .title h1 { font-size: calc(var(--u) * 3.45); }
 .index .plate { aspect-ratio: 3 / 2; padding: 5%; }
 @media (min-width: 44.01rem) {                                  /* the last tile fills the row of five */
   .index li:nth-child(5n+1):last-child { grid-column: span 5; }
+  .index li:nth-child(5n+1):last-child .plate { height: auto; padding: .7rem; }
   .index li:nth-child(5n+2):last-child { grid-column: span 4; }
   .index li:nth-child(5n+3):last-child { grid-column: span 3; }
   .index li:nth-child(5n+4):last-child { grid-column: span 2; }
