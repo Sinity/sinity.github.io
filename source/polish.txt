@@ -502,3 +502,20 @@ Strona główna
 
 Papers: <a>CC BY 4.0</a>. Code: <a>Apache 2.0</a>.
 Prace: <a>CC BY 4.0</a>. Kod: <a>Apache 2.0</a>.
+
+# ---- Research maps
+
+Research maps
+Mapy badań
+
+Research map: what is known, tried and false
+Mapa badań: co wiadomo, czego próbowano, co jest fałszywe
+
+Counting choices without clashes
+Ile jest wyborów bez konfliktów?
+
+One open conjecture: what is proved, what was tried, where it stops, and which plausible statements are false.
+Jedna otwarta hipoteza: co udowodniono, czego próbowano, gdzie próby się urywają i które wiarygodnie brzmiące zdania są fałszywe.
+
+How this is made
+Jak to powstaje

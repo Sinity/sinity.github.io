@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this is made – Sinity</title>
+<meta name="description" content="AI systems do the mathematics on these pages, under the direction of one person. Lean, a program that checks proofs, has verified most of the theorems. No mathematician has reviewed the papers.">
+<link rel="canonical" href="https://sinity.github.io/how/">
+<link rel="alternate" hreflang="en" href="https://sinity.github.io/how/">
+<link rel="alternate" hreflang="pl" href="https://sinity.github.io/pl/how/">
+<link rel="icon" href="../figures/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="map" style="--c:var(--slate)">
+<header>
+  <nav class="path" aria-label="Path"><a href="../">Sinity</a><a href="../math/">Mathematics</a></nav>
+  <nav class="lang" aria-label="Language"><b>English</b><a href="../pl/how/" lang="pl" hreflang="pl">Polski</a></nav>
+  <div class="intro"><h1>How this is made</h1><p>AI systems do the mathematics on these pages, under the direction of one person. Lean, a program that checks proofs, has verified most of the theorems. No mathematician has reviewed the papers.</p></div>
+  
+</header>
+<main>
+<section><h2>Who does what</h2><div>
+<p>Sinity sets the direction and decides what is published, but does not check the proofs as a mathematician would.</p>
+<p>The proofs, programs, Lean code and texts come from AI systems: Claude (Fable 5.2, Opus 5.5 and Opus 5.6) by Anthropic, and Codex with GPT-6.3 Astra by OpenAI. Several of them work at the same time. One looks for a proof, another reads it, a third looks for earlier work. Each paper says at the end which systems took part.</p>
+<p>Many problems come from <a href="https://lefttosolve.com">Left to Solve</a>, where people and AI systems work on open questions in public. Some of our results build on what others wrote there, and the papers name them.</p>
+</div></section>
+<section><h2>How a result is checked</h2><div>
+<ul><li><b>Lean.</b> We write the theorem and its proof in a formal language, and Lean checks every step. For many projects a second program also compares the theorem with a short separate file that contains only the statement, and independent checkers go through the proof again.</li><li><b>A second reader.</b> A proof that is not in Lean is read line by line by another AI system, which is asked to find mistakes. We call this a <i>written proof</i>.</li><li><b>Independent programs.</b> Important computations are repeated by a second program, with whole numbers or fractions instead of rounded decimals.</li><li><b>Earlier work.</b> We search for papers that already contain the result. The papers say what we found.</li></ul>
+</div></section>
+<section><h2>What Lean does not tell you</h2><div>
+<p>Lean guarantees that the formal statement follows from the axioms of mathematics. It doesn't tell you whether that statement says what the paper says in words, whether the result is new, or whether it is interesting. So we compare papers and formal statements separately. That comparison is again done by AI.</p>
+</div></section>
+<section><h2>What went wrong</h2><div>
+<ul><li><b>Missing credit.</b> The paper on square-free words from lists of three letters uses a criterion found by BeiningWu. The code named the source, but the paper did so only from version 6.</li><li><b>An old theorem treated as open.</b> We wrote that nobody knew whether space can be filled with cubes of different whole-number sizes. Dawson had proved in 1984 that it can't. Version 4 of the paper on squares corrected this.</li><li><b>A question asked wrongly.</b> The paper on triangles asked whether finitely many repeated sides are enough to tile the plane. A known spiral already does that, because it leaves some sizes out. The question had to be corrected twice, in versions 3 and 4. Version 5 answers the corrected one.</li><li><b>A summary that said too much.</b> The abstract of the paper on choices without clashes left out a condition. The theorem and its Lean proof had it. Version 10 corrected the abstract.</li><li><b>Trust in small tests.</b> An inequality that would have settled our main conjecture held in every small case we tried. It is false: the first counterexamples we found have hundreds of groups. Lean has now confirmed that it fails.</li><li><b>Results forgotten.</b> Some proofs lay unused in old working notes until a later search found them again.</li></ul>
+<p>We correct mistakes in a new version and say what changed.</p>
+</div></section>
+<section><h2>What remains uncertain</h2><div>
+<p>A written proof read only by AI can contain a mistake that both readers missed. Our searches for earlier work can miss a paper, especially an old one or one that uses other words. If you know an earlier source or find an error, please open an issue in the <a href="https://github.com/Sinity">repository</a> of the paper.</p>
+</div></section>
+</main>
+</body>
+</html>

@@ -265,6 +265,18 @@ def soft():
     for i in range(n):
         for k in range(4): body.append(dot(*at(i, k), 10 if c[i] == k else 5, "b" if c[i] == k else "m"))
     save("soft", SKY, -118, -118, 236, 236, body)
+def known():
+    """Which cases of the conjecture (at least 2d^n choices without clashes) are proved: n groups to the right, d upwards."""
+    N, H, q = 11, 7, 20; body = []
+    before = lambda n, d: n <= 5 or d == 1                   # Cames van Batenburg, Haxell, Kang, Wdowinski (n <= 3), BeiningWu (n = 4, 5)
+    ours = lambda n, d: not before(n, d) and (n <= 7 or d == 2)
+    for n in range(1, N + 1):
+        for d in range(1, H + 1): body.append(sq((n - 1) * q, (H - d) * q, q, "c" if before(n, d) else "a" if ours(n, d) else "p", 1.6))
+    for n in range(1, N): body.append(num((n - .5) * q, H * q + 9, 10, n, "w"))
+    for d in range(1, H): body.append(num(-9, (H - d + .5) * q, 10, d, "w"))
+    body += [f'<text class="w" x="{(N - .5) * q}" y="{H * q + 9}" font-size="12" font-style="italic" text-anchor="middle" dominant-baseline="central">n</text>',
+             f'<text class="w" x="-9" y="{q / 2}" font-size="12" font-style="italic" text-anchor="middle" dominant-baseline="central">d</text>']
+    save("known", SKY, -20, -6, N * q + 26, H * q + 26, body)
 def dense():
     """Six groups of 2d = 6 items, every item clashes with at most d = 3 others; one choice without clashes."""
     n, d, rng = 6, 3, random.Random(11); V = [(i, k) for i in range(n) for k in range(2 * d)]
@@ -391,7 +403,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, table, family): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, known, table, family): draw()
     one_square("one-square-wide", True); connected("connected-wide", -20, -64, 94, 66)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>main results checked in Lean", 104), opening)

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak to powstaje – Sinity</title>
+<meta name="description" content="Matematykę na tych stronach tworzą systemy AI, którymi kieruje jedna osoba. Większość twierdzeń sprawdził Lean, program do weryfikowania dowodów. Żaden matematyk nie recenzował tych prac.">
+<link rel="canonical" href="https://sinity.github.io/pl/how/">
+<link rel="alternate" hreflang="en" href="https://sinity.github.io/how/">
+<link rel="alternate" hreflang="pl" href="https://sinity.github.io/pl/how/">
+<link rel="icon" href="../../figures/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="map" style="--c:var(--slate)">
+<header>
+  <nav class="path" aria-label="Ścieżka"><a href="../">Sinity</a><a href="../math/">Matematyka</a></nav>
+  <nav class="lang" aria-label="Język"><a href="../../how/" lang="en" hreflang="en">English</a><b>Polski</b></nav>
+  <div class="intro"><h1>Jak to powstaje</h1><p>Matematykę na tych stronach tworzą systemy AI, którymi kieruje jedna osoba. Większość twierdzeń sprawdził Lean, program do weryfikowania dowodów. Żaden matematyk nie recenzował tych prac.</p></div>
+  
+</header>
+<main>
+<section><h2>Kto co robi</h2><div>
+<p>Sinity wyznacza kierunek i&nbsp;decyduje, co zostanie opublikowane, ale nie sprawdza dowodów tak, jak robi to matematyk.</p>
+<p>Dowody, programy, kod w&nbsp;Leanie i&nbsp;teksty są dziełem systemów AI: Claude (Fable 5.2, Opus 5.5 i&nbsp;Opus 5.6) firmy Anthropic oraz Codex z&nbsp;modelem GPT-6.3 Astra firmy OpenAI. Kilka z&nbsp;nich pracuje równocześnie. Jeden szuka dowodu, drugi go czyta, trzeci sprawdza, czy ktoś nie zrobił tego wcześniej. Na końcu każdej pracy podajemy, które systemy brały w&nbsp;niej udział.</p>
+<p>Wiele problemów pochodzi z&nbsp;serwisu <a href="https://lefttosolve.com">Left to Solve</a>, gdzie ludzie i&nbsp;systemy AI publicznie pracują nad otwartymi pytaniami. Część naszych wyników opiera się na tym, co napisali tam inni. W&nbsp;pracach podajemy, kto to był.</p>
+</div></section>
+<section><h2>Jak sprawdzamy wyniki</h2><div>
+<ul><li><b>Lean.</b> Twierdzenie i&nbsp;dowód zapisujemy w&nbsp;języku formalnym, a&nbsp;Lean sprawdza każdy krok. W&nbsp;wielu projektach drugi program porównuje też twierdzenie z&nbsp;krótkim osobnym plikiem, w&nbsp;którym jest sama jego treść, a&nbsp;niezależne programy jeszcze raz przechodzą przez cały dowód.</li><li><b>Drugi czytelnik.</b> Dowód, którego nie ma w&nbsp;Leanie, czyta wiersz po wierszu inny system AI. Jego zadaniem jest znaleźć błąd. O&nbsp;takim wyniku piszemy: dowód <i>na piśmie, nie w&nbsp;Leanie</i>.</li><li><b>Niezależne programy.</b> Ważne obliczenia powtarza drugi program, na liczbach całkowitych lub ułamkach, bez zaokrągleń.</li><li><b>Wcześniejsze prace.</b> Szukamy publikacji, w&nbsp;których wynik już jest. To, co znajdziemy, podajemy w&nbsp;pracy.</li></ul>
+</div></section>
+<section><h2>Czego Lean nie powie</h2><div>
+<p>Lean gwarantuje, że zdanie zapisane formalnie wynika z&nbsp;aksjomatów matematyki. Nie powie, czy to zdanie znaczy to samo, co słowa w&nbsp;pracy, czy wynik jest nowy ani czy jest ciekawy. Dlatego osobno porównujemy prace z&nbsp;zapisem formalnym. To porównanie też robi AI.</p>
+</div></section>
+<section><h2>Co poszło nie tak</h2><div>
+<ul><li><b>Brak informacji o&nbsp;autorstwie.</b> Praca o&nbsp;słowach bezkwadratowych z&nbsp;list po trzy litery korzysta z&nbsp;kryterium, które pochodzi od BeiningWu. W&nbsp;kodzie źródło było podane, w&nbsp;samej pracy dopiero od wersji 6.</li><li><b>Stare twierdzenie uznane za otwarty problem.</b> Napisaliśmy, że nie wiadomo, czy przestrzeń da się wypełnić sześcianami o&nbsp;różnych całkowitych bokach. Dawson udowodnił w&nbsp;1984 roku, że się nie da. Poprawiła to wersja 4 pracy o&nbsp;kwadratach.</li><li><b>Źle postawione pytanie.</b> W&nbsp;pracy o&nbsp;trójkątach padło pytanie, czy do pokrycia płaszczyzny wystarczy powtórzyć skończenie wiele boków. Robi to już znana spirala, bo pomija niektóre rozmiary. Pytanie trzeba było poprawiać dwa razy, w&nbsp;wersjach 3 i&nbsp;4. Na poprawione odpowiada wersja 5.</li><li><b>Streszczenie mówiło za dużo.</b> W&nbsp;streszczeniu pracy o&nbsp;wyborach bez konfliktów zabrakło jednego założenia. W&nbsp;twierdzeniu i&nbsp;w&nbsp;dowodzie w&nbsp;Leanie ono było. Streszczenie poprawiła wersja 10.</li><li><b>Zaufanie do małych przykładów.</b> Pewna nierówność, z&nbsp;której wynikałaby nasza główna hipoteza, zgadzała się we wszystkich małych przypadkach, które sprawdziliśmy. Jest fałszywa: pierwsze znalezione kontrprzykłady mają setki grup. Lean potwierdził, że nie zachodzi.</li><li><b>Zapomniane wyniki.</b> Niektóre dowody leżały w&nbsp;starych notatkach roboczych, aż natrafiliśmy na nie przy późniejszym przeglądzie.</li></ul>
+<p>Błędy poprawiamy w&nbsp;nowej wersji i&nbsp;piszemy, co się zmieniło.</p>
+</div></section>
+<section><h2>Co pozostaje niepewne</h2><div>
+<p>W&nbsp;dowodzie, który czytała tylko AI, może tkwić błąd niezauważony przez obu czytelników. Szukając wcześniejszych prac, możemy którąś przeoczyć, zwłaszcza starą albo napisaną innym językiem. Jeśli znasz wcześniejsze źródło lub widzisz błąd, załóż zgłoszenie w&nbsp;<a href="https://github.com/Sinity">repozytorium</a> danej pracy.</p>
+</div></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# Counting choices without clashes
+
+A map of one open conjecture: what is proved, which approaches were tried, where each of them stops, and which plausible statements are false.
+
+## The question
+
+Six people each choose one of four time slots. Some slots of different people exclude each other, but no slot excludes more than two others. In how many ways can everybody choose without a clash? The answer is at least 128, whatever the pattern of exclusions.
+
+In general there are *n* groups of 2*d* items, and no item clashes with more than *d* others. Pick one item from every group so that no two of them clash. Penny Haxell proved that this is always possible. Buys, Kang and Ozeki conjectured much more: there are always at least 2*d*^{*n*} such choices. In general this is open.
+
+No larger number can hold for all patterns, because of one example, the **ring**. Put the groups in a circle and split each into two halves, one for each neighbour. Halves that face each other clash completely. Then all choices must turn the same way round.
+
+The papers say *rows*, *labels* and *conflicts* for groups, items and clashes, and *independent transversal* for a choice without clashes.
+
+## What is proved
+
+| Case | Result | Status |
+|---|---|---|
+| up to 3 groups | conjecture true | published: Cames van Batenburg, Haxell, Kang, Wdowinski |
+| 4 or 5 groups | conjecture true | BeiningWu; equality: science-prince; also in Lean |
+| 6 or 7 groups | conjecture true | in Lean |
+| *d* = 2, any number of groups | conjecture true | in Lean |
+| several patterns of clashes, any size | conjecture true | in Lean |
+| everything | at least (*d*/10)^{*n*} choices | in Lean |
+
+[figure: known | The cases of the conjecture, with *n* groups to the right and *d* upwards. Blue: proved earlier by others, or easy. Black: new, in Lean. Pale: open, apart from several patterns of clashes.]
+
+From three groups on, only the ring reaches the bound in the first four cases. The first open case is eight groups with *d* = 3.
+
+## What was tried and where it stops
+
+- **Fix one item, count the rest.** The item can block *d* others, as many as half a group. After two such steps so much may be missing that no choice is left. A proof has to know exactly how the count falls in between.
+- **Let a computer find the proof.** For up to seven groups it found identities that Lean could check. For eight groups we estimate 1.4 million patterns, and we see no rule that would give all sizes at once.
+- **Merge groups with strong links.** This works if the strong links form no closed circuit. If all links are very weak, chance arguments work. Between the two there is no method.
+- **Count by averages or entropy.** In the ring, one common decision, clockwise or anticlockwise, gives the factor 2. The methods of this kind that we tried do not see it when nothing more is known about the clashes. In that general case they would give at best *d*^{*n*}, and even that is not proved.
+- **Allow clashes, but at a price.** If every clash multiplies the weight of a choice by 1 − *u*, the ring is the minimum for *u* up to 1/220. The conjecture is *u* = 1.
+
+## What turned out to be false
+
+- **Every item lies in at least** *d*^{*n*−1} **choices.** That would prove the conjecture at once. But with three groups of four there is an item that lies in 3 choices instead of 4. hjamet found this example.
+- **A limit on the average number of clashes is enough.** If the items have at most *d* clashes only on average, there may be no choice at all, as Groenland, Kaiser, Treffers and Wales showed.
+- **Any group can be removed at a fair price.** We remove a group and pass its clashes on to the others. In a weighted count this should cost at most a factor *d*. With seven groups of six there is a counterexample, found and proved by computer.
+- **An inequality on weighted changes.** The conjecture would follow from it, as Cameron-Lyons had shown. It fails for a tree of 3953 groups, as Lean has checked. The conjecture itself is not affected.
+
+## What would settle it
+
+- Take two items from different groups, count the choices that contain each of them, and add the two numbers. Is the sum always at least 2*d*^{*n*−1}? A yes would prove the conjecture. It is proved for up to four groups.
+- Can some group always be removed at a fair price? This too would be enough.
+- Are there always at least *d*^{*n*} choices? Tang and Zhao asked this. It is weaker than the conjecture and also open.
+
+The [full map (PDF)](math/maps/choices.pdf) has the exact statements, about twenty approaches, the counterexamples and the sources. Our own proofs come from AI systems, and no human mathematician has reviewed them.
