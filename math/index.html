@@ -141,8 +141,7 @@
       <figure><div class="plate sea"><img src="../figures/connected.svg" alt="The squares of sides 1 to 18 lying together in the middle of larger squares, drawn to scale."></div><figcaption>The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 18.</figcaption></figure>
       <div>
         <h3>The small squares cannot stay together</h3>
-        <p class="claim">Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece. In some tiling they do so for every <i>n</i> up to 18.</p>
-        <p class="more">This holds even if touching at a corner counts.</p>
+        <p class="claim">Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece, even if touching at a corner counts. There is a tiling in which they form one for every <i>n</i> up to 18.</p>
         <p class="status"><b>Lean:</b> both theorems, for squares with parallel sides. <b>Written proof, not in Lean:</b> the sides are always parallel.</p>
         <p class="links">
           <a href="papers/connected-squares.pdf" aria-label="Paper (PDF): The small squares cannot stay together">Paper (PDF)</a>
@@ -279,7 +278,7 @@
       <div>
         <h3>When are there at least 2dⁿ independent transversals?</h3>
         <p class="claim">Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes? The paper lists the arrangements for which this is proved, with sources, and adds seven new classes.</p>
-        <p class="more">One of the new classes: for a group, take from every other group the largest number of its items that one item there clashes with, and add these numbers up. If the sum is at most 1.47<i>d</i> for every group, there are at least 2<i>d</i><sup><i>n</i></sup> choices. In the ring it is 2<i>d</i>.</p>
+        <p class="more">One of the new classes: for a given group, take from every other group the largest number of items of the given group that one item there clashes with, and add these numbers up. If the sum is at most 1.47<i>d</i> for every group, there are at least 2<i>d</i><sup><i>n</i></sup> choices. In the ring it is 2<i>d</i>.</p>
         <p class="status"><b>Written proofs, not in Lean:</b> the seven new classes. For each known class the paper says whether its proof is in Lean.</p>
         <p class="links">
           <a href="papers/special-classes.pdf" aria-label="Paper (PDF): When are there at least 2dⁿ independent transversals?">Paper (PDF)</a>
