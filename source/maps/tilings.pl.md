@@ -18,7 +18,7 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 |---|---|---|
 | płaszczyzna, po jednym kwadracie każdego rozmiaru | tak | opublikowane: Henle i Henle, 2008 |
 | małe kwadraty blisko siebie | tak, prawie tak blisko, jak pozwala ich pole | na piśmie, nie w Leanie; słabsze oszacowanie w Leanie |
-| 1, …, *n* spójne dla każdego *n* | nie, zawodzi najpóźniej przy 25; do 17 jest możliwe | w Leanie |
+| 1, …, *n* spójne dla każdego *n* | nie, zawodzi najpóźniej przy 19; do 18 jest możliwe | w Leanie, dla kwadratów o bokach równoległych |
 | 1, …, *n* w kilku prostokątach | tak, dla każdego dużego *n* | w Leanie |
 | boki niepodzielne przez liczbę *m* ≥ 2 | co najmniej 8, jeśli boki nie mają wspólnego dzielnika | w Leanie |
 | trójkąty, każdy rozmiar dokładnie dwa razy | tak; każdy rozmiar raz jest niemożliwy | w Leanie; niemożliwość była znana |
@@ -27,7 +27,7 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 
 - **Wypełnianie luk.** Jedno narzędzie pojawia się prawie wszędzie: duże prostokąty można wypełnić różnymi kwadratami, i to z zakazem używania wielu rozmiarów. Nikt jednak nie wie, jak duże muszą być. Dlatego większości tych parkietaży nie da się narysować.
 - **Regularne bloki.** Kolejne kwadraty pasują do kraty z wąskim marginesem, więc marnuje się mało miejsca. Kwadratów użytych na marginesach brakuje jednak potem gdzie indziej. Przy prostokątach pomogła rezerwa: niektóre części buduje się z góry tak, żeby później można było wyjąć z nich jeden kwadrat.
-- **Patrzenie na narożniki.** O tym, czy małe kwadraty mogą trzymać się razem, decyduje brzeg. Nasza reguła patrzy na jeden narożnik naraz i stąd bierze się luka między 17 a 25.
+- **Patrzenie na narożniki.** O tym, czy małe kwadraty mogą trzymać się razem, decyduje brzeg. Reguła dla jednego narożnika naraz nie wystarczyła. Reguły dla dwóch sąsiednich narożników dają dokładną wartość: 18.
 - **Liczenie reszt.** W pytaniu o dzielniki śledzi się boki od linii do linii. Jeden kierunek mówi za mało. Trzeba użyć razem linii poziomych i pionowych.
 
 ## Co okazało się fałszywe

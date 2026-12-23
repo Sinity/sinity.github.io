@@ -68,16 +68,23 @@ S110 = bouwkamp(110, [60, 50, 23, 27, 24, 22, 14, 7, 16, 8, 6, 12, 15, 13, 2, 28
 S139 = check([(80, 0, 0), (59, 80, 0), (21, 80, 59), (38, 101, 59), (26, 0, 80), (19, 26, 80), (15, 45, 80), (14, 60, 80),
     (27, 74, 80), (1, 60, 94), (13, 61, 94), (16, 45, 95), (18, 101, 97), (20, 119, 97), (7, 26, 99), (12, 33, 99), (33, 0, 106),
     (32, 61, 107), (8, 93, 107), (28, 33, 111), (24, 93, 115), (2, 117, 115), (22, 117, 117)], 139, 139)
-ELL = [(1, 14, 21), (2, 12, 20), (3, 12, 22), (4, 15, 21), (5, 19, 21), (6, 19, 26), (7, 12, 25), (8, 17, 32), (9, 17, 40),
-    (10, 14, 11), (11, 14, 0), (12, 0, 20), (13, 26, 40), (14, 25, 26), (15, 24, 11), (16, 39, 11), (17, 0, 32), (20, -6, 0),
-    (26, 39, 27), (31, -6, -31), (39, 26, 53), (29, -29, 20), (51, -57, -31), (55, -29, 49), (84, -113, 20), (82, -57, -113),
-    (56, -113, -36), (65, 65, 27), (77, -134, -113), (21, -134, -36), (119, -232, -15), (104, 26, 92), (98, -232, -113),
-    (258, -232, 104), (166, 26, 196), (62, 130, 134), (424, -232, 362), (107, 130, 27), (45, 192, 134), (30, 25, -19),
-    (152, 237, 27), (46, 55, -19), (197, 192, 179), (76, 25, -95), (410, 192, 376), (213, 389, 163), (136, 389, 27),
-    (122, 101, -95), (302, 223, -275), (18, 25, -113), (180, 43, -275), (482, 43, -757), (644, -601, -757), (369, -601, -113),
-    (530, -762, 256), (161, -762, 95), (691, -1453, 95), (852, -1453, -757)]
-assert len({s for s, *_ in ELL}) == 58 and sum(s * s for s, *_ in ELL) == 2055 * 1543 - 77 * 920
-disjoint(ELL)
+KEPT = [
+    (1, 0, 0), (2, 1, 0), (3, 0, -3), (4, -4, -3), (5, -9, -4), (6, -10, -10), (7, -4, -10), (8, -10, -18), (9, -11, -27),
+    (10, -9, 1), (11, -10, 11), (12, 3, -10), (13, -24, -31), (14, -24, -18), (15, -24, -4), (16, -40, -5), (17, -2, -27),
+    (18, -29, -49), (26, -50, -31), (30, -40, 11), (20, 1, 2), (29, 15, -27), (31, -10, 22), (22, -11, -49),
+    (21, -50, -52), (40, -29, -89), (46, -86, -5), (47, -97, -52), (51, 21, 2), (33, 11, -60), (62, 44, -60),
+    (39, -125, -5), (28, -125, -33), (37, -66, -89), (19, -116, -52), (50, -116, -102), (76, -86, 41), (67, -192, -33),
+    (106, -192, 34), (23, -86, 117), (53, -63, 117), (82, -10, 53), (35, -10, 135), (69, -185, -102), (88, -63, 170),
+    (118, -181, 140), (77, -66, -166), (64, -130, -166), (55, -185, -157), (34, 72, 2), (124, -309, -157), (99, 72, 36),
+    (65, 106, -29), (173, -365, -33), (184, -365, 140), (66, -181, 258), (140, -115, 258), (95, 11, -155), (146, 25, 135),
+    (56, -365, -89), (68, -377, -157), (141, -130, -307), (126, 106, -155), (61, 171, -29), (247, -377, -404),
+    (97, -130, -404), (74, -189, 324), (44, -33, -351), (117, 25, 281), (176, -365, 324), (196, 11, -351), (25, 207, -180),
+    (249, 171, 32), (188, 232, -156), (24, 232, -180), (49, 207, -229), (73, 256, -229), (122, 207, -351),
+    (437, 420, -156), (102, -189, 398), (278, -365, 500), (229, -87, 398), (151, -87, 627), (78, 64, 627), (424, 142, 281),
+    (429, -365, 778), (502, 64, 705), (1296, -1661, -89), (315, -692, -404), (291, 566, 281), (728, 857, -156),
+    (2227, -1661, 1207), (1019, 566, 572), (3523, -5184, -89)]          # the first 94 squares of a tiling of the plane in which 1 to n are connected for every n up to 18
+assert len({s for s, *_ in KEPT}) == 94
+disjoint(KEPT)
 
 def touch(a, b):
     (s, x, y), (t, u, v) = a, b
@@ -147,16 +154,18 @@ def triangles():
                 body.append(num(cx, cy, s * .25, s, ON[c]))
     save("triangles", SEA, 0, 0, 168, 112 * R3, body)
 
-def connected(name="connected", x0=-10, y0=-64, w0=74, h0=74):
+def connected(name="connected", x0=-49.5, y0=-23.5, w0=74, h0=74):
     flip = lambda s, y: -y - s
-    w = sorted(ELL, reverse=True)
+    w = sorted(KEPT, reverse=True)
     near = [(s, x, y) for s, x, y in w if x < x0 + w0 and x + s > x0 and flip(s, y) < y0 + h0 and y0 < -y]
-    assert all(any(touch(a, b) for b in ELL[:k]) for k, a in enumerate(ELL[:17]) if k)     # 1 to 17 are connected at every stage
+    assert all(any(touch(a, b) for b in KEPT[:k]) for k, a in enumerate(KEPT[:18]) if k)     # 1 to 18 are connected at every stage
+    cut = lambda a, s, b, t: max(0, min(a + s, b + t) - max(a, b))
+    assert sum(cut(x, s, x0, w0) * cut(flip(s, y), s, y0, h0) for s, x, y in w) == w0 * h0       # no gap in the picture
     body = []
     for s, x, y in near:
-        c = "a" if s <= 17 else "p"
+        c = "a" if s <= 18 else "p"
         body.append(sq(x, flip(s, y), s, c, .5))
-        if s <= 17 and s > 2: body.append(num(x + s / 2, flip(s, y) + s / 2, max(1.9, s * .42), s, "t"))
+        if s <= 18 and s > 2: body.append(num(x + s / 2, flip(s, y) + s / 2, max(1.9, s * .42), s, "t"))
     save(name, SEA, x0, y0, w0, h0, body)
 
 def consecutive():
@@ -265,6 +274,18 @@ def soft():
     for i in range(n):
         for k in range(4): body.append(dot(*at(i, k), 10 if c[i] == k else 5, "b" if c[i] == k else "m"))
     save("soft", SKY, -118, -118, 236, 236, body)
+def classes():
+    """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
+    d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
+    X = lambda k: (k - (2 * d - 1) / 2) * 18
+    body = [f'<rect class="p" x="-110" y="62" width="220" height="32"/>']; first = 0; top = []
+    for j, m in enumerate(D):
+        cx = (j - 1.5) * 57; body.append(f'<rect class="p" x="{f(cx - 25)}" y="-94" width="50" height="62"/>')
+        for r in range(4):
+            for c in range(3): top.append(dot(cx + (c - 1) * 14, -83.5 + r * 14, 7 if (r, c) == (3, 1) else 3.6, "a" if (r, c) == (3, 1) else "m"))
+        body += [line(cx, -41.5, X(k), 78, "r", 1.8) for k in range(first, first + m)]; first += m
+    body += top + [dot(X(k), 78, 6.5, "b" if k < first else "a") for k in range(2 * d)]
+    save("classes", SKY, -118, -118, 236, 236, body)
 def known():
     """Which cases of the conjecture (at least 2d^n choices without clashes) are proved: n groups to the right, d upwards."""
     N, H, q = 11, 7, 20; body = []
@@ -403,11 +424,11 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, known, table, family): draw()
-    one_square("one-square-wide", True); connected("connected-wide", -20, -64, 94, 66)
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, classes, known, table, family): draw()
+    one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
-        preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>main results checked in Lean", 104), opening)
-        preview("preview-math-pl.png", sys.argv[1], "Parkietaże, słowa i&nbsp;wybory", (f"{polish} prac matematycznych,<br>główne wyniki sprawdzone w&nbsp;Leanie", 92), opening)
+        preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)
+        preview("preview-math-pl.png", sys.argv[1], "Parkietaże, słowa i&nbsp;wybory", (f"{polish} prac matematycznych,<br>większość sprawdzona w&nbsp;Leanie", 92), opening)
         square = lambda x, y, s: f'<img src="{(OUT / "square-112.svg").as_uri()}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px">'
         preview("preview.png", sys.argv[1], "Sinity", ("Software and mathematics,<br>made with AI systems", 176), square)
         preview("preview-pl.png", sys.argv[1], "Sinity", ("Oprogramowanie i&nbsp;matematyka<br>tworzone z&nbsp;pomocą systemów AI", 176), square)

@@ -15,8 +15,8 @@ Kwadrat o boku 112 podzielony na 21 kwadratów różnej wielkości. Kwadraty, kt
 Mathematics
 Matematyka
 
-Fifteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
-Piętnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
+Sixteen papers on tilings, on words without repetitions and on choices without conflicts. In every paper but one the main result is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
+Szesnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. We wszystkich pracach oprócz jednej główny wynik sprawdził Lean, program, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
 
 One tile of each size
 Po jednym kafelku każdej wielkości
@@ -39,8 +39,8 @@ W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zo
 Choosing and counting
 Wybieranie i zliczanie
 
-One item from each group, and no two that clash. How many ways are there at least? Seven papers.
-Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Siedem prac.
+One item from each group, and no two that clash. How many ways are there at least? Eight papers.
+Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Osiem prac.
 
 Open questions
 Pytania otwarte
@@ -80,8 +80,8 @@ Zapisuje w Linuksie, w plikach dziennika na komputerze użytkownika, to, co uży
 Sinity: tilings, words and choices
 Sinity: parkietaże, słowa i wybory
 
-Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Main results checked in Lean.
-Wyniki o parkietażach, słowach i transwersalach niezależnych. Dowody, programy i teksty: systemy AI pod kierunkiem Sinity. Główne wyniki sprawdzone w Leanie.
+Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Most main results checked in Lean.
+Wyniki o parkietażach, słowach i transwersalach niezależnych. Dowody, programy i teksty: systemy AI pod kierunkiem Sinity. Większość głównych wyników sprawdzona w Leanie.
 
 Tilings, words and choices. A rectangle cut into nine different squares, with drawings from the papers.
 Parkietaże, słowa i wybory. Prostokąt podzielony na dziewięć różnych kwadratów, z rysunkami z prac.
@@ -107,11 +107,11 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Fifteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Piętnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Sixteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Szesnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
-The main result of every paper is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
-Główny wynik każdej pracy jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie na piśmie albo na obliczeniach.
+In every paper but one the main result is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
+We wszystkich pracach oprócz jednej główny wynik jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie na piśmie albo na obliczeniach.
 
 Subjects
 Tematy
@@ -136,11 +136,11 @@ Ile boków trójkątów musi się powtarzać?
 Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated; we have a written proof of this. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.
 Pokrywamy płaszczyznę trójkątami równobocznymi o bokach całkowitych tak, że każda z długości 1, 2, 3, … jest użyta, ale żadna więcej niż <i>M</i> razy. Wtedy nieskończenie wiele długości się powtarza; mamy na to dowód na piśmie. Ile z długości od 1 do <i>N</i> musi się powtarzać? Wiemy tylko, że ich liczba rośnie nieograniczenie. W jednym z parkietaży każda długość występuje raz lub dwa razy i dla nieskończenie wielu <i>N</i> co najmniej <i>N</i>/69 długości od 1 do <i>N</i> występuje tylko raz. Nie wiemy, czy ustalony ułamek tych długości może występować tylko raz dla każdego dużego <i>N</i>.
 
-How long can the small squares stay together?
-Jak długo małe kwadraty mogą trzymać się razem?
+Can the small squares come together again and again?
+Czy małe kwadraty mogą wciąż na nowo tworzyć całość?
 
-Tile the plane with one square of each side. In some such tiling the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17; in none are they connected for every <i>n</i> up to 25. The largest possible number is somewhere from 17 to 24.
-Pokrywamy płaszczyznę kwadratami, po jednym każdej wielkości. W pewnym takim parkietażu kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie; w każdym dla co najmniej jednego <i>n</i> nie większego niż 25 nie tworzą jej. Największa możliwa liczba to więc jedna z liczb od 17 do 24.
+Tile the plane with one square of each side. The squares 1 to <i>n</i> can be connected for every <i>n</i> up to 18, but not for every <i>n</i> up to 19. Is there a tiling in which they are connected for infinitely many <i>n</i>?
+Pokrywamy płaszczyznę kwadratami, po jednym każdej wielkości. Kwadraty od 1 do <i>n</i> mogą tworzyć spójną całość dla każdego <i>n</i> do 18 włącznie, ale nie dla każdego <i>n</i> do 19. Czy w pewnym parkietażu tworzą ją dla nieskończenie wielu <i>n</i>?
 
 When can consecutive squares first be sorted into rectangles?
 Kiedy po raz pierwszy da się z kolejnych kwadratów ułożyć prostokąty?
@@ -228,23 +228,23 @@ Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni. 
 <b>Lean:</b> Theorems 1 to 4, on tilings that exist. <b>Written proof, not in Lean:</b> infinitely many sides are repeated (Theorem 7). That no tiling uses every side just once is quoted from the literature.
 <b>Lean:</b> twierdzenia 1–4, o parkietażach, które istnieją. <b>Dowód na piśmie, nie w Leanie:</b> nieskończenie wiele długości się powtarza (twierdzenie 7). To, że żaden parkietaż nie używa każdej długości dokładnie raz, cytujemy z literatury.
 
-The squares of sides 1 to 17 lying together in the middle of larger squares, drawn to scale.
-Kwadraty o bokach od 1 do 17 leżące razem pośród większych kwadratów, narysowane w skali.
+The squares of sides 1 to 18 lying together in the middle of larger squares, drawn to scale.
+Kwadraty o bokach od 1 do 18 leżące razem pośród większych kwadratów, narysowane w skali.
 
-The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.
-Środek parkietażu, w którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie.
+The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 18.
+Środek parkietażu, w którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 18 włącznie.
 
 @The small squares cannot stay together
 Małe kwadraty nie mogą trzymać się razem
 
-Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 25 the squares 1 to <i>n</i> do not form one connected piece.
-Pokryjmy płaszczyznę kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości. Wtedy dla pewnej liczby <i>n</i> nie większej niż 25 kwadraty od 1 do <i>n</i> nie tworzą jednej spójnej całości.
+Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece. In some tiling they do so for every <i>n</i> up to 18.
+Pokryjmy płaszczyznę kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości. Wtedy dla pewnej liczby <i>n</i> nie większej niż 19 kwadraty od 1 do <i>n</i> nie tworzą jednej spójnej całości. W pewnym parkietażu tworzą ją dla każdego <i>n</i> do 18 włącznie.
 
-The squares must have parallel sides. The statement holds even if touching at a corner counts.
-Boki kwadratów muszą być równoległe. Twierdzenie zachodzi nawet wtedy, gdy za połączenie uznamy styk samymi rogami.
+This holds even if touching at a corner counts.
+Tak jest nawet wtedy, gdy za połączenie uznamy styk samymi rogami.
 
-<b>Lean:</b> both theorems, for squares with parallel sides, including 1,277 computed case checks. The second theorem gives a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.
-<b>Lean:</b> oba twierdzenia, dla kwadratów o bokach równoległych, w tym 1277 przypadków sprawdzonych obliczeniowo. Drugie twierdzenie podaje parkietaż, w którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 17 włącznie.
+<b>Lean:</b> both theorems, for squares with parallel sides. <b>Written proof, not in Lean:</b> the sides are always parallel.
+<b>Lean:</b> oba twierdzenia, dla kwadratów o bokach równoległych. <b>Dowód na piśmie, nie w Leanie:</b> boki są zawsze równoległe.
 
 Twenty-five squares with sides 46 to 70 packed closely in a larger square.
 Dwadzieścia pięć kwadratów o bokach od 46 do 70 ciasno upakowanych w większym kwadracie.
@@ -429,11 +429,11 @@ Wiersze wolne od konfliktów: hipoteza o zliczaniu transwersal niezależnych
 Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. We prove this if <i>n</i> is at least 3000<i>m</i>, and for <i>m</i> up to 4.
 Z każdej z <i>n</i> grup losujemy jeden element, a potem losujemy <i>m</i> grup, ale nie wszystkie. Stawiamy hipotezę: z prawdopodobieństwem co najmniej 1/2<sup><i>m</i></sup> żadna z wylosowanych grup nie bierze udziału w konflikcie. Dowodzimy tego, gdy <i>n</i> wynosi co najmniej 3000<i>m</i>, oraz dla <i>m</i> nie większego niż 4.
 
-The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. If <i>n</i> is at least 3000<i>m</i> and <i>m</i> at least 2, equality holds exactly for unions of rings with more than <i>m</i> groups each. Another theorem, for every <i>n</i>, describes the systems in which the average number of groups without a clash is close to its minimum, <i>n</i>/2. The case <i>m</i>~=~<i>n</i>~−~1, a form of the conjecture of Buys, Kang and Ozeki, stays open in general.
-Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Gdy <i>n</i> wynosi co najmniej 3000<i>m</i>, a <i>m</i> co najmniej 2, równość zachodzi dokładnie dla układów złożonych z osobnych kręgów, z których każdy ma więcej niż <i>m</i> grup. Inne twierdzenie, dla każdego <i>n</i>, opisuje układy, w których średnia liczba grup bez konfliktu jest bliska najmniejszej możliwej, czyli <i>n</i>/2. Przypadek <i>m</i>~=~<i>n</i>~−~1, czyli pewna postać hipotezy Buysa, Kanga i Ozekiego, w ogólności pozostaje otwarty.
+The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. If <i>n</i> is at least 3000<i>m</i> and <i>m</i> at least 2, equality holds exactly for unions of rings with more than <i>m</i> groups each. Another theorem, for every <i>n</i>, describes the systems in which the average number of groups without a clash is close to its minimum, <i>n</i>/2. The case <i>m</i>~=~<i>n</i>~−~1, a form of the conjecture of Buys, Kang and Ozeki, stays open in general. Choices in only <i>k</i> of the groups are counted too: there are at least as many without clashes as in the ring, if <i>k</i> is at most 5 or <i>n</i> is at least 8000<i>k</i>.
+Grupy mają po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Gdy <i>n</i> wynosi co najmniej 3000<i>m</i>, a <i>m</i> co najmniej 2, równość zachodzi dokładnie dla układów złożonych z osobnych kręgów, z których każdy ma więcej niż <i>m</i> grup. Inne twierdzenie, dla każdego <i>n</i>, opisuje układy, w których średnia liczba grup bez konfliktu jest bliska najmniejszej możliwej, czyli <i>n</i>/2. Przypadek <i>m</i>~=~<i>n</i>~−~1, czyli pewna postać hipotezy Buysa, Kanga i Ozekiego, w ogólności pozostaje otwarty. Liczymy też wybory tylko z <i>k</i> spośród grup: gdy <i>k</i> wynosi najwyżej 5 albo <i>n</i> co najmniej 8000<i>k</i>, wyborów bez konfliktów jest co najmniej tyle, ile w kręgu.
 
-<b>Lean:</b> the main theorems. <b>Written proofs, not in Lean:</b> the cases of equality for <i>m</i>~=~1, and for <i>m</i>~=~3 with <i>n</i> at least 10, and Proposition 7.3. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.
-<b>Lean:</b> główne twierdzenia. <b>Dowody na piśmie, nie w Leanie:</b> przypadki równości dla <i>m</i>~=~1 oraz dla <i>m</i>~=~3 i <i>n</i> równego co najmniej 10, a także stwierdzenie 7.3. <b>Obliczenia:</b> kontrprzykład z 1002 grupami do silniejszej nierówności. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.
+<b>Lean:</b> the main theorems. <b>Written proofs, not in Lean:</b> the cases of equality for <i>m</i>~=~1, and for <i>m</i>~=~3 with <i>n</i> at least 10, Proposition 7.3, and everything on choices in only <i>k</i> groups. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.
+<b>Lean:</b> główne twierdzenia. <b>Dowody na piśmie, nie w Leanie:</b> przypadki równości dla <i>m</i>~=~1 oraz dla <i>m</i>~=~3 i <i>n</i> równego co najmniej 10, stwierdzenie 7.3 i wszystko o wyborach tylko z <i>k</i> grup. <b>Obliczenia:</b> kontrprzykład z 1002 grupami do silniejszej nierówności. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.
 
 Eight people around a table, each with an arrow to the left or right. Two pairs look at each other.
 Osiem osób wokół stołu, przy każdej strzałka w lewo lub w prawo. Dwie pary patrzą na siebie.
@@ -528,3 +528,26 @@ Parkietaże z różnych kwadratów
 
 Five questions about squares and triangles of different sizes, and where the methods stop.
 Pięć pytań o kwadraty i trójkąty różnej wielkości i o to, gdzie metody zawodzą.
+
+<b>Lean:</b> all theorems except Theorems 2.2, 3.6 and 5.6. <b>Written proofs, not in Lean:</b> these three. For three groups, Theorem 3.6 also uses a certificate that a program checked.
+<b>Lean:</b> wszystkie twierdzenia oprócz 2.2, 3.6 i 5.6. <b>Dowody na piśmie, nie w Leanie:</b> te trzy. Dla trzech grup twierdzenie 3.6 korzysta też z certyfikatu, który sprawdził program.
+
+# ---- Classes with at least 2d^n choices
+
+A group of twelve items with four other groups above it. The chosen items of the four groups clash with three, two, two and one of the twelve; four stay free.
+Grupa dwunastu elementów, a nad nią cztery inne grupy. Elementy wybrane w tych czterech grupach są w konflikcie z trzema, dwoma, dwoma i jednym z dwunastu; cztery pozostają wolne.
+
+If no item of the upper groups clashes with more than 3, 2, 2 and 1 items of the lower group, they block at most 8 of its 12 items (red). Here <i>d</i>~=~6, and 8 is less than 1.47~·~6.
+Jeśli żaden element górnych grup nie jest w konflikcie z więcej niż 3, 2, 2 i 1 elementem dolnej grupy, to blokują one najwyżej 8 z jej 12 elementów (czerwone). Tutaj <i>d</i>~=~6, a 8 to mniej niż 1,47~·~6.
+
+@When are there at least 2dⁿ independent transversals?
+Kiedy transwersal niezależnych jest co najmniej 2dⁿ?
+
+Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes? The paper lists the arrangements for which this is proved, with sources, and adds seven new classes.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Czy zawsze jest co najmniej 2<i>d</i><sup><i>n</i></sup> wyborów bez konfliktów? Praca zestawia układy, dla których to udowodniono, podaje źródła i dodaje siedem nowych klas.
+
+One of the new classes: for a group, take from every other group the largest number of its items that one item there clashes with, and add these numbers up. If the sum is at most 1.47<i>d</i> for every group, there are at least 2<i>d</i><sup><i>n</i></sup> choices. In the ring it is 2<i>d</i>.
+Jedna z nowych klas: dla danej grupy bierzemy z każdej innej grupy największą liczbę elementów, z którymi jeden element stamtąd jest w konflikcie, i dodajemy te liczby. Jeśli dla każdej grupy suma wynosi najwyżej 1,47<i>d</i>, to wyborów jest co najmniej 2<i>d</i><sup><i>n</i></sup>. W kręgu suma ta wynosi 2<i>d</i>.
+
+<b>Written proofs, not in Lean:</b> the seven new classes. For each known class the paper says whether its proof is in Lean.
+<b>Dowody na piśmie, nie w Leanie:</b> siedem nowych klas. Przy każdej znanej klasie praca podaje, czy jej dowód jest w Leanie.

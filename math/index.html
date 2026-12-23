@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinity: tilings, words and choices</title>
-<meta name="description" content="Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Main results checked in Lean.">
+<meta name="description" content="Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Most main results checked in Lean.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://sinity.github.io/math/">
 <link rel="alternate" hreflang="en" href="https://sinity.github.io/math/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sinity.github.io/math/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sinity: tilings, words and choices">
-<meta property="og:description" content="Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Main results checked in Lean.">
+<meta property="og:description" content="Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Most main results checked in Lean.">
 <meta property="og:url" content="https://sinity.github.io/math/">
 <meta property="og:image" content="https://sinity.github.io/figures/preview-math.png">
 <meta property="og:image:width" content="1200">
@@ -38,8 +38,8 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Fifteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
-    <p>The main result of every paper is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
+    <p>Sixteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>In every paper but one the main result is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
     <nav aria-label="Subjects">
       <ul>
         <li><a href="#tiles" style="--c:var(--sea)">One tile of each size</a></li>
@@ -65,6 +65,7 @@
       <li><a href="#words-power"><span class="plate ochre"><img src="../figures/words-power.svg" alt=""></span><span>Power-free words from lists</span></a><span class="pdf"><a href="papers/power-free-lists.pdf" aria-label="PDF: Power-free words from lists">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../figures/transversals.svg" alt=""></span><span>Counting independent transversals at twice the maximum degree</span></a><span class="pdf"><a href="papers/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></span></li>
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
+      <li><a href="#classes"><span class="plate sky"><img src="../figures/classes.svg" alt=""></span><span>When are there at least 2dⁿ independent transversals?</span></a><span class="pdf"><a href="papers/special-classes.pdf" aria-label="PDF: When are there at least 2dⁿ independent transversals?">PDF</a></span></li>
       <li><a href="#union"><span class="plate sky"><img src="../figures/union.svg" alt=""></span><span>Independent transversals under a union condition</span></a><span class="pdf"><a href="papers/union-transversals.pdf" aria-label="PDF: Independent transversals under a union condition">PDF</a></span></li>
       <li><a href="#free-rows"><span class="plate sky"><img src="../figures/free-rows.svg" alt=""></span><span>Clear rows: a counting conjecture for independent transversals</span></a><span class="pdf"><a href="papers/clear-rows.pdf" aria-label="PDF: Clear rows: a counting conjecture for independent transversals">PDF</a></span></li>
       <li><a href="#soft"><span class="plate sky"><img src="../figures/soft.svg" alt=""></span><span>Independent transversals with soft conflicts: the ring bound for weak conflicts</span></a><span class="pdf"><a href="papers/soft-conflicts.pdf" aria-label="PDF: Independent transversals with soft conflicts: the ring bound for weak conflicts">PDF</a></span></li>
@@ -82,7 +83,7 @@
           <p class="links"><a href="papers/independent-transversals.pdf" aria-label="Paper (PDF): Counting independent transversals at twice the maximum degree">Paper (PDF)</a></p></li>
         <li><h3>How many triangle sides must be repeated?</h3><p>Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated; we have a written proof of this. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.</p>
           <p class="links"><a href="papers/triangles.pdf" aria-label="Paper (PDF): Every triangle twice">Paper (PDF)</a></p></li>
-        <li><h3>How long can the small squares stay together?</h3><p>Tile the plane with one square of each side. In some such tiling the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17; in none are they connected for every <i>n</i> up to 25. The largest possible number is somewhere from 17 to 24.</p>
+        <li><h3>Can the small squares come together again and again?</h3><p>Tile the plane with one square of each side. The squares 1 to <i>n</i> can be connected for every <i>n</i> up to 18, but not for every <i>n</i> up to 19. Is there a tiling in which they are connected for infinitely many <i>n</i>?</p>
           <p class="links"><a href="papers/connected-squares.pdf" aria-label="Paper (PDF): The small squares cannot stay together">Paper (PDF)</a></p></li>
         <li><h3>When can consecutive squares first be sorted into rectangles?</h3><p>For every large enough <i>n</i>, the squares of sides 1 to <i>n</i> can be sorted into at least two groups, each of at least two squares that fill a rectangle. The proof gives no practical bound, so we do not know the smallest such <i>n</i>.</p>
           <p class="links"><a href="papers/consecutive-squares.pdf" aria-label="Paper (PDF): Consecutive squares in disjoint rectangles">Paper (PDF)</a></p></li>
@@ -137,17 +138,17 @@
       </div>
     </article>
     <article id="connected">
-      <figure><div class="plate sea"><img src="../figures/connected.svg" alt="The squares of sides 1 to 17 lying together in the middle of larger squares, drawn to scale."></div><figcaption>The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.</figcaption></figure>
+      <figure><div class="plate sea"><img src="../figures/connected.svg" alt="The squares of sides 1 to 18 lying together in the middle of larger squares, drawn to scale."></div><figcaption>The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 18.</figcaption></figure>
       <div>
         <h3>The small squares cannot stay together</h3>
-        <p class="claim">Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 25 the squares 1 to <i>n</i> do not form one connected piece.</p>
-        <p class="more">The squares must have parallel sides. The statement holds even if touching at a corner counts.</p>
-        <p class="status"><b>Lean:</b> both theorems, for squares with parallel sides, including 1,277 computed case checks. The second theorem gives a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 17.</p>
+        <p class="claim">Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece. In some tiling they do so for every <i>n</i> up to 18.</p>
+        <p class="more">This holds even if touching at a corner counts.</p>
+        <p class="status"><b>Lean:</b> both theorems, for squares with parallel sides. <b>Written proof, not in Lean:</b> the sides are always parallel.</p>
         <p class="links">
           <a href="papers/connected-squares.pdf" aria-label="Paper (PDF): The small squares cannot stay together">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06334" aria-label="Hexagon: The small squares cannot stay together">Hexagon</a>
           <a href="https://github.com/Sinity/connected-squares" aria-label="Lean code: The small squares cannot stay together">Lean code</a>
-          <a href="https://projectdiderot.com/papers/86f27b44-e474-49a6-bf80-5d44a7e58c04" aria-label="Diderot: The small squares cannot stay together">Diderot</a>
+          <a href="https://projectdiderot.com/papers/705c3b79-63bf-4c93-80a6-49fad7255dd0" aria-label="Diderot: The small squares cannot stay together">Diderot</a>
         </p>
       </div>
     </article>
@@ -273,18 +274,31 @@
         </p>
       </div>
     </article>
+    <article id="classes">
+      <figure><div class="plate sky"><img src="../figures/classes.svg" alt="A group of twelve items with four other groups above it. The chosen items of the four groups clash with three, two, two and one of the twelve; four stay free."></div><figcaption>If no item of the upper groups clashes with more than 3, 2, 2 and 1 items of the lower group, they block at most 8 of its 12 items (red). Here <i>d</i>&nbsp;=&nbsp;6, and 8 is less than 1.47&nbsp;·&nbsp;6.</figcaption></figure>
+      <div>
+        <h3>When are there at least 2dⁿ independent transversals?</h3>
+        <p class="claim">Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes? The paper lists the arrangements for which this is proved, with sources, and adds seven new classes.</p>
+        <p class="more">One of the new classes: for a group, take from every other group the largest number of its items that one item there clashes with, and add these numbers up. If the sum is at most 1.47<i>d</i> for every group, there are at least 2<i>d</i><sup><i>n</i></sup> choices. In the ring it is 2<i>d</i>.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> the seven new classes. For each known class the paper says whether its proof is in Lean.</p>
+        <p class="links">
+          <a href="papers/special-classes.pdf" aria-label="Paper (PDF): When are there at least 2dⁿ independent transversals?">Paper (PDF)</a>
+          <a href="https://projectdiderot.com/papers/f62d43fa-84f4-47b3-b40d-545274167f1b" aria-label="Diderot: When are there at least 2dⁿ independent transversals?">Diderot</a>
+        </p>
+      </div>
+    </article>
     <article id="union">
       <figure><div class="plate sky"><img src="../figures/union.svg" alt="Five rows of five items; the items of each column are joined. One item in each row and column is circled."></div><figcaption>A case that reaches the bound: five groups (rows) of five, and items in the same column clash. 120 choices have no clash.</figcaption></figure>
       <div>
         <h3>Independent transversals under a union condition</h3>
         <p class="claim">For any two clashing items, let the items that clash with at least one of them be at most as many as one group contains. For up to five groups we prove a lower bound for the number of choices without clashes that cannot be improved in general.</p>
         <p class="more">With more groups, choose from only three of them, or from only four. For the average number of choices without clashes, taken over all sets of three groups or of four, we also prove a lower bound that cannot be improved in general.</p>
-        <p class="status"><b>Lean:</b> all theorems.</p>
+        <p class="status"><b>Lean:</b> all theorems except Theorems 2.2, 3.6 and 5.6. <b>Written proofs, not in Lean:</b> these three. For three groups, Theorem 3.6 also uses a certificate that a program checked.</p>
         <p class="links">
           <a href="papers/union-transversals.pdf" aria-label="Paper (PDF): Independent transversals under a union condition">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06339" aria-label="Hexagon: Independent transversals under a union condition">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-union" aria-label="Lean code: Independent transversals under a union condition">Lean code</a>
-          <a href="https://projectdiderot.com/papers/4a1c38a8-60fb-4fa2-b81f-e7a5fddfdf5a" aria-label="Diderot: Independent transversals under a union condition">Diderot</a>
+          <a href="https://projectdiderot.com/papers/a61fbfab-bf8b-42b4-a296-57ddcb3d87cb" aria-label="Diderot: Independent transversals under a union condition">Diderot</a>
         </p>
       </div>
     </article>
@@ -294,12 +308,12 @@
       <div id="clear-sets">
         <h3>Clear rows: a counting conjecture for independent transversals</h3>
         <p class="claim">Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. We prove this if <i>n</i> is at least 3000<i>m</i>, and for <i>m</i> up to 4.</p>
-        <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. If <i>n</i> is at least 3000<i>m</i> and <i>m</i> at least 2, equality holds exactly for unions of rings with more than <i>m</i> groups each. Another theorem, for every <i>n</i>, describes the systems in which the average number of groups without a clash is close to its minimum, <i>n</i>/2. The case <i>m</i>&nbsp;=&nbsp;<i>n</i>&nbsp;−&nbsp;1, a form of the conjecture of Buys, Kang and Ozeki, stays open in general.</p>
-        <p class="status"><b>Lean:</b> the main theorems. <b>Written proofs, not in Lean:</b> the cases of equality for <i>m</i>&nbsp;=&nbsp;1, and for <i>m</i>&nbsp;=&nbsp;3 with <i>n</i> at least 10, and Proposition 7.3. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.</p>
+        <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. If <i>n</i> is at least 3000<i>m</i> and <i>m</i> at least 2, equality holds exactly for unions of rings with more than <i>m</i> groups each. Another theorem, for every <i>n</i>, describes the systems in which the average number of groups without a clash is close to its minimum, <i>n</i>/2. The case <i>m</i>&nbsp;=&nbsp;<i>n</i>&nbsp;−&nbsp;1, a form of the conjecture of Buys, Kang and Ozeki, stays open in general. Choices in only <i>k</i> of the groups are counted too: there are at least as many without clashes as in the ring, if <i>k</i> is at most 5 or <i>n</i> is at least 8000<i>k</i>.</p>
+        <p class="status"><b>Lean:</b> the main theorems. <b>Written proofs, not in Lean:</b> the cases of equality for <i>m</i>&nbsp;=&nbsp;1, and for <i>m</i>&nbsp;=&nbsp;3 with <i>n</i> at least 10, Proposition 7.3, and everything on choices in only <i>k</i> groups. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.</p>
         <p class="links">
           <a href="papers/clear-rows.pdf" aria-label="Paper (PDF): Clear rows: a counting conjecture for independent transversals">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: Clear rows: a counting conjecture for independent transversals">Lean code</a>
-          <a href="https://projectdiderot.com/papers/a35afc17-7925-4462-b3cb-9404069eb797" aria-label="Diderot: Clear rows: a counting conjecture for independent transversals">Diderot</a>
+          <a href="https://projectdiderot.com/papers/9a11cd4e-4d45-41eb-8981-88c0863c1b86" aria-label="Diderot: Clear rows: a counting conjecture for independent transversals">Diderot</a>
         </p>
       </div>
     </article>
