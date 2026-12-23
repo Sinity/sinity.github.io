@@ -423,8 +423,8 @@ Załóżmy, że dla dowolnych dwóch elementów będących w konflikcie liczba e
 With more groups, choose from only three of them, or from only four. For the average number of choices without clashes, taken over all sets of three groups or of four, we also prove a lower bound that cannot be improved in general.
 Gdy grup jest więcej, wybierajmy tylko z trzech albo tylko z czterech z nich. Także dla średniej liczby wyborów bez konfliktów, liczonej po wszystkich trójkach albo po wszystkich czwórkach grup, dowodzimy oszacowania z dołu, którego w ogólności nie można poprawić.
 
-<b>Lean:</b> all theorems. <b>Written proof:</b> the case of equality in one of them, Theorem 8.1.
-<b>Lean:</b> wszystkie twierdzenia. <b>Dowód tylko w pracy:</b> przypadek równości w jednym z nich, twierdzeniu 8.1.
+<b>Lean:</b> all theorems.
+<b>Lean:</b> wszystkie twierdzenia.
 
 Seven rows of four items with one chosen in each. The chosen items of rows two and three clash.
 Siedem wierszy po cztery elementy, w każdym jeden wybrany. Elementy wybrane w drugim i trzecim wierszu są w konflikcie.
