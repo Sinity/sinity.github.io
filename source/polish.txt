@@ -15,14 +15,14 @@ Kwadrat o boku 112 podzielony na 21 kwadratów różnej wielkości. Kwadraty, kt
 Mathematics
 Matematyka
 
-Eighteen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
-Osiemnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
+Seventeen papers on tilings, on words without repetitions and on choices without conflicts. The main result of every paper is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
+Siedemnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. Główny wynik każdej pracy jest sprawdzony w Leanie, programie, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
 
 One tile of each size
 Po jednym kafelku każdej wielkości
 
-One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together. Five papers.
-Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny, ale małe kwadraty nie mogą trzymać się razem. Pięć prac.
+One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together. Four papers.
+Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny, ale małe kwadraty nie mogą trzymać się razem. Cztery prace.
 
 Squares cut into different squares
 Kwadraty z różnych kwadratów
@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Eighteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Osiemnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Seventeen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Siedemnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 The main result of every paper is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
 Główny wynik każdej pracy jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie podanym tylko w pracy albo na obliczeniach.
@@ -171,8 +171,8 @@ Kwadratowa plansza w rogu po czterech krokach. Za każdym razem się podwaja; kw
 The plan: the board doubles at every step, and the smallest unused tile (white) goes into a new square. Not to scale.
 Plan: w każdym kroku plansza się podwaja, a najmniejszy nieużyty jeszcze kwadrat (biały) trafia do nowego pola. Bez zachowania skali.
 
-@One square of each size
-Po jednym kwadracie każdej wielkości
+@One square of each size, and other tilings by different squares
+Po jednym kwadracie każdej wielkości i inne parkietaże z różnych kwadratów
 
 With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, or exactly half of it.
 Kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny albo dokładnie jej połowę.
@@ -180,26 +180,11 @@ Kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości, można pokryć d
 Every tile is used, without gaps or overlaps. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.
 Każdy kwadrat zostaje użyty, nie ma luk ani nakładania się. Frederick i James Henle pokryli wcześniej w ten sposób całą płaszczyznę i zapytali o połowę i ćwierć.
 
-<b>Lean:</b> the main theorems.
-<b>Lean:</b> główne twierdzenia.
+Other infinite regions with finitely many edges, all horizontal or vertical on a square grid, can be tiled in the same way after a large enough enlargement, exactly when no end of the region is a strip of constant width. The plane outside such a polygon can be tiled; an infinite cross cannot.
+Inne nieskończone obszary o skończenie wielu krawędziach, poziomych lub pionowych i leżących na kratce kwadratowej, można po dostatecznie dużym powiększeniu pokryć w ten sam sposób dokładnie wtedy, gdy żaden koniec obszaru nie jest pasem stałej szerokości. Można pokryć płaszczyznę na zewnątrz takiego wielokąta; nieskończonego krzyża nie można.
 
-Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms.
-Dwa nieskończone obszary: płaszczyzna z dziurą w kształcie litery L i krzyż o czterech nieskończonych ramionach.
-
-The plane outside a polygon can be tiled. An infinite cross cannot: its four arms are strips.
-Płaszczyznę na zewnątrz wielokąta można pokryć. Nieskończonego krzyża nie można: jego cztery ramiona są pasami.
-
-@More tilings by different squares
-Więcej parkietaży z różnych kwadratów
-
-An infinite region with finitely many edges, enlarged enough, can be tiled with one square of each side 1, 2, 3, … exactly when no end of it is a strip of constant width.
-Nieskończony obszar o skończenie wielu krawędziach, dostatecznie powiększony, można pokryć kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości, dokładnie wtedy, gdy żaden z jego końców nie jest pasem stałej szerokości.
-
-The edges are horizontal or vertical, with corners on a square grid. Any large enough whole number works as the enlargement.
-Krawędzie są poziome lub pionowe, a wierzchołki leżą na kratce kwadratowej. Skalą powiększenia może być każda dostatecznie duża liczba całkowita.
-
-<b>Lean:</b> all four theorems of the paper.
-<b>Lean:</b> wszystkie cztery twierdzenia pracy.
+<b>Lean:</b> all eight theorems, in two projects.
+<b>Lean:</b> wszystkie osiem twierdzeń, w dwóch projektach.
 
 A rhombus of 42 equilateral triangles in 21 sizes, two of each size.
 Romb z 42 trójkątów równobocznych w 21 wielkościach, po dwa każdej wielkości.
@@ -499,6 +484,12 @@ Praca (PDF)
 
 Lean code
 Kod w Leanie
+
+Theorems 5 to 8
+Twierdzenia 5–8
+
+Lean code for Theorems 5 to 8
+Kod w Leanie dla twierdzeń 5–8
 
 Homepage
 Strona główna

@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Osiemnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
+    <p>Siedemnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
     <p>Główny wynik każdej pracy jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie podanym tylko w&nbsp;pracy albo na obliczeniach.</p>
     <nav aria-label="Tematy">
       <ul>
@@ -55,8 +55,7 @@
   <section class="index" aria-labelledby="all">
     <h2 id="all">Wszystkie prace</h2>
     <ul>
-      <li><a href="#one-square"><span class="plate sea"><img src="../../figures/one-square.svg" alt=""></span><span>Po jednym kwadracie każdej wielkości</span></a></li>
-      <li><a href="#more-tilings"><span class="plate sea"><img src="../../figures/more-tilings.svg" alt=""></span><span>Więcej parkietaży z&nbsp;różnych kwadratów</span></a></li>
+      <li><a href="#one-square"><span class="plate sea"><img src="../../figures/one-square.svg" alt=""></span><span>Po jednym kwadracie każdej wielkości i&nbsp;inne parkietaże z&nbsp;różnych kwadratów</span></a></li>
       <li><a href="#triangles"><span class="plate sea"><img src="../../figures/triangles.svg" alt=""></span><span>Każdy trójkąt dwa razy</span></a></li>
       <li><a href="#connected"><span class="plate sea"><img src="../../figures/connected.svg" alt=""></span><span>Małe kwadraty nie mogą trzymać się razem</span></a></li>
       <li><a href="#consecutive"><span class="plate sea"><img src="../../figures/consecutive.svg" alt=""></span><span>Kolejne kwadraty w&nbsp;rozłącznych prostokątach</span></a></li>
@@ -96,32 +95,19 @@
     <div class="head" style="--c:var(--sea)"><h2>Po jednym kafelku każdej wielkości</h2><p>Kwadraty lub trójkąty o&nbsp;bokach 1, 2, 3 i&nbsp;tak dalej, ułożone bez luk i&nbsp;bez nakładania się.</p></div>
     <article id="one-square">
       <figure><div class="plate sea"><img src="../../figures/one-square.svg" alt="Kwadratowa plansza w&nbsp;rogu po czterech krokach. Za każdym razem się podwaja; kwadraty 1, 2, 3 i&nbsp;4 leżą w&nbsp;środku nowych kwadratów."></div><figcaption>Plan: w&nbsp;każdym kroku plansza się podwaja, a&nbsp;najmniejszy nieużyty jeszcze kwadrat (biały) trafia do nowego pola. Bez zachowania skali.</figcaption></figure>
-      <div>
-        <h3><span lang="en">One square of each size</span> <small>Po jednym kwadracie każdej wielkości</small></h3>
+      <div id="more-tilings">
+        <h3><span lang="en">One square of each size, and other tilings by different squares</span> <small>Po jednym kwadracie każdej wielkości i&nbsp;inne parkietaże z&nbsp;różnych kwadratów</small></h3>
         <p class="claim">Kwadratami o&nbsp;bokach 1, 2, 3, …, po jednym każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny albo dokładnie jej połowę.</p>
         <p class="more">Każdy kwadrat zostaje użyty, nie ma luk ani nakładania się. Frederick i&nbsp;James Henle pokryli wcześniej w&nbsp;ten sposób całą płaszczyznę i&nbsp;zapytali o&nbsp;połowę i&nbsp;ćwierć.</p>
-        <p class="status"><b>Lean:</b> główne twierdzenia.</p>
+        <p class="more">Inne nieskoń&shy;czone obszary o&nbsp;skończenie wielu krawędziach, poziomych lub pionowych i&nbsp;leżących na kratce kwadratowej, można po dostatecznie dużym powiększeniu pokryć w&nbsp;ten sam sposób dokładnie wtedy, gdy żaden koniec obszaru nie jest pasem stałej szerokości. Można pokryć płaszczyznę na zewnątrz takiego wielokąta; nieskoń&shy;czonego krzyża nie można.</p>
+        <p class="status"><b>Lean:</b> wszystkie osiem twierdzeń, w&nbsp;dwóch projektach.</p>
         <p class="links">
-          <a href="../../math/papers/one-square-of-each-size.pdf" aria-label="Praca (PDF): One square of each size">Praca (PDF)</a>
-          <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size">Hexagon</a>
-          <a href="https://github.com/Sinity/one-square-of-each-size" aria-label="Kod w Leanie: One square of each size">Kod w&nbsp;Leanie</a>
-          <a href="https://projectdiderot.com/papers/8445abd4-7b2b-4c51-97a5-0608be25d82f" aria-label="Diderot: One square of each size">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar: One square of each size">Palomar</a>
-        </p>
-      </div>
-    </article>
-    <article id="more-tilings">
-      <figure><div class="plate sea"><img src="../../figures/more-tilings.svg" alt="Dwa nieskończone obszary: płaszczyzna z&nbsp;dziurą w&nbsp;kształcie litery L i&nbsp;krzyż o&nbsp;czterech nieskończonych ramionach."></div><figcaption>Płaszczyznę na zewnątrz wielokąta można pokryć. Nieskończonego krzyża nie można: jego cztery ramiona są pasami.</figcaption></figure>
-      <div>
-        <h3><span lang="en">More tilings by different squares</span> <small>Więcej parkietaży z&nbsp;różnych kwadratów</small></h3>
-        <p class="claim">Nieskończony obszar o&nbsp;skończenie wielu krawędziach, dostatecznie powiększony, można pokryć kwadratami o&nbsp;bokach 1, 2, 3, …, po jednym każdej wielkości, dokładnie wtedy, gdy żaden z&nbsp;jego końców nie jest pasem stałej szerokości.</p>
-        <p class="more">Krawędzie są poziome lub pionowe, a&nbsp;wierzchołki leżą na kratce kwadratowej. Skalą powiększenia może być każda dostatecznie duża liczba całkowita.</p>
-        <p class="status"><b>Lean:</b> wszystkie cztery twierdzenia pracy.</p>
-        <p class="links">
-          <a href="../../math/papers/more-tilings.pdf" aria-label="Praca (PDF): More tilings by different squares">Praca (PDF)</a>
-          <a href="https://hexagonmath.org/2612.06348" aria-label="Hexagon: More tilings by different squares">Hexagon</a>
-          <a href="https://github.com/Sinity/more-square-tilings" aria-label="Kod w Leanie: More tilings by different squares">Kod w&nbsp;Leanie</a>
-          <a href="https://projectdiderot.com/papers/5ec80a52-314a-4ee4-a6f6-f8a201825d38" aria-label="Diderot: More tilings by different squares">Diderot</a>
+          <a href="../../math/papers/one-square-of-each-size.pdf" aria-label="Praca (PDF): One square of each size, and other tilings by different squares">Praca (PDF)</a>
+          <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size, and other tilings by different squares">Hexagon</a>
+          <a href="https://github.com/Sinity/one-square-of-each-size" aria-label="Kod w Leanie: One square of each size, and other tilings by different squares">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/more-square-tilings" aria-label="Kod w&nbsp;Leanie dla twierdzeń 5–8">Twierdzenia 5–8</a>
+          <a href="https://projectdiderot.com/papers/f586c854-fabe-4c61-a08f-9fcd35ee8472" aria-label="Diderot: One square of each size, and other tilings by different squares">Diderot</a>
+          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar: One square of each size, and other tilings by different squares">Palomar</a>
         </p>
       </div>
     </article>

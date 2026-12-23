@@ -1,7 +1,7 @@
 """Draws the figures of the two pages. Tilings are checked in exact integer arithmetic, and the numbers in the
-captions are counted and asserted here. The plan of a quarter-plane and the two infinite regions are sketches.
+captions are counted and asserted here. The plan of a quarter-plane is a sketch.
 Run: python3 -I draw.py [CHROME]   writes ../*.svg, and with the path of a headless Chrome also the preview images."""
-import math, random, subprocess, sys, tempfile
+import math, random, re, subprocess, sys, tempfile
 from collections import Counter
 from itertools import combinations, product
 from pathlib import Path
@@ -125,12 +125,6 @@ def one_square(name="one-square", wide=False):
     x, y = (240, 0) if wide else (168, -8)
     body += [line(0, 160, x, 160, "k", 1.4), line(0, 160, 0, y, "k", 1.4)]
     save(name, SEA, -.7, y, x, 161 - y, body)
-
-def more_tilings():
-    b = ['<path class="a" fill-rule="evenodd" d="M0 0H100V100H0Z M30 30V72H54V52H72V30Z"/>', '<path class="k" stroke-width="1.6" d="M30 30V72H54V52H72V30Z"/>',
-         '<g transform="translate(112)"><path class="b" d="M0 34H34V0H66V34H100V66H66V100H34V66H0Z"/>'
-         '<path class="k" stroke-width="1.6" d="M0 34H34V0M66 0V34H100M100 66H66V100M34 100V66H0"/></g>']
-    save("more-tilings", SEA, 0, 0, 212, 100, b)
 
 R3 = 3 ** .5 / 2
 def triangles():
@@ -357,20 +351,23 @@ def opening(x, y, side):
         out.append(f'<div style="left:{x + u * k}px;top:{y + v * k}px;width:{q}px;height:{q}px;background:{c}">' + (f'<img src="{(OUT / fig).as_uri()}.svg" style="left:8%;top:8%;width:84%;height:84%;object-fit:contain">' if fig else "") + "</div>")
     return "".join(out)
 
-POLISH = "Szesnaście Siedemnaście Osiemnaście Dziewiętnaście Dwadzieścia".split()     # with "prac"; from 22 on the form changes
-NUMBERS = "Sixteen Seventeen Eighteen Nineteen Twenty Twenty-one Twenty-two Twenty-three Twenty-four Twenty-five".split()
+POLISH = "Czternaście Piętnaście Szesnaście Siedemnaście Osiemnaście Dziewiętnaście Dwadzieścia".split()     # with "prac"; from 22 on the form changes
+NUMBERS = "Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty Twenty-one Twenty-two Twenty-three Twenty-four Twenty-five".split()
 def count_papers():
     """The number of papers in words, counted in math/index.html; both pages must name the same number."""
     papers, home = ((OUT.parent / p).read_text(encoding="utf-8") for p in ("math/index.html", "index.html"))
-    k = papers.count("<article ") - 16; n = NUMBERS[k]
+    k = papers.count("<article ") - 14; n = NUMBERS[k]
     assert f"{n} papers" in papers and f"{n} papers" in home, f"the pages should say {n} papers"
     assert papers.count('class="plate') == 2 * papers.count("<article ") + 1          # index, entries, open questions
+    for part in papers.split('<section class="subject" id="')[1:]:                    # the homepage counts the papers of each subject
+        name = part.split('"')[0]; words = "One Two Three Four Five Six Seven Eight Nine".split()[part.count("<article ") - 1]
+        assert re.search(rf'href="math/#{name}".*\b{words} papers?\.', home), f"{name}: {words}"
     return n, POLISH[k]
 
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, table, family): draw()
+    for draw in (one_square, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, table, family): draw()
     one_square("one-square-wide", True); connected("connected-wide", -20, -64, 94, 66)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>main results checked in Lean", 104), opening)

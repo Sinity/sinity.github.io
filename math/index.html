@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Eighteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Seventeen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p>The main result of every paper is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
     <nav aria-label="Subjects">
       <ul>
@@ -55,8 +55,7 @@
   <section class="index" aria-labelledby="all">
     <h2 id="all">All papers</h2>
     <ul>
-      <li><a href="#one-square"><span class="plate sea"><img src="../figures/one-square.svg" alt=""></span><span>One square of each size</span></a></li>
-      <li><a href="#more-tilings"><span class="plate sea"><img src="../figures/more-tilings.svg" alt=""></span><span>More tilings by different squares</span></a></li>
+      <li><a href="#one-square"><span class="plate sea"><img src="../figures/one-square.svg" alt=""></span><span>One square of each size, and other tilings by different squares</span></a></li>
       <li><a href="#triangles"><span class="plate sea"><img src="../figures/triangles.svg" alt=""></span><span>Every triangle twice</span></a></li>
       <li><a href="#connected"><span class="plate sea"><img src="../figures/connected.svg" alt=""></span><span>The small squares cannot stay together</span></a></li>
       <li><a href="#consecutive"><span class="plate sea"><img src="../figures/consecutive.svg" alt=""></span><span>Consecutive squares in disjoint rectangles</span></a></li>
@@ -96,32 +95,19 @@
     <div class="head" style="--c:var(--sea)"><h2>One tile of each size</h2><p>Squares or triangles with sides 1, 2, 3 and so on, laid without gaps or overlaps.</p></div>
     <article id="one-square">
       <figure><div class="plate sea"><img src="../figures/one-square.svg" alt="A square board in a corner after four steps. It doubles each time; the tiles 1, 2, 3 and 4 sit in the middle of new squares."></div><figcaption>The plan: the board doubles at every step, and the smallest unused tile (white) goes into a new square. Not to scale.</figcaption></figure>
-      <div>
-        <h3>One square of each size</h3>
+      <div id="more-tilings">
+        <h3>One square of each size, and other tilings by different squares</h3>
         <p class="claim">With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, or exactly half of it.</p>
         <p class="more">Every tile is used, without gaps or overlaps. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.</p>
-        <p class="status"><b>Lean:</b> the main theorems.</p>
+        <p class="more">Other infinite regions with finitely many edges, all horizontal or vertical on a square grid, can be tiled in the same way after a large enough enlargement, exactly when no end of the region is a strip of constant width. The plane outside such a polygon can be tiled; an infinite cross cannot.</p>
+        <p class="status"><b>Lean:</b> all eight theorems, in two projects.</p>
         <p class="links">
-          <a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size">Paper (PDF)</a>
-          <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size">Hexagon</a>
-          <a href="https://github.com/Sinity/one-square-of-each-size" aria-label="Lean code: One square of each size">Lean code</a>
-          <a href="https://projectdiderot.com/papers/8445abd4-7b2b-4c51-97a5-0608be25d82f" aria-label="Diderot: One square of each size">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar: One square of each size">Palomar</a>
-        </p>
-      </div>
-    </article>
-    <article id="more-tilings">
-      <figure><div class="plate sea"><img src="../figures/more-tilings.svg" alt="Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms."></div><figcaption>The plane outside a polygon can be tiled. An infinite cross cannot: its four arms are strips.</figcaption></figure>
-      <div>
-        <h3>More tilings by different squares</h3>
-        <p class="claim">An infinite region with finitely many edges, enlarged enough, can be tiled with one square of each side 1, 2, 3, … exactly when no end of it is a strip of constant width.</p>
-        <p class="more">The edges are horizontal or vertical, with corners on a square grid. Any large enough whole number works as the enlargement.</p>
-        <p class="status"><b>Lean:</b> all four theorems of the paper.</p>
-        <p class="links">
-          <a href="papers/more-tilings.pdf" aria-label="Paper (PDF): More tilings by different squares">Paper (PDF)</a>
-          <a href="https://hexagonmath.org/2612.06348" aria-label="Hexagon: More tilings by different squares">Hexagon</a>
-          <a href="https://github.com/Sinity/more-square-tilings" aria-label="Lean code: More tilings by different squares">Lean code</a>
-          <a href="https://projectdiderot.com/papers/5ec80a52-314a-4ee4-a6f6-f8a201825d38" aria-label="Diderot: More tilings by different squares">Diderot</a>
+          <a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size, and other tilings by different squares">Paper (PDF)</a>
+          <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size, and other tilings by different squares">Hexagon</a>
+          <a href="https://github.com/Sinity/one-square-of-each-size" aria-label="Lean code: One square of each size, and other tilings by different squares">Lean code</a>
+          <a href="https://github.com/Sinity/more-square-tilings" aria-label="Lean code for Theorems 5 to 8">Theorems 5 to 8</a>
+          <a href="https://projectdiderot.com/papers/f586c854-fabe-4c61-a08f-9fcd35ee8472" aria-label="Diderot: One square of each size, and other tilings by different squares">Diderot</a>
+          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar: One square of each size, and other tilings by different squares">Palomar</a>
         </p>
       </div>
     </article>
