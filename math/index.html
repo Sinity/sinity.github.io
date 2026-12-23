@@ -33,7 +33,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Seventeen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Eighteen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p>The main result of every paper is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
     <nav aria-label="Subjects">
       <ul>
@@ -65,6 +65,7 @@
       <li><a href="#seven-rows"><span class="plate sky"><img src="../figures/rings.svg" alt=""></span><span>Counting independent transversals of up to seven rows</span></a></li>
       <li><a href="#union"><span class="plate sky"><img src="../figures/union.svg" alt=""></span><span>Independent transversals under a union condition</span></a></li>
       <li><a href="#free-rows"><span class="plate sky"><img src="../figures/free-rows.svg" alt=""></span><span>Rows without conflicts</span></a></li>
+      <li><a href="#clear-sets"><span class="plate sky"><img src="../figures/clear-sets.svg" alt=""></span><span>Clear sets of rows</span></a></li>
       <li><a href="#one-half"><span class="plate sky"><img src="../figures/table.svg" alt=""></span><span>Avoiding conflicts up to load one half</span></a></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting set families with odd upper counts</span></a></li>
       <li><a href="#open"><span class="plate slate" aria-hidden="true">?</span><span>Open questions</span></a></li>
@@ -320,11 +321,24 @@
         <h3>Rows without conflicts</h3>
         <p class="claim">Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash.</p>
         <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. We prove this for <i>m</i> up to 3 and in several special cases.</p>
-        <p class="status"><b>Lean:</b> most results. <b>Written proofs:</b> Theorems 4.4 and 7.3 and Lemma 7.4. <b>Open:</b> the conjecture itself.</p>
+        <p class="status"><b>Lean:</b> all theorems. <b>Open:</b> the conjecture itself.</p>
         <p class="links">
           <a href="https://github.com/Sinity/independent-transversals/blob/HEAD/paper/rows-without-conflicts.pdf" aria-label="Paper (PDF): Rows without conflicts">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-free-rows" aria-label="Lean code: Rows without conflicts">Lean code</a>
           <a href="https://projectdiderot.com/papers/3dbe5139-9762-495f-a7aa-fbfd00fc7c07" aria-label="Diderot: Rows without conflicts">Diderot</a>
+        </p>
+      </div>
+    </article>
+    <article id="clear-sets">
+      <figure><div class="plate sky"><img src="../figures/clear-sets.svg" alt="Three groups of four items in a ring and two groups as a pair below it. Two dashed lines join the ring to the pair."></div><figcaption>Five groups of four items. Without the two dashed clashes they fall apart into a ring of three groups and a separate pair.</figcaption></figure>
+      <div>
+        <h3>Clear sets of rows</h3>
+        <p class="claim">Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random. If <i>n</i> is at least 6000<i>m</i>, then with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash.</p>
+        <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. For <i>m</i> from 2 on, equality holds exactly for unions of rings with more than <i>m</i> groups each. A second theorem, for every <i>n</i>, describes the systems with nearly the fewest clear groups. The case <i>m</i> = <i>n</i> − 1, a form of the conjecture of Buys, Kang and Ozeki, stays open.</p>
+        <p class="status"><b>Lean:</b> the bound, the second theorem, and <i>m</i> = 4 with <i>n</i> at least 28. <b>Written proofs:</b> all cases of equality. <b>Open:</b> smaller <i>n</i> for most <i>m</i>, among them <i>m</i> = 4 with <i>n</i> from 6 to 27.</p>
+        <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/blob/HEAD/paper/sets-of-rows.pdf" aria-label="Paper (PDF): Clear sets of rows">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-clear-sets" aria-label="Lean code: Clear sets of rows">Lean code</a>
         </p>
       </div>
     </article>

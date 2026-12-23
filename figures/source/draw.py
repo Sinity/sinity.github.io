@@ -291,6 +291,23 @@ def free_rows():
             on = c[i] == k
             body.append(dot(X(k), Y(i), 7.5 if on else 3.6, ("b" if i in bad else "a") if on else "m"))
     save("free-rows", SKY, -48, -15, 228, 222, body)
+def clear_sets():
+    """The structure theorem on five groups of four items with 20 clashes: without the two dashed clashes groups 1 to 3 form
+    a ring and groups 4 and 5 a pair, each with one clash missing."""
+    ring3 = [((i, x), (i % 3 + 1, y)) for i in (1, 2, 3) for x in (3, 4) for y in (1, 2) if (i, x, y) != (3, 4, 1)]
+    pair = [((4, x), (5, y)) for x in range(1, 5) for y in (x, x % 4 + 1) if (x, y) != (1, 1)]
+    cut = [((3, 4), (4, 1)), ((1, 1), (5, 1))]
+    def clear(E):                                        # clear groups, summed over all 4^5 = 1024 choices
+        S = set(E); return sum(5 - len({i for v in combinations(list(zip(range(1, 6), c)), 2) if v in S or v[::-1] in S for i, _ in v}) for c in product(range(1, 5), repeat=5))
+    keep = ring3 + pair; deg = Counter(v for e in keep + cut for v in e)
+    assert len(keep + cut) == 20 and len(deg) == 20 and set(deg.values()) == {2} and (clear(keep + cut), clear(keep)) == (2624, 2816)
+    P = {}
+    for i, a in ((1, 150), (2, 270), (3, 30)):
+        a = math.radians(a)
+        for x in range(1, 5): P[i, x] = (56 * math.cos(a) - (x - 2.5) * 20 * math.sin(a), 56 * math.sin(a) + (x - 2.5) * 20 * math.cos(a) - 46)
+    for x in range(1, 5): P[4, x], P[5, x] = (36, 27 + x * 18), (-36, 27 + x * 18)
+    body = [line(*P[a], *P[b], "q", 1.7) for a, b in keep] + [line(*P[a], *P[b], "r", 2.6, ' stroke-dasharray="5 6.5"') for a, b in cut]
+    save("clear-sets", SKY, -112, -112, 224, 224, body + [dot(*p, 7, "a" if (v[1] > 2 if v[0] < 4 else v[0] == 4) else "c") for v, p in P.items()])
 def table():
     """Eight people look left or right; two neighbours who look at each other are in conflict."""
     c = [1, 1, 0, 1, 0, 0, 1, 1]; n = 8
@@ -352,7 +369,7 @@ def count_papers():
 if __name__ == "__main__":
     count = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, table, family): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, table, family): draw()
     one_square("one-square-wide", True); connected("connected-wide", -20, -64, 94, 66)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>main results checked in Lean", 104), opening)

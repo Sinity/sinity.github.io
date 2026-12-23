@@ -58,13 +58,16 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outlin
 
 /* All drawings */
 .index { margin-top: 3.5rem; }
-.index ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem 1.25rem; margin-top: 1.5rem; }
+.index ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem 1.25rem; margin-top: 1.5rem; }
 .index a { display: block; text-decoration: none; font-size: 1rem; line-height: 1.22; }
 .index a > :last-child { display: block; margin-top: .5rem; }
 .index a:hover > :last-child { text-decoration: underline; text-decoration-thickness: 1px; }
 .plate { display: grid; place-items: center; aspect-ratio: 1; padding: 9%; }
 .plate img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.index .plate { aspect-ratio: 5 / 4; padding: 6%; }
+.index .plate { aspect-ratio: 3 / 2; padding: 5%; }
+.index li:last-child { grid-column: span 2; }                  /* fills the last row of five, on a phone of three */
+.index li:last-child .plate { aspect-ratio: auto; height: calc(100% - 1.75rem); }
+.index li:last-child a { height: 100%; }
 .index .slate { font-size: 5rem; line-height: 1; }
 
 /* Open questions */
@@ -128,7 +131,9 @@ footer p:first-child a { margin-right: 1.2rem; }
   .index ul { grid-template-columns: repeat(3, 1fr); gap: 1rem .7rem; margin-top: 1rem; }
   .index a { font-size: .875rem; line-height: 1.18; }
   .index a > :last-child { margin-top: .35rem; }
-  .index .slate { font-size: 3.25rem; }
+  .index li:last-child { grid-column: 1 / -1; }
+  .index li:last-child .plate { height: auto; padding: .7rem; }
+  .index .slate { font-size: 2.5rem; }
   .open { margin-top: 2.5rem; padding-top: .8rem; }
   .open summary { display: list-item; cursor: pointer; margin-top: .4rem; padding: .3rem 0; font-size: 1.125rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
   .open details:not([open])::details-content { content-visibility: hidden; block-size: 0; }
