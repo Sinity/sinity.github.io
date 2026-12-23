@@ -85,6 +85,14 @@ KEPT = [
     (2227, -1661, 1207), (1019, 566, 572), (3523, -5184, -89)]          # the first 94 squares of a tiling of the plane in which 1 to n are connected for every n up to 18
 assert len({s for s, *_ in KEPT}) == 94
 disjoint(KEPT)
+def tried():
+    """The squares in math/maps/grow.js are those of KEPT that meet the view, upside down, and they fill it."""
+    js = (Path(__file__).resolve().parents[2] / "math/maps/grow.js").read_text(); x, y, w, h = map(int, re.search(r"VIEW = \[(.*?)\]", js)[1].split(","))
+    cut = lambda a, s, b, t: max(0, min(a + s, b + t) - max(a, b)); seen = [(s, u, -v - s) for s, u, v in sorted(KEPT)]
+    seen = [q for q in seen if cut(q[1], q[0], x, w) * cut(q[2], q[0], y, h)]
+    assert sum(cut(u, s, x, w) * cut(v, s, y, h) for s, u, v in seen) == w * h
+    assert [tuple(map(int, q)) for q in re.findall(r"\[(\d+), (-?\d+), (-?\d+)\]", js.split("VIEW = ")[0])] == seen
+tried()
 
 def touch(a, b):
     (s, x, y), (t, u, v) = a, b

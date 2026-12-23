@@ -10,6 +10,8 @@ In general there are *n* groups of 2*d* items, and no item clashes with more tha
 
 No larger number can hold for all patterns, because of one example, the **ring**. Put the groups in a circle and split each into two halves, one for each neighbour. Halves that face each other clash completely. Then all choices must turn the same way round.
 
+[try: clashes]
+
 The papers say *rows*, *labels* and *conflicts* for groups, items and clashes, and *independent transversal* for a choice without clashes.
 
 ## What is proved

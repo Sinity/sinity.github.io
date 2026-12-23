@@ -232,7 +232,7 @@ table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; line-heigh
 th, td { padding: .55rem 1rem .55rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
 th { font-weight: 700; }
 
-/* The ring and the square to try out: the same colours as in the drawings */
+/* The drawings to try out: the same colours as in the drawings */
 .try { padding: 1rem 1.25rem 1.1rem; font-size: 1.0625rem; line-height: 1.35; }
 .try img { width: 100%; height: auto; }
 .field { position: relative; width: min(100%, 70svh); margin: 0 auto; aspect-ratio: 1; }
@@ -257,6 +257,30 @@ th { font-weight: 700; }
 .square g:hover rect { fill: #f5cfc4; }
 .square .gone rect { fill: #8a2c36; }
 .square .gone text { fill: #eab0a0; }
+.grow rect { fill: #eab0a0; stroke: #8a2c36; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.grow text { text-anchor: middle; dominant-baseline: central; font-weight: 600; fill: #4a1219; pointer-events: none; }
+.grow svg { cursor: pointer; }
+.grow .ghost { fill: #fff; fill-opacity: .3; stroke: #fff; stroke-dasharray: 4 3; }
+.grow .ghost + text { fill: #fff; }
+.try.grow .field path { fill: none; stroke: #ffe14d; stroke-width: 6px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.grow .rest, .grow .far { fill: #a34a50; stroke: #eab0a0; }
+.grow .rest + text, .grow .far + text { fill: #fff; }
+.grow .far { stroke: #fff; stroke-width: 3px; }
+.grow [role="status"] { min-height: 5.4em; }
+@media (max-width: 30rem) { .grow [role="status"] { min-height: 7em; } }
+.clashes [role="status"], .offers [role="status"] { min-height: 4em; }
+.try.clashes .field path { stroke: #1b6a88; stroke-width: 1.6; }
+.clashes .field button { width: 13.5%; height: 13.5%; }
+.clashes .field button::before { inset: 31%; }
+.clashes .field button:hover::before, .clashes .field button[aria-pressed="true"]::before { inset: 24%; }
+.clashes .full { --dot: #1f2b33; }
+.offers:empty { display: none; }
+.steps { display: grid; gap: .35rem; margin: .8rem 0; }
+.steps > div { display: grid; grid-template-columns: 1.4rem repeat(4, minmax(0, 1fr)) 2.6rem; gap: .35rem; align-items: center; }
+.steps b { text-align: right; font-size: 1.25rem; }
+.steps button { font: inherit; font-size: 1.25rem; font-weight: 700; min-height: 2.75rem; border: 2px solid #1f2b33; background: #1f2b33; color: #fff; cursor: pointer; }
+.steps button[aria-pressed="true"] { background: none; border-style: dashed; color: inherit; font-weight: 400; text-decoration: line-through; }
+.keys button:disabled { opacity: .45; cursor: default; background: none; color: inherit; }
 .written { min-height: 5.6rem; margin: 1rem 0 .8rem; font-size: 1.75rem; line-height: 1.6; font-weight: 600; overflow-wrap: anywhere; }
 .letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-bottom: .8rem; }
 .letters button { font: inherit; font-size: 1.75rem; font-weight: 700; min-height: 4.5rem; border: 2px solid #1f2b33; background: #1f2b33; color: #fff; cursor: pointer; }

@@ -548,3 +548,6 @@ Jedna z nowych klas: dla danej grupy bierzemy z każdej innej grupy największą
 
 <b>Written proofs, not in Lean:</b> the seven new classes. For each known class the paper says whether its proof is in Lean.
 <b>Dowody na piśmie, nie w Leanie:</b> siedem nowych klas. Przy każdej znanej klasie praca podaje, czy jej dowód jest w Leanie.
+
+Try it
+Wypróbuj

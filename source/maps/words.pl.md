@@ -8,6 +8,8 @@ Piszemy słowo litera po literze i nigdy nie wolno napisać dwa razy z rzędu te
 
 Najprostszy plan to podawać zawsze te same trzy litery. Wtedy szybko dochodzi do powtórzeń. Litera, której w słowie jeszcze nie było, nigdy nie kończy powtórzenia, więc inne listy zdają się pomagać piszącemu. Mogą go jednak wciągnąć w pułapkę wiele kroków później. Matthieu Rosenfeld postawił hipotezę, że dla przeciwnika najprostszy plan jest najlepszy.
 
+[try: offers]
+
 [figure: words-three | U góry do wyboru są zawsze 0, 1, 2: zostaje 18 słów czteroliterowych. U dołu po literze 2 do wyboru są 0, 1, 3: zostają 34.]
 
 ## Co udowodniono

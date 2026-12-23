@@ -30,6 +30,8 @@ A square can be cut into smaller squares that all have different sizes. The one 
 - **Looking at corners.** Whether the small squares can stay together is decided at the outline. A rule for one corner at a time was not enough. Rules for two neighbouring corners give the exact value: 18.
 - **Counting remainders.** For divisors one follows the sides from line to line. In one direction alone this does not say enough. Horizontal and vertical lines must be used together.
 
+[try: grow]
+
 ## What turned out to be false
 
 - **Finitely many repeated triangles are never enough.** A known spiral with sides 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, … repeats only the sides 1 and 2. But it leaves out most sizes. If every size is used, and none more than a fixed number of times, infinitely many sizes are repeated (written proof, not in Lean).

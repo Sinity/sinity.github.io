@@ -10,6 +10,8 @@ Ogólnie mamy *n* grup po 2*d* elementów i żaden element nie jest w konflikcie
 
 Większej liczby, dobrej dla wszystkich układów, nie ma, a powodem jest jeden przykład: **krąg**. Ustawiamy grupy w koło i każdą dzielimy na dwie połowy, po jednej dla każdego sąsiada. Połowy zwrócone ku sobie są w pełnym konflikcie. Wtedy wszystkie wybory muszą iść w tę samą stronę.
 
+[try: clashes]
+
 Prace są po angielsku i zamiast o grupach, elementach i konfliktach mówią o *rows*, *labels* i *conflicts*, a wybór bez konfliktów nazywają *independent transversal*.
 
 ## Co jest udowodnione

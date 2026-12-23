@@ -30,6 +30,8 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 - **Patrzenie na narożniki.** O tym, czy małe kwadraty mogą trzymać się razem, decyduje brzeg. Reguła dla jednego narożnika naraz nie wystarczyła. Reguły dla dwóch sąsiednich narożników dają dokładną wartość: 18.
 - **Liczenie reszt.** W pytaniu o dzielniki śledzi się boki od linii do linii. Jeden kierunek mówi za mało. Trzeba użyć razem linii poziomych i pionowych.
 
+[try: grow]
+
 ## Co okazało się fałszywe
 
 - **Skończenie wiele powtórzonych trójkątów nigdy nie wystarczy.** Znana spirala o bokach 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, … powtarza tylko boki 1 i 2. Pomija jednak większość rozmiarów. Jeśli używa się wszystkich rozmiarów, a żadnego więcej niż ustaloną liczbę razy, to powtarza się nieskończenie wiele z nich (na piśmie, nie w Leanie).

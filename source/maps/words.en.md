@@ -8,6 +8,8 @@ Write a word letter by letter, and never write the same block twice in a row: 01
 
 The simplest plan is to offer the same three letters every time. Then you soon run into repetitions. A letter that is new to the word never completes one, so other offers seem to help you. But they might lead you into a trap many steps later. Matthieu Rosenfeld conjectured that the simplest plan is the best one for the opponent.
 
+[try: offers]
+
 [figure: words-three | Above, 0, 1, 2 are always offered: 18 words of four letters remain. Below, 0, 1, 3 are offered after a 2: 34 remain.]
 
 ## What is proved
