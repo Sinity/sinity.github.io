@@ -20,5 +20,5 @@ clear-rows                 independent-transversals paper/clear-rows.pdf
 soft-conflicts             independent-transversals paper/soft-conflicts.pdf
 rows-without-conflicts     independent-transversals paper/rows-without-conflicts.pdf
 sets-of-rows               independent-transversals paper/sets-of-rows.pdf
-local-lemma                local-lemma-one-half     paper/local-lemma.pdf
+local-lemma                independent-transversals paper/local-lemma.pdf
 odd-upper-counts           odd-upper-counts         paper/odd-upper-counts.pdf
