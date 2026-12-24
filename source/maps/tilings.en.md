@@ -42,7 +42,7 @@ A square can be cut into smaller squares that all have different sizes. The one 
 - Is there an *n* that one can name for which 1, …, *n* can be sorted into several rectangles?
 - Can the squares 1, …, *n* be connected for infinitely many *n*?
 - Is there a tiling with one square of each size whose first few hundred squares can be drawn, for a quarter of the plane?
-- What is the smallest number of sides not divisible by 5?
+- What is the smallest number of sides not divisible by 11?
 - If triangles of all sizes are used, how many sizes must be repeated?
 
 The [full map (PDF)](math/maps/tilings.pdf) has the exact statements, the approaches and the sources. Our own proofs come from AI systems, and no human mathematician has reviewed them.

@@ -42,7 +42,7 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 - Czy można wskazać konkretne *n*, dla którego ze wszystkich kwadratów 1, …, *n* da się ułożyć kilka prostokątów?
 - Czy kwadraty 1, …, *n* mogą być spójne dla nieskończenie wielu *n*?
 - Czy ćwiartkę płaszczyzny można pokryć kwadratami, po jednym każdego rozmiaru, tak żeby pierwsze kilkaset dało się narysować?
-- Jaka jest najmniejsza liczba boków niepodzielnych przez 5?
+- Jaka jest najmniejsza liczba boków niepodzielnych przez 11?
 - Ile rozmiarów musi się powtarzać, jeśli używa się trójkątów wszystkich rozmiarów?
 
 [Pełna mapa (PDF, po angielsku)](math/maps/tilings.pdf) zawiera dokładne sformułowania, podejścia i źródła. Nasze dowody pochodzą od systemów AI i nie recenzował ich żaden matematyk.

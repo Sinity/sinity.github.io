@@ -90,7 +90,7 @@
           <p class="links"><a href="papers/consecutive-squares.pdf" aria-label="Paper (PDF): Consecutive squares in disjoint rectangles">Paper (PDF)</a></p></li>
         <li><h3>Do the same two letters every time leave the fewest words?</h3><p>Two letters are on offer at every step, and three equal blocks in a row are forbidden. If four or more are forbidden instead, the answer is yes. For three we have only computed it, for words of up to 14 letters and every way of offering two letters: yes so far.</p>
           <p class="links"><a href="papers/power-free-lists.pdf" aria-label="Paper (PDF): Power-free words from lists">Paper (PDF)</a></p></li>
-        <li><h3>At least how many sides are not divisible by 5?</h3><p>Cut a square into different squares whose sides have no common divisor greater than 1. At least ten of the sides are not divisible by 5, as we have proved in Lean. A computation that is not in Lean gives at least twelve. In the catalogues we searched, no square has fewer than 14. We do not know the smallest possible number, for 5 or for any larger prime number.</p>
+        <li><h3>At least how many sides are not divisible by 11?</h3><p>Cut a square into different squares whose sides have no common divisor greater than 1. At least ten of the sides are not divisible by 11, as we have proved in Lean. A written proof with computer searches, not in Lean, gives at least 13. There is an example with 16. For the prime numbers 2, 3, 5 and 7 the smallest possible numbers are 8, 9, 12 and 13. For 11 and every larger prime number we do not know it.</p>
           <p class="links"><a href="papers/tile-gcd.pdf" aria-label="Paper (PDF): Odd tiles and the gcd of a perfect squared square">Paper (PDF)</a></p></li>
         <li><h3>Are five random groups free of clashes at least once in 32 times?</h3><p>The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. Choose one item from each group at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. This is proved for <i>m</i> up to 4 and whenever there are at least 3000<i>m</i> groups, both checked in Lean.</p>
           <p class="links"><a href="papers/clear-rows.pdf" aria-label="Paper (PDF): Clear rows: a counting conjecture for independent transversals">Paper (PDF)</a></p></li>
@@ -112,12 +112,12 @@
         <p class="claim">With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, or exactly half of it.</p>
         <p class="more">Every tile is used, without gaps or overlaps. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.</p>
         <p class="more">Take an infinite region bounded by finitely many horizontal and vertical edges with whole-number end points. Enlarged by any large enough whole number, it can be tiled in the same way if no end of it is a strip of constant width. If some end is such a strip, no enlargement helps.</p>
-        <p class="status"><b>Lean:</b> Theorems 1, 2, 5 and 8, and Theorems 3, 4, 6 and 7 with slightly weaker bounds than in the paper, in two projects. Two parts are in Lean only for squares at whole-number positions: that no enlargement helps if an end is a strip (Theorem 5), and the lower bound in Theorem 4. <b>Written proofs, not in Lean:</b> the stronger bounds, and these two parts for all positions.</p>
+        <p class="status"><b>Lean:</b> Theorems 1, 2, 5 and 8, and Theorems 3, 4, 6 and 7 with slightly weaker bounds than in the paper. <b>Written proofs, not in Lean:</b> the stronger bounds.</p>
         <p class="links">
           <a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size, and other tilings by different squares">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size, and other tilings by different squares">Hexagon</a>
-          <a href="https://github.com/Sinity/one-square-of-each-size" aria-label="Lean code: One square of each size, and other tilings by different squares">Lean code</a>
-          <a href="https://github.com/Sinity/more-square-tilings" aria-label="Lean code for Theorems 5 to 8">Theorems 5 to 8</a>
+          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/one-square-of-each-size" aria-label="Lean code: One square of each size, and other tilings by different squares">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/blob/HEAD/Check/MoreTilings.lean" aria-label="Lean code for Theorems 5 to 8">Theorems 5 to 8</a>
           <a href="https://projectdiderot.com/papers/a293835b-d10b-4e04-bef6-1caeef0d5c74" aria-label="Diderot: One square of each size, and other tilings by different squares">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar: One square of each size, and other tilings by different squares">Palomar</a>
         </p>
@@ -133,7 +133,7 @@
         <p class="links">
           <a href="papers/triangles.pdf" aria-label="Paper (PDF): Every triangle twice">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06327" aria-label="Hexagon: Every triangle twice">Hexagon</a>
-          <a href="https://github.com/Sinity/triangle-tilings" aria-label="Lean code: Every triangle twice">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/triangles" aria-label="Lean code: Every triangle twice">Lean code</a>
           <a href="https://projectdiderot.com/papers/02f22363-e239-4d5f-9160-03c5624df682" aria-label="Diderot: Every triangle twice">Diderot</a>
         </p>
       </div>
@@ -147,7 +147,7 @@
         <p class="links">
           <a href="papers/connected-squares.pdf" aria-label="Paper (PDF): The small squares cannot stay together">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06334" aria-label="Hexagon: The small squares cannot stay together">Hexagon</a>
-          <a href="https://github.com/Sinity/connected-squares" aria-label="Lean code: The small squares cannot stay together">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/connected-squares" aria-label="Lean code: The small squares cannot stay together">Lean code</a>
           <a href="https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8" aria-label="Diderot: The small squares cannot stay together">Diderot</a>
           <a href="maps/tilings/#grow" aria-label="Try it: The small squares cannot stay together">Try it</a>
         </p>
@@ -163,7 +163,7 @@
         <p class="links">
           <a href="papers/consecutive-squares.pdf" aria-label="Paper (PDF): Consecutive squares in disjoint rectangles">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.05604" aria-label="Hexagon: Consecutive squares in disjoint rectangles">Hexagon</a>
-          <a href="https://github.com/Sinity/consecutive-squares" aria-label="Lean code: Consecutive squares in disjoint rectangles">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/consecutive-squares" aria-label="Lean code: Consecutive squares in disjoint rectangles">Lean code</a>
           <a href="https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b" aria-label="Diderot: Consecutive squares in disjoint rectangles">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=2" aria-label="Palomar: Consecutive squares in disjoint rectangles">Palomar</a>
         </p>
@@ -178,13 +178,13 @@
         <div class="plate oxblood"><img src="../figures/tile-gcd.svg" alt="A square of side 110 cut into 22 different squares. The eight with an odd side are removed."></div><figcaption>Side 110: without the eight dashed tiles all remaining sides are even.</figcaption></figure>
       <div id="tile-gcd">
         <h3>Odd tiles and the gcd of a perfect squared square</h3>
-        <p class="claim">Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same. Removing eight can at most double it.</p>
-        <p class="more">If the sides have no common divisor greater than 1, at least eight of them are odd, and at least nine if the side of the large square is odd. Examples reach both numbers. At least ten sides are not divisible by 4, and for every prime number from 5 on, at least ten are not divisible by it. If a prime number divides some of the sides but not all, and <i>k</i> of the squares have a side it does not divide, then it is less than 2<sup><i>k</i></sup>. This also holds for rectangles cut into squares.</p>
-        <p class="status"><b>Lean:</b> all numbered theorems, and the examples. <b>Computation only:</b> at least twelve sides not divisible by a prime number from 5 on, and searches through catalogues of squared squares.</p>
+        <p class="claim">Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same. Removing eight can at most double it, and removing nine multiplies it by 1, 2 or 3.</p>
+        <p class="more">If the sides have no common divisor greater than 1, at least eight of them are odd, and at least nine if the side of the large square is odd. Examples reach both numbers. At least eleven sides are not divisible by 4, and at least twelve are not divisible by 5. Examples reach these numbers too. If a prime number divides some of the sides but not all, and <i>k</i> of the squares have a side it does not divide, then it is less than 2<sup><i>k</i></sup>. This also holds for rectangles cut into squares.</p>
+        <p class="status"><b>Lean:</b> all numbered theorems outside Section 9. They give at least ten sides not divisible by 4, and at least ten not divisible by any given prime number from 5 on. <b>Written proof, not in Lean:</b> the numbers eleven and twelve, and the statement about removing nine squares (Section 9). This proof also needs computer searches.</p>
         <p class="links">
           <a href="papers/tile-gcd.pdf" aria-label="Paper (PDF): Odd tiles and the gcd of a perfect squared square">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: Odd tiles and the gcd of a perfect squared square">Hexagon</a>
-          <a href="https://github.com/Sinity/tile-gcd" aria-label="Lean code: Odd tiles and the gcd of a perfect squared square">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/tile-gcd" aria-label="Lean code: Odd tiles and the gcd of a perfect squared square">Lean code</a>
           <a href="https://projectdiderot.com/papers/440fd749-a427-4932-bca9-ed2a23ce13b7" aria-label="Diderot: Odd tiles and the gcd of a perfect squared square">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar: Odd tiles and the gcd of a perfect squared square">Palomar</a>
         </p>
