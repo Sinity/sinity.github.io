@@ -133,8 +133,8 @@ Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z 
 How many triangle sides must be repeated?
 Ile boków trójkątów musi się powtarzać?
 
-Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated; we have a written proof of this. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.
-Pokrywamy płaszczyznę trójkątami równobocznymi o bokach całkowitych tak, że każda z długości 1, 2, 3, … jest użyta, ale żadna więcej niż <i>M</i> razy. Wtedy nieskończenie wiele długości się powtarza; mamy na to dowód na piśmie. Ile z długości od 1 do <i>N</i> musi się powtarzać? Wiemy tylko, że ich liczba rośnie nieograniczenie. W jednym z parkietaży każda długość występuje raz lub dwa razy i dla nieskończenie wielu <i>N</i> co najmniej <i>N</i>/69 długości od 1 do <i>N</i> występuje tylko raz. Nie wiemy, czy ustalony ułamek tych długości może występować tylko raz dla każdego dużego <i>N</i>.
+Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated, as we have proved in Lean. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.
+Pokrywamy płaszczyznę trójkątami równobocznymi o bokach całkowitych tak, że każda z długości 1, 2, 3, … jest użyta, ale żadna więcej niż <i>M</i> razy. Wtedy nieskończenie wiele długości się powtarza, co udowodniliśmy w Leanie. Ile z długości od 1 do <i>N</i> musi się powtarzać? Wiemy tylko, że ich liczba rośnie nieograniczenie. W jednym z parkietaży każda długość występuje raz lub dwa razy i dla nieskończenie wielu <i>N</i> co najmniej <i>N</i>/69 długości od 1 do <i>N</i> występuje tylko raz. Nie wiemy, czy ustalony ułamek tych długości może występować tylko raz dla każdego dużego <i>N</i>.
 
 Can the small squares come together again and again?
 Czy małe kwadraty mogą wciąż na nowo tworzyć całość?
@@ -207,8 +207,8 @@ Dwa nieskończone obszary: płaszczyzna z dziurą w kształcie litery L i krzyż
 If a polygon has horizontal and vertical edges and whole-number corners, the plane outside it can be tiled once everything is enlarged enough. For an infinite cross no enlargement helps: its four arms are strips.
 Jeśli wielokąt ma krawędzie poziome i pionowe oraz wierzchołki w punktach całkowitych, to po dostatecznym powiększeniu całości płaszczyznę na zewnątrz niego można pokryć. Nieskończonemu krzyżowi nie pomoże żadne powiększenie: jego cztery ramiona są pasami.
 
-<b>Lean:</b> Theorems 1, 2, 5 and 8, and Theorems 3, 4, 6 and 7 with slightly weaker bounds than in the paper. <b>Written proofs, not in Lean:</b> the stronger bounds.
-<b>Lean:</b> twierdzenia 1, 2, 5 i 8 oraz twierdzenia 3, 4, 6 i 7 z nieco słabszymi oszacowaniami niż w pracy. <b>Dowody na piśmie, nie w Leanie:</b> mocniejsze oszacowania.
+<b>Lean:</b> all eight theorems.
+<b>Lean:</b> wszystkie osiem twierdzeń.
 
 A rhombus of 42 equilateral triangles in 21 sizes, two of each size.
 Romb z 42 trójkątów równobocznych w 21 wielkościach, po dwa każdej wielkości.
@@ -225,8 +225,8 @@ Trójkątami równobocznymi o bokach 1, 2, 3, … można pokryć płaszczyznę t
 Using every side just once is impossible, as others had proved. If every side is used and there is a limit on how often a side may occur, then infinitely many sides are repeated. So one triangle of each side and finitely many extra ones never tile the plane.
 Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni. Jeśli użyta jest każda długość boku i istnieje ograniczenie, ile razy może ona wystąpić, to nieskończenie wiele długości się powtarza. Zatem trójkąty wszystkich wielkości, po jednym z każdej, i skończenie wiele dodatkowych nigdy nie pokryją płaszczyzny.
 
-<b>Lean:</b> Theorems 1 to 4, on tilings that exist. <b>Written proof, not in Lean:</b> infinitely many sides are repeated (Theorem 7). That no tiling uses every side just once is quoted from the literature.
-<b>Lean:</b> twierdzenia 1–4, o parkietażach, które istnieją. <b>Dowód na piśmie, nie w Leanie:</b> nieskończenie wiele długości się powtarza (twierdzenie 7). To, że żaden parkietaż nie używa każdej długości dokładnie raz, cytujemy z literatury.
+<b>Lean:</b> Theorems 1 to 4, on tilings that exist, and Theorem 7: infinitely many sides are repeated. Theorem 7 also shows that no tiling uses every side 1, 2, 3, … just once.
+<b>Lean:</b> twierdzenia 1–4 o parkietażach, które istnieją, oraz twierdzenie 7: nieskończenie wiele długości się powtarza. Z twierdzenia 7 wynika też, że żaden parkietaż nie używa każdej z długości 1, 2, 3, … tylko raz.
 
 The squares of sides 1 to 18 lying together in the middle of larger squares, drawn to scale.
 Kwadraty o bokach od 1 do 18 leżące razem pośród większych kwadratów, narysowane w skali.
@@ -569,6 +569,3 @@ Trzy grupy po cztery elementy w kręgu, a pod nim trzy pary, które zostają po 
 
 Above, a ring of three groups: 16 choices without clashes. Below, one group is left out each time: 12 choices.
 U góry krąg trzech grup: 16 wyborów bez konfliktów. U dołu za każdym razem pominięto jedną grupę: zostaje po 12 wyborów.
-
-Palomar (version 2)
-Palomar (wersja 2)

@@ -17,7 +17,7 @@ A square can be cut into smaller squares that all have different sizes. The one 
 | Question | Answer | Status |
 |---|---|---|
 | plane, one square of each size | yes | published: Henle and Henle, 2008 |
-| small squares close together | yes, almost as close as their area allows | written proof; a weaker bound in Lean |
+| small squares close together | yes, almost as close as their area allows | in Lean |
 | 1, …, *n* connected for every *n* | no, it fails at the latest at 19; up to 18 is possible | in Lean |
 | 1, …, *n* in several rectangles | yes, for every large *n* | in Lean |
 | sides not divisible by a number *m* ≥ 2 | at least 8, if the sides have no common divisor | in Lean |
@@ -34,7 +34,7 @@ A square can be cut into smaller squares that all have different sizes. The one 
 
 ## What turned out to be false
 
-- **Finitely many repeated triangles are never enough.** A known spiral with sides 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, … repeats only the sides 1 and 2. But it leaves out most sizes. If every size is used, and none more than a fixed number of times, infinitely many sizes are repeated (written proof, not in Lean).
+- **Finitely many repeated triangles are never enough.** A known spiral with sides 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, … repeats only the sides 1 and 2. But it leaves out most sizes. If every size is used, and none more than a fixed number of times, infinitely many sizes are repeated (in Lean).
 - **If a search finds nothing, there is nothing.** A simple estimate suggested that the squares 1, …, *n* can never be sorted into rectangles. For large *n* they can.
 
 ## What is still open

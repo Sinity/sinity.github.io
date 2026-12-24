@@ -82,7 +82,7 @@
       <ul>
         <li><h3>Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?</h3><p>Mamy <i>n</i> grup po 2<i>d</i> elementów i&nbsp;każdy element jest w&nbsp;konflikcie z&nbsp;najwyżej <i>d</i> innymi. Tę hipotezę postawili w&nbsp;równoważnej postaci Buys, Kang i&nbsp;Ozeki, a&nbsp;dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i&nbsp;Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i&nbsp;dla wielu układów konfliktów. W&nbsp;ogólności mamy (<i>d</i>/10)<sup><i>n</i></sup>, co sprawdził Lean.</p>
           <p class="links"><a href="../../math/papers/independent-transversals.pdf" aria-label="Praca (PDF): Counting independent transversals at twice the maximum degree">Praca (PDF)</a></p></li>
-        <li><h3>Ile boków trójkątów musi się powtarzać?</h3><p>Pokrywamy płaszczyznę trójkątami równobocznymi o&nbsp;bokach całkowitych tak, że każda z&nbsp;długości 1, 2, 3, … jest użyta, ale żadna więcej niż <i>M</i> razy. Wtedy nieskończenie wiele długości się powtarza; mamy na to dowód na piśmie. Ile z&nbsp;długości od 1 do <i>N</i> musi się powtarzać? Wiemy tylko, że ich liczba rośnie nieograniczenie. W&nbsp;jednym z&nbsp;parkietaży każda długość występuje raz lub dwa razy i&nbsp;dla nieskończenie wielu <i>N</i> co najmniej <i>N</i>/69 długości od 1 do <i>N</i> występuje tylko raz. Nie wiemy, czy ustalony ułamek tych długości może występować tylko raz dla każdego dużego <i>N</i>.</p>
+        <li><h3>Ile boków trójkątów musi się powtarzać?</h3><p>Pokrywamy płaszczyznę trójkątami równobocznymi o&nbsp;bokach całkowitych tak, że każda z&nbsp;długości 1, 2, 3, … jest użyta, ale żadna więcej niż <i>M</i> razy. Wtedy nieskończenie wiele długości się powtarza, co udowodniliśmy w&nbsp;Leanie. Ile z&nbsp;długości od 1 do <i>N</i> musi się powtarzać? Wiemy tylko, że ich liczba rośnie nieograniczenie. W&nbsp;jednym z&nbsp;parkietaży każda długość występuje raz lub dwa razy i&nbsp;dla nieskończenie wielu <i>N</i> co najmniej <i>N</i>/69 długości od 1 do <i>N</i> występuje tylko raz. Nie wiemy, czy ustalony ułamek tych długości może występować tylko raz dla każdego dużego <i>N</i>.</p>
           <p class="links"><a href="../../math/papers/triangles.pdf" aria-label="Praca (PDF): Every triangle twice">Praca (PDF)</a></p></li>
         <li><h3>Czy małe kwadraty mogą wciąż na nowo tworzyć całość?</h3><p>Pokrywamy płaszczyznę kwadratami, po jednym każdej wielkości. Kwadraty od 1 do <i>n</i> mogą tworzyć spójną całość dla każdego <i>n</i> do 18 włącznie, ale nie dla każdego <i>n</i> do 19. Czy w&nbsp;pewnym parkietażu tworzą ją dla nieskończenie wielu <i>n</i>?</p>
           <p class="links"><a href="../../math/papers/connected-squares.pdf" aria-label="Praca (PDF): The small squares cannot stay together">Praca (PDF)</a></p></li>
@@ -112,7 +112,7 @@
         <p class="claim">Kwadratami o&nbsp;bokach 1, 2, 3, …, po jednym każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny albo dokładnie jej połowę.</p>
         <p class="more">Każdy kwadrat zostaje użyty, nie ma luk ani nakładania się. Frederick i&nbsp;James Henle pokryli wcześniej w&nbsp;ten sposób całą płaszczyznę i&nbsp;zapytali o&nbsp;połowę i&nbsp;ćwierć.</p>
         <p class="more">Weźmy nieskoń&shy;czony obszar ograniczony skończenie wieloma krawędziami, poziomymi i&nbsp;pionowymi, o&nbsp;końcach w&nbsp;punktach całkowitych. Jeśli żaden z&nbsp;jego końców nie jest pasem stałej szerokości, to po powiększeniu w&nbsp;dowolnej dostatecznie dużej skali całkowitej da się go pokryć w&nbsp;ten sam sposób. Jeśli któryś koniec jest takim pasem, żadne powiększenie nie pomoże.</p>
-        <p class="status"><b>Lean:</b> twierdzenia 1, 2, 5 i&nbsp;8 oraz twierdzenia 3, 4, 6 i&nbsp;7 z&nbsp;nieco słabszymi oszacowaniami niż w&nbsp;pracy. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> mocniejsze oszacowania.</p>
+        <p class="status"><b>Lean:</b> wszystkie osiem twierdzeń.</p>
         <p class="links">
           <a href="../../math/papers/one-square-of-each-size.pdf" aria-label="Praca (PDF): One square of each size, and other tilings by different squares">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size, and other tilings by different squares">Hexagon</a>
@@ -129,7 +129,7 @@
         <h3><span lang="en">Every triangle twice</span> <small>Każdy trójkąt dwa razy</small></h3>
         <p class="claim">Trójkątami równobocznymi o&nbsp;bokach 1, 2, 3, … można pokryć płaszczyznę tak, że trójkąt każdej wielkości występuje dokładnie dwa razy.</p>
         <p class="more">Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni. Jeśli użyta jest każda długość boku i&nbsp;istnieje ograniczenie, ile razy może ona wystąpić, to nieskończenie wiele długości się powtarza. Zatem trójkąty wszystkich wielkości, po jednym z&nbsp;każdej, i&nbsp;skończenie wiele dodatkowych nigdy nie pokryją płaszczyzny.</p>
-        <p class="status"><b>Lean:</b> twierdzenia 1–4, o&nbsp;parkietażach, które istnieją. <b>Dowód na piśmie, nie w&nbsp;Leanie:</b> nieskończenie wiele długości się powtarza (twierdzenie 7). To, że żaden parkietaż nie używa każdej długości dokładnie raz, cytujemy z&nbsp;literatury.</p>
+        <p class="status"><b>Lean:</b> twierdzenia 1–4 o&nbsp;parkietażach, które istnieją, oraz twierdzenie 7: nieskończenie wiele długości się powtarza. Z&nbsp;twierdzenia 7 wynika też, że żaden parkietaż nie używa każdej z&nbsp;długości 1, 2, 3, … tylko raz.</p>
         <p class="links">
           <a href="../../math/papers/triangles.pdf" aria-label="Praca (PDF): Every triangle twice">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06327" aria-label="Hexagon: Every triangle twice">Hexagon</a>
@@ -149,7 +149,6 @@
           <a href="https://hexagonmath.org/2612.06334" aria-label="Hexagon: The small squares cannot stay together">Hexagon</a>
           <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/connected-squares" aria-label="Kod w Leanie: The small squares cannot stay together">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8" aria-label="Diderot: The small squares cannot stay together">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000081&amp;version=1" aria-label="Palomar (wersja 2): The small squares cannot stay together">Palomar (wersja 2)</a>
           <a href="maps/tilings/#grow" aria-label="Wypróbuj: The small squares cannot stay together">Wypróbuj</a>
         </p>
       </div>

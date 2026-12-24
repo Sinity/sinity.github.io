@@ -17,7 +17,7 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 | Pytanie | Odpowiedź | Status |
 |---|---|---|
 | płaszczyzna, po jednym kwadracie każdego rozmiaru | tak | opublikowane: Henle i Henle, 2008 |
-| małe kwadraty blisko siebie | tak, prawie tak blisko, jak pozwala ich pole | na piśmie, nie w Leanie; słabsze oszacowanie w Leanie |
+| małe kwadraty blisko siebie | tak, prawie tak blisko, jak pozwala ich pole | w Leanie |
 | 1, …, *n* spójne dla każdego *n* | nie, zawodzi najpóźniej przy 19; do 18 jest możliwe | w Leanie |
 | 1, …, *n* w kilku prostokątach | tak, dla każdego dużego *n* | w Leanie |
 | boki niepodzielne przez liczbę *m* ≥ 2 | co najmniej 8, jeśli boki nie mają wspólnego dzielnika | w Leanie |
@@ -34,7 +34,7 @@ Kwadrat można pociąć na mniejsze kwadraty, z których każdy ma inny rozmiar.
 
 ## Co okazało się fałszywe
 
-- **Skończenie wiele powtórzonych trójkątów nigdy nie wystarczy.** Znana spirala o bokach 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, … powtarza tylko boki 1 i 2. Pomija jednak większość rozmiarów. Jeśli używa się wszystkich rozmiarów, a żadnego więcej niż ustaloną liczbę razy, to powtarza się nieskończenie wiele z nich (na piśmie, nie w Leanie).
+- **Skończenie wiele powtórzonych trójkątów nigdy nie wystarczy.** Znana spirala o bokach 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, … powtarza tylko boki 1 i 2. Pomija jednak większość rozmiarów. Jeśli używa się wszystkich rozmiarów, a żadnego więcej niż ustaloną liczbę razy, to powtarza się nieskończenie wiele z nich (w Leanie).
 - **Skoro poszukiwania nic nie dają, to nic nie ma.** Proste oszacowanie sugerowało, że ze wszystkich kwadratów 1, …, *n* nigdy nie da się ułożyć kilku prostokątów. Dla dużych *n* się da.
 
 ## Co pozostaje otwarte
