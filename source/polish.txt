@@ -572,3 +572,6 @@ U góry krąg trzech grup: 16 wyborów bez konfliktów. U dołu za każdym razem
 
 Palomar (version 2)
 Palomar (wersja 2)
+
+Palomar (version 4)
+Palomar (wersja 4)
