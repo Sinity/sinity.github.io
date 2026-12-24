@@ -35,6 +35,7 @@ W pierwszych czterech przypadkach, od trzech grup wzwyż, tak mało wyborów ma 
 - **Zlecić szukanie dowodu komputerowi.** Dla co najwyżej siedmiu grup znalazł on tożsamości, które mógł sprawdzić Lean. Dla ośmiu grup szacujemy liczbę wzorców na 1,4 miliona i nie widzimy reguły, która objęłaby wszystkie rozmiary naraz.
 - **Sklejać grupy silnie powiązane.** To działa, jeśli silne powiązania nie tworzą zamkniętego obwodu. Gdy wszystkie powiązania są bardzo słabe, działają argumenty probabilistyczne. Na to, co pomiędzy, nie ma metody.
 - **Liczyć przez średnie albo entropię.** W kręgu czynnik 2 bierze się z jednej wspólnej decyzji: w prawo albo w lewo. Metody tego typu, których próbowaliśmy, nie widzą tego, gdy o konfliktach nie wiadomo nic więcej. W tym ogólnym przypadku dałyby co najwyżej *d*^{*n*}, a i to nie jest udowodnione.
+- **Skleić wiele kopii.** Niech wiele kopii jednego układu ma jedną wspólną grupę. Każda następna kopia dokłada wtedy tylko *n* − 1 grup. Metoda, która ma dać jedynie *d*^{*n*}, dałaby więc 2*d*^{*n*}, gdyby działała także dla sklejonych układów: czynnik 2 bierze się ze wspólnej grupy. Samo użycie wielu kopii to znany chwyt. Kłopot w tym, że element wspólnej grupy może mieć *d* konfliktów w każdej kopii, a na to nasze metody dla *d*^{*n*} nie pozwalają.
 - **Dopuścić konflikty, ale za opłatą.** Jeśli każdy konflikt mnoży wagę wyboru przez 1 − *u*, to minimum daje krąg dla *u* nie większego niż 1/220. Hipoteza to przypadek *u* = 1.
 
 ## Co okazało się fałszywe
@@ -43,12 +44,15 @@ W pierwszych czterech przypadkach, od trzech grup wzwyż, tak mało wyborów ma 
 - **Wystarczy ograniczyć średnią liczbę konfliktów.** Jeśli elementy mają najwyżej *d* konfliktów tylko średnio, może nie być ani jednego wyboru, co pokazali Groenland, Kaiser, Treffers i Wales.
 - **Każdą grupę można usunąć po uczciwej cenie.** Usuwamy grupę, a jej konflikty przekazujemy pozostałym. Przy liczeniu z wagami powinno to kosztować najwyżej czynnik *d*. Jest jednak kontrprzykład z siedmioma grupami po sześć elementów, znaleziony i udowodniony komputerowo.
 - **Pewna nierówność o ważonych zamianach.** Cameron-Lyons pokazuje, że hipoteza by z niej wynikała. Nierówność zawodzi dla drzewa złożonego z 3953 grup, co sprawdził Lean. Samej hipotezy to nie podważa.
+- **Zawsze jakaś grupa wypada nie gorzej niż w kręgu.** Nadajemy elementom wagi, a do każdej grupy dodajemy element bez konfliktów. Gdyby zawsze choć jedna grupa wypadała tak dobrze jak w długim kręgu, wyborów byłoby co najmniej *d*^{*n*}. Kontrprzykładem są cztery grupy po cztery elementy z odpowiednio dobranymi wagami.
+- **Przy wypełnianiu grup w ustalonej kolejności zawsze zostaje dość wyborów, nawet gdy gra przeciwnik.** Pamiętamy tylko, ile elementów jest zablokowanych w każdej z dalszych grup, a przeciwnik decyduje, które to elementy. Gdyby zawsze zostawało co najmniej 2*d*^{*n*} wyborów, hipoteza byłaby udowodniona. Istnieje jednak układ 14 grup, w którym przeciwnik nie zostawia ani jednego wyboru. Nie wiadomo, czy pomaga wybieranie kolejności dopiero w trakcie.
 
 ## Co by rozstrzygnęło sprawę
 
 - Weźmy dwa elementy z różnych grup, policzmy wybory zawierające każdy z nich i dodajmy obie liczby. Czy suma wynosi zawsze co najmniej 2*d*^{*n*−1}? Odpowiedź twierdząca dowodziłaby hipotezy. Dla co najwyżej czterech grup jest to udowodnione.
 - Czy zawsze można usunąć jakąś grupę po uczciwej cenie? To też by wystarczyło.
+- Dla każdego elementu jednej grupy policzmy wybory, które go zawierają. Czy średnia geometryczna tych liczb wynosi zawsze co najmniej *d*^{*n*−1}? To także by wystarczyło. Dla co najwyżej czterech grup jest to udowodnione, a dla co najwyżej trzech także w Leanie.
 - Pewne dwie nierówności dotyczą liczby wyborów ze wszystkich grup oraz liczb wyborów po pominięciu jednej grupy. Czy są zawsze prawdziwe? Razem dałyby 2*d*^{*n*}, a sama druga więcej niż *d*^{*n*}. Obie są udowodnione tylko dla niektórych klas, na przykład druga dla co najwyżej czterech grup albo gdy każda grupa ma konflikty z co najwyżej dwiema innymi.
 - Czy wyborów jest zawsze co najmniej *d*^{*n*}? To pytanie postawili Tang i Zhao. Jest słabsze niż hipoteza, ale też otwarte.
 
-[Pełna mapa (PDF, po angielsku)](math/maps/choices.pdf) zawiera dokładne sformułowania, około dwudziestu podejść, kontrprzykłady i źródła. Nasze własne dowody pochodzą od systemów AI i nie recenzował ich żaden matematyk.
+[Pełna mapa (PDF, po angielsku)](math/maps/choices.pdf) zawiera dokładne sformułowania, ponad dwadzieścia podejść, kontrprzykłady i źródła. Nasze własne dowody pochodzą od systemów AI i nie recenzował ich żaden matematyk.

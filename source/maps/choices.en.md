@@ -35,6 +35,7 @@ From three groups on, only the ring reaches the bound in the first four cases. T
 - **Let a computer find the proof.** For up to seven groups it found identities that Lean could check. For eight groups we estimate 1.4 million patterns, and we see no rule that would give all sizes at once.
 - **Merge groups with strong links.** This works if the strong links form no closed circuit. If all links are very weak, chance arguments work. Between the two there is no method.
 - **Count by averages or entropy.** In the ring, one common decision, clockwise or anticlockwise, gives the factor 2. The methods of this kind that we tried do not see it when nothing more is known about the clashes. In that general case they would give at best *d*^{*n*}, and even that is not proved.
+- **Glue copies together.** Let many copies of a pattern share one group. Each further copy then adds only *n* − 1 groups. So a method that aims only at *d*^{*n*} would give 2*d*^{*n*} if it also worked for the glued patterns: the shared group supplies the factor 2. Taking many copies is a standard trick. The difficulty is that an item of the shared group can have *d* clashes in every copy, and our methods for *d*^{*n*} do not allow that.
 - **Allow clashes, but at a price.** If every clash multiplies the weight of a choice by 1 − *u*, the ring is the minimum for *u* up to 1/220. The conjecture is *u* = 1.
 
 ## What turned out to be false
@@ -43,12 +44,15 @@ From three groups on, only the ring reaches the bound in the first four cases. T
 - **A limit on the average number of clashes is enough.** If the items have at most *d* clashes only on average, there may be no choice at all, as Groenland, Kaiser, Treffers and Wales showed.
 - **Any group can be removed at a fair price.** We remove a group and pass its clashes on to the others. In a weighted count this should cost at most a factor *d*. With seven groups of six there is a counterexample, found and proved by computer.
 - **An inequality on weighted changes.** The conjecture would follow from it, as Cameron-Lyons had shown. It fails for a tree of 3953 groups, as Lean has checked. The conjecture itself is not affected.
+- **One group always compares well with the ring.** Give the items weights, and every group an extra item without clashes. If at least one group always did as well as in a long ring, there would be at least *d*^{*n*} choices. Four groups of four items, with suitable weights, are a counterexample.
+- **Filling the groups in a fixed order always leaves enough choices, even against an opponent.** We remember only how many items of each later group are blocked, and an opponent decides which. If at least 2*d*^{*n*} choices were always left, the conjecture would follow. But there is a pattern with 14 groups in which the opponent leaves nothing at all. Whether it helps to choose the order on the way is open.
 
 ## What would settle it
 
 - Take two items from different groups, count the choices that contain each of them, and add the two numbers. Is the sum always at least 2*d*^{*n*−1}? A yes would prove the conjecture. It is proved for up to four groups.
 - Can some group always be removed at a fair price? This too would be enough.
+- For each item of one group, count the choices that contain it. Is the geometric mean of these numbers always at least *d*^{*n*−1}? This would be enough as well. It is proved for up to four groups, for up to three also in Lean.
 - Do two inequalities always hold about the number of choices from all groups and the numbers when one group is left out? Together they would give 2*d*^{*n*}, and the second alone more than *d*^{*n*}. Both are proved only for some classes, for example the second for up to four groups, or if every group has clashes with at most two others.
 - Are there always at least *d*^{*n*} choices? Tang and Zhao asked this. It is weaker than the conjecture and also open.
 
-The [full map (PDF)](math/maps/choices.pdf) has the exact statements, about twenty approaches, the counterexamples and the sources. Our own proofs come from AI systems, and no human mathematician has reviewed them.
+The [full map (PDF)](math/maps/choices.pdf) has the exact statements, more than twenty approaches, the counterexamples and the sources. Our own proofs come from AI systems, and no human mathematician has reviewed them.
