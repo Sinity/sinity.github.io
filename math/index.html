@@ -39,7 +39,7 @@
   </div>
   <div class="about">
     <p>Seventeen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
-    <p>In every paper but two the main result is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
+    <p>In every paper but one the main result is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
     <nav aria-label="Subjects">
       <ul>
         <li><a href="#tiles" style="--c:var(--sea)">One tile of each size</a></li>
@@ -296,7 +296,7 @@
         <h3>Two inequalities for counting independent transversals</h3>
         <p class="claim">Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Two inequalities concern the number of choices without clashes from all groups and the numbers when one group is left out. If both always hold, also for items with weights, there are always at least 2<i>d</i><sup><i>n</i></sup> choices, as conjectured. If the second always holds in this sense, there are always more than <i>d</i><sup><i>n</i></sup>.</p>
         <p class="more">The paper does not prove the conjecture: both inequalities are open in general. They are proved for several classes, the second for example for up to four groups. For these classes the count 2<i>d</i><sup><i>n</i></sup> was known or is easy; new, as far as we know, are the inequalities.</p>
-        <p class="status"><b>Lean:</b> Theorems 1.1, 3.1, 4.1, 6.1 and 6.3, Corollary 1.2, Proposition 6.6 and the second inequality in Theorem 6.10. <b>Written proofs, not in Lean:</b> the other theorems.</p>
+        <p class="status"><b>Lean:</b> all theorems. <b>Written proofs, not in Lean:</b> what Section 7 shows about open questions. <b>Computation:</b> one case there.</p>
         <p class="links">
           <a href="papers/two-inequalities.pdf" aria-label="Paper (PDF): Two inequalities for counting independent transversals">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/master/lean-two-inequalities" aria-label="Lean code: Two inequalities for counting independent transversals">Lean code</a>
