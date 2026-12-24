@@ -561,8 +561,8 @@ Weźmy <i>n</i> grup po 2<i>d</i> elementów, w których każdy element jest w k
 The paper does not prove the conjecture: both inequalities are open in general. They are proved for several classes, the second for example for up to four groups. For these classes the count 2<i>d</i><sup><i>n</i></sup> was known or is easy; new, as far as we know, are the inequalities.
 Praca nie dowodzi hipotezy: w ogólności obie nierówności są otwarte. Udowodniono je dla kilku klas układów, drugą na przykład dla co najwyżej czterech grup. Dla tych klas oszacowanie 2<i>d</i><sup><i>n</i></sup> było znane albo jest łatwe; nowe, o ile wiemy, są same nierówności.
 
-<b>Lean:</b> all theorems. <b>Written proofs, not in Lean:</b> the partial results on the open questions in Section 7, one of them with a computation.
-<b>Lean:</b> wszystkie twierdzenia. <b>Dowody na piśmie, nie w Leanie:</b> częściowe wyniki o pytaniach otwartych w rozdziale 7, jeden z nich z użyciem obliczeń.
+<b>Lean:</b> all theorems. <b>Written proofs, not in Lean:</b> two remarks, and the partial results on the open questions in Section 7, one of them with a computation.
+<b>Lean:</b> wszystkie twierdzenia. <b>Dowody na piśmie, nie w Leanie:</b> dwie uwagi oraz częściowe wyniki o pytaniach otwartych w rozdziale 7, jeden z nich z użyciem obliczeń.
 
 Three groups of four items in a ring, and below it the three pairs that remain when one group is left out.
 Trzy grupy po cztery elementy w kręgu, a pod nim trzy pary, które zostają po pominięciu jednej grupy.
