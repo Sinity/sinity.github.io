@@ -282,12 +282,13 @@
       <figure><div class="plate sky"><img src="../figures/classes.svg" alt="A group of twelve items with four other groups above it. The chosen items of the four groups clash with three, two, two and one of the twelve; four stay free."></div><figcaption>If no item of the upper groups clashes with more than 3, 2, 2 and 1 items of the lower group, they block at most 8 of its 12 items (red). Here <i>d</i>&nbsp;=&nbsp;6, and 8 is less than 1.47&nbsp;·&nbsp;6.</figcaption></figure>
       <div>
         <h3>When are there at least 2dⁿ independent transversals?</h3>
-        <p class="claim">Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes? The paper lists the arrangements for which this is proved, with sources, and adds seven new classes.</p>
+        <p class="claim">Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes? The paper lists the arrangements for which this is proved, with sources, and adds new ones.</p>
         <p class="more">One of the new classes: for a given group, take from every other group the largest number of items of the given group that one item there clashes with, and add these numbers up. If the sum is at most 1.47<i>d</i> for every group, there are at least 2<i>d</i><sup><i>n</i></sup> choices. In the ring it is 2<i>d</i>.</p>
-        <p class="status"><b>Written proofs, not in Lean:</b> the seven new classes. For each known class the paper says whether its proof is in Lean.</p>
+        <p class="status"><b>Lean:</b> Theorems 3.1 (the condition with 1.47<i>d</i>), 3.3, 4.1, 4.3, 4.4 and 9.1, and special cases of Theorems 10.1 and 10.4. <b>Written proofs, not in Lean:</b> the other new theorems; Theorem B.1 also uses a computation. For each known class the paper says whether its proof is in Lean.</p>
         <p class="links">
           <a href="papers/special-classes.pdf" aria-label="Paper (PDF): When are there at least 2dⁿ independent transversals?">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06850" aria-label="Hexagon: When are there at least 2dⁿ independent transversals?">Hexagon</a>
+          <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: When are there at least 2dⁿ independent transversals?">Lean code</a>
           <a href="https://projectdiderot.com/papers/f62d43fa-84f4-47b3-b40d-545274167f1b" aria-label="Diderot: When are there at least 2dⁿ independent transversals?">Diderot</a>
         </p>
       </div>
