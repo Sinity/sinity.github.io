@@ -23,7 +23,7 @@ Prace są po angielsku i zamiast o grupach, elementach i konfliktach mówią o *
 | 6 lub 7 grup | hipoteza prawdziwa | w Leanie |
 | *d* = 2, dowolna liczba grup | hipoteza prawdziwa | w Leanie |
 | kilka układów konfliktów, dowolny rozmiar | hipoteza prawdziwa | w Leanie |
-| wszystko | co najmniej (*d*/10)^{*n*} wyborów | w Leanie |
+| wszystko | co najmniej (*d*/9)^{*n*} wyborów | dowód na piśmie; z *d*/10 także w Leanie |
 
 [figure: known | Przypadki hipotezy: w prawo liczba grup *n*, w górę *d*. Niebieskie: udowodnione wcześniej przez innych albo łatwe. Czarne: nowe, w Leanie. Jasne: otwarte, poza kilkoma układami konfliktów.]
 
