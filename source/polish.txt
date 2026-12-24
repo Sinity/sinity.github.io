@@ -547,7 +547,7 @@ One of the new classes: for a given group, take from every other group the large
 Jedna z nowych klas: dla danej grupy bierzemy z każdej innej grupy największą liczbę elementów danej grupy, z którymi jeden element stamtąd jest w konflikcie, i dodajemy te liczby. Jeśli dla każdej grupy suma wynosi najwyżej 1,47<i>d</i>, to wyborów jest co najmniej 2<i>d</i><sup><i>n</i></sup>. W kręgu suma ta wynosi 2<i>d</i>.
 
 <b>Lean:</b> Theorems 3.1 (the condition with 1.47<i>d</i>), 3.3, 4.1, 4.3, 4.4 and 9.1, and special cases of Theorems 10.1 and 10.4. <b>Written proofs, not in Lean:</b> the other new theorems; Theorem B.1 also uses a computation. For each known class the paper says whether its proof is in Lean.
-<b>Lean:</b> twierdzenia 3.1 (warunek z 1,47<i>d</i>), 3.3, 4.1, 4.3, 4.4 i 9.1 oraz szczególne przypadki twierdzeń 10.1 i 10.4. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe nowe twierdzenia; w twierdzeniu B.1 korzystamy też z obliczeń. Przy każdej znanej klasie praca podaje, czy jej dowód jest w Leanie.
+<b>Lean:</b> twierdzenia 3.1 (warunek z 1,47<i>d</i>), 3.3, 4.1, 4.3, 4.4 i 9.1 oraz szczególne przypadki twierdzeń 10.1 i 10.4. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe nowe twierdzenia; w twierdzeniu B.1 korzystamy też z obliczeń. Przy każdej znanej klasie praca podaje, czy dowód jest w Leanie.
 
 Try it
 Wypróbuj
