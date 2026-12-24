@@ -569,3 +569,6 @@ Trzy grupy po cztery elementy w kręgu, a pod nim trzy pary, które zostają po 
 
 Above, a ring of three groups: 16 choices without clashes. Below, one group is left out each time: 12 choices.
 U góry krąg trzech grup: 16 wyborów bez konfliktów. U dołu za każdym razem pominięto jedną grupę: zostaje po 12 wyborów.
+
+Palomar (version 2)
+Palomar (wersja 2)
