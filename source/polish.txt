@@ -127,8 +127,8 @@ Dziewięć rzeczy, które chcielibyśmy wiedzieć
 Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?
 Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?
 
-Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/10)<sup><i>n</i></sup>, checked in Lean.
-Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Taką hipotezę postawili Buys, Kang i Ozeki. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/10)<sup><i>n</i></sup>, co sprawdził Lean.
+Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/10)<sup><i>n</i></sup>, checked in Lean.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Hipotezę tę postawili Buys, Kang i Ozeki w równoważnej postaci, a w tej postaci Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/10)<sup><i>n</i></sup>, co sprawdził Lean.
 
 How many triangle sides must be repeated?
 Ile boków trójkątów musi się powtarzać?

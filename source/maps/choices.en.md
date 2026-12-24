@@ -6,7 +6,7 @@ A map of one open conjecture: what is proved, which approaches were tried, where
 
 Six people each choose one of four time slots. Some slots of different people exclude each other, but no slot excludes more than two others. In how many ways can everybody choose without a clash? The answer is at least 128, whatever the pattern of exclusions.
 
-In general there are *n* groups of 2*d* items, and no item clashes with more than *d* others. Pick one item from every group so that no two of them clash. Penny Haxell proved that this is always possible. Buys, Kang and Ozeki conjectured much more: there are always at least 2*d*^{*n*} such choices. In general this is open.
+In general there are *n* groups of 2*d* items, and no item clashes with more than *d* others. Pick one item from every group so that no two of them clash. Penny Haxell proved that this is always possible. Buys, Kang and Ozeki conjectured much more, in an equivalent form: there are always at least 2*d*^{*n*} such choices. Cames van Batenburg, Haxell, Kang and Wdowinski stated it in this form. In general this is open.
 
 No larger number can hold for all patterns, because of one example, the **ring**. Put the groups in a circle and split each into two halves, one for each neighbour. Halves that face each other clash completely. Then all choices must turn the same way round.
 
