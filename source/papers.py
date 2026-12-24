@@ -46,8 +46,6 @@ with tempfile.TemporaryDirectory() as tmp:
             git("clone", "-q", "--depth=1", "--filter=blob:none", "--no-checkout", f"https://github.com/Sinity/{repo}", at)
             heads[repo] = {l.split("\t")[1]: l.split()[2] for l in git("-C", at, "ls-tree", "-r", "HEAD").decode().splitlines()}
         files = heads[repo]; copy = PAPERS / f"{name}.pdf"
-        if v := re.match(r"paper/v(\d+)/", path):                                   # a folder for each version: it must be the last
-            assert int(v[1]) == max(int(m[1]) for f in files if (m := re.match(r"paper/v(\d+)/.*\.pdf$", f))), f"newer version: {name}"
         if copy.exists() and blob(copy.read_bytes()) == files[path]: continue
         behind.append(name)
         if "--check" in sys.argv: continue

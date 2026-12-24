@@ -7,9 +7,9 @@ connected-squares          tilings                  papers/connected-squares/con
 consecutive-squares        tilings                  papers/consecutive-squares/consecutive-squares.pdf
 odd-tiles                  tilings                  papers/earlier/odd-tiles/odd-tiles.pdf
 tile-gcd                   tilings                  papers/tile-gcd/tile-gcd.pdf
-square-free-lists          square-free-lists        paper/v6/square-free-lists-v6.pdf
-square-free-large-lists    square-free-large-lists  paper/square-free-large-lists.pdf
-power-free-lists           power-free-lists         paper/power-free-lists.pdf
+square-free-lists          words-from-lists         papers/three-letters/square-free-lists.pdf
+square-free-large-lists    words-from-lists         papers/large-lists/square-free-large-lists.pdf
+power-free-lists           words-from-lists         papers/power-free/power-free-lists.pdf
 independent-transversals   independent-transversals paper/independent-transversals.pdf
 degree-two-or-seven-rows   independent-transversals paper/degree-two-or-seven-rows.pdf
 degree-two-transversals    independent-transversals paper/degree-two-transversals.pdf

@@ -343,8 +343,8 @@ Zabrońmy trzech jednakowych bloków z rzędu, a dwa dopuśćmy, albo zabrońmy 
 With two letters this is proved from four blocks on.
 Dla dwóch liter jest to udowodnione przy zakazie czterech jednakowych bloków z rzędu, pięciu i tak dalej.
 
-<b>Lean:</b> the main theorem and most of its consequences, among them those on random letters and on circular words. <b>Written proofs, not in Lean:</b> a lower bound and a lemma. <b>Computation:</b> some numbers, and three counterexamples for a related question with five letters.
-<b>Lean:</b> główne twierdzenie i większość wniosków z niego, między innymi o literach losowych i o słowach cyklicznych. <b>Dowody na piśmie, nie w Leanie:</b> jedno oszacowanie z dołu i jeden lemat. <b>Obliczenia:</b> niektóre liczby oraz trzy kontrprzykłady do pokrewnego pytania dla pięciu liter.
+<b>Lean:</b> all theorems, among them those on random letters and on circular words. <b>Computation:</b> some numbers, and three counterexamples for a related question with five letters.
+<b>Lean:</b> wszystkie twierdzenia, między innymi o literach losowych i o słowach cyklicznych. <b>Obliczenia:</b> niektóre liczby oraz trzy kontrprzykłady do pokrewnego pytania dla pięciu liter.
 
 # ---- Choosing and counting
 
