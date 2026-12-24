@@ -128,7 +128,7 @@ Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?
 Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?
 
 Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/10)<sup><i>n</i></sup>, checked in Lean.
-Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Hipotezę tę postawili Buys, Kang i Ozeki w równoważnej postaci, a w tej postaci Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/10)<sup><i>n</i></sup>, co sprawdził Lean.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Tę hipotezę postawili w równoważnej postaci Buys, Kang i Ozeki, a dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/10)<sup><i>n</i></sup>, co sprawdził Lean.
 
 How many triangle sides must be repeated?
 Ile boków trójkątów musi się powtarzać?
@@ -556,10 +556,10 @@ Wypróbuj
 Dwie nierówności do zliczania transwersal niezależnych
 
 Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Two inequalities concern the number of choices without clashes from all groups and the numbers when one group is left out. If both always hold, also for items with weights, there are always at least 2<i>d</i><sup><i>n</i></sup> choices, as conjectured. If the second always holds in this sense, there are always more than <i>d</i><sup><i>n</i></sup>.
-Weźmy <i>n</i> grup po 2<i>d</i> elementów, w których każdy element jest w konflikcie z co najwyżej <i>d</i> innymi. Dwie nierówności dotyczą liczby wyborów bez konfliktów ze wszystkich grup oraz liczb wyborów po pominięciu jednej grupy. Jeśli obie są zawsze prawdziwe, także dla elementów z wagami, to wyborów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>, jak głosi hipoteza. Jeśli druga jest zawsze prawdziwa w tym sensie, jest ich zawsze więcej niż <i>d</i><sup><i>n</i></sup>.
+Weźmy <i>n</i> grup po 2<i>d</i> elementów, w których każdy element jest w konflikcie z co najwyżej <i>d</i> innymi. Dwie nierówności dotyczą liczby wyborów bez konfliktów ze wszystkich grup oraz liczb wyborów po pominięciu jednej grupy. Jeśli obie są zawsze prawdziwe, także dla elementów z wagami, to wyborów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>, jak głosi hipoteza. Jeśli zawsze, także z wagami, prawdziwa jest choćby tylko druga, to wyborów jest zawsze więcej niż <i>d</i><sup><i>n</i></sup>.
 
 The paper does not prove the conjecture: both inequalities are open in general. They are proved for several classes, the second for example for up to four groups. For these classes the count 2<i>d</i><sup><i>n</i></sup> was known or is easy; new, as far as we know, are the inequalities.
-Praca nie dowodzi hipotezy: w ogólności obie nierówności są otwarte. Są udowodnione dla kilku klas, druga na przykład dla co najwyżej czterech grup. Dla tych klas oszacowanie 2<i>d</i><sup><i>n</i></sup> było znane albo jest łatwe; nowe, o ile wiemy, są same nierówności.
+Praca nie dowodzi hipotezy: w ogólności obie nierówności są otwarte. Udowodniono je dla kilku klas układów, drugą na przykład dla co najwyżej czterech grup. Dla tych klas oszacowanie 2<i>d</i><sup><i>n</i></sup> było znane albo jest łatwe; nowe, o ile wiemy, są same nierówności.
 
 <b>Lean:</b> Theorems 1.1, 3.1, 4.1, 6.1 and 6.3, Corollary 1.2, Proposition 6.6 and the second inequality in Theorem 6.10. <b>Written proofs, not in Lean:</b> the other theorems.
 <b>Lean:</b> twierdzenia 1.1, 3.1, 4.1, 6.1 i 6.3, wniosek 1.2, stwierdzenie 6.6 i druga nierówność w twierdzeniu 6.10. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe twierdzenia.
@@ -568,4 +568,4 @@ Three groups of four items in a ring, and below it the three pairs that remain w
 Trzy grupy po cztery elementy w kręgu, a pod nim trzy pary, które zostają po pominięciu jednej grupy.
 
 Above, a ring of three groups: 16 choices without clashes. Below, one group is left out each time: 12 choices.
-U góry krąg trzech grup: 16 wyborów bez konfliktów. U dołu za każdym razem pominięta jest jedna grupa: 12 wyborów.
+U góry krąg trzech grup: 16 wyborów bez konfliktów. U dołu za każdym razem pominięto jedną grupę: zostaje po 12 wyborów.
