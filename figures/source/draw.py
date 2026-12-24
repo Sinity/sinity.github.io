@@ -3,6 +3,7 @@ captions are counted and asserted here. The plan of a quarter-plane and the two 
 Run: python3 -I draw.py [CHROME]   writes ../*.svg, and with the path of a headless Chrome also the preview images."""
 import math, random, re, subprocess, sys, tempfile
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations, product
 from pathlib import Path
 
@@ -264,6 +265,23 @@ def rings():
     body = []
     for n, x, y in ((4, 0, 0), (5, 100, 0), (6, 0, 100), (7, 100, 100)): body += ring(n, 36, 0, (0, 0, 0, 0, 12, 10, 8.4, 7.2)[n], 2.7, x, y, lw=.8)
     save("rings", SKY, -49, -49, 198, 198, body)
+def left_out():
+    """The ring of three groups of four, and what remains without one group. In the ring both inequalities of the paper are equalities."""
+    body = [f'<g transform="translate(0 -36)">', *ring(3, 52, 0, 19, 6.2, chosen=False, lw=1.5), "</g>"]
+    E = [((i, k), ((i + 1) % 3, j)) for i in range(3) for k in (2, 3) for j in (0, 1)]
+    count = lambda rows: sum(not any(c.get(a[0]) == a[1] and c.get(b[0]) == b[1] for a, b in E) for t in product(range(4), repeat=len(rows)) for c in [dict(zip(rows, t))])
+    full, less = count((0, 1, 2)), [count(tuple(r for r in range(3) if r != g)) for g in range(3)]; assert full == 16 and less == [12] * 3
+    d = 2; assert sum(Fraction(full, d * x) for x in less) == 2 and sum(Fraction(d ** 2, x) for x in less) == 1
+    R, half = 21, 8
+    def at(i, k):
+        a = -math.pi / 2 + 2 * math.pi * i / 3; t = (k - 1.5) * half
+        return R * math.cos(a) - t * math.sin(a), R * math.sin(a) + t * math.cos(a)
+    for g in range(3):
+        body.append(f'<g transform="translate({(g - 1) * 74} 76)">')
+        body += [line(*at(*a), *at(*b), "q", 1) for a, b in E if g not in (a[0], b[0])]
+        body += [f'<circle class="q" fill="none" stroke-width=".7" stroke-dasharray="1.4 1.4" cx="{f(at(g, k)[0])}" cy="{f(at(g, k)[1])}" r="2.6"/>' for k in range(4)]
+        body += [dot(*at(i, k), 2.9, "a" if k > 1 else "c") for i in range(3) if i != g for k in range(4)] + ["</g>"]
+    save("left-out", SKY, -112, -112, 224, 224, body)
 def soft():
     """The ring of six groups again, with a choice that has three clashes. In the paper such a choice has the weight (1 - u)^3."""
     n, R, half = 6, 90, 21; c = [3, 0, 2, 1, 3, 1]         # items 2, 3 of a group clash with items 0, 1 of the next group
@@ -432,7 +450,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, classes, known, table, family): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

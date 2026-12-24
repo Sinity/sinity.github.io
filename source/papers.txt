@@ -14,6 +14,7 @@ independent-transversals   independent-transversals paper/independent-transversa
 degree-two-or-seven-rows   independent-transversals paper/degree-two-or-seven-rows.pdf
 degree-two-transversals    independent-transversals paper/degree-two-transversals.pdf
 up-to-seven-rows           independent-transversals paper/up-to-seven-rows.pdf
+two-inequalities           independent-transversals paper/two-inequalities.pdf
 special-classes            independent-transversals paper/special-classes.pdf
 union-transversals         independent-transversals paper/union-transversals.pdf
 clear-rows                 independent-transversals paper/clear-rows.pdf

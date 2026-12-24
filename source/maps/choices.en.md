@@ -48,6 +48,7 @@ From three groups on, only the ring reaches the bound in the first four cases. T
 
 - Take two items from different groups, count the choices that contain each of them, and add the two numbers. Is the sum always at least 2*d*^{*n*−1}? A yes would prove the conjecture. It is proved for up to four groups.
 - Can some group always be removed at a fair price? This too would be enough.
+- Do two inequalities always hold about the number of choices from all groups and the numbers when one group is left out? Together they would give 2*d*^{*n*}, and the second alone more than *d*^{*n*}. Both are proved only for some classes, for example the second for up to four groups, or if every group has clashes with at most two others.
 - Are there always at least *d*^{*n*} choices? Tang and Zhao asked this. It is weaker than the conjecture and also open.
 
 The [full map (PDF)](math/maps/choices.pdf) has the exact statements, about twenty approaches, the counterexamples and the sources. Our own proofs come from AI systems, and no human mathematician has reviewed them.

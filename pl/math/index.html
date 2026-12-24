@@ -38,8 +38,8 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Szesnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
-    <p>We wszystkich pracach oprócz jednej główny wynik jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie na piśmie albo na obliczeniach.</p>
+    <p>Siedemnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
+    <p>We wszystkich pracach oprócz dwóch główny wynik jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie na piśmie albo na obliczeniach.</p>
     <nav aria-label="Tematy">
       <ul>
         <li><a href="#tiles" style="--c:var(--sea)">Po jednym kafelku każdej wielkości</a></li>
@@ -66,6 +66,7 @@
       <li><a href="#transversals"><span class="plate sky"><img src="../../figures/transversals.svg" alt=""></span><span>Zliczanie trans&shy;wersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia</span></a><span class="pdf"><a href="../../math/papers/independent-transversals.pdf" aria-label="PDF: Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia">PDF</a></span></li>
       <li><a href="#degree-two"><span class="plate sky"><img src="../../figures/ring-six.svg" alt=""></span><span>Zliczanie trans&shy;wersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy</span></a><span class="pdf"><a href="../../math/papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Zliczanie transwersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy">PDF</a></span></li>
       <li><a href="#classes"><span class="plate sky"><img src="../../figures/classes.svg" alt=""></span><span>Kiedy trans&shy;wersal niezależnych jest co najmniej 2dⁿ?</span></a><span class="pdf"><a href="../../math/papers/special-classes.pdf" aria-label="PDF: Kiedy transwersal niezależnych jest co najmniej 2dⁿ?">PDF</a></span></li>
+      <li><a href="#two-inequalities"><span class="plate sky"><img src="../../figures/left-out.svg" alt=""></span><span>Dwie nierówności do zliczania trans&shy;wersal niezależnych</span></a><span class="pdf"><a href="../../math/papers/two-inequalities.pdf" aria-label="PDF: Dwie nierówności do zliczania transwersal niezależnych">PDF</a></span></li>
       <li><a href="#union"><span class="plate sky"><img src="../../figures/union.svg" alt=""></span><span>Transwersale niezależne przy warunku na sumę mnogościową sąsiedztw</span></a><span class="pdf"><a href="../../math/papers/union-transversals.pdf" aria-label="PDF: Transwersale niezależne przy warunku na sumę mnogościową sąsiedztw">PDF</a></span></li>
       <li><a href="#free-rows"><span class="plate sky"><img src="../../figures/free-rows.svg" alt=""></span><span>Wiersze wolne od konfliktów: hipoteza o&nbsp;zliczaniu trans&shy;wersal niezależnych</span></a><span class="pdf"><a href="../../math/papers/clear-rows.pdf" aria-label="PDF: Wiersze wolne od konfliktów: hipoteza o&nbsp;zliczaniu transwersal niezależnych">PDF</a></span></li>
       <li><a href="#soft"><span class="plate sky"><img src="../../figures/soft.svg" alt=""></span><span>Transwersale niezależne z&nbsp;miękkimi konfliktami: oszacowanie przez krąg dla słabych konfliktów</span></a><span class="pdf"><a href="../../math/papers/soft-conflicts.pdf" aria-label="PDF: Transwersale niezależne z&nbsp;miękkimi konfliktami: oszacowanie przez krąg dla słabych konfliktów">PDF</a></span></li>
@@ -286,6 +287,19 @@
         <p class="links">
           <a href="../../math/papers/special-classes.pdf" aria-label="Praca (PDF): When are there at least 2dⁿ independent transversals?">Praca (PDF)</a>
           <a href="https://projectdiderot.com/papers/f62d43fa-84f4-47b3-b40d-545274167f1b" aria-label="Diderot: When are there at least 2dⁿ independent transversals?">Diderot</a>
+        </p>
+      </div>
+    </article>
+    <article id="two-inequalities">
+      <figure><div class="plate sky"><img src="../../figures/left-out.svg" alt="Trzy grupy po cztery elementy w&nbsp;kręgu, a&nbsp;pod nim trzy pary, które zostają po pominięciu jednej grupy."></div><figcaption>U&nbsp;góry krąg trzech grup: 16 wyborów bez konfliktów. U&nbsp;dołu za każdym razem pominięta jest jedna grupa: 12 wyborów.</figcaption></figure>
+      <div>
+        <h3><span lang="en">Two inequalities for counting independent transversals</span> <small>Dwie nierówności do zliczania transwersal niezależnych</small></h3>
+        <p class="claim">Weźmy <i>n</i> grup po 2<i>d</i> elementów, w&nbsp;których każdy element jest w&nbsp;konflikcie z&nbsp;co najwyżej <i>d</i> innymi. Dwie nierówności dotyczą liczby wyborów bez konfliktów ze wszystkich grup oraz liczb wyborów po pominięciu jednej grupy. Jeśli obie są zawsze prawdziwe, także dla elementów z&nbsp;wagami, to wyborów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>, jak głosi hipoteza. Jeśli druga jest zawsze prawdziwa w&nbsp;tym sensie, jest ich zawsze więcej niż <i>d</i><sup><i>n</i></sup>.</p>
+        <p class="more">Praca nie dowodzi hipotezy: w&nbsp;ogólności obie nierówności są otwarte. Są udowodnione dla kilku klas, druga na przykład dla co najwyżej czterech grup. Dla tych klas oszacowanie 2<i>d</i><sup><i>n</i></sup> było znane albo jest łatwe; nowe, o&nbsp;ile wiemy, są same nierówności.</p>
+        <p class="status"><b>Lean:</b> twierdzenia 1.1, 3.1, 4.1, 6.1 i&nbsp;6.3, wniosek 1.2, stwierdzenie 6.6 i&nbsp;druga nierówność w&nbsp;twierdzeniu 6.10. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> pozostałe twierdzenia.</p>
+        <p class="links">
+          <a href="../../math/papers/two-inequalities.pdf" aria-label="Praca (PDF): Two inequalities for counting independent transversals">Praca (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/master/lean-two-inequalities" aria-label="Kod w Leanie: Two inequalities for counting independent transversals">Kod w&nbsp;Leanie</a>
         </p>
       </div>
     </article>

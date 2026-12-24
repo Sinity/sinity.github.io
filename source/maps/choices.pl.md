@@ -48,6 +48,7 @@ W pierwszych czterech przypadkach, od trzech grup wzwyż, tak mało wyborów ma 
 
 - Weźmy dwa elementy z różnych grup, policzmy wybory zawierające każdy z nich i dodajmy obie liczby. Czy suma wynosi zawsze co najmniej 2*d*^{*n*−1}? Odpowiedź twierdząca dowodziłaby hipotezy. Dla co najwyżej czterech grup jest to udowodnione.
 - Czy zawsze można usunąć jakąś grupę po uczciwej cenie? To też by wystarczyło.
+- Czy zawsze prawdziwe są dwie nierówności, które dotyczą liczby wyborów ze wszystkich grup oraz liczb wyborów po pominięciu jednej grupy? Razem dałyby 2*d*^{*n*}, a sama druga więcej niż *d*^{*n*}. Obie są udowodnione tylko dla niektórych klas, na przykład druga dla co najwyżej czterech grup albo gdy każda grupa ma konflikty z co najwyżej dwiema innymi.
 - Czy wyborów jest zawsze co najmniej *d*^{*n*}? To pytanie postawili Tang i Zhao. Jest słabsze niż hipoteza, ale też otwarte.
 
 [Pełna mapa (PDF, po angielsku)](math/maps/choices.pdf) zawiera dokładne sformułowania, około dwudziestu podejść, kontrprzykłady i źródła. Nasze własne dowody pochodzą od systemów AI i nie recenzował ich żaden matematyk.
