@@ -226,7 +226,7 @@ Using every side just once is impossible, as others had proved. If every side is
 Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni. Jeśli użyta jest każda długość boku i istnieje ograniczenie, ile razy może ona wystąpić, to nieskończenie wiele długości się powtarza. Zatem trójkąty wszystkich wielkości, po jednym z każdej, i skończenie wiele dodatkowych nigdy nie pokryją płaszczyzny.
 
 <b>Lean:</b> Theorems 1 to 4, on tilings that exist, and Theorem 7: infinitely many sides are repeated. Theorem 7 also shows that no tiling uses every side 1, 2, 3, … just once.
-<b>Lean:</b> twierdzenia 1–4 o parkietażach, które istnieją, oraz twierdzenie 7: nieskończenie wiele długości się powtarza. Z twierdzenia 7 wynika też, że żaden parkietaż nie używa każdej z długości 1, 2, 3, … tylko raz.
+<b>Lean:</b> twierdzenia 1–4 o istnieniu parkietaży oraz twierdzenie 7: nieskończenie wiele długości się powtarza. Z twierdzenia 7 wynika też, że nie ma parkietażu, w którym każda z długości 1, 2, 3, … występuje dokładnie raz.
 
 The squares of sides 1 to 18 lying together in the middle of larger squares, drawn to scale.
 Kwadraty o bokach od 1 do 18 leżące razem pośród większych kwadratów, narysowane w skali.
