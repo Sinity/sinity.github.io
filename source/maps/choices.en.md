@@ -23,7 +23,7 @@ The papers say *rows*, *labels* and *conflicts* for groups, items and clashes, a
 | 6 or 7 groups | conjecture true | in Lean |
 | *d* = 2, any number of groups | conjecture true | in Lean |
 | several patterns of clashes, any size | conjecture true | in Lean |
-| everything | at least (*d*/9)^{*n*} choices | written proof; with *d*/10 in Lean |
+| everything | at least (*d*/9)^{*n*} choices | in Lean |
 
 [figure: known | The cases of the conjecture, with *n* groups to the right and *d* upwards. Blue: proved earlier by others, or easy. Black: new, in Lean. Pale: open, apart from several patterns of clashes.]
 

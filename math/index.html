@@ -80,7 +80,7 @@
     <details>
       <summary>Nine things we would like to know</summary>
       <ul>
-        <li><h3>Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?</h3><p>Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/9)<sup><i>n</i></sup>, by a written proof with a computation; with <i>d</i>/10 this is checked in Lean.</p>
+        <li><h3>Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?</h3><p>Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/9)<sup><i>n</i></sup>, checked in Lean.</p>
           <p class="links"><a href="papers/independent-transversals.pdf" aria-label="Paper (PDF): Counting independent transversals at twice the maximum degree">Paper (PDF)</a></p></li>
         <li><h3>How many triangle sides must be repeated?</h3><p>Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated, as we have proved in Lean. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.</p>
           <p class="links"><a href="papers/triangles.pdf" aria-label="Paper (PDF): Every triangle twice">Paper (PDF)</a></p></li>
@@ -251,7 +251,7 @@
       <div>
         <h3>Counting independent transversals at twice the maximum degree</h3>
         <p class="claim">Take <i>n</i> groups of 2<i>d</i> items, where every item clashes with at most <i>d</i> others. There are at least (<i>d</i>/10)<sup><i>n</i></sup> ways to choose one item from each group without a clash.</p>
-        <p class="more">Penny Haxell proved that there is always one. For <i>d</i> up to 10 our bound says no more than that theorem. For <i>d</i> below 197, the <a href="https://arxiv.org/abs/2611.21966">general bound of Cames van Batenburg, Haxell, Kang and Wdowinski</a> is larger than ours. Ours has the full growth in <i>d</i>, as <i>d</i><sup><i>n</i></sup>, and is better from <i>d</i>&nbsp;=&nbsp;197 on. In <a href="#one-half">a later paper</a> we improve <i>d</i>/10 to <i>d</i>/9, by a written proof that is not in Lean.</p>
+        <p class="more">Penny Haxell proved that there is always one. For <i>d</i> up to 10 our bound says no more than that theorem. For <i>d</i> below 197, the <a href="https://arxiv.org/abs/2611.21966">general bound of Cames van Batenburg, Haxell, Kang and Wdowinski</a> is larger than ours. Ours has the full growth in <i>d</i>, as <i>d</i><sup><i>n</i></sup>, and is better from <i>d</i>&nbsp;=&nbsp;197 on. In <a href="#one-half">a later paper</a> we improve <i>d</i>/10 to <i>d</i>/9, also checked in Lean.</p>
         <p class="status"><b>Lean:</b> every theorem in the main table of the paper.</p>
         <p class="links">
           <a href="papers/independent-transversals.pdf" aria-label="Paper (PDF): Counting independent transversals at twice the maximum degree">Paper (PDF)</a>
@@ -360,7 +360,7 @@
         <h3>Avoiding conflicts up to load one half</h3>
         <p class="claim">Make <i>n</i> random choices independently. If for every possible outcome of each choice the probabilities of a conflict with the others add up to at most 1/2, then there is no conflict at all with probability at least 1/18<sup><i>n</i></sup>.</p>
         <p class="more">If more than 1/2 is allowed, a conflict can be certain. For at most seven choices the probability is at least 1/2<sup><i>n</i>−1</sup>, and that cannot be improved. If only the averages are bounded, by 1/4, it is at least 0.82<sup><i>n</i></sup>.</p>
-        <p class="status"><b>Lean:</b> the main theorem with 20 in place of 18, the bound 1/2<sup><i>n</i>−1</sup> for at most seven choices, and the limits beyond which the main theorem fails. <b>Written proofs, not in Lean:</b> the main theorem with 18, whose proof also uses a computation, and the bound 0.82<sup><i>n</i></sup> for averages.</p>
+        <p class="status"><b>Lean:</b> the main theorem (with 18<sup>−<i>n</i></sup>, and also with 20<sup>−<i>n</i></sup>), the bound 1/2<sup><i>n</i>−1</sup> for at most seven choices, and the limits beyond which the main theorem fails. <b>Written proofs, not in Lean:</b> the bound 0.82<sup><i>n</i></sup> for averages, Theorem 9, and Section 7.</p>
         <p class="links">
           <a href="papers/local-lemma.pdf" aria-label="Paper (PDF): Avoiding conflicts up to load one half">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06371" aria-label="Hexagon: Avoiding conflicts up to load one half">Hexagon</a>
