@@ -38,22 +38,87 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Seventeen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Seventeen papers on tilings, on words without repetitions, on independent transversals and on families of sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p>In every paper but one the main result is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
-    <nav aria-label="Subjects">
+    <nav class="research" aria-label="Subjects">
       <ul>
-        <li><a href="#tiles" style="--c:var(--sea)">One tile of each size</a></li>
-        <li><a href="#squared" style="--c:var(--oxblood)">Squares cut into different squares</a></li>
-        <li><a href="#words" style="--c:var(--ochre)">Words without repetitions</a></li>
-        <li><a href="#choices" style="--c:var(--sky)">Choosing and counting</a></li>
+        <li><a href="#guide" style="--c:var(--sea)">Four questions</a></li>
+        <li><a href="#lab" style="--c:var(--ochre)">Try two examples</a></li>
+        <li><a href="#all" style="--c:var(--sky)">All papers</a></li>
+        <li><a href="#history" style="--c:var(--oxblood)">Earlier papers</a></li>
+        <li class="topic"><a href="#tiles" style="--c:var(--sea)">One tile of each size</a></li>
+        <li class="topic"><a href="#squared" style="--c:var(--oxblood)">Squares cut into different squares</a></li>
+        <li class="topic"><a href="#words" style="--c:var(--ochre)">Words without repetitions</a></li>
+        <li class="topic"><a href="#choices" style="--c:var(--sky)">Choosing and counting</a></li>
+        <li class="topic"><a href="#families" style="--c:var(--oxblood)">Families of sets</a></li>
         <li><a href="#open" style="--c:var(--slate)">Open questions</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main>
+  <section id="guide"><h2>Four questions</h2><div class="routes">
+    <div style="--c:var(--sea)"><div class="motif sea"><img src="../figures/one-square.svg" alt=""></div><h3>How much can one of each size cover?</h3>
+      <p>With one square of each integer side you can even tile the whole plane. Ask for a particular region and the boundary starts to matter.</p>
+      <a href="#one-square">A quarter of the plane, exactly</a>
+      <a href="#triangles">Why triangles need repeats</a>
+      <a href="#connected">The first break in a cluster</a>
+      <a href="#consecutive">Packing whole rectangles</a>
+      <a href="#odd-tiles">What survives removing seven tiles?</a>
+      <a class="deep" href="maps/tilings/">Methods and open questions →</a></div>
+    <div style="--c:var(--ochre)"><div class="motif ochre"><img src="../figures/words-three.svg" alt=""></div><h3>Can changing the alphabet make writing harder?</h3>
+      <p>Try writing “banana”. The last four letters repeat “na”. Even if the offer depends on what you wrote, changing the three letters cannot leave fewer legal words than keeping them fixed.</p>
+      <a href="#words-three">Three letters, chosen afresh</a>
+      <a href="#words-large">Four or more letters</a>
+      <a href="#words-power">Allow doubles, forbid triples</a>
+      <a class="deep" href="maps/words/">Methods and open questions →</a></div>
+    <div style="--c:var(--sky)"><div class="motif sky"><img src="../figures/ring-six.svg" alt=""></div><h3>How few choices can survive conflicts?</h3>
+      <p>In a ring of six groups of four, only 128 of 4096 choices survive. With at most two clashes per item you cannot do worse. The question for larger groups is still open in general.</p>
+      <a href="#degree-two">When the ring gives the minimum</a>
+      <a href="#transversals">A bound for any number of groups</a>
+      <a href="#one-half">From a tenth to a ninth</a>
+      <a href="#classes">Which other cases are settled?</a>
+      <a href="#two-inequalities">Leave one group out</a>
+      <a href="#union">Restrict pairs instead of individuals</a>
+      <a href="#free-rows">Inspect a random sample</a>
+      <a href="#soft">Give each clash a small cost</a>
+      <a class="deep" href="maps/choices/">Methods and open questions →</a></div>
+    <div style="--c:var(--oxblood)"><div class="motif oxblood"><img src="../figures/odd-counts.svg" alt=""></div><h3>How many families pass an oddness test?</h3>
+      <p>On three letters, 43 of the 256 families pass. As the alphabet grows, the average growth factor per subset approaches 1.5. Without the rule it would be 2.</p>
+      <a href="#odd-counts">The growth rate explained</a>
+      <a href="#family">Count by hand</a>
+      <a href="#frontier">Beyond the leading term</a></div></div>
+  </section>
+  <section id="lab">
+    <h2>Try two examples</h2>
+    <div class="experiments">
+      <div id="ring">
+        <h3>Why the ring leaves just two patterns</h3>
+        <p>Pick left or right in each group. A right half clashes with the next left half, including across the last gap. Switch any arrow to see where the rule breaks.</p>
+        <div class="board" hidden>
+          <label>Groups <select id="groups"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
+          <label><input type="checkbox" id="closed" checked>Closed ring</label>
+          <div id="arrows"></div><output id="clashes"></output>
+        </div>
+        <p>Start at any right arrow and walk around. The next must point right too. So either all point right or all point left. With two items per half, six groups give 2 × 2⁶ = 128 choices. Open the ring. Now there can be a run of left arrows followed by right arrows, with the split in any of seven places.</p>
+        <a href="#degree-two">Where the minimum is proved</a>
+      </div>
+      <div id="family">
+        <h3>Why removing a set can spoil a family</h3>
+        <p>Choose subsets of {a, b, c}. Each chosen set must be contained in an odd number of chosen sets, counting itself. Remove {b} and watch the count at ∅, the empty set.</p>
+        <div class="board" hidden>
+          <button id="reset" type="button">Start again</button>
+          <div id="sets"></div><output id="parity"></output>
+        </div>
+        <p>Eight subsets can each be in or out. That gives 256 families to test, including the empty family, which passes automatically. With just one more letter the search grows to 65536 families.</p>
+        <a href="#odd-counts">From a small count to a limit</a>
+      </div>
+    </div>
+  </section>
+  <script defer src="../figures/count.js"></script>
   <section class="index" aria-labelledby="all">
     <h2 id="all">All papers</h2>
+    <p>The proof links point to fixed repository snapshots. Lean checks formal statements. An aiXiv entry can describe an earlier version, even when its Hexagon address matches. Index matches as of 25 December 2026.</p>
     <ul>
       <li><a href="#one-square"><span class="plate sea"><img src="../figures/one-square.svg" alt=""></span><span>One square of each size, and other tilings by different squares</span></a><span class="pdf"><a href="papers/one-square-of-each-size.pdf" aria-label="PDF: One square of each size, and other tilings by different squares">PDF</a></span></li>
       <li><a href="#triangles"><span class="plate sea"><img src="../figures/triangles.svg" alt=""></span><span>Every triangle twice</span></a><span class="pdf"><a href="papers/triangles.pdf" aria-label="PDF: Every triangle twice">PDF</a></span></li>
@@ -75,6 +140,12 @@
     </ul>
   </section>
 
+  <section id="history"><h2>Where earlier papers went</h2>
+    <p><a href="papers/more-tilings.pdf">More tilings</a> is part of <a href="#one-square">One square of each size</a>. The paper on <a href="papers/odd-tiles.pdf">odd tiles</a> is now part of the <a href="#odd-tiles">gcd paper</a>.</p>
+    <p>Versions 1–3 covered <a href="papers/up-to-seven-rows.pdf">up to seven rows</a>. Version 4 added <a href="papers/degree-two-transversals.pdf">maximum degree two</a>. The <a href="#degree-two">combined paper</a> gives a table of the old theorem numbers.</p>
+    <p><a href="papers/rows-without-conflicts.pdf">Rows without conflicts</a> and <a href="papers/sets-of-rows.pdf">Sets of rows</a> are now together in <a href="#free-rows">Clear rows</a>.</p>
+    <p>The <a href="#transversals">general counting paper</a> gives a tenth of the degree as the base. Version 7 of <a href="#one-half">Avoiding conflicts</a> improves it to a ninth, with 18 in place of 20 in the probability bound.</p>
+  </section>
   <section class="open" id="open">
     <h2>Open questions</h2>
     <details>
@@ -114,13 +185,17 @@
         <p class="more">Take an infinite region bounded by finitely many horizontal and vertical edges with whole-number end points. Enlarged by any large enough whole number, it can be tiled in the same way if no end of it is a strip of constant width. If some end is such a strip, no enlargement helps.</p>
         <p class="status"><b>Lean:</b> all eight theorems.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/OneSquare.lean" aria-label="Lean snapshot 71e7940: One square of each size, and other tilings by different squares">Lean snapshot 71e7940</a>
+          <a href="https://hexagonmath.org/2612.06348">Earlier work</a>
+          <a href="https://aixiv.online/abs/2612.09369">Earlier aiXiv record</a>
           <a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size, and other tilings by different squares">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size, and other tilings by different squares">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/one-square-of-each-size" aria-label="Lean code: One square of each size, and other tilings by different squares">Lean code</a>
-          <a href="https://github.com/Sinity/tilings/blob/HEAD/Check/MoreTilings.lean" aria-label="Lean code for Theorems 5 to 8">Theorems 5 to 8</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/one-square-of-each-size" aria-label="Lean code: One square of each size, and other tilings by different squares">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/MoreTilings.lean" aria-label="Lean code for Theorems 5 to 8">Theorems 5 to 8</a>
           <a href="https://projectdiderot.com/papers/4faa54ce-d9e2-42f8-8557-bd189431d2f3" aria-label="Diderot: One square of each size, and other tilings by different squares">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar (version 2): One square of each size, and other tilings by different squares">Palomar (version 2)</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="triangles">
@@ -131,11 +206,14 @@
         <p class="more">Using every side just once is impossible, as others had proved. If every side is used and there is a limit on how often a side may occur, then infinitely many sides are repeated. So one triangle of each side and finitely many extra ones never tile the plane.</p>
         <p class="status"><b>Lean:</b> Theorems 1 to 4, on tilings that exist, and Theorem 7: infinitely many sides are repeated. Theorem 7 also shows that no tiling uses every side 1, 2, 3, … just once.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/Triangles.lean" aria-label="Lean snapshot 71e7940: Every triangle twice">Lean snapshot 71e7940</a>
+          <a href="https://aixiv.online/abs/2612.09341" aria-label="aiXiv: Every triangle twice">aiXiv</a>
           <a href="papers/triangles.pdf" aria-label="Paper (PDF): Every triangle twice">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06327" aria-label="Hexagon: Every triangle twice">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/triangles" aria-label="Lean code: Every triangle twice">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/triangles" aria-label="Lean code: Every triangle twice">Lean code</a>
           <a href="https://projectdiderot.com/papers/87693460-8ee9-47bf-b90f-ff5d50885a06" aria-label="Diderot: Every triangle twice">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="connected">
@@ -145,13 +223,16 @@
         <p class="claim">Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece, even if touching at a corner counts. There is a tiling in which they form one for every <i>n</i> up to 18.</p>
         <p class="status"><b>Lean:</b> both theorems.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConnectedSquares.lean" aria-label="Lean snapshot 71e7940: The small squares cannot stay together">Lean snapshot 71e7940</a>
+          <a href="https://aixiv.online/abs/2612.09239" aria-label="aiXiv: The small squares cannot stay together">aiXiv</a>
           <a href="papers/connected-squares.pdf" aria-label="Paper (PDF): The small squares cannot stay together">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06334" aria-label="Hexagon: The small squares cannot stay together">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/connected-squares" aria-label="Lean code: The small squares cannot stay together">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/connected-squares" aria-label="Lean code: The small squares cannot stay together">Lean code</a>
           <a href="https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8" aria-label="Diderot: The small squares cannot stay together">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000081&amp;version=1" aria-label="Palomar (version 2): The small squares cannot stay together">Palomar (version 2)</a>
           <a href="maps/tilings/#grow" aria-label="Try it: The small squares cannot stay together">Try it</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="consecutive">
@@ -162,12 +243,15 @@
         <p class="more">The proof does not say how large is enough.</p>
         <p class="status"><b>Lean:</b> the theorem.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConsecutiveSquares.lean" aria-label="Lean snapshot 71e7940: Consecutive squares in disjoint rectangles">Lean snapshot 71e7940</a>
+          <a href="https://aixiv.online/abs/2612.08344" aria-label="aiXiv: Consecutive squares in disjoint rectangles">aiXiv</a>
           <a href="papers/consecutive-squares.pdf" aria-label="Paper (PDF): Consecutive squares in disjoint rectangles">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.05604" aria-label="Hexagon: Consecutive squares in disjoint rectangles">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/consecutive-squares" aria-label="Lean code: Consecutive squares in disjoint rectangles">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/consecutive-squares" aria-label="Lean code: Consecutive squares in disjoint rectangles">Lean code</a>
           <a href="https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b" aria-label="Diderot: Consecutive squares in disjoint rectangles">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=2" aria-label="Palomar: Consecutive squares in disjoint rectangles">Palomar</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
   </section>
@@ -183,12 +267,15 @@
         <p class="more">If the sides have no common divisor greater than 1, at least eight of them are odd, and at least nine if the side of the large square is odd. Examples reach both numbers. At least eleven sides are not divisible by 4, and at least twelve are not divisible by 5. Examples reach these numbers too. If a prime number divides some of the sides but not all, and <i>k</i> of the squares have a side it does not divide, then it is less than 2<sup><i>k</i></sup>. This also holds for rectangles cut into squares.</p>
         <p class="status"><b>Lean:</b> all numbered theorems outside Section 9, and the examples for odd sides. The theorems give at least ten sides not divisible by 4, and at least ten not divisible by any given prime number from 5 on. <b>Written proof, not in Lean:</b> the numbers eleven and twelve, and the statement about removing nine squares (Section 9). This proof also needs computer searches.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/TilePrimes.lean" aria-label="Lean snapshot 71e7940: Odd tiles and the gcd of a perfect squared square">Lean snapshot 71e7940</a>
+          <a href="https://aixiv.online/abs/2612.08514" aria-label="aiXiv: Odd tiles and the gcd of a perfect squared square">aiXiv</a>
           <a href="papers/tile-gcd.pdf" aria-label="Paper (PDF): Odd tiles and the gcd of a perfect squared square">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: Odd tiles and the gcd of a perfect squared square">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/tile-gcd" aria-label="Lean code: Odd tiles and the gcd of a perfect squared square">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/tile-gcd" aria-label="Lean code: Odd tiles and the gcd of a perfect squared square">Lean code</a>
           <a href="https://projectdiderot.com/papers/7ed359ec-ebd9-4dba-894c-0181a8d3fdd5" aria-label="Diderot: Odd tiles and the gcd of a perfect squared square">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar (version 5): Odd tiles and the gcd of a perfect squared square">Palomar (version 5)</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
   </section>
@@ -203,13 +290,16 @@
         <p class="more">A block twice in a row is what “hotshots” has.</p>
         <p class="status"><b>Lean:</b> the main theorems, including a very large computer-generated case check.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean-three-letters/Check.lean" aria-label="Lean snapshot cda7dcf: Square-free words from adaptive lists">Lean snapshot cda7dcf</a>
+          <a href="https://aixiv.online/abs/2612.08410" aria-label="aiXiv: Square-free words from adaptive lists">aiXiv</a>
           <a href="papers/square-free-lists.pdf" aria-label="Paper (PDF): Square-free words from adaptive lists">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.05606" aria-label="Hexagon: Square-free words from adaptive lists">Hexagon</a>
-          <a href="https://github.com/Sinity/words-from-lists/tree/HEAD/papers/three-letters" aria-label="Lean code: Square-free words from adaptive lists">Lean code</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/cda7dcfecf42742c2cee1a3d5aa165c82effebea/papers/three-letters" aria-label="Lean code: Square-free words from adaptive lists">Lean code</a>
           <a href="https://projectdiderot.com/papers/b168341c-4670-40c8-99f7-5d6ca5da1535" aria-label="Diderot: Square-free words from adaptive lists">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&amp;version=2" aria-label="Palomar: Square-free words from adaptive lists">Palomar</a>
           <a href="maps/words/#offers" aria-label="Try it: Square-free words from adaptive lists">Try it</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="words-large">
@@ -219,12 +309,14 @@
         <p class="claim">The same holds if four letters are offered at every step, or five, or any larger fixed number: the same letters every time leave the fewest words without a repeated block.</p>
         <p class="status"><b>Lean:</b> all three theorems, including one on random letters.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean/Check/LargeLists.lean" aria-label="Lean snapshot cda7dcf: Square-free words from large lists">Lean snapshot cda7dcf</a>
           <a href="papers/square-free-large-lists.pdf" aria-label="Paper (PDF): Square-free words from large lists">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06026" aria-label="Hexagon: Square-free words from large lists">Hexagon</a>
-          <a href="https://github.com/Sinity/words-from-lists/tree/HEAD/papers/large-lists" aria-label="Lean code: Square-free words from large lists">Lean code</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/cda7dcfecf42742c2cee1a3d5aa165c82effebea/papers/large-lists" aria-label="Lean code: Square-free words from large lists">Lean code</a>
           <a href="https://projectdiderot.com/papers/bc0f4e9c-521e-4098-82bb-c8727959b9c5" aria-label="Diderot: Square-free words from large lists">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&amp;version=1" aria-label="Palomar (version 1): Square-free words from large lists">Palomar (version 1)</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="words-power">
@@ -235,11 +327,14 @@
         <p class="more">With two letters this is proved from four blocks on.</p>
         <p class="status"><b>Lean:</b> all theorems, among them those on random letters and on circular words. <b>Computation:</b> some numbers, and three counterexamples for a related question with five letters.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean/Check/PowerFree.lean" aria-label="Lean snapshot cda7dcf: Power-free words from lists">Lean snapshot cda7dcf</a>
+          <a href="https://aixiv.online/abs/2612.09241" aria-label="aiXiv: Power-free words from lists">aiXiv</a>
           <a href="papers/power-free-lists.pdf" aria-label="Paper (PDF): Power-free words from lists">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06314" aria-label="Hexagon: Power-free words from lists">Hexagon</a>
-          <a href="https://github.com/Sinity/words-from-lists/tree/HEAD/papers/power-free" aria-label="Lean code: Power-free words from lists">Lean code</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/cda7dcfecf42742c2cee1a3d5aa165c82effebea/papers/power-free" aria-label="Lean code: Power-free words from lists">Lean code</a>
           <a href="https://projectdiderot.com/papers/ed498157-008e-40bb-b010-58fc57a5d281" aria-label="Diderot: Power-free words from lists">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
   </section>
@@ -254,11 +349,14 @@
         <p class="more">Penny Haxell proved that there is always one. For <i>d</i> up to 10 our bound says no more than that theorem. For <i>d</i> below 197, the <a href="https://arxiv.org/abs/2611.21966">general bound of Cames van Batenburg, Haxell, Kang and Wdowinski</a> is larger than ours. Ours has the full growth in <i>d</i>, as <i>d</i><sup><i>n</i></sup>, and is better from <i>d</i>&nbsp;=&nbsp;197 on. In <a href="#one-half">a later paper</a> we improve <i>d</i>/10 to <i>d</i>/9, also checked in Lean.</p>
         <p class="status"><b>Lean:</b> every theorem in the main table of the paper.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/blob/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/Challenge.lean" aria-label="Lean snapshot e0293ec: Counting independent transversals at twice the maximum degree">Lean snapshot e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.08374" aria-label="aiXiv: Counting independent transversals at twice the maximum degree">aiXiv</a>
           <a href="papers/independent-transversals.pdf" aria-label="Paper (PDF): Counting independent transversals at twice the maximum degree">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.05701" aria-label="Hexagon: Counting independent transversals at twice the maximum degree">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: Counting independent transversals at twice the maximum degree">Lean code</a>
           <a href="https://projectdiderot.com/papers/3fbef717-7b66-4351-8be0-786cbcc0129d" aria-label="Diderot: Counting independent transversals at twice the maximum degree">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="degree-two">
@@ -270,12 +368,17 @@
         <p class="more">With three or more groups, only the ring has so few. If <i>d</i>&nbsp;=&nbsp;2, all other arrangements of three or more groups have more by a factor of at least 1&nbsp;+&nbsp;1/2<sup>13</sup>. For four and five groups BeiningWu had proved the bound before, and science-prince that only the ring reaches it.</p>
         <p class="status"><b>Lean:</b> all theorems.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-few-rows" aria-label="Lean snapshot e0293ec: Counting independent transversals: maximum degree two, or at most seven rows">Lean snapshot e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.09431" aria-label="aiXiv: Counting independent transversals: maximum degree two, or at most seven rows">aiXiv</a>
+          <a href="https://hexagonmath.org/2612.06326">Earlier work</a>
+          <a href="https://aixiv.online/abs/2612.09357">Earlier aiXiv record</a>
           <a href="papers/degree-two-or-seven-rows.pdf" aria-label="Paper (PDF): Counting independent transversals: maximum degree two, or at most seven rows">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06302" aria-label="Hexagon: Counting independent transversals: maximum degree two, or at most seven rows">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: Counting independent transversals: maximum degree two, or at most seven rows">Lean code</a>
           <a href="https://projectdiderot.com/papers/3706c179-94e2-45d7-9727-fbcfafa37e2d" aria-label="Diderot: Counting independent transversals: maximum degree two, or at most seven rows">Diderot</a>
           <a href="maps/choices/#clashes" aria-label="Try it: Counting independent transversals: maximum degree two, or at most seven rows">Try it</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="classes">
@@ -286,11 +389,14 @@
         <p class="more">One of the classes: for a given group, take from every other group the largest number of items of the given group that one item there clashes with, and add these numbers up. If the sum is at most 1.47<i>d</i> for every group, there are at least 2<i>d</i><sup><i>n</i></sup> choices. In the ring it is 2<i>d</i>. For 24 or more groups, and if these largest numbers are the same in both directions between any two groups, the bound 2<i>d</i><sup><i>n</i></sup> also follows from <a href="https://arxiv.org/abs/2612.22875">a theorem of Lin and Mudrock</a>.</p>
         <p class="status"><b>Lean:</b> Theorems A (rows filled in layers, containing Theorem 3.1 and Lin–Mudrock), 3.1 (the condition with 1.47<i>d</i>), 3.2, 3.3, 4.1, 4.3, 4.4, 9.1 and 10.5 (weights and capacity), and special cases of Theorems 10.1 and 10.4. <b>Written proofs, not in Lean:</b> the other new theorems; Theorem B.1 also uses a computation. For each known class the paper says whether its proof is in Lean.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-layered-rows" aria-label="Lean snapshot e0293ec: When are there at least 2dⁿ independent transversals?">Lean snapshot e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.10022" aria-label="aiXiv: When are there at least 2dⁿ independent transversals?">aiXiv</a>
           <a href="papers/special-classes.pdf" aria-label="Paper (PDF): When are there at least 2dⁿ independent transversals?">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06850" aria-label="Hexagon: When are there at least 2dⁿ independent transversals?">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: When are there at least 2dⁿ independent transversals?">Lean code</a>
           <a href="https://projectdiderot.com/papers/3c5e88ef-4eab-4a17-83c0-c453f0cb401e" aria-label="Diderot: When are there at least 2dⁿ independent transversals?">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="two-inequalities">
@@ -301,11 +407,14 @@
         <p class="more">The paper does not prove the conjecture: both inequalities are open in general. They are proved for several classes, the second for example for up to four groups. For these classes the count 2<i>d</i><sup><i>n</i></sup> was known or is easy; new, as far as we know, are the inequalities.</p>
         <p class="status"><b>Lean:</b> all theorems. <b>Written proofs, not in Lean:</b> two remarks, and the partial results on the open questions in Section 7, one of them with a computation.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-two-inequalities" aria-label="Lean snapshot e0293ec: Two inequalities for counting independent transversals">Lean snapshot e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.10599" aria-label="aiXiv: Two inequalities for counting independent transversals">aiXiv</a>
           <a href="papers/two-inequalities.pdf" aria-label="Paper (PDF): Two inequalities for counting independent transversals">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.07419" aria-label="Hexagon: Two inequalities for counting independent transversals">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-two-inequalities" aria-label="Lean code: Two inequalities for counting independent transversals">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-two-inequalities" aria-label="Lean code: Two inequalities for counting independent transversals">Lean code</a>
           <a href="https://projectdiderot.com/papers/3a0b374c-8c87-4fa3-aa87-d33425b7a344" aria-label="Diderot: Two inequalities for counting independent transversals">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="union">
@@ -316,11 +425,14 @@
         <p class="more">With more groups, choose from only three of them, or from only four. For the average number of choices without clashes, taken over all sets of three groups or of four, we also prove a lower bound that cannot be improved in general.</p>
         <p class="status"><b>Lean:</b> all theorems except Theorems 2.2, 3.6 and 5.6. <b>Written proofs, not in Lean:</b> these three. For three groups, Theorem 3.6 also uses a certificate that a program checked.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-union" aria-label="Lean snapshot e0293ec: Independent transversals under a union condition">Lean snapshot e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.09429" aria-label="aiXiv: Independent transversals under a union condition">aiXiv</a>
           <a href="papers/union-transversals.pdf" aria-label="Paper (PDF): Independent transversals under a union condition">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06339" aria-label="Hexagon: Independent transversals under a union condition">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-union" aria-label="Lean code: Independent transversals under a union condition">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-union" aria-label="Lean code: Independent transversals under a union condition">Lean code</a>
           <a href="https://projectdiderot.com/papers/40e0f2f3-ac49-46b9-a40c-8634c7d33434" aria-label="Diderot: Independent transversals under a union condition">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="free-rows">
@@ -332,11 +444,14 @@
         <p class="more">The groups have 2<i>d</i> items, and every item has at most <i>d</i> clashes. If <i>n</i> is at least 3000<i>m</i> and <i>m</i> at least 2, equality holds exactly for unions of rings with more than <i>m</i> groups each. Another theorem, for every <i>n</i>, describes the systems in which the average number of groups without a clash is close to its minimum, <i>n</i>/2. The case <i>m</i>&nbsp;=&nbsp;<i>n</i>&nbsp;−&nbsp;1, a form of the conjecture of Buys, Kang and Ozeki, stays open in general. Choices in only <i>k</i> of the groups are counted too: there are at least as many without clashes as in the ring, if <i>k</i> is at most 5 or <i>n</i> is at least 8000<i>k</i>.</p>
         <p class="status"><b>Lean:</b> all theorems, corollaries and propositions outside Section 13. <b>Written proofs, not in Lean:</b> Section 13, on choices in only <i>k</i> groups. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-free-rows" aria-label="Lean snapshot e0293ec: Clear rows: a counting conjecture for independent transversals">Lean snapshot e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.09974" aria-label="aiXiv: Clear rows: a counting conjecture for independent transversals">aiXiv</a>
           <a href="papers/clear-rows.pdf" aria-label="Paper (PDF): Clear rows: a counting conjecture for independent transversals">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06839" aria-label="Hexagon: Clear rows: a counting conjecture for independent transversals">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: Clear rows: a counting conjecture for independent transversals">Lean code</a>
           <a href="https://projectdiderot.com/papers/4ac6310f-f40f-4021-be0b-7784b816946b" aria-label="Diderot: Clear rows: a counting conjecture for independent transversals">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="soft">
@@ -347,11 +462,14 @@
         <p class="more">A choice takes one item from each of <i>n</i> groups of 2<i>d</i> items, and every item has at most <i>d</i> clashes. The result holds for every <i>n</i> from 3 on and every <i>d</i>. The conjecture, by Buys, Kang and Ozeki, is the case <i>u</i>&nbsp;=&nbsp;1, in which clashes are forbidden. Our limit 1/220 is far from it.</p>
         <p class="status"><b>Lean:</b> both theorems. <b>Open:</b> in general, every <i>u</i> above 1/220, the conjecture included.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-soft-conflicts" aria-label="Lean snapshot e0293ec: Independent transversals with soft conflicts: the ring bound for weak conflicts">Lean snapshot e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.10023" aria-label="aiXiv: Independent transversals with soft conflicts: the ring bound for weak conflicts">aiXiv</a>
           <a href="papers/soft-conflicts.pdf" aria-label="Paper (PDF): Independent transversals with soft conflicts: the ring bound for weak conflicts">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06847" aria-label="Hexagon: Independent transversals with soft conflicts: the ring bound for weak conflicts">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-soft-conflicts" aria-label="Lean code: Independent transversals with soft conflicts: the ring bound for weak conflicts">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-soft-conflicts" aria-label="Lean code: Independent transversals with soft conflicts: the ring bound for weak conflicts">Lean code</a>
           <a href="https://projectdiderot.com/papers/0dfc3155-9f0a-46e4-929a-b744eea01ed7" aria-label="Diderot: Independent transversals with soft conflicts: the ring bound for weak conflicts">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
     <article id="one-half">
@@ -362,14 +480,31 @@
         <p class="more">If more than 1/2 is allowed, a conflict can be certain. For at most seven choices the probability is at least 1/2<sup><i>n</i>−1</sup>, and that cannot be improved. If only the averages are bounded, by 1/4, it is at least 0.82<sup><i>n</i></sup>.</p>
         <p class="status"><b>Lean:</b> the main theorem (with 18<sup>−<i>n</i></sup>, and also with 20<sup>−<i>n</i></sup>), the bound 1/2<sup><i>n</i>−1</sup> for at most seven choices, and the limits beyond which the main theorem fails. <b>Written proofs, not in Lean:</b> the bound 0.82<sup><i>n</i></sup> for averages, Theorem 9, and Section 7.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/blob/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/CheckNine.lean" aria-label="Lean snapshot e0293ec: Avoiding conflicts up to load one half">Lean snapshot e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.09297" aria-label="aiXiv: Avoiding conflicts up to load one half">aiXiv</a>
           <a href="papers/local-lemma.pdf" aria-label="Paper (PDF): Avoiding conflicts up to load one half">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.06371" aria-label="Hexagon: Avoiding conflicts up to load one half">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-local-lemma" aria-label="Lean code: Avoiding conflicts up to load one half">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-local-lemma" aria-label="Lean code: Avoiding conflicts up to load one half">Lean code</a>
           <a href="https://projectdiderot.com/papers/a4c50544-976c-4ceb-b4eb-2057cb909561" aria-label="Diderot: Avoiding conflicts up to load one half">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000039&amp;version=1" aria-label="Palomar (version 4): Avoiding conflicts up to load one half">Palomar (version 4)</a>
         </p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
+  </section>
+  <section class="subject" id="families">
+    <div class="head" style="--c:var(--oxblood)"><h2>Families of sets</h2><p>A member has to pass the oddness test. A set outside the family is free to pass or fail. That one-way implication changes the growth rate.</p><table>
+        <caption>Counting every family</caption>
+        <thead><tr><th scope="col">Letters</th><th scope="col">Subsets</th><th scope="col">Valid families</th><th scope="col">Factor</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2</td><td>3</td><td>1.732</td></tr>
+          <tr><td>2</td><td>4</td><td>7</td><td>1.627</td></tr>
+          <tr><td>3</td><td>8</td><td>43</td><td>1.600</td></tr>
+          <tr><td>4</td><td>16</td><td>1687</td><td>1.591</td></tr>
+        </tbody>
+      </table>
+      <p>Read the third row backwards. Which number gives 43 as the product of 8 identical factors? About 1.6. The theorem says this factor tends to 1.5. The four rows alone cannot tell us that.</p>
+      <p class="tomap"><a href="#family">Try the test</a></p></div>
     <article id="odd-counts">
       <figure><div class="plate sky"><img src="../figures/odd-counts.svg" alt="The sixteen subsets of a four-element set as a diagram; nine are marked, with the counts 1, 3, 5 and 9."></div><figcaption>Nine subsets of a set of four, and for each the number of members that contain it. All nine numbers are odd.</figcaption></figure>
       <div>
@@ -377,12 +512,17 @@
         <p class="claim">Collect subsets of a set with <i>n</i> elements so that every member of the collection is contained in an odd number of members, itself included. The logarithm of the number of such collections, divided by 2<sup><i>n</i></sup>, tends to the logarithm of 3/2.</p>
         <p class="status"><b>Lean:</b> the theorem.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/fb451ccbcf1f94e52c22cf4187f4deb64f453cfb/Solution.lean" aria-label="Lean snapshot fb451cc: Counting set families with odd upper counts">Lean snapshot fb451cc</a>
+          <a href="https://aixiv.online/abs/2612.08033" aria-label="aiXiv: Counting set families with odd upper counts">aiXiv</a>
+          <a href="https://mathoverflow.net/questions/420184">MathOverflow</a>
           <a href="papers/odd-upper-counts.pdf" aria-label="Paper (PDF): Counting set families with odd upper counts">Paper (PDF)</a>
           <a href="https://hexagonmath.org/2612.05298" aria-label="Hexagon: Counting set families with odd upper counts">Hexagon</a>
           <a href="https://github.com/Sinity/odd-upper-counts" aria-label="Lean code: Counting set families with odd upper counts">Lean code</a>
           <a href="https://projectdiderot.com/papers/8061d675-23d6-4e65-86e7-f39c41a8aac2" aria-label="Diderot: Counting set families with odd upper counts">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000034&amp;version=1" aria-label="Palomar: Counting set families with odd upper counts">Palomar</a>
         </p>
+        <p id="frontier">What remains? The limit gives the leading term of the logarithm. How large is the error after subtracting it?</p>
+        <a class="back" href="#guide">↑ Four questions</a>
       </div>
     </article>
   </section>

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://sinity.github.io/"
 STATUS = {"Lean": "Lean", "Written proof, not in Lean": "Dowód na piśmie, nie w Leanie", "Written proofs, not in Lean": "Dowody na piśmie, nie w Leanie", "Computation": "Obliczenia",
           "Computation only": "Tylko obliczenia", "Open": "Otwarte"}
-NAMES = "PDF Sinity GitHub ORCID Lean Hexagon Diderot Palomar Polylogue Sinex Lynchpin Sinnix intercept-bounce scribe-tap".split()   # stay as they are
+NAMES = "aiXiv MathOverflow PDF Sinity GitHub ORCID Lean Hexagon Diderot Palomar Polylogue Sinex Lynchpin Sinnix intercept-bounce scribe-tap".split()   # stay as they are
 
 def texts():
     """polish.txt: paragraphs of two lines, English and Polish. '#' starts a comment, '@' marks the title of a paper, ~ is a no-break space."""
@@ -75,6 +75,7 @@ def translate(page):
     head = re.sub(r"(<title>)(.*?)(</title>)", lambda m: m[1] + look(m[2]) + m[3], head)
     head = re.sub(r'((?:description|og:title|image:alt)" content=")([^"]*)', lambda m: m[1] + typeset(look(m[2])), head)
     body = re.sub(r"<h3>([^<]*)</h3>", lambda m: m[0] if m[1] not in TITLES else f'<h3\x01><span lang="en">{m[1]}</span> <small>{typeset(look(m[1]))}</small></h3>', body)
+    body = re.sub(r"(<td>\d+)\.(\d+</td>)", r"\1,\2", body)
     body = re.sub(r'(alt|aria-label)="([^"]*)"', attribute, body)
     parts = re.split(r"(<h3\x01>.*?</h3>|<(?!/?(?:a|b|i|sup|small)\b)[^>]*>)", body)
     body = "".join(p if k % 2 else text(p) for k, p in enumerate(parts)).replace("<h3\x01>", "<h3>")   # odd places: tags and titles

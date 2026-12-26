@@ -38,22 +38,87 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Siedemnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń i&nbsp;o&nbsp;trans&shy;wersalach niezależnych (independent transversals). Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
+    <p>Siedemnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń, o&nbsp;trans&shy;wersalach niezależnych (independent transversals) i&nbsp;o&nbsp;rodzinach zbiorów. Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
     <p>We wszystkich pracach oprócz jednej główny wynik jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie na piśmie albo na obliczeniach.</p>
-    <nav aria-label="Tematy">
+    <nav class="research" aria-label="Tematy">
       <ul>
-        <li><a href="#tiles" style="--c:var(--sea)">Po jednym kafelku każdej wielkości</a></li>
-        <li><a href="#squared" style="--c:var(--oxblood)">Kwadraty z&nbsp;różnych kwadratów</a></li>
-        <li><a href="#words" style="--c:var(--ochre)">Słowa bez powtórzeń</a></li>
-        <li><a href="#choices" style="--c:var(--sky)">Wybieranie i&nbsp;zliczanie</a></li>
+        <li><a href="#guide" style="--c:var(--sea)">Cztery pytania</a></li>
+        <li><a href="#lab" style="--c:var(--ochre)">Sprawdź dwa przykłady</a></li>
+        <li><a href="#all" style="--c:var(--sky)">Wszystkie prace</a></li>
+        <li><a href="#history" style="--c:var(--oxblood)">Wcześniejsze prace</a></li>
+        <li class="topic"><a href="#tiles" style="--c:var(--sea)">Po jednym kafelku każdej wielkości</a></li>
+        <li class="topic"><a href="#squared" style="--c:var(--oxblood)">Kwadraty z&nbsp;różnych kwadratów</a></li>
+        <li class="topic"><a href="#words" style="--c:var(--ochre)">Słowa bez powtórzeń</a></li>
+        <li class="topic"><a href="#choices" style="--c:var(--sky)">Wybieranie i&nbsp;zliczanie</a></li>
+        <li class="topic"><a href="#families" style="--c:var(--oxblood)">Rodziny zbiorów</a></li>
         <li><a href="#open" style="--c:var(--slate)">Pytania otwarte</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main>
+  <section id="guide"><h2>Cztery pytania</h2><div class="routes">
+    <div style="--c:var(--sea)"><div class="motif sea"><img src="../../figures/one-square.svg" alt=""></div><h3>Ile można pokryć, mając po jednej płytce każdego rozmiaru?</h3>
+      <p>Mając po jednym kwadracie o&nbsp;każdym całkowitym dodatnim boku, można pokryć nawet całą płaszczyznę. Gdy wybierzemy konkretny obszar, znaczenie ma jego brzeg.</p>
+      <a href="#one-square">Dokładnie ćwierć płaszczyzny</a>
+      <a href="#triangles">Dlaczego rozmiary trójkątów muszą się powtarzać</a>
+      <a href="#connected">Pierwsza przerwa w&nbsp;spójnej grupie</a>
+      <a href="#consecutive">Wypełnianie prostokątów</a>
+      <a href="#odd-tiles">Co się nie zmienia po usunięciu siedmiu płytek?</a>
+      <a class="deep" href="maps/tilings/">Metody i&nbsp;otwarte pytania →</a></div>
+    <div style="--c:var(--ochre)"><div class="motif ochre"><img src="../../figures/words-three.svg" alt=""></div><h3>Czy zmiana alfabetu utrudnia pisanie?</h3>
+      <p>Spróbuj napisać „banana”. W&nbsp;ostatnich czterech literach powtarza się „na”. Nawet jeśli oferta zależy od napisanego tekstu, zmiana trzech liter nie może dać mniej dozwolonych słów niż stała oferta.</p>
+      <a href="#words-three">Trzy litery wybierane od nowa</a>
+      <a href="#words-large">Cztery litery lub więcej</a>
+      <a href="#words-power">Pozwól na dwa powtórzenia, zabroń trzech</a>
+      <a class="deep" href="maps/words/">Metody i&nbsp;otwarte pytania →</a></div>
+    <div style="--c:var(--sky)"><div class="motif sky"><img src="../../figures/ring-six.svg" alt=""></div><h3>Jak mało wyborów może uniknąć konfliktu?</h3>
+      <p>W&nbsp;pierścieniu z&nbsp;sześciu grup po cztery elementy zostaje tylko 128 z&nbsp;4096 wyborów. Przy co najwyżej dwóch konfliktach na element nie da się zejść niżej. Pytanie dla większych grup pozostaje ogólnie otwarte.</p>
+      <a href="#degree-two">Kiedy pierścień daje dokładne oszacowanie</a>
+      <a href="#transversals">Oszacowanie dla dowolnej liczby grup</a>
+      <a href="#one-half">Od jednej dziesiątej do jednej dziewiątej</a>
+      <a href="#classes">Jakie inne przypadki rozstrzygnięto?</a>
+      <a href="#two-inequalities">Pomiń jedną grupę</a>
+      <a href="#union">Ograniczenia dla par zamiast dla jednostek</a>
+      <a href="#free-rows">Zbadaj losową próbkę</a>
+      <a href="#soft">Przypisz konfliktom mały koszt</a>
+      <a class="deep" href="maps/choices/">Metody i&nbsp;otwarte pytania →</a></div>
+    <div style="--c:var(--oxblood)"><div class="motif oxblood"><img src="../../figures/odd-counts.svg" alt=""></div><h3>Ile rodzin spełnia warunek nieparzystości?</h3>
+      <p>Dla trzech liter warunek spełniają 43 spośród 256 rodzin. Gdy alfabet rośnie, średni mnożnik na podzbiór zbliża się do 1,5. Bez tego warunku wynosiłby 2.</p>
+      <a href="#odd-counts">Jak szybko rośnie liczba rodzin</a>
+      <a href="#family">Policz samodzielnie</a>
+      <a href="#frontier">Poza wyrazem głównym</a></div></div>
+  </section>
+  <section id="lab">
+    <h2>Sprawdź dwa przykłady</h2>
+    <div class="experiments">
+      <div id="ring">
+        <h3>Dlaczego w&nbsp;pierścieniu zostają tylko dwa układy</h3>
+        <p>W&nbsp;każdej grupie wybierz lewą lub prawą połowę. Prawa koliduje z&nbsp;lewą w&nbsp;następnej grupie, także na styku ostatniej i&nbsp;pierwszej. Zmień kierunek strzałki i&nbsp;sprawdź, gdzie pojawi się konflikt.</p>
+        <div class="board" hidden>
+          <label>Grupy <select id="groups"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
+          <label><input type="checkbox" id="closed" checked>Zamknięty pierścień</label>
+          <div id="arrows"></div><output id="clashes"></output>
+        </div>
+        <p>Zacznij od strzałki w&nbsp;prawo i&nbsp;obejdź pierścień. Następna też musi wskazywać w&nbsp;prawo. Zatem wszystkie wskazują w&nbsp;prawo albo wszystkie w&nbsp;lewo. Przy dwóch elementach w&nbsp;każdej połowie i&nbsp;sześciu grupach mamy 2 × 2⁶ = 128 wyborów. Otwórz pierścień. Teraz po strzałkach w&nbsp;lewo mogą następować strzałki w&nbsp;prawo. Miejsce podziału można wybrać na siedem sposobów.</p>
+        <a href="#degree-two">Kiedy udowodniono minimalność</a>
+      </div>
+      <div id="family">
+        <h3>Dlaczego usunięcie zbioru może zepsuć rodzinę</h3>
+        <p>Wybierz podzbiory zbioru {a, b, c}. Każdy wybrany zbiór musi zawierać się w&nbsp;nieparzystej liczbie wybranych nadzbiorów, wliczając siebie. Usuń {b} i&nbsp;obserwuj wynik dla zbioru pustego ∅.</p>
+        <div class="board" hidden>
+          <button id="reset" type="button">Od początku</button>
+          <div id="sets"></div><output id="parity"></output>
+        </div>
+        <p>Każdy z&nbsp;ośmiu podzbiorów można wybrać albo pominąć. Daje to 256 rodzin do sprawdzenia, w&nbsp;tym pustą, która od razu spełnia warunek. Po dodaniu jednej litery trzeba sprawdzić już 65536 rodzin.</p>
+        <a href="#odd-counts">Od małego przykładu do granicy</a>
+      </div>
+    </div>
+  </section>
+  <script defer src="../../figures/count.js"></script>
   <section class="index" aria-labelledby="all">
     <h2 id="all">Wszystkie prace</h2>
+    <p>Odsyłacze do dowodów prowadzą do ustalonych wersji repozytoriów. Lean sprawdza twierdzenia formalne. Wpis w&nbsp;aiXiv może opisywać wcześniejszą wersję, nawet gdy adres w&nbsp;Hexagon jest ten sam. Stan indeksu na 25 grudnia 2026.</p>
     <ul>
       <li><a href="#one-square"><span class="plate sea"><img src="../../figures/one-square.svg" alt=""></span><span>Po jednym kwadracie każdej wielkości i&nbsp;inne parkietaże z&nbsp;różnych kwadratów</span></a><span class="pdf"><a href="../../math/papers/one-square-of-each-size.pdf" aria-label="PDF: Po jednym kwadracie każdej wielkości i&nbsp;inne parkietaże z&nbsp;różnych kwadratów">PDF</a></span></li>
       <li><a href="#triangles"><span class="plate sea"><img src="../../figures/triangles.svg" alt=""></span><span>Każdy trójkąt dwa razy</span></a><span class="pdf"><a href="../../math/papers/triangles.pdf" aria-label="PDF: Każdy trójkąt dwa razy">PDF</a></span></li>
@@ -75,6 +140,12 @@
     </ul>
   </section>
 
+  <section id="history"><h2>Co się stało z&nbsp;wcześniejszymi pracami</h2>
+    <p><a href="../../math/papers/more-tilings.pdf">Więcej parkietaży</a> to część pracy <a href="#one-square">Po jednym kwadracie każdego rozmiaru</a>. Praca o&nbsp;<a href="../../math/papers/odd-tiles.pdf">nieparzystych płytkach</a> weszła do <a href="#odd-tiles">pracy o&nbsp;NWD</a>.</p>
+    <p>Wersje 1–3 obejmowały <a href="../../math/papers/up-to-seven-rows.pdf">do siedmiu wierszy</a>. Wersja 4 dodała <a href="../../math/papers/degree-two-transversals.pdf">maksymalny stopień dwa</a>. <a href="#degree-two">Połączona praca</a> zawiera tabelę dawnych numerów twierdzeń.</p>
+    <p><a href="../../math/papers/rows-without-conflicts.pdf">Wiersze bez konfliktów</a> i&nbsp;<a href="../../math/papers/sets-of-rows.pdf">Zbiory wierszy</a> łączy teraz praca <a href="#free-rows">Wolne wiersze</a>.</p>
+    <p><a href="#transversals">Ogólna praca o&nbsp;zliczaniu</a> daje jako podstawę jedną dziesiątą stopnia. Wersja 7 pracy <a href="#one-half">Unikanie konfliktów</a> poprawia ją do jednej dziewiątej, z&nbsp;18 zamiast 20 w&nbsp;oszacowaniu prawdopodo&shy;bieństwa.</p>
+  </section>
   <section class="open" id="open">
     <h2>Pytania otwarte</h2>
     <details>
@@ -114,13 +185,17 @@
         <p class="more">Weźmy nieskoń&shy;czony obszar ograniczony skończenie wieloma krawędziami, poziomymi i&nbsp;pionowymi, o&nbsp;końcach w&nbsp;punktach całkowitych. Jeśli żaden z&nbsp;jego końców nie jest pasem stałej szerokości, to po powiększeniu w&nbsp;dowolnej dostatecznie dużej skali całkowitej da się go pokryć w&nbsp;ten sam sposób. Jeśli któryś koniec jest takim pasem, żadne powiększenie nie pomoże.</p>
         <p class="status"><b>Lean:</b> wszystkie osiem twierdzeń.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/OneSquare.lean" aria-label="Wersja Lean 71e7940: One square of each size, and other tilings by different squares">Wersja Lean 71e7940</a>
+          <a href="https://hexagonmath.org/2612.06348">Wcześniejsza praca</a>
+          <a href="https://aixiv.online/abs/2612.09369">Wcześniejszy wpis w&nbsp;aiXiv</a>
           <a href="../../math/papers/one-square-of-each-size.pdf" aria-label="Praca (PDF): One square of each size, and other tilings by different squares">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size, and other tilings by different squares">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/one-square-of-each-size" aria-label="Kod w Leanie: One square of each size, and other tilings by different squares">Kod w&nbsp;Leanie</a>
-          <a href="https://github.com/Sinity/tilings/blob/HEAD/Check/MoreTilings.lean" aria-label="Kod w&nbsp;Leanie dla twierdzeń 5–8">Twierdzenia 5–8</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/one-square-of-each-size" aria-label="Kod w Leanie: One square of each size, and other tilings by different squares">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/MoreTilings.lean" aria-label="Kod w&nbsp;Leanie dla twierdzeń 5–8">Twierdzenia 5–8</a>
           <a href="https://projectdiderot.com/papers/4faa54ce-d9e2-42f8-8557-bd189431d2f3" aria-label="Diderot: One square of each size, and other tilings by different squares">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar (wersja 2): One square of each size, and other tilings by different squares">Palomar (wersja 2)</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="triangles">
@@ -131,11 +206,14 @@
         <p class="more">Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni. Jeśli użyta jest każda długość boku i&nbsp;istnieje ograniczenie, ile razy może ona wystąpić, to nieskończenie wiele długości się powtarza. Zatem trójkąty wszystkich wielkości, po jednym z&nbsp;każdej, i&nbsp;skończenie wiele dodatkowych nigdy nie pokryją płaszczyzny.</p>
         <p class="status"><b>Lean:</b> twierdzenia 1–4 o&nbsp;istnieniu parkietaży oraz twierdzenie 7: nieskończenie wiele długości się powtarza. Z&nbsp;twierdzenia 7 wynika też, że nie ma parkietażu, w&nbsp;którym każda z&nbsp;długości 1, 2, 3, … występuje dokładnie raz.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/Triangles.lean" aria-label="Wersja Lean 71e7940: Every triangle twice">Wersja Lean 71e7940</a>
+          <a href="https://aixiv.online/abs/2612.09341" aria-label="aiXiv: Every triangle twice">aiXiv</a>
           <a href="../../math/papers/triangles.pdf" aria-label="Praca (PDF): Every triangle twice">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06327" aria-label="Hexagon: Every triangle twice">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/triangles" aria-label="Kod w Leanie: Every triangle twice">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/triangles" aria-label="Kod w Leanie: Every triangle twice">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/87693460-8ee9-47bf-b90f-ff5d50885a06" aria-label="Diderot: Every triangle twice">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="connected">
@@ -145,13 +223,16 @@
         <p class="claim">Pokryjmy płaszczyznę kwadratami o&nbsp;bokach 1, 2, 3, …, po jednym każdej wielkości. Wtedy dla pewnej liczby <i>n</i> nie większej niż 19 kwadraty od 1 do <i>n</i> nie tworzą jednej spójnej całości, nawet jeśli za połączenie uznamy styk samymi rogami. Istnieje parkietaż, w&nbsp;którym tworzą ją dla każdego <i>n</i> do 18 włącznie.</p>
         <p class="status"><b>Lean:</b> oba twierdzenia.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConnectedSquares.lean" aria-label="Wersja Lean 71e7940: The small squares cannot stay together">Wersja Lean 71e7940</a>
+          <a href="https://aixiv.online/abs/2612.09239" aria-label="aiXiv: The small squares cannot stay together">aiXiv</a>
           <a href="../../math/papers/connected-squares.pdf" aria-label="Praca (PDF): The small squares cannot stay together">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06334" aria-label="Hexagon: The small squares cannot stay together">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/connected-squares" aria-label="Kod w Leanie: The small squares cannot stay together">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/connected-squares" aria-label="Kod w Leanie: The small squares cannot stay together">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8" aria-label="Diderot: The small squares cannot stay together">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000081&amp;version=1" aria-label="Palomar (wersja 2): The small squares cannot stay together">Palomar (wersja 2)</a>
           <a href="maps/tilings/#grow" aria-label="Wypróbuj: The small squares cannot stay together">Wypróbuj</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="consecutive">
@@ -162,12 +243,15 @@
         <p class="more">Dowód nie mówi, od jakiej liczby to się udaje.</p>
         <p class="status"><b>Lean:</b> twierdzenie.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConsecutiveSquares.lean" aria-label="Wersja Lean 71e7940: Consecutive squares in disjoint rectangles">Wersja Lean 71e7940</a>
+          <a href="https://aixiv.online/abs/2612.08344" aria-label="aiXiv: Consecutive squares in disjoint rectangles">aiXiv</a>
           <a href="../../math/papers/consecutive-squares.pdf" aria-label="Praca (PDF): Consecutive squares in disjoint rectangles">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.05604" aria-label="Hexagon: Consecutive squares in disjoint rectangles">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/consecutive-squares" aria-label="Kod w Leanie: Consecutive squares in disjoint rectangles">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/consecutive-squares" aria-label="Kod w Leanie: Consecutive squares in disjoint rectangles">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b" aria-label="Diderot: Consecutive squares in disjoint rectangles">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=2" aria-label="Palomar: Consecutive squares in disjoint rectangles">Palomar</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
   </section>
@@ -183,12 +267,15 @@
         <p class="more">Jeśli boki nie mają wspólnego dzielnika większego niż 1, to co najmniej osiem z&nbsp;nich jest nieparzystych, a&nbsp;co najmniej dziewięć, gdy nieparzysty jest bok dużego kwadratu. Dla każdej z&nbsp;tych dwóch liczb jest przykład, w&nbsp;którym jest ona osiągana. Co najmniej jedenaście boków nie dzieli się przez 4, a&nbsp;co najmniej dwanaście nie dzieli się przez 5. Te liczby też są osiągane w&nbsp;przykładach. Jeśli liczba pierwsza dzieli niektóre boki, ale nie wszystkie, a&nbsp;<i>k</i> kwadratów ma bok, który się przez nią nie dzieli, to ta liczba pierwsza jest mniejsza niż 2<sup><i>k</i></sup>. Dotyczy to także prostokątów podzielonych na kwadraty.</p>
         <p class="status"><b>Lean:</b> wszystkie numerowane twierdzenia poza rozdziałem 9, a&nbsp;także przykłady dla boków nieparzystych. Z&nbsp;twierdzeń wynika, że co najmniej dziesięć boków nie dzieli się przez 4 i&nbsp;co najmniej dziesięć nie dzieli się przez daną liczbę pierwszą, dla każdej od 5 wzwyż. <b>Dowód na piśmie, nie w&nbsp;Leanie:</b> liczby jedenaście i&nbsp;dwanaście oraz zdanie o&nbsp;usunięciu dziewięciu kwadratów (rozdział 9). Ten dowód wymaga też przeszukiwania komputerowego.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/TilePrimes.lean" aria-label="Wersja Lean 71e7940: Odd tiles and the gcd of a perfect squared square">Wersja Lean 71e7940</a>
+          <a href="https://aixiv.online/abs/2612.08514" aria-label="aiXiv: Odd tiles and the gcd of a perfect squared square">aiXiv</a>
           <a href="../../math/papers/tile-gcd.pdf" aria-label="Praca (PDF): Odd tiles and the gcd of a perfect squared square">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: Odd tiles and the gcd of a perfect squared square">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/HEAD/papers/tile-gcd" aria-label="Kod w Leanie: Odd tiles and the gcd of a perfect squared square">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/tile-gcd" aria-label="Kod w Leanie: Odd tiles and the gcd of a perfect squared square">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/7ed359ec-ebd9-4dba-894c-0181a8d3fdd5" aria-label="Diderot: Odd tiles and the gcd of a perfect squared square">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar (wersja 5): Odd tiles and the gcd of a perfect squared square">Palomar (wersja 5)</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
   </section>
@@ -203,13 +290,16 @@
         <p class="more">Na przykład w&nbsp;słowie „kuskus” ten sam blok, „kus”, występuje dwa razy z&nbsp;rzędu.</p>
         <p class="status"><b>Lean:</b> główne twierdzenia, w&nbsp;tym wygenerowane komputerowo sprawdzenie bardzo wielu przypadków.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean-three-letters/Check.lean" aria-label="Wersja Lean cda7dcf: Square-free words from adaptive lists">Wersja Lean cda7dcf</a>
+          <a href="https://aixiv.online/abs/2612.08410" aria-label="aiXiv: Square-free words from adaptive lists">aiXiv</a>
           <a href="../../math/papers/square-free-lists.pdf" aria-label="Praca (PDF): Square-free words from adaptive lists">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.05606" aria-label="Hexagon: Square-free words from adaptive lists">Hexagon</a>
-          <a href="https://github.com/Sinity/words-from-lists/tree/HEAD/papers/three-letters" aria-label="Kod w Leanie: Square-free words from adaptive lists">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/cda7dcfecf42742c2cee1a3d5aa165c82effebea/papers/three-letters" aria-label="Kod w Leanie: Square-free words from adaptive lists">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/b168341c-4670-40c8-99f7-5d6ca5da1535" aria-label="Diderot: Square-free words from adaptive lists">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&amp;version=2" aria-label="Palomar: Square-free words from adaptive lists">Palomar</a>
           <a href="maps/words/#offers" aria-label="Wypróbuj: Square-free words from adaptive lists">Wypróbuj</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="words-large">
@@ -219,12 +309,14 @@
         <p class="claim">Tak samo jest, gdy w&nbsp;każdym kroku do wyboru są cztery litery albo pięć, albo dowolna większa ustalona liczba: najmniej słów bez powtórzonego bloku zostaje przy stale tych samych literach.</p>
         <p class="status"><b>Lean:</b> wszystkie trzy twierdzenia, w&nbsp;tym jedno o&nbsp;literach losowych.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean/Check/LargeLists.lean" aria-label="Wersja Lean cda7dcf: Square-free words from large lists">Wersja Lean cda7dcf</a>
           <a href="../../math/papers/square-free-large-lists.pdf" aria-label="Praca (PDF): Square-free words from large lists">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06026" aria-label="Hexagon: Square-free words from large lists">Hexagon</a>
-          <a href="https://github.com/Sinity/words-from-lists/tree/HEAD/papers/large-lists" aria-label="Kod w Leanie: Square-free words from large lists">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/cda7dcfecf42742c2cee1a3d5aa165c82effebea/papers/large-lists" aria-label="Kod w Leanie: Square-free words from large lists">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/bc0f4e9c-521e-4098-82bb-c8727959b9c5" aria-label="Diderot: Square-free words from large lists">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&amp;version=1" aria-label="Palomar (wersja 1): Square-free words from large lists">Palomar (wersja 1)</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="words-power">
@@ -235,11 +327,14 @@
         <p class="more">Dla dwóch liter jest to udowodnione przy zakazie czterech jednakowych bloków z&nbsp;rzędu, pięciu i&nbsp;tak dalej.</p>
         <p class="status"><b>Lean:</b> wszystkie twierdzenia, między innymi o&nbsp;literach losowych i&nbsp;o&nbsp;słowach cyklicznych. <b>Obliczenia:</b> niektóre liczby oraz trzy kontr&shy;przykłady do pokrewnego pytania dla pięciu liter.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean/Check/PowerFree.lean" aria-label="Wersja Lean cda7dcf: Power-free words from lists">Wersja Lean cda7dcf</a>
+          <a href="https://aixiv.online/abs/2612.09241" aria-label="aiXiv: Power-free words from lists">aiXiv</a>
           <a href="../../math/papers/power-free-lists.pdf" aria-label="Praca (PDF): Power-free words from lists">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06314" aria-label="Hexagon: Power-free words from lists">Hexagon</a>
-          <a href="https://github.com/Sinity/words-from-lists/tree/HEAD/papers/power-free" aria-label="Kod w Leanie: Power-free words from lists">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/cda7dcfecf42742c2cee1a3d5aa165c82effebea/papers/power-free" aria-label="Kod w Leanie: Power-free words from lists">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/ed498157-008e-40bb-b010-58fc57a5d281" aria-label="Diderot: Power-free words from lists">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
   </section>
@@ -254,11 +349,14 @@
         <p class="more">Penny Haxell udowodniła, że co najmniej jeden taki wybór zawsze istnieje. Dla <i>d</i> nie większego niż 10 nasze oszacowanie nie mówi nic ponad to twierdzenie. Gdy <i>d</i> jest mniejsze niż 197, większe od naszego jest <a href="https://arxiv.org/abs/2611.21966">ogólne oszacowanie, które podali Cames van Batenburg, Haxell, Kang i&nbsp;Wdowinski</a>. Nasze rośnie z&nbsp;<i>d</i> w&nbsp;pełnym tempie, jak <i>d</i><sup><i>n</i></sup>, i&nbsp;jest lepsze od <i>d</i>&nbsp;=&nbsp;197. W&nbsp;<a href="#one-half">późniejszej pracy</a> poprawiamy <i>d</i>/10 na <i>d</i>/9, również sprawdzone w&nbsp;Leanie.</p>
         <p class="status"><b>Lean:</b> wszystkie twierdzenia z&nbsp;głównej tabeli pracy.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/blob/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/Challenge.lean" aria-label="Wersja Lean e0293ec: Counting independent transversals at twice the maximum degree">Wersja Lean e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.08374" aria-label="aiXiv: Counting independent transversals at twice the maximum degree">aiXiv</a>
           <a href="../../math/papers/independent-transversals.pdf" aria-label="Praca (PDF): Counting independent transversals at twice the maximum degree">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.05701" aria-label="Hexagon: Counting independent transversals at twice the maximum degree">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: Counting independent transversals at twice the maximum degree">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/3fbef717-7b66-4351-8be0-786cbcc0129d" aria-label="Diderot: Counting independent transversals at twice the maximum degree">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="degree-two">
@@ -270,12 +368,17 @@
         <p class="more">Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring). Jeśli <i>d</i>&nbsp;=&nbsp;2, to każdy inny układ co najmniej trzech grup ma ich więcej, co najmniej 1&nbsp;+&nbsp;1/2<sup>13</sup> razy tyle. Dla czterech i&nbsp;pięciu grup udowodnione już wcześniej było i&nbsp;oszacowanie (BeiningWu), i&nbsp;to, że osiąga je tylko krąg (science-prince).</p>
         <p class="status"><b>Lean:</b> wszystkie twierdzenia.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-few-rows" aria-label="Wersja Lean e0293ec: Counting independent transversals: maximum degree two, or at most seven rows">Wersja Lean e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.09431" aria-label="aiXiv: Counting independent transversals: maximum degree two, or at most seven rows">aiXiv</a>
+          <a href="https://hexagonmath.org/2612.06326">Wcześniejsza praca</a>
+          <a href="https://aixiv.online/abs/2612.09357">Wcześniejszy wpis w&nbsp;aiXiv</a>
           <a href="../../math/papers/degree-two-or-seven-rows.pdf" aria-label="Praca (PDF): Counting independent transversals: maximum degree two, or at most seven rows">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06302" aria-label="Hexagon: Counting independent transversals: maximum degree two, or at most seven rows">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: Counting independent transversals: maximum degree two, or at most seven rows">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/3706c179-94e2-45d7-9727-fbcfafa37e2d" aria-label="Diderot: Counting independent transversals: maximum degree two, or at most seven rows">Diderot</a>
           <a href="maps/choices/#clashes" aria-label="Wypróbuj: Counting independent transversals: maximum degree two, or at most seven rows">Wypróbuj</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="classes">
@@ -286,11 +389,14 @@
         <p class="more">Jedna z&nbsp;klas: dla danej grupy bierzemy z&nbsp;każdej innej grupy największą liczbę elementów danej grupy, z&nbsp;którymi jeden element stamtąd jest w&nbsp;konflikcie, i&nbsp;dodajemy te liczby. Jeśli dla każdej grupy suma wynosi najwyżej 1,47<i>d</i>, to wyborów jest co najmniej 2<i>d</i><sup><i>n</i></sup>. W&nbsp;kręgu suma ta wynosi 2<i>d</i>. Gdy grup jest co najmniej 24, a&nbsp;te największe liczby są między każdymi dwiema grupami takie same w&nbsp;obu kierunkach, oszacowanie 2<i>d</i><sup><i>n</i></sup> wynika też z&nbsp;<a href="https://arxiv.org/abs/2612.22875">twierdzenia, które udowodnili Lin i&nbsp;Mudrock</a>.</p>
         <p class="status"><b>Lean:</b> twierdzenia A&nbsp;(wiersze wypełniane warstwami, obejmujące twierdzenie 3.1 oraz twierdzenie Lina i&nbsp;Mudrocka), 3.1 (warunek z&nbsp;1,47<i>d</i>), 3.2, 3.3, 4.1, 4.3, 4.4, 9.1 i&nbsp;10.5 (wagi i&nbsp;pojemność) oraz szczególne przypadki twierdzeń 10.1 i&nbsp;10.4. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> pozostałe nowe twierdzenia; w&nbsp;twierdzeniu B.1 korzystamy też z&nbsp;obliczeń. Przy każdej znanej klasie praca podaje, czy dowód jest w&nbsp;Leanie.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-layered-rows" aria-label="Wersja Lean e0293ec: When are there at least 2dⁿ independent transversals?">Wersja Lean e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.10022" aria-label="aiXiv: When are there at least 2dⁿ independent transversals?">aiXiv</a>
           <a href="../../math/papers/special-classes.pdf" aria-label="Praca (PDF): When are there at least 2dⁿ independent transversals?">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06850" aria-label="Hexagon: When are there at least 2dⁿ independent transversals?">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: When are there at least 2dⁿ independent transversals?">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/3c5e88ef-4eab-4a17-83c0-c453f0cb401e" aria-label="Diderot: When are there at least 2dⁿ independent transversals?">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="two-inequalities">
@@ -301,11 +407,14 @@
         <p class="more">Praca nie dowodzi hipotezy: w&nbsp;ogólności obie nierówności są otwarte. Udowodniono je dla kilku klas układów, drugą na przykład dla co najwyżej czterech grup. Dla tych klas oszacowanie 2<i>d</i><sup><i>n</i></sup> było znane albo jest łatwe; nowe, o&nbsp;ile wiemy, są same nierówności.</p>
         <p class="status"><b>Lean:</b> wszystkie twierdzenia. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> dwie uwagi oraz częściowe wyniki o&nbsp;pytaniach otwartych w&nbsp;rozdziale 7, jeden z&nbsp;nich z&nbsp;użyciem obliczeń.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-two-inequalities" aria-label="Wersja Lean e0293ec: Two inequalities for counting independent transversals">Wersja Lean e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.10599" aria-label="aiXiv: Two inequalities for counting independent transversals">aiXiv</a>
           <a href="../../math/papers/two-inequalities.pdf" aria-label="Praca (PDF): Two inequalities for counting independent transversals">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.07419" aria-label="Hexagon: Two inequalities for counting independent transversals">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-two-inequalities" aria-label="Kod w Leanie: Two inequalities for counting independent transversals">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-two-inequalities" aria-label="Kod w Leanie: Two inequalities for counting independent transversals">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/3a0b374c-8c87-4fa3-aa87-d33425b7a344" aria-label="Diderot: Two inequalities for counting independent transversals">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="union">
@@ -316,11 +425,14 @@
         <p class="more">Gdy grup jest więcej, wybierajmy tylko z&nbsp;trzech albo tylko z&nbsp;czterech z&nbsp;nich. Także dla średniej liczby wyborów bez konfliktów, liczonej po wszystkich trójkach albo po wszystkich czwórkach grup, dowodzimy oszacowania z&nbsp;dołu, którego w&nbsp;ogólności nie można poprawić.</p>
         <p class="status"><b>Lean:</b> wszystkie twierdzenia oprócz 2.2, 3.6 i&nbsp;5.6. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> te trzy. Dla trzech grup twierdzenie 3.6 korzysta też z&nbsp;certyfikatu, który sprawdził program.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-union" aria-label="Wersja Lean e0293ec: Independent transversals under a union condition">Wersja Lean e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.09429" aria-label="aiXiv: Independent transversals under a union condition">aiXiv</a>
           <a href="../../math/papers/union-transversals.pdf" aria-label="Praca (PDF): Independent transversals under a union condition">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06339" aria-label="Hexagon: Independent transversals under a union condition">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-union" aria-label="Kod w Leanie: Independent transversals under a union condition">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-union" aria-label="Kod w Leanie: Independent transversals under a union condition">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/40e0f2f3-ac49-46b9-a40c-8634c7d33434" aria-label="Diderot: Independent transversals under a union condition">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="free-rows">
@@ -332,11 +444,14 @@
         <p class="more">Grupy mają po 2<i>d</i> elementów, a&nbsp;każdy element ma najwyżej <i>d</i> konfliktów. Gdy <i>n</i> wynosi co najmniej 3000<i>m</i>, a&nbsp;<i>m</i> co najmniej 2, równość zachodzi dokładnie dla układów złożonych z&nbsp;osobnych kręgów, z&nbsp;których każdy ma więcej niż <i>m</i> grup. Inne twierdzenie, dla każdego <i>n</i>, opisuje układy, w&nbsp;których średnia liczba grup bez konfliktu jest bliska najmniejszej możliwej, czyli <i>n</i>/2. Przypadek <i>m</i>&nbsp;=&nbsp;<i>n</i>&nbsp;−&nbsp;1, czyli pewna postać hipotezy Buysa, Kanga i&nbsp;Ozekiego, w&nbsp;ogólności pozostaje otwarty. Liczymy też wybory tylko z&nbsp;<i>k</i> spośród grup: gdy <i>k</i> wynosi najwyżej 5 albo <i>n</i> co najmniej 8000<i>k</i>, wyborów bez konfliktów jest co najmniej tyle, ile w&nbsp;kręgu.</p>
         <p class="status"><b>Lean:</b> wszystkie twierdzenia, wnioski i&nbsp;stwierdzenia poza rozdziałem 13. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> rozdział 13, o&nbsp;wyborach tylko z&nbsp;<i>k</i> grup. <b>Obliczenia:</b> kontr&shy;przykład z&nbsp;1002 grupami do mocniejszej nierówności. <b>Otwarte:</b> większość mniejszych <i>n</i> dla <i>m</i> od 5 wzwyż.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-free-rows" aria-label="Wersja Lean e0293ec: Clear rows: a counting conjecture for independent transversals">Wersja Lean e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.09974" aria-label="aiXiv: Clear rows: a counting conjecture for independent transversals">aiXiv</a>
           <a href="../../math/papers/clear-rows.pdf" aria-label="Praca (PDF): Clear rows: a counting conjecture for independent transversals">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06839" aria-label="Hexagon: Clear rows: a counting conjecture for independent transversals">Hexagon</a>
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: Clear rows: a counting conjecture for independent transversals">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/4ac6310f-f40f-4021-be0b-7784b816946b" aria-label="Diderot: Clear rows: a counting conjecture for independent transversals">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="soft">
@@ -347,11 +462,14 @@
         <p class="more">Wybór to po jednym elemencie z&nbsp;każdej z&nbsp;<i>n</i> grup po 2<i>d</i> elementów, a&nbsp;każdy element ma najwyżej <i>d</i> konfliktów. Wynik zachodzi dla każdego <i>n</i> od 3 wzwyż i&nbsp;dla każdego <i>d</i>. Hipoteza Buysa, Kanga i&nbsp;Ozekiego to przypadek <i>u</i>&nbsp;=&nbsp;1, w&nbsp;którym konflikty są zakazane. Nasza granica 1/220 jest od niego daleka.</p>
         <p class="status"><b>Lean:</b> oba twierdzenia. <b>Otwarte:</b> w&nbsp;ogólności każde <i>u</i> większe niż 1/220, łącznie z&nbsp;hipotezą.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-soft-conflicts" aria-label="Wersja Lean e0293ec: Independent transversals with soft conflicts: the ring bound for weak conflicts">Wersja Lean e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.10023" aria-label="aiXiv: Independent transversals with soft conflicts: the ring bound for weak conflicts">aiXiv</a>
           <a href="../../math/papers/soft-conflicts.pdf" aria-label="Praca (PDF): Independent transversals with soft conflicts: the ring bound for weak conflicts">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06847" aria-label="Hexagon: Independent transversals with soft conflicts: the ring bound for weak conflicts">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-soft-conflicts" aria-label="Kod w Leanie: Independent transversals with soft conflicts: the ring bound for weak conflicts">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-soft-conflicts" aria-label="Kod w Leanie: Independent transversals with soft conflicts: the ring bound for weak conflicts">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/0dfc3155-9f0a-46e4-929a-b744eea01ed7" aria-label="Diderot: Independent transversals with soft conflicts: the ring bound for weak conflicts">Diderot</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
     <article id="one-half">
@@ -362,14 +480,31 @@
         <p class="more">Jeśli dopuścimy więcej niż 1/2, konflikt może być pewny. Przy najwyżej siedmiu wyborach prawdopodo&shy;bieństwo wynosi co najmniej 1/2<sup><i>n</i>−1</sup> i&nbsp;tego nie da się poprawić. Gdy tylko średnie są ograniczone, i&nbsp;to liczbą 1/4, prawdopodo&shy;bieństwo wynosi co najmniej 0,82<sup><i>n</i></sup>.</p>
         <p class="status"><b>Lean:</b> główne twierdzenie (z&nbsp;18<sup>−<i>n</i></sup>, a&nbsp;także z&nbsp;20<sup>−<i>n</i></sup>), oszacowanie 1/2<sup><i>n</i>−1</sup> dla co najwyżej siedmiu wyborów oraz granice, poza którymi główne twierdzenie zawodzi. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> oszacowanie 0,82<sup><i>n</i></sup> dla średnich, twierdzenie 9 i&nbsp;rozdział 7.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/independent-transversals/blob/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/CheckNine.lean" aria-label="Wersja Lean e0293ec: Avoiding conflicts up to load one half">Wersja Lean e0293ec</a>
+          <a href="https://aixiv.online/abs/2612.09297" aria-label="aiXiv: Avoiding conflicts up to load one half">aiXiv</a>
           <a href="../../math/papers/local-lemma.pdf" aria-label="Praca (PDF): Avoiding conflicts up to load one half">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.06371" aria-label="Hexagon: Avoiding conflicts up to load one half">Hexagon</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/HEAD/lean-local-lemma" aria-label="Kod w Leanie: Avoiding conflicts up to load one half">Kod w&nbsp;Leanie</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-local-lemma" aria-label="Kod w Leanie: Avoiding conflicts up to load one half">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/a4c50544-976c-4ceb-b4eb-2057cb909561" aria-label="Diderot: Avoiding conflicts up to load one half">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000039&amp;version=1" aria-label="Palomar (wersja 4): Avoiding conflicts up to load one half">Palomar (wersja 4)</a>
         </p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
+  </section>
+  <section class="subject" id="families">
+    <div class="head" style="--c:var(--oxblood)"><h2>Rodziny zbiorów</h2><p>Każdy element rodziny musi spełniać warunek nieparzystości. Zbiór spoza rodziny może go spełniać lub nie. Ta jednostronna implikacja zmienia tempo wzrostu.</p><table>
+        <caption>Zliczanie wszystkich rodzin</caption>
+        <thead><tr><th scope="col">Litery</th><th scope="col">Podzbiory</th><th scope="col">Poprawne rodziny</th><th scope="col">Mnożnik</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2</td><td>3</td><td>1,732</td></tr>
+          <tr><td>2</td><td>4</td><td>7</td><td>1,627</td></tr>
+          <tr><td>3</td><td>8</td><td>43</td><td>1,600</td></tr>
+          <tr><td>4</td><td>16</td><td>1687</td><td>1,591</td></tr>
+        </tbody>
+      </table>
+      <p>Przeczytaj trzeci wiersz od końca. Iloczyn 8 jednakowych liczb daje 43. Każda z&nbsp;nich to około 1,6. Z&nbsp;twierdzenia wynika, że mnożnik dąży do 1,5. Same cztery wiersze o&nbsp;tym nie przesądzają.</p>
+      <p class="tomap"><a href="#family">Sprawdź warunek</a></p></div>
     <article id="odd-counts">
       <figure><div class="plate sky"><img src="../../figures/odd-counts.svg" alt="Diagram szesnastu podzbiorów zbioru czteroelementowego; dziewięć jest zaznaczonych, z&nbsp;liczbami 1, 3, 5 i&nbsp;9."></div><figcaption>Dziewięć podzbiorów zbioru cztero&shy;elementowego i&nbsp;przy każdym liczba zbiorów rodziny, które go zawierają. Wszystkie dziewięć liczb jest nieparzystych.</figcaption></figure>
       <div>
@@ -377,12 +512,17 @@
         <p class="claim">Rozważmy rodziny podzbiorów zbioru <i>n</i>-elementowego, w&nbsp;których każdy zbiór rodziny zawiera się w&nbsp;nieparzystej liczbie jej zbiorów, licząc jego samego. Logarytm liczby takich rodzin, podzielony przez 2<sup><i>n</i></sup>, dąży do logarytmu z&nbsp;3/2.</p>
         <p class="status"><b>Lean:</b> twierdzenie.</p>
         <p class="links">
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/fb451ccbcf1f94e52c22cf4187f4deb64f453cfb/Solution.lean" aria-label="Wersja Lean fb451cc: Counting set families with odd upper counts">Wersja Lean fb451cc</a>
+          <a href="https://aixiv.online/abs/2612.08033" aria-label="aiXiv: Counting set families with odd upper counts">aiXiv</a>
+          <a href="https://mathoverflow.net/questions/420184">MathOverflow</a>
           <a href="../../math/papers/odd-upper-counts.pdf" aria-label="Praca (PDF): Counting set families with odd upper counts">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.05298" aria-label="Hexagon: Counting set families with odd upper counts">Hexagon</a>
           <a href="https://github.com/Sinity/odd-upper-counts" aria-label="Kod w Leanie: Counting set families with odd upper counts">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/8061d675-23d6-4e65-86e7-f39c41a8aac2" aria-label="Diderot: Counting set families with odd upper counts">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000034&amp;version=1" aria-label="Palomar: Counting set families with odd upper counts">Palomar</a>
         </p>
+        <p id="frontier">Co pozostaje do zbadania? Granica daje wyraz główny logarytmu. Jak duży jest błąd po jego odjęciu?</p>
+        <a class="back" href="#guide">↑ Cztery pytania</a>
       </div>
     </article>
   </section>

@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Seventeen papers on tilings, on words without repetitions and on independent transversals. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Siedemnaście prac o parkietażach, o słowach bez powtórzeń i o transwersalach niezależnych (independent transversals). Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Seventeen papers on tilings, on words without repetitions, on independent transversals and on families of sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Siedemnaście prac o parkietażach, o słowach bez powtórzeń, o transwersalach niezależnych (independent transversals) i o rodzinach zbiorów. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 In every paper but one the main result is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
 We wszystkich pracach oprócz jednej główny wynik jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie na piśmie albo na obliczeniach.
@@ -581,3 +581,198 @@ Palomar (wersja 1)
 
 Palomar (version 5)
 Palomar (wersja 5)
+
+Four questions
+Cztery pytania
+
+Try two examples
+Sprawdź dwa przykłady
+
+How much can one of each size cover?
+Ile można pokryć, mając po jednej płytce każdego rozmiaru?
+
+A quarter of the plane, exactly
+Dokładnie ćwierć płaszczyzny
+
+Why triangles need repeats
+Dlaczego rozmiary trójkątów muszą się powtarzać
+
+The first break in a cluster
+Pierwsza przerwa w spójnej grupie
+
+Packing whole rectangles
+Wypełnianie prostokątów
+
+What survives removing seven tiles?
+Co się nie zmienia po usunięciu siedmiu płytek?
+
+Can changing the alphabet make writing harder?
+Czy zmiana alfabetu utrudnia pisanie?
+
+Three letters, chosen afresh
+Trzy litery wybierane od nowa
+
+Four or more letters
+Cztery litery lub więcej
+
+Allow doubles, forbid triples
+Pozwól na dwa powtórzenia, zabroń trzech
+
+How few choices can survive conflicts?
+Jak mało wyborów może uniknąć konfliktu?
+
+When the ring gives the minimum
+Kiedy pierścień daje dokładne oszacowanie
+
+A bound for any number of groups
+Oszacowanie dla dowolnej liczby grup
+
+From a tenth to a ninth
+Od jednej dziesiątej do jednej dziewiątej
+
+Which other cases are settled?
+Jakie inne przypadki rozstrzygnięto?
+
+Leave one group out
+Pomiń jedną grupę
+
+Restrict pairs instead of individuals
+Ograniczenia dla par zamiast dla jednostek
+
+Inspect a random sample
+Zbadaj losową próbkę
+
+Give each clash a small cost
+Przypisz konfliktom mały koszt
+
+How many families pass an oddness test?
+Ile rodzin spełnia warunek nieparzystości?
+
+The growth rate explained
+Jak szybko rośnie liczba rodzin
+
+Count by hand
+Policz samodzielnie
+
+Beyond the leading term
+Poza wyrazem głównym
+
+Why the ring leaves just two patterns
+Dlaczego w pierścieniu zostają tylko dwa układy
+
+Pick left or right in each group. A right half clashes with the next left half, including across the last gap. Switch any arrow to see where the rule breaks.
+W każdej grupie wybierz lewą lub prawą połowę. Prawa koliduje z lewą w następnej grupie, także na styku ostatniej i pierwszej. Zmień kierunek strzałki i sprawdź, gdzie pojawi się konflikt.
+
+Groups
+Grupy
+
+Start at any right arrow and walk around. The next must point right too. So either all point right or all point left. With two items per half, six groups give 2 × 2⁶ = 128 choices. Open the ring. Now there can be a run of left arrows followed by right arrows, with the split in any of seven places.
+Zacznij od strzałki w prawo i obejdź pierścień. Następna też musi wskazywać w prawo. Zatem wszystkie wskazują w prawo albo wszystkie w lewo. Przy dwóch elementach w każdej połowie i sześciu grupach mamy 2 × 2⁶ = 128 wyborów. Otwórz pierścień. Teraz po strzałkach w lewo mogą następować strzałki w prawo. Miejsce podziału można wybrać na siedem sposobów.
+
+Where the minimum is proved
+Kiedy udowodniono minimalność
+
+Why removing a set can spoil a family
+Dlaczego usunięcie zbioru może zepsuć rodzinę
+
+Choose subsets of {a, b, c}. Each chosen set must be contained in an odd number of chosen sets, counting itself. Remove {b} and watch the count at ∅, the empty set.
+Wybierz podzbiory zbioru {a, b, c}. Każdy wybrany zbiór musi zawierać się w nieparzystej liczbie wybranych nadzbiorów, wliczając siebie. Usuń {b} i obserwuj wynik dla zbioru pustego ∅.
+
+Start again
+Od początku
+
+Eight subsets can each be in or out. That gives 256 families to test, including the empty family, which passes automatically. With just one more letter the search grows to 65536 families.
+Każdy z ośmiu podzbiorów można wybrać albo pominąć. Daje to 256 rodzin do sprawdzenia, w tym pustą, która od razu spełnia warunek. Po dodaniu jednej litery trzeba sprawdzić już 65536 rodzin.
+
+From a small count to a limit
+Od małego przykładu do granicy
+
+The proof links point to fixed repository snapshots. Lean checks formal statements. An aiXiv entry can describe an earlier version, even when its Hexagon address matches. Index matches as of 25 December 2026.
+Odsyłacze do dowodów prowadzą do ustalonych wersji repozytoriów. Lean sprawdza twierdzenia formalne. Wpis w aiXiv może opisywać wcześniejszą wersję, nawet gdy adres w Hexagon jest ten sam. Stan indeksu na 25 grudnia 2026.
+
+Earlier work
+Wcześniejsza praca
+
+Earlier aiXiv record
+Wcześniejszy wpis w aiXiv
+
+What remains? The limit gives the leading term of the logarithm. How large is the error after subtracting it?
+Co pozostaje do zbadania? Granica daje wyraz główny logarytmu. Jak duży jest błąd po jego odjęciu?
+
+Lean snapshot e0293ec
+Wersja Lean e0293ec
+
+Lean snapshot fb451cc
+Wersja Lean fb451cc
+
+Lean snapshot 71e7940
+Wersja Lean 71e7940
+
+Lean snapshot cda7dcf
+Wersja Lean cda7dcf
+
+Closed ring
+Zamknięty pierścień
+
+With one square of each integer side you can even tile the whole plane. Ask for a particular region and the boundary starts to matter.
+Mając po jednym kwadracie o każdym całkowitym dodatnim boku, można pokryć nawet całą płaszczyznę. Gdy wybierzemy konkretny obszar, znaczenie ma jego brzeg.
+
+Methods and open questions →
+Metody i otwarte pytania →
+
+Try writing “banana”. The last four letters repeat “na”. Even if the offer depends on what you wrote, changing the three letters cannot leave fewer legal words than keeping them fixed.
+Spróbuj napisać „banana”. W ostatnich czterech literach powtarza się „na”. Nawet jeśli oferta zależy od napisanego tekstu, zmiana trzech liter nie może dać mniej dozwolonych słów niż stała oferta.
+
+In a ring of six groups of four, only 128 of 4096 choices survive. With at most two clashes per item you cannot do worse. The question for larger groups is still open in general.
+W pierścieniu z sześciu grup po cztery elementy zostaje tylko 128 z 4096 wyborów. Przy co najwyżej dwóch konfliktach na element nie da się zejść niżej. Pytanie dla większych grup pozostaje ogólnie otwarte.
+
+On three letters, 43 of the 256 families pass. As the alphabet grows, the average growth factor per subset approaches 1.5. Without the rule it would be 2.
+Dla trzech liter warunek spełniają 43 spośród 256 rodzin. Gdy alfabet rośnie, średni mnożnik na podzbiór zbliża się do 1,5. Bez tego warunku wynosiłby 2.
+
+Families of sets
+Rodziny zbiorów
+
+A member has to pass the oddness test. A set outside the family is free to pass or fail. That one-way implication changes the growth rate.
+Każdy element rodziny musi spełniać warunek nieparzystości. Zbiór spoza rodziny może go spełniać lub nie. Ta jednostronna implikacja zmienia tempo wzrostu.
+
+Try the test
+Sprawdź warunek
+
+Where earlier papers went
+Co się stało z wcześniejszymi pracami
+
+<a>More tilings</a> is part of <a>One square of each size</a>. The paper on <a>odd tiles</a> is now part of the <a>gcd paper</a>.
+<a>Więcej parkietaży</a> to część pracy <a>Po jednym kwadracie każdego rozmiaru</a>. Praca o <a>nieparzystych płytkach</a> weszła do <a>pracy o NWD</a>.
+
+Versions 1–3 covered <a>up to seven rows</a>. Version 4 added <a>maximum degree two</a>. The <a>combined paper</a> gives a table of the old theorem numbers.
+Wersje 1–3 obejmowały <a>do siedmiu wierszy</a>. Wersja 4 dodała <a>maksymalny stopień dwa</a>. <a>Połączona praca</a> zawiera tabelę dawnych numerów twierdzeń.
+
+<a>Rows without conflicts</a> and <a>Sets of rows</a> are now together in <a>Clear rows</a>.
+<a>Wiersze bez konfliktów</a> i <a>Zbiory wierszy</a> łączy teraz praca <a>Wolne wiersze</a>.
+
+The <a>general counting paper</a> gives a tenth of the degree as the base. Version 7 of <a>Avoiding conflicts</a> improves it to a ninth, with 18 in place of 20 in the probability bound.
+<a>Ogólna praca o zliczaniu</a> daje jako podstawę jedną dziesiątą stopnia. Wersja 7 pracy <a>Unikanie konfliktów</a> poprawia ją do jednej dziewiątej, z 18 zamiast 20 w oszacowaniu prawdopodobieństwa.
+
+Earlier papers
+Wcześniejsze prace
+
+Counting every family
+Zliczanie wszystkich rodzin
+
+Letters
+Litery
+
+Subsets
+Podzbiory
+
+Valid families
+Poprawne rodziny
+
+Factor
+Mnożnik
+
+Read the third row backwards. Which number gives 43 as the product of 8 identical factors? About 1.6. The theorem says this factor tends to 1.5. The four rows alone cannot tell us that.
+Przeczytaj trzeci wiersz od końca. Iloczyn 8 jednakowych liczb daje 43. Każda z nich to około 1,6. Z twierdzenia wynika, że mnożnik dąży do 1,5. Same cztery wiersze o tym nie przesądzają.
+
+↑ Four questions
+↑ Cztery pytania
