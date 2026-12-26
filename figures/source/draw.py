@@ -413,6 +413,33 @@ def family():
         body += [dot(*pos[s], 12, "a"), num(*pos[s], 15, up[s], "t")] if s in F else [f'<circle class="g" cx="{f(pos[s][0])}" cy="{f(pos[s][1])}" r="6"/>', dot(*pos[s], 6, "q", 1.6)]
     save("odd-counts", SKY, -114, -210, 228, 228, body)
 
+def collapse():
+    # A basis of three triangles on four vertices, each with a free outer edge.
+    outer = [(0, -104), (100, 72), (-100, 72)]
+    body = []
+    for (x, y), (u, v), colour in zip(outer, outer[1:] + outer[:1], "aca"):
+        body.append(f'<path class="{colour} s" stroke-width="4" d="M0 10L{x} {y}L{u} {v}Z"/>')
+    body.append(line(-100, 72, 100, 72, "k", 6))
+    body.extend(dot(x, y, 7, "b") for x, y in outer + [(0, 10)])
+    save("collapse", SEA, -116, -116, 232, 210, body)
+
+def rates():
+    # Determinants, before taking powers. Use one scale for both series.
+    joint = [Fraction(n, 400) for n in (621, 379, 379, 221)]
+    separate = [Fraction(n, 16) for n in (25, 15, 15, 9)]
+    assert sum(joint) == sum(separate) == 4
+    body = []
+    for i, pair in enumerate(zip(joint, separate)):
+        for j, value in enumerate(pair):
+            height = float(value * 112)
+            body.append(f'<rect class="{"ba"[j]}" x="{i * 58 + j * 23}" y="{-height}" width="20" height="{height}"/>')
+        for k in range(2):
+            x = i * 58 + 12 + k * 19
+            body.append(line(x - 6, 14, x + 6, 14, "k", 3))
+            if not i & (2 >> k):
+                body.append(line(x, 8, x, 20, "k", 3))
+    save("rates", SKY, -5, -180, 227, 206, body)
+
 def preview(name, chrome, title, lines, figure):
     """A picture of 1200 x 630 for links to the page: the title beside an exact tiling."""
     side = 566; page = f'''<style>@font-face{{font-family:F;font-weight:400 700;src:url({(OUT.parent / "fonts/familjen-grotesk.woff2").as_uri()})}}@font-face{{font-family:F;font-weight:400 700;src:url({(OUT.parent / "fonts/familjen-grotesk-polish.woff2").as_uri()});unicode-range:U+104-17C}}
@@ -420,8 +447,8 @@ body{{margin:0;width:1200px;height:630px;background:#fff;color:{INK};font-family
 <h1>{title}</h1><p>{lines[0]}</p>{figure(1200 - side - 32, 32, side)}'''
     with tempfile.TemporaryDirectory() as d:
         src = Path(d) / "p.html"; src.write_text(page, encoding="utf-8")
-        subprocess.run([chrome, "--no-sandbox", "--hide-scrollbars", "--allow-file-access-from-files", "--window-size=1200,630", "--virtual-time-budget=2000",
-                        f"--screenshot={OUT / name}", src.as_uri()], check=True, stderr=subprocess.DEVNULL)
+        subprocess.run([chrome, "--headless", f"--user-data-dir={d}/profile", "--disable-background-networking", "--hide-scrollbars", "--allow-file-access-from-files", "--window-size=1200,630", "--virtual-time-budget=2000",
+                        f"--screenshot={OUT / name}", src.as_uri()], check=True)
 
 # The opening of the mathematics page: 33 x 32, nine different squares. The same numbers stand in math/index.html.
 OPENING = check([(18, 0, 0), (15, 18, 0), (14, 0, 18), (10, 14, 22), (9, 24, 23), (8, 25, 15), (7, 18, 15), (4, 14, 18), (1, 24, 22)], 33, 32)
@@ -450,7 +477,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, rates): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

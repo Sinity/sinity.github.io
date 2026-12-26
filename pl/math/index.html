@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinity: parkietaże, słowa i wybory</title>
-<meta name="description" content="Wyniki o&nbsp;parkietażach, słowach i&nbsp;transwersalach niezależnych. Dowody, programy i&nbsp;teksty: systemy AI pod kierunkiem Sinity. Większość głównych wyników sprawdzona w&nbsp;Leanie.">
+<meta name="description" content="Parkietaże, słowa, transwersale niezależne, rodziny zbiorów, hiperdrzewa i&nbsp;entropia. Dowody, programy i&nbsp;teksty opracowały systemy AI pod kierunkiem Sinity.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://sinity.github.io/pl/math/">
 <link rel="alternate" hreflang="en" href="https://sinity.github.io/math/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sinity.github.io/math/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sinity: parkietaże, słowa i&nbsp;wybory">
-<meta property="og:description" content="Wyniki o&nbsp;parkietażach, słowach i&nbsp;transwersalach niezależnych. Dowody, programy i&nbsp;teksty: systemy AI pod kierunkiem Sinity. Większość głównych wyników sprawdzona w&nbsp;Leanie.">
+<meta property="og:description" content="Parkietaże, słowa, transwersale niezależne, rodziny zbiorów, hiperdrzewa i&nbsp;entropia. Dowody, programy i&nbsp;teksty opracowały systemy AI pod kierunkiem Sinity.">
 <meta property="og:url" content="https://sinity.github.io/pl/math/">
 <meta property="og:image" content="https://sinity.github.io/figures/preview-math-pl.png">
 <meta property="og:image:width" content="1200">
@@ -38,11 +38,11 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Siedemnaście prac o&nbsp;parkietażach, o&nbsp;słowach bez powtórzeń, o&nbsp;trans&shy;wersalach niezależnych (independent transversals) i&nbsp;o&nbsp;rodzinach zbiorów. Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
-    <p>We wszystkich pracach oprócz jednej główny wynik jest sprawdzony w&nbsp;programie <a href="https://lean-lang.org/">Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a&nbsp;co opiera się na dowodzie na piśmie albo na obliczeniach.</p>
+    <p>Dziewiętnaście prac o&nbsp;parkietażach, słowach, trans&shy;wersalach niezależnych, rodzinach zbiorów, hiperdrzewach i&nbsp;entropii. Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
+    <p>Program <a href="https://lean-lang.org/">Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.</p>
     <nav class="research" aria-label="Tematy">
       <ul>
-        <li><a href="#guide" style="--c:var(--sea)">Cztery pytania</a></li>
+        <li><a href="#guide" style="--c:var(--sea)">Sześć pytań</a></li>
         <li><a href="#lab" style="--c:var(--ochre)">Sprawdź dwa przykłady</a></li>
         <li><a href="#all" style="--c:var(--sky)">Wszystkie prace</a></li>
         <li><a href="#history" style="--c:var(--oxblood)">Wcześniejsze prace</a></li>
@@ -51,13 +51,15 @@
         <li class="topic"><a href="#words" style="--c:var(--ochre)">Słowa bez powtórzeń</a></li>
         <li class="topic"><a href="#choices" style="--c:var(--sky)">Wybieranie i&nbsp;zliczanie</a></li>
         <li class="topic"><a href="#families" style="--c:var(--oxblood)">Rodziny zbiorów</a></li>
+        <li class="topic"><a href="#hypertrees" style="--c:var(--sea)">Hiperdrzewa nad ciałem liczb wymiernych</a></li>
+        <li class="topic"><a href="#entropy" style="--c:var(--sky)">Entropia Rényiego</a></li>
         <li><a href="#open" style="--c:var(--slate)">Pytania otwarte</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main>
-  <section id="guide"><h2>Cztery pytania</h2><div class="routes">
+  <section id="guide"><h2>Sześć pytań</h2><div class="routes">
     <div style="--c:var(--sea)"><div class="motif sea"><img src="../../figures/one-square.svg" alt=""></div><h3>Ile można pokryć, mając po jednej płytce każdego rozmiaru?</h3>
       <p>Mając po jednym kwadracie o&nbsp;każdym całkowitym dodatnim boku, można pokryć nawet całą płaszczyznę. Gdy wybierzemy konkretny obszar, znaczenie ma jego brzeg.</p>
       <a href="#one-square">Dokładnie ćwierć płaszczyzny</a>
@@ -87,7 +89,13 @@
       <p>Dla trzech liter warunek spełniają 43 spośród 256 rodzin. Gdy alfabet rośnie, średni mnożnik na podzbiór zbliża się do 1,5. Bez tego warunku wynosiłby 2.</p>
       <a href="#odd-counts">Jak szybko rośnie liczba rodzin</a>
       <a href="#family">Policz samodzielnie</a>
-      <a href="#frontier">Poza wyrazem głównym</a></div></div>
+      <a href="#frontier">Poza wyrazem głównym</a></div>
+    <div style="--c:var(--sea)"><div class="motif sea"><img src="../../figures/collapse.svg" alt=""></div><h3>Co zastępuje liść w&nbsp;wyższych wymiarach?</h3>
+      <p>W&nbsp;zwykłym drzewie zawsze znajdziemy liść, dopóki nie zostanie jeden wierzchołek. W&nbsp;wyższych wymiarach ta metoda prawie zawsze zawodzi.</p>
+      <a href="#collapse">Od liści do wolnych krawędzi</a></div>
+    <div style="--c:var(--sky)"><div class="motif sky"><img src="../../figures/rates.svg" alt=""></div><h3>Czy granica istnieje mimo fałszywej nierówności?</h3>
+      <p>Proponowane porównanie zawodzi już dla dwóch punktów. W&nbsp;dużych blokach mały błąd na punkt wciąż pozwala wyznaczyć granicę entropii na punkt.</p>
+      <a href="#rates">Dwa punkty i&nbsp;cztery wyniki</a></div></div>
   </section>
   <section id="lab">
     <h2>Sprawdź dwa przykłady</h2>
@@ -137,6 +145,8 @@
       <li><a href="#soft"><span class="plate sky"><img src="../../figures/soft.svg" alt=""></span><span>Transwersale niezależne z&nbsp;miękkimi konfliktami: oszacowanie przez krąg dla słabych konfliktów</span></a><span class="pdf"><a href="../../math/papers/soft-conflicts.pdf" aria-label="PDF: Transwersale niezależne z&nbsp;miękkimi konfliktami: oszacowanie przez krąg dla słabych konfliktów">PDF</a></span></li>
       <li><a href="#one-half"><span class="plate sky"><img src="../../figures/table.svg" alt=""></span><span>Unikanie konfliktów przy obciążeniu nie większym niż jedna druga</span></a><span class="pdf"><a href="../../math/papers/local-lemma.pdf" aria-label="PDF: Unikanie konfliktów przy obciążeniu nie większym niż jedna druga">PDF</a></span></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../../figures/odd-counts.svg" alt=""></span><span>Zliczanie rodzin zbiorów o&nbsp;nieparzystych liczbach nadzbiorów</span></a><span class="pdf"><a href="../../math/papers/odd-upper-counts.pdf" aria-label="PDF: Zliczanie rodzin zbiorów o&nbsp;nieparzystych liczbach nadzbiorów">PDF</a></span></li>
+      <li><a href="#collapse"><span class="plate sea"><img src="../../figures/collapse.svg" alt=""></span><span>Liczba etykietowanych hiperdrzew nad ciałem liczb wymiernych i&nbsp;wykładniczy koszt zapadalności</span></a><span class="pdf"><a href="../../math/papers/collapse.pdf" aria-label="PDF: Liczba etykietowanych hiperdrzew nad ciałem liczb wymiernych i&nbsp;wykładniczy koszt zapadalności">PDF</a></span></li>
+      <li><a href="#rates"><span class="plate sky"><img src="../../figures/rates.svg" alt=""></span><span>Tempo wzrostu entropii Rényiego dla stacjonarnych procesów determinantalnych</span></a><span class="pdf"><a href="../../math/papers/rates.pdf" aria-label="PDF: Tempo wzrostu entropii Rényiego dla stacjonarnych procesów determinantalnych">PDF</a></span></li>
     </ul>
   </section>
 
@@ -149,7 +159,7 @@
   <section class="open" id="open">
     <h2>Pytania otwarte</h2>
     <details>
-      <summary>Dziewięć rzeczy, które chcielibyśmy wiedzieć</summary>
+      <summary>Dziesięć rzeczy, które chcielibyśmy wiedzieć</summary>
       <ul>
         <li><h3>Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?</h3><p>Mamy <i>n</i> grup po 2<i>d</i> elementów i&nbsp;każdy element jest w&nbsp;konflikcie z&nbsp;najwyżej <i>d</i> innymi. Tę hipotezę postawili w&nbsp;równoważnej postaci Buys, Kang i&nbsp;Ozeki, a&nbsp;dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i&nbsp;Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i&nbsp;dla wielu układów konfliktów. W&nbsp;ogólności mamy (<i>d</i>/9)<sup><i>n</i></sup>, sprawdzone w&nbsp;Leanie.</p>
           <p class="links"><a href="../../math/papers/independent-transversals.pdf" aria-label="Praca (PDF): Counting independent transversals at twice the maximum degree">Praca (PDF)</a></p></li>
@@ -169,6 +179,7 @@
           <p class="links"><a href="../../math/papers/union-transversals.pdf" aria-label="Praca (PDF): Independent transversals under a union condition">Praca (PDF)</a></p></li>
         <li><h3>Ile dodatkowych kwadratów trzeba, żeby uzupełnić kwadraty od 1 do <i>n</i>?</h3><p>Dla każdego dużego <i>n</i> pewien duży kwadrat można podzielić na kwadraty o&nbsp;bokach od 1 do <i>n</i> i&nbsp;dalsze, większe, wszystkie różne. Dla <i>n</i>&nbsp;&gt;&nbsp;1 potrzebny jest co najmniej jeden dalszy; nasz dowód używa ich najwyżej 4000<i>n</i><sup>0,95</sup>. Nie wiemy, czy istnieje stała liczba, która zawsze wystarcza.</p>
           <p class="links"><a href="../../math/papers/one-square-of-each-size.pdf" aria-label="Praca (PDF): One square of each size, and other tilings by different squares">Praca (PDF)</a></p></li>
+        <li><h3>Jak szybko maleje prawdopodo&shy;bieństwo zapadania?</h3><p>Dla wybranego jednostajnie <a href="#collapse">hiperdrzewa nad ciałem liczb wymiernych</a> znamy oszacowanie wykładnicze. Dokładne tempo spadku pozostaje nieznane nawet w&nbsp;wymiarze dwa.</p></li>
       </ul>
     </details>
   </section>
@@ -195,7 +206,7 @@
           <a href="https://projectdiderot.com/papers/4faa54ce-d9e2-42f8-8557-bd189431d2f3" aria-label="Diderot: One square of each size, and other tilings by different squares">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar (wersja 2): One square of each size, and other tilings by different squares">Palomar (wersja 2)</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="triangles">
@@ -213,7 +224,7 @@
           <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/triangles" aria-label="Kod w Leanie: Every triangle twice">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/87693460-8ee9-47bf-b90f-ff5d50885a06" aria-label="Diderot: Every triangle twice">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="connected">
@@ -232,7 +243,7 @@
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000081&amp;version=1" aria-label="Palomar (wersja 2): The small squares cannot stay together">Palomar (wersja 2)</a>
           <a href="maps/tilings/#grow" aria-label="Wypróbuj: The small squares cannot stay together">Wypróbuj</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="consecutive">
@@ -251,7 +262,7 @@
           <a href="https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b" aria-label="Diderot: Consecutive squares in disjoint rectangles">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=2" aria-label="Palomar: Consecutive squares in disjoint rectangles">Palomar</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
   </section>
@@ -275,7 +286,7 @@
           <a href="https://projectdiderot.com/papers/7ed359ec-ebd9-4dba-894c-0181a8d3fdd5" aria-label="Diderot: Odd tiles and the gcd of a perfect squared square">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar (wersja 5): Odd tiles and the gcd of a perfect squared square">Palomar (wersja 5)</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
   </section>
@@ -299,7 +310,7 @@
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&amp;version=2" aria-label="Palomar: Square-free words from adaptive lists">Palomar</a>
           <a href="maps/words/#offers" aria-label="Wypróbuj: Square-free words from adaptive lists">Wypróbuj</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="words-large">
@@ -316,7 +327,7 @@
           <a href="https://projectdiderot.com/papers/bc0f4e9c-521e-4098-82bb-c8727959b9c5" aria-label="Diderot: Square-free words from large lists">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&amp;version=1" aria-label="Palomar (wersja 1): Square-free words from large lists">Palomar (wersja 1)</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="words-power">
@@ -334,7 +345,7 @@
           <a href="https://github.com/Sinity/words-from-lists/tree/cda7dcfecf42742c2cee1a3d5aa165c82effebea/papers/power-free" aria-label="Kod w Leanie: Power-free words from lists">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/ed498157-008e-40bb-b010-58fc57a5d281" aria-label="Diderot: Power-free words from lists">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
   </section>
@@ -356,7 +367,7 @@
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: Counting independent transversals at twice the maximum degree">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/3fbef717-7b66-4351-8be0-786cbcc0129d" aria-label="Diderot: Counting independent transversals at twice the maximum degree">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="degree-two">
@@ -378,7 +389,7 @@
           <a href="https://projectdiderot.com/papers/3706c179-94e2-45d7-9727-fbcfafa37e2d" aria-label="Diderot: Counting independent transversals: maximum degree two, or at most seven rows">Diderot</a>
           <a href="maps/choices/#clashes" aria-label="Wypróbuj: Counting independent transversals: maximum degree two, or at most seven rows">Wypróbuj</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="classes">
@@ -396,7 +407,7 @@
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: When are there at least 2dⁿ independent transversals?">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/3c5e88ef-4eab-4a17-83c0-c453f0cb401e" aria-label="Diderot: When are there at least 2dⁿ independent transversals?">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="two-inequalities">
@@ -414,7 +425,7 @@
           <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-two-inequalities" aria-label="Kod w Leanie: Two inequalities for counting independent transversals">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/3a0b374c-8c87-4fa3-aa87-d33425b7a344" aria-label="Diderot: Two inequalities for counting independent transversals">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="union">
@@ -432,7 +443,7 @@
           <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-union" aria-label="Kod w Leanie: Independent transversals under a union condition">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/40e0f2f3-ac49-46b9-a40c-8634c7d33434" aria-label="Diderot: Independent transversals under a union condition">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="free-rows">
@@ -451,7 +462,7 @@
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Kod w Leanie: Clear rows: a counting conjecture for independent transversals">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/4ac6310f-f40f-4021-be0b-7784b816946b" aria-label="Diderot: Clear rows: a counting conjecture for independent transversals">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="soft">
@@ -469,7 +480,7 @@
           <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-soft-conflicts" aria-label="Kod w Leanie: Independent transversals with soft conflicts: the ring bound for weak conflicts">Kod w&nbsp;Leanie</a>
           <a href="https://projectdiderot.com/papers/0dfc3155-9f0a-46e4-929a-b744eea01ed7" aria-label="Diderot: Independent transversals with soft conflicts: the ring bound for weak conflicts">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
     <article id="one-half">
@@ -488,7 +499,7 @@
           <a href="https://projectdiderot.com/papers/a4c50544-976c-4ceb-b4eb-2057cb909561" aria-label="Diderot: Avoiding conflicts up to load one half">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000039&amp;version=1" aria-label="Palomar (wersja 4): Avoiding conflicts up to load one half">Palomar (wersja 4)</a>
         </p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
   </section>
@@ -522,7 +533,57 @@
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000034&amp;version=1" aria-label="Palomar: Counting set families with odd upper counts">Palomar</a>
         </p>
         <p id="frontier">Co pozostaje do zbadania? Granica daje wyraz główny logarytmu. Jak duży jest błąd po jego odjęciu?</p>
-        <a class="back" href="#guide">↑ Cztery pytania</a>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="subject" id="hypertrees">
+    <div class="head" style="--c:var(--sea)"><h2>Hiperdrzewa nad ciałem liczb wymiernych</h2><p>Połącz każdą parę ponumerowanych wierzchołków. Wypełnij takie trójkąty, by ich zorientowane brzegi tworzyły bazę przestrzeni cykli nad ciałem liczb wymiernych. Tak powstaje dwuwymiarowe hiperdrzewo. Usuń krawędź należącą do dokładnie jednego trójkąta wraz z&nbsp;tym trójkątem. Czy w&nbsp;ten sposób uda się usunąć wszystkie trójkąty?</p></div>
+    <article id="collapse">
+      <figure><div class="plate sea"><img src="../../figures/collapse.svg" alt="Trzy trójkąty mają wspólny wierzchołek w&nbsp;środku. Dolny trójkąt jest złoty."></div><figcaption>Zacznij od dolnej krawędzi. Należy tylko do złotego trójkąta. Po jego usunięciu dwie pozostałe krawędzie stają się wolne.</figcaption></figure>
+      <div>
+        <h3><span lang="en">Counting labelled rational hypertrees and the exponential cost of collapsibility</span> <small>Liczba etykietowanych hiperdrzew nad ciałem liczb wymiernych i&nbsp;wykładniczy koszt zapadalności</small></h3>
+        <p class="claim">Dla każdego ustalonego wymiaru <i>d</i> ≥ 2 praca wyznacza stałą wzrostu wykładniczego liczby etykietowanych hiperdrzew nad ciałem liczb wymiernych, gdy przybywa wierzchołków. Wśród hiperdrzew na tych samych wierzchołkach odsetek tych, z&nbsp;których można tak usunąć wszystkie ściany najwyższego wymiaru, jest wykładniczo mały względem liczby tych ścian.</p>
+        <p class="status"><b>Dowody na piśmie, nie w&nbsp;Leanie:</b> asymptotyka liczby hiperdrzew i&nbsp;oszacowanie prawdopodo&shy;bieństwa zapadania. <b>Lean:</b> tylko skończone nierówności zliczające z&nbsp;rozdziału 2 przy podanych tam założeniach. Repozytorium nie zawiera tej formalizacji.</p>
+        <p class="links">
+          <a href="../../math/papers/collapse.pdf" aria-label="Praca (PDF): Counting labelled rational hypertrees and the exponential cost of collapsibility">Praca (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees" aria-label="GitHub: Counting labelled rational hypertrees and the exponential cost of collapsibility">GitHub</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/4ab53668dc6dc46a0106a47016fef558550edd77/hypertrees.tex" aria-label="Źródło 4ab5366: Counting labelled rational hypertrees and the exponential cost of collapsibility">Źródło 4ab5366</a>
+          <a href="https://arxiv.org/abs/1801.02423v1" aria-label="Linial i Peled: Counting labelled rational hypertrees and the exponential cost of collapsibility">Linial i&nbsp;Peled</a>
+        </p>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="subject" id="entropy">
+    <div class="head" style="--c:var(--sky)"><h2>Entropia Rényiego</h2><p>Obserwuj losowy układ zajętych i&nbsp;pustych punktów. Entropia Rényiego mierzy niepewność w&nbsp;bloku takich punktów. Od jej rzędu zależy, jak dużą wagę mają częste układy. Czy entropia podzielona przez liczbę punktów zmierza do granicy, gdy blok rośnie?</p>
+      <table>
+        <caption>Dwa punkty dla symbolu <i>h</i>(<i>t</i>) = 1/4 + cos(2π<i>t</i>)/5</caption>
+        <thead><tr><th scope="col">Znaki</th><th scope="col">Razem</th><th scope="col">Iloczyn</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">++</th><td>621/400</td><td>25/16</td></tr>
+          <tr><th scope="row">+−</th><td>379/400</td><td>15/16</td></tr>
+          <tr><th scope="row">−+</th><td>379/400</td><td>15/16</td></tr>
+          <tr><th scope="row">−−</th><td>221/400</td><td>9/16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <article id="rates">
+      <figure><div class="plate sky"><img src="../../figures/rates.svg" alt="Cztery pary słupków. Czerwone słupki są niższe na krańcach i&nbsp;wyższe w&nbsp;środku."></div><figcaption>Czerwony słupek pokazuje wyznacznik dla obu punktów, a&nbsp;sąsiedni ciemny słupek iloczyn wyznaczników dla osobnych punktów.</figcaption></figure>
+      <div>
+        <h3><span lang="en">Rényi entropy rates of stationary determinantal processes</span> <small>Tempo wzrostu entropii Rényiego dla stacjonarnych procesów determinantalnych</small></h3>
+        <p class="claim">Dla stacjonarnych procesów determinantalnych na kracie entropia na punkt w&nbsp;rosnących sześcianach ma granicę w&nbsp;każdym wymiarze dla każdego dodatniego rzędu. Proponowany skrót zawodzi. Podnieś każdą liczbę w&nbsp;dwóch ostatnich kolumnach do potęgi 101/100 i&nbsp;oblicz średnią dla każdej kolumny. Średnia wyznaczników przewyższa średnią iloczynów o&nbsp;więcej niż 1/4000000. Dla rzędów całkowitych większych od jedności nierówność ma przeciwny zwrot.</p>
+        <p class="status"><b>Lean:</b> kontr&shy;przykład dla dwóch punktów z&nbsp;twierdzenia 2, od współczynników Fouriera po ostrą nierówność. <b>Dowody na piśmie, nie w&nbsp;Leanie:</b> istnienie granic, argument z&nbsp;informacją wzajemną i&nbsp;dokładny próg dla dwóch punktów.</p>
+        <p class="links">
+          <a href="../../math/papers/rates.pdf" aria-label="Praca (PDF): Rényi entropy rates of stationary determinantal processes">Praca (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy" aria-label="GitHub: Rényi entropy rates of stationary determinantal processes">GitHub</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/rates.tex" aria-label="Źródło 9c3bbd8: Rényi entropy rates of stationary determinantal processes">Źródło 9c3bbd8</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean" aria-label="Kod w Leanie 9c3bbd8: Rényi entropy rates of stationary determinantal processes">Kod w&nbsp;Leanie 9c3bbd8</a>
+          <a href="https://doi.org/10.1016/j.spa.2022.05.009">Fan, Liao i&nbsp;Qiu</a>
+        </p>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
       </div>
     </article>
   </section>

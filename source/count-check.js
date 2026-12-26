@@ -45,3 +45,18 @@ for (let n = 1; n <= 4; n++) {
   const row = [n, size, families, (families**(1/size)).toFixed(3)];
   assert.ok(page.includes('<tr>'+row.map(x => '<td>'+x+'</td>').join('')+'</tr>'));
 }
+
+// For h(t) = 1/4 + cos(2πt)/5, the two diagonal entries are 1/4
+// and the off-diagonal entries are 1/10. Check the displayed fractions
+// exactly, then do a numerical sanity check of the powered averages.
+let gap = 0;
+for (const x of [1, -1]) for (const y of [1, -1]) {
+  const signs = [x, y].map(s => s > 0 ? '+' : '−').join('');
+  const product = (4 + x) * (4 + y);
+  const joint = 25 * product - 4 * x * y;
+  const row = '<th scope="row">' + signs + '</th><td>' + joint + '/400</td><td>' + product + '/16</td>';
+  assert.ok(page.includes(row));
+  gap += ((joint / 400)**1.01 - (product / 16)**1.01) / 4;
+}
+assert.ok(gap > 1 / 4000000);
+console.log('Two-site table checked. Numerical difference of averages:', gap);

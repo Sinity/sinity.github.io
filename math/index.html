@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinity: tilings, words and choices</title>
-<meta name="description" content="Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Most main results checked in Lean.">
+<meta name="description" content="Tilings, words, independent transversals, set families, hypertrees and entropy. Proofs, programs and text by AI systems directed by Sinity.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://sinity.github.io/math/">
 <link rel="alternate" hreflang="en" href="https://sinity.github.io/math/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sinity.github.io/math/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sinity: tilings, words and choices">
-<meta property="og:description" content="Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Most main results checked in Lean.">
+<meta property="og:description" content="Tilings, words, independent transversals, set families, hypertrees and entropy. Proofs, programs and text by AI systems directed by Sinity.">
 <meta property="og:url" content="https://sinity.github.io/math/">
 <meta property="og:image" content="https://sinity.github.io/figures/preview-math.png">
 <meta property="og:image:width" content="1200">
@@ -38,11 +38,11 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Seventeen papers on tilings, on words without repetitions, on independent transversals and on families of sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
-    <p>In every paper but one the main result is checked in <a href="https://lean-lang.org/">Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.</p>
+    <p>Nineteen papers on tilings, words, independent transversals, families of sets, hypertrees and entropy. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <nav class="research" aria-label="Subjects">
       <ul>
-        <li><a href="#guide" style="--c:var(--sea)">Four questions</a></li>
+        <li><a href="#guide" style="--c:var(--sea)">Six questions</a></li>
         <li><a href="#lab" style="--c:var(--ochre)">Try two examples</a></li>
         <li><a href="#all" style="--c:var(--sky)">All papers</a></li>
         <li><a href="#history" style="--c:var(--oxblood)">Earlier papers</a></li>
@@ -51,13 +51,15 @@
         <li class="topic"><a href="#words" style="--c:var(--ochre)">Words without repetitions</a></li>
         <li class="topic"><a href="#choices" style="--c:var(--sky)">Choosing and counting</a></li>
         <li class="topic"><a href="#families" style="--c:var(--oxblood)">Families of sets</a></li>
+        <li class="topic"><a href="#hypertrees" style="--c:var(--sea)">Rational hypertrees</a></li>
+        <li class="topic"><a href="#entropy" style="--c:var(--sky)">Rényi entropy</a></li>
         <li><a href="#open" style="--c:var(--slate)">Open questions</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main>
-  <section id="guide"><h2>Four questions</h2><div class="routes">
+  <section id="guide"><h2>Six questions</h2><div class="routes">
     <div style="--c:var(--sea)"><div class="motif sea"><img src="../figures/one-square.svg" alt=""></div><h3>How much can one of each size cover?</h3>
       <p>With one square of each integer side you can even tile the whole plane. Ask for a particular region and the boundary starts to matter.</p>
       <a href="#one-square">A quarter of the plane, exactly</a>
@@ -87,7 +89,13 @@
       <p>On three letters, 43 of the 256 families pass. As the alphabet grows, the average growth factor per subset approaches 1.5. Without the rule it would be 2.</p>
       <a href="#odd-counts">The growth rate explained</a>
       <a href="#family">Count by hand</a>
-      <a href="#frontier">Beyond the leading term</a></div></div>
+      <a href="#frontier">Beyond the leading term</a></div>
+    <div style="--c:var(--sea)"><div class="motif sea"><img src="../figures/collapse.svg" alt=""></div><h3>What replaces a leaf in higher dimensions?</h3>
+      <p>An ordinary tree always has a leaf until only one vertex remains. In higher dimensions the same strategy almost always gets stuck.</p>
+      <a href="#collapse">From leaves to free edges</a></div>
+    <div style="--c:var(--sky)"><div class="motif sky"><img src="../figures/rates.svg" alt=""></div><h3>Can a limit survive a failed inequality?</h3>
+      <p>A proposed comparison fails for just two sites. Over large blocks, a small error per site still leaves a well-defined entropy rate.</p>
+      <a href="#rates">Two sites and four outcomes</a></div></div>
   </section>
   <section id="lab">
     <h2>Try two examples</h2>
@@ -137,6 +145,8 @@
       <li><a href="#soft"><span class="plate sky"><img src="../figures/soft.svg" alt=""></span><span>Independent transversals with soft conflicts: the ring bound for weak conflicts</span></a><span class="pdf"><a href="papers/soft-conflicts.pdf" aria-label="PDF: Independent transversals with soft conflicts: the ring bound for weak conflicts">PDF</a></span></li>
       <li><a href="#one-half"><span class="plate sky"><img src="../figures/table.svg" alt=""></span><span>Avoiding conflicts up to load one half</span></a><span class="pdf"><a href="papers/local-lemma.pdf" aria-label="PDF: Avoiding conflicts up to load one half">PDF</a></span></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting set families with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-counts.pdf" aria-label="PDF: Counting set families with odd upper counts">PDF</a></span></li>
+      <li><a href="#collapse"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Counting labelled rational hypertrees and the exponential cost of collapsibility</span></a><span class="pdf"><a href="papers/collapse.pdf" aria-label="PDF: Counting labelled rational hypertrees and the exponential cost of collapsibility">PDF</a></span></li>
+      <li><a href="#rates"><span class="plate sky"><img src="../figures/rates.svg" alt=""></span><span>Rényi entropy rates of stationary determinantal processes</span></a><span class="pdf"><a href="papers/rates.pdf" aria-label="PDF: Rényi entropy rates of stationary determinantal processes">PDF</a></span></li>
     </ul>
   </section>
 
@@ -149,7 +159,7 @@
   <section class="open" id="open">
     <h2>Open questions</h2>
     <details>
-      <summary>Nine things we would like to know</summary>
+      <summary>Ten things we would like to know</summary>
       <ul>
         <li><h3>Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?</h3><p>Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/9)<sup><i>n</i></sup>, checked in Lean.</p>
           <p class="links"><a href="papers/independent-transversals.pdf" aria-label="Paper (PDF): Counting independent transversals at twice the maximum degree">Paper (PDF)</a></p></li>
@@ -169,6 +179,7 @@
           <p class="links"><a href="papers/union-transversals.pdf" aria-label="Paper (PDF): Independent transversals under a union condition">Paper (PDF)</a></p></li>
         <li><h3>How many extra squares does it take to complete the squares 1 to <i>n</i>?</h3><p>For every large <i>n</i>, some large square can be cut into the squares of sides 1 to <i>n</i> and further, larger ones, all different. For <i>n</i>&nbsp;&gt;&nbsp;1 at least one further square is needed; our proof uses up to 4000<i>n</i><sup>0.95</sup>. We do not know whether some fixed number is always enough.</p>
           <p class="links"><a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size, and other tilings by different squares">Paper (PDF)</a></p></li>
+        <li><h3>How fast does the chance of collapse fall?</h3><p>For a uniformly chosen <a href="#collapse">rational hypertree</a> the exponential bound leaves the exact decay rate open, even in dimension two.</p></li>
       </ul>
     </details>
   </section>
@@ -195,7 +206,7 @@
           <a href="https://projectdiderot.com/papers/4faa54ce-d9e2-42f8-8557-bd189431d2f3" aria-label="Diderot: One square of each size, and other tilings by different squares">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar (version 2): One square of each size, and other tilings by different squares">Palomar (version 2)</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="triangles">
@@ -213,7 +224,7 @@
           <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/triangles" aria-label="Lean code: Every triangle twice">Lean code</a>
           <a href="https://projectdiderot.com/papers/87693460-8ee9-47bf-b90f-ff5d50885a06" aria-label="Diderot: Every triangle twice">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="connected">
@@ -232,7 +243,7 @@
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000081&amp;version=1" aria-label="Palomar (version 2): The small squares cannot stay together">Palomar (version 2)</a>
           <a href="maps/tilings/#grow" aria-label="Try it: The small squares cannot stay together">Try it</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="consecutive">
@@ -251,7 +262,7 @@
           <a href="https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b" aria-label="Diderot: Consecutive squares in disjoint rectangles">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=2" aria-label="Palomar: Consecutive squares in disjoint rectangles">Palomar</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
   </section>
@@ -275,7 +286,7 @@
           <a href="https://projectdiderot.com/papers/7ed359ec-ebd9-4dba-894c-0181a8d3fdd5" aria-label="Diderot: Odd tiles and the gcd of a perfect squared square">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar (version 5): Odd tiles and the gcd of a perfect squared square">Palomar (version 5)</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
   </section>
@@ -299,7 +310,7 @@
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000133&amp;version=2" aria-label="Palomar: Square-free words from adaptive lists">Palomar</a>
           <a href="maps/words/#offers" aria-label="Try it: Square-free words from adaptive lists">Try it</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="words-large">
@@ -316,7 +327,7 @@
           <a href="https://projectdiderot.com/papers/bc0f4e9c-521e-4098-82bb-c8727959b9c5" aria-label="Diderot: Square-free words from large lists">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&amp;version=1" aria-label="Palomar (version 1): Square-free words from large lists">Palomar (version 1)</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="words-power">
@@ -334,7 +345,7 @@
           <a href="https://github.com/Sinity/words-from-lists/tree/cda7dcfecf42742c2cee1a3d5aa165c82effebea/papers/power-free" aria-label="Lean code: Power-free words from lists">Lean code</a>
           <a href="https://projectdiderot.com/papers/ed498157-008e-40bb-b010-58fc57a5d281" aria-label="Diderot: Power-free words from lists">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
   </section>
@@ -356,7 +367,7 @@
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: Counting independent transversals at twice the maximum degree">Lean code</a>
           <a href="https://projectdiderot.com/papers/3fbef717-7b66-4351-8be0-786cbcc0129d" aria-label="Diderot: Counting independent transversals at twice the maximum degree">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="degree-two">
@@ -378,7 +389,7 @@
           <a href="https://projectdiderot.com/papers/3706c179-94e2-45d7-9727-fbcfafa37e2d" aria-label="Diderot: Counting independent transversals: maximum degree two, or at most seven rows">Diderot</a>
           <a href="maps/choices/#clashes" aria-label="Try it: Counting independent transversals: maximum degree two, or at most seven rows">Try it</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="classes">
@@ -396,7 +407,7 @@
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: When are there at least 2dⁿ independent transversals?">Lean code</a>
           <a href="https://projectdiderot.com/papers/3c5e88ef-4eab-4a17-83c0-c453f0cb401e" aria-label="Diderot: When are there at least 2dⁿ independent transversals?">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="two-inequalities">
@@ -414,7 +425,7 @@
           <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-two-inequalities" aria-label="Lean code: Two inequalities for counting independent transversals">Lean code</a>
           <a href="https://projectdiderot.com/papers/3a0b374c-8c87-4fa3-aa87-d33425b7a344" aria-label="Diderot: Two inequalities for counting independent transversals">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="union">
@@ -432,7 +443,7 @@
           <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-union" aria-label="Lean code: Independent transversals under a union condition">Lean code</a>
           <a href="https://projectdiderot.com/papers/40e0f2f3-ac49-46b9-a40c-8634c7d33434" aria-label="Diderot: Independent transversals under a union condition">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="free-rows">
@@ -451,7 +462,7 @@
           <a href="https://github.com/Sinity/independent-transversals" aria-label="Lean code: Clear rows: a counting conjecture for independent transversals">Lean code</a>
           <a href="https://projectdiderot.com/papers/4ac6310f-f40f-4021-be0b-7784b816946b" aria-label="Diderot: Clear rows: a counting conjecture for independent transversals">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="soft">
@@ -469,7 +480,7 @@
           <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-soft-conflicts" aria-label="Lean code: Independent transversals with soft conflicts: the ring bound for weak conflicts">Lean code</a>
           <a href="https://projectdiderot.com/papers/0dfc3155-9f0a-46e4-929a-b744eea01ed7" aria-label="Diderot: Independent transversals with soft conflicts: the ring bound for weak conflicts">Diderot</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
     <article id="one-half">
@@ -488,7 +499,7 @@
           <a href="https://projectdiderot.com/papers/a4c50544-976c-4ceb-b4eb-2057cb909561" aria-label="Diderot: Avoiding conflicts up to load one half">Diderot</a>
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000039&amp;version=1" aria-label="Palomar (version 4): Avoiding conflicts up to load one half">Palomar (version 4)</a>
         </p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
   </section>
@@ -522,7 +533,57 @@
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000034&amp;version=1" aria-label="Palomar: Counting set families with odd upper counts">Palomar</a>
         </p>
         <p id="frontier">What remains? The limit gives the leading term of the logarithm. How large is the error after subtracting it?</p>
-        <a class="back" href="#guide">↑ Four questions</a>
+        <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="subject" id="hypertrees">
+    <div class="head" style="--c:var(--sea)"><h2>Rational hypertrees</h2><p>Join every pair of labelled vertices. Fill in just enough triangles for their oriented boundaries to form a basis of the cycle space over the rational numbers. This gives a two-dimensional hypertree. Now remove any edge that belongs to just one triangle, along with that triangle. Can you remove all the triangles?</p></div>
+    <article id="collapse">
+      <figure><div class="plate sea"><img src="../figures/collapse.svg" alt="Three triangles meet at a central vertex. The bottom triangle is gold."></div><figcaption>Start with the bottom edge. Only the gold triangle uses it. Its other two edges then become free.</figcaption></figure>
+      <div>
+        <h3>Counting labelled rational hypertrees and the exponential cost of collapsibility</h3>
+        <p class="claim">For each fixed dimension <i>d</i> ≥ 2 the paper determines the exponential constant in the count of labelled rational hypertrees as the number of vertices grows. Among hypertrees on the same vertices, the fraction that can shed all their top-dimensional faces this way is exponentially small in the number of those faces.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound. <b>Lean:</b> only the finite counting inequalities in Section 2 under their stated hypotheses. The repository omits that formalization.</p>
+        <p class="links">
+          <a href="papers/collapse.pdf" aria-label="Paper (PDF): Counting labelled rational hypertrees and the exponential cost of collapsibility">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees" aria-label="GitHub: Counting labelled rational hypertrees and the exponential cost of collapsibility">GitHub</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/4ab53668dc6dc46a0106a47016fef558550edd77/hypertrees.tex" aria-label="Source 4ab5366: Counting labelled rational hypertrees and the exponential cost of collapsibility">Source 4ab5366</a>
+          <a href="https://arxiv.org/abs/1801.02423v1" aria-label="Linial and Peled: Counting labelled rational hypertrees and the exponential cost of collapsibility">Linial and Peled</a>
+        </p>
+        <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="subject" id="entropy">
+    <div class="head" style="--c:var(--sky)"><h2>Rényi entropy</h2><p>Watch a random pattern of occupied and empty sites. Rényi entropy measures uncertainty in a block of this pattern. Its order controls how much weight common patterns get. Does entropy divided by the number of sites settle down as the block grows?</p>
+      <table>
+        <caption>Two sites with symbol <i>h</i>(<i>t</i>) = 1/4 + cos(2π<i>t</i>)/5</caption>
+        <thead><tr><th scope="col">Signs</th><th scope="col">Joint</th><th scope="col">Product</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">++</th><td>621/400</td><td>25/16</td></tr>
+          <tr><th scope="row">+−</th><td>379/400</td><td>15/16</td></tr>
+          <tr><th scope="row">−+</th><td>379/400</td><td>15/16</td></tr>
+          <tr><th scope="row">−−</th><td>221/400</td><td>9/16</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <article id="rates">
+      <figure><div class="plate sky"><img src="../figures/rates.svg" alt="Four pairs of bars. The red bars are shorter at the ends and taller in the middle."></div><figcaption>Each red bar shows a determinant for both sites. The dark bar beside it shows the product for the sites taken separately.</figcaption></figure>
+      <div>
+        <h3>Rényi entropy rates of stationary determinantal processes</h3>
+        <p class="claim">For stationary determinantal processes on a lattice, entropy per site converges on growing cubes in every dimension for every positive order. A proposed shortcut fails. Raise each number in the last two columns to the power 101/100, then average each column. The joint average exceeds the product average by more than 1/4,000,000. For integer orders above one the inequality goes the other way.</p>
+        <p class="status"><b>Lean:</b> the two-site counterexample in Theorem 2, from the Fourier coefficients to the strict inequality. <b>Written proofs, not in Lean:</b> existence of the rates, the mutual information argument and the sharp two-site threshold.</p>
+        <p class="links">
+          <a href="papers/rates.pdf" aria-label="Paper (PDF): Rényi entropy rates of stationary determinantal processes">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy" aria-label="GitHub: Rényi entropy rates of stationary determinantal processes">GitHub</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/rates.tex" aria-label="Source 9c3bbd8: Rényi entropy rates of stationary determinantal processes">Source 9c3bbd8</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean" aria-label="Lean snapshot 9c3bbd8: Rényi entropy rates of stationary determinantal processes">Lean snapshot 9c3bbd8</a>
+          <a href="https://doi.org/10.1016/j.spa.2022.05.009">Fan, Liao and Qiu</a>
+        </p>
+        <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
   </section>

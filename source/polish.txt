@@ -15,8 +15,8 @@ Kwadrat o boku 112 podzielony na 21 kwadratów różnej wielkości. Kwadraty, kt
 Mathematics
 Matematyka
 
-Seventeen papers on tilings, on words without repetitions and on choices without conflicts. In every paper but one the main result is checked in Lean, a program that verifies every step of a proof. No human mathematical review is claimed.
-Siedemnaście prac o parkietażach, o słowach bez powtórzeń i o wyborach bez konfliktów. We wszystkich pracach oprócz jednej główny wynik sprawdził Lean, program, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Same prace są po angielsku.
+Nineteen papers, from tilings and words to hypertrees and entropy. Lean checks most of the main results. Each entry says which proofs it covers. No human mathematical review is claimed.
+Dziewiętnaście prac, od parkietaży i słów po hiperdrzewa i entropię. Lean sprawdził większość głównych wyników. Przy każdej pracy podajemy, które dowody sprawdził. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Prace są po angielsku.
 
 One tile of each size
 Po jednym kafelku każdej wielkości
@@ -39,14 +39,14 @@ W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zo
 Choosing and counting
 Wybieranie i zliczanie
 
-One item from each group, and no two that clash. How many ways are there at least? Nine papers.
-Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Dziewięć prac.
+One item from each group, and no two that clash. How many ways are there at least? Eight papers.
+Po jednym elemencie z każdej grupy i żadnych dwóch w konflikcie. Ile takich wyborów musi istnieć? Osiem prac.
 
 Open questions
 Pytania otwarte
 
-Nine things we would like to know.
-Dziewięć rzeczy, które chcielibyśmy wiedzieć.
+Ten things we would like to know.
+Dziesięć rzeczy, które chcielibyśmy wiedzieć.
 
 Software
 Oprogramowanie
@@ -80,8 +80,8 @@ Zapisuje w Linuksie, w plikach dziennika na komputerze użytkownika, to, co uży
 Sinity: tilings, words and choices
 Sinity: parkietaże, słowa i wybory
 
-Results on tilings, words and independent transversals. Proofs, programs and text by AI systems, directed by Sinity. Most main results checked in Lean.
-Wyniki o parkietażach, słowach i transwersalach niezależnych. Dowody, programy i teksty: systemy AI pod kierunkiem Sinity. Większość głównych wyników sprawdzona w Leanie.
+Tilings, words, independent transversals, set families, hypertrees and entropy. Proofs, programs and text by AI systems directed by Sinity.
+Parkietaże, słowa, transwersale niezależne, rodziny zbiorów, hiperdrzewa i entropia. Dowody, programy i teksty opracowały systemy AI pod kierunkiem Sinity.
 
 Tilings, words and choices. A rectangle cut into nine different squares, with drawings from the papers.
 Parkietaże, słowa i wybory. Prostokąt podzielony na dziewięć różnych kwadratów, z rysunkami z prac.
@@ -107,11 +107,11 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Seventeen papers on tilings, on words without repetitions, on independent transversals and on families of sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Siedemnaście prac o parkietażach, o słowach bez powtórzeń, o transwersalach niezależnych (independent transversals) i o rodzinach zbiorów. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Nineteen papers on tilings, words, independent transversals, families of sets, hypertrees and entropy. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Dziewiętnaście prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach i entropii. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
-In every paper but one the main result is checked in <a>Lean</a>, a program that verifies every step of a proof. No human mathematical review is claimed. Under each paper you find what Lean has checked and what rests on a written proof or on a computation.
-We wszystkich pracach oprócz jednej główny wynik jest sprawdzony w programie <a>Lean</a>, który weryfikuje każdy krok dowodu. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Pod każdą pracą piszemy, co sprawdził Lean, a co opiera się na dowodzie na piśmie albo na obliczeniach.
+<a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
+Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
 
 Subjects
 Tematy
@@ -121,8 +121,8 @@ Wszystkie prace
 
 # ---- Open questions
 
-Nine things we would like to know
-Dziewięć rzeczy, które chcielibyśmy wiedzieć
+Ten things we would like to know
+Dziesięć rzeczy, które chcielibyśmy wiedzieć
 
 Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?
 Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?
@@ -582,8 +582,8 @@ Palomar (wersja 1)
 Palomar (version 5)
 Palomar (wersja 5)
 
-Four questions
-Cztery pytania
+Six questions
+Sześć pytań
 
 Try two examples
 Sprawdź dwa przykłady
@@ -774,5 +774,107 @@ Mnożnik
 Read the third row backwards. Which number gives 43 as the product of 8 identical factors? About 1.6. The theorem says this factor tends to 1.5. The four rows alone cannot tell us that.
 Przeczytaj trzeci wiersz od końca. Iloczyn 8 jednakowych liczb daje 43. Każda z nich to około 1,6. Z twierdzenia wynika, że mnożnik dąży do 1,5. Same cztery wiersze o tym nie przesądzają.
 
-↑ Four questions
-↑ Cztery pytania
+↑ Six questions
+↑ Sześć pytań
+
+Each member must be a subset of an odd number of members, including itself. How many families qualify? One paper.
+Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, wliczając siebie. Ile rodzin spełnia ten warunek? Jedna praca.
+
+Rational hypertrees
+Hiperdrzewa nad ciałem liczb wymiernych
+
+Can you peel away every triangle, one edge at a time? One paper.
+Czy można usunąć wszystkie trójkąty, za każdym razem wybierając jedną krawędź? Jedna praca.
+
+What replaces a leaf in higher dimensions?
+Co zastępuje liść w wyższych wymiarach?
+
+An ordinary tree always has a leaf until only one vertex remains. In higher dimensions the same strategy almost always gets stuck.
+W zwykłym drzewie zawsze znajdziemy liść, dopóki nie zostanie jeden wierzchołek. W wyższych wymiarach ta metoda prawie zawsze zawodzi.
+
+From leaves to free edges
+Od liści do wolnych krawędzi
+
+Join every pair of labelled vertices. Fill in just enough triangles for their oriented boundaries to form a basis of the cycle space over the rational numbers. This gives a two-dimensional hypertree. Now remove any edge that belongs to just one triangle, along with that triangle. Can you remove all the triangles?
+Połącz każdą parę ponumerowanych wierzchołków. Wypełnij takie trójkąty, by ich zorientowane brzegi tworzyły bazę przestrzeni cykli nad ciałem liczb wymiernych. Tak powstaje dwuwymiarowe hiperdrzewo. Usuń krawędź należącą do dokładnie jednego trójkąta wraz z tym trójkątem. Czy w ten sposób uda się usunąć wszystkie trójkąty?
+
+@Counting labelled rational hypertrees and the exponential cost of collapsibility
+Liczba etykietowanych hiperdrzew nad ciałem liczb wymiernych i wykładniczy koszt zapadalności
+
+Three triangles meet at a central vertex. The bottom triangle is gold.
+Trzy trójkąty mają wspólny wierzchołek w środku. Dolny trójkąt jest złoty.
+
+Start with the bottom edge. Only the gold triangle uses it. Its other two edges then become free.
+Zacznij od dolnej krawędzi. Należy tylko do złotego trójkąta. Po jego usunięciu dwie pozostałe krawędzie stają się wolne.
+
+For each fixed dimension <i>d</i> ≥ 2 the paper determines the exponential constant in the count of labelled rational hypertrees as the number of vertices grows. Among hypertrees on the same vertices, the fraction that can shed all their top-dimensional faces this way is exponentially small in the number of those faces.
+Dla każdego ustalonego wymiaru <i>d</i> ≥ 2 praca wyznacza stałą wzrostu wykładniczego liczby etykietowanych hiperdrzew nad ciałem liczb wymiernych, gdy przybywa wierzchołków. Wśród hiperdrzew na tych samych wierzchołkach odsetek tych, z których można tak usunąć wszystkie ściany najwyższego wymiaru, jest wykładniczo mały względem liczby tych ścian.
+
+<b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound. <b>Lean:</b> only the finite counting inequalities in Section 2 under their stated hypotheses. The repository omits that formalization.
+<b>Dowody na piśmie, nie w Leanie:</b> asymptotyka liczby hiperdrzew i oszacowanie prawdopodobieństwa zapadania. <b>Lean:</b> tylko skończone nierówności zliczające z rozdziału 2 przy podanych tam założeniach. Repozytorium nie zawiera tej formalizacji.
+
+Linial and Peled
+Linial i Peled
+
+Source 4ab5366
+Źródło 4ab5366
+
+Rényi entropy
+Entropia Rényiego
+
+How much uncertainty does each new observation add? One paper.
+O ile rośnie niepewność z każdą kolejną obserwacją? Jedna praca.
+
+Can a limit survive a failed inequality?
+Czy granica istnieje mimo fałszywej nierówności?
+
+A proposed comparison fails for just two sites. Over large blocks, a small error per site still leaves a well-defined entropy rate.
+Proponowane porównanie zawodzi już dla dwóch punktów. W dużych blokach mały błąd na punkt wciąż pozwala wyznaczyć granicę entropii na punkt.
+
+Two sites and four outcomes
+Dwa punkty i cztery wyniki
+
+Watch a random pattern of occupied and empty sites. Rényi entropy measures uncertainty in a block of this pattern. Its order controls how much weight common patterns get. Does entropy divided by the number of sites settle down as the block grows?
+Obserwuj losowy układ zajętych i pustych punktów. Entropia Rényiego mierzy niepewność w bloku takich punktów. Od jej rzędu zależy, jak dużą wagę mają częste układy. Czy entropia podzielona przez liczbę punktów zmierza do granicy, gdy blok rośnie?
+
+@Rényi entropy rates of stationary determinantal processes
+Tempo wzrostu entropii Rényiego dla stacjonarnych procesów determinantalnych
+
+Four pairs of bars. The red bars are shorter at the ends and taller in the middle.
+Cztery pary słupków. Czerwone słupki są niższe na krańcach i wyższe w środku.
+
+Each red bar shows a determinant for both sites. The dark bar beside it shows the product for the sites taken separately.
+Czerwony słupek pokazuje wyznacznik dla obu punktów, a sąsiedni ciemny słupek iloczyn wyznaczników dla osobnych punktów.
+
+For stationary determinantal processes on a lattice, entropy per site converges on growing cubes in every dimension for every positive order. A proposed shortcut fails. Raise each number in the last two columns to the power 101/100, then average each column. The joint average exceeds the product average by more than 1/4,000,000. For integer orders above one the inequality goes the other way.
+Dla stacjonarnych procesów determinantalnych na kracie entropia na punkt w rosnących sześcianach ma granicę w każdym wymiarze dla każdego dodatniego rzędu. Proponowany skrót zawodzi. Podnieś każdą liczbę w dwóch ostatnich kolumnach do potęgi 101/100 i oblicz średnią dla każdej kolumny. Średnia wyznaczników przewyższa średnią iloczynów o więcej niż 1/4000000. Dla rzędów całkowitych większych od jedności nierówność ma przeciwny zwrot.
+
+<b>Lean:</b> the two-site counterexample in Theorem 2, from the Fourier coefficients to the strict inequality. <b>Written proofs, not in Lean:</b> existence of the rates, the mutual information argument and the sharp two-site threshold.
+<b>Lean:</b> kontrprzykład dla dwóch punktów z twierdzenia 2, od współczynników Fouriera po ostrą nierówność. <b>Dowody na piśmie, nie w Leanie:</b> istnienie granic, argument z informacją wzajemną i dokładny próg dla dwóch punktów.
+
+Lean snapshot 9c3bbd8
+Kod w Leanie 9c3bbd8
+
+Source 9c3bbd8
+Źródło 9c3bbd8
+
+How fast does the chance of collapse fall?
+Jak szybko maleje prawdopodobieństwo zapadania?
+
+For a uniformly chosen <a>rational hypertree</a> the exponential bound leaves the exact decay rate open, even in dimension two.
+Dla wybranego jednostajnie <a>hiperdrzewa nad ciałem liczb wymiernych</a> znamy oszacowanie wykładnicze. Dokładne tempo spadku pozostaje nieznane nawet w wymiarze dwa.
+
+Two sites with symbol <i>h</i>(<i>t</i>) = 1/4 + cos(2π<i>t</i>)/5
+Dwa punkty dla symbolu <i>h</i>(<i>t</i>) = 1/4 + cos(2π<i>t</i>)/5
+
+Signs
+Znaki
+
+Joint
+Razem
+
+Product
+Iloczyn
+
+Fan, Liao and Qiu
+Fan, Liao i Qiu

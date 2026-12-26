@@ -23,3 +23,5 @@ rows-without-conflicts     independent-transversals paper/rows-without-conflicts
 sets-of-rows               independent-transversals paper/sets-of-rows.pdf
 local-lemma                independent-transversals paper/local-lemma.pdf
 odd-upper-counts           odd-upper-counts         paper/odd-upper-counts.pdf
+collapse                   hypertrees               hypertrees.pdf
+rates                      determinantal-entropy    rates.pdf

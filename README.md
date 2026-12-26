@@ -10,6 +10,6 @@ The papers in `math/papers` are copies of the PDFs in their repositories, listed
 
 The font Familjen Grotesk is under the SIL Open Font License, see `fonts/OFL.txt`.
 
-For a local preview, run `python3 source/polish.py` followed by `python3 -m http.server 8000 --bind 127.0.0.1` from the site root. Open `http://127.0.0.1:8000/math/`. The checked-in pages and PDFs are enough for offline use. Run `node source/count-check.js` for independent enumeration of the two examples and the small family counts.
+For a local preview, run `python3 source/polish.py` followed by `python3 -m http.server 8000 --bind 127.0.0.1` from the site root. Open `http://127.0.0.1:8000/math/`. The checked-in pages and PDFs are enough for offline use. Run `node source/count-check.js` for independent enumeration of the two examples and the small family counts. The same check reconstructs the two-site table and compares the powered averages numerically.
 
 The question guide and the earlier-paper links live in `math/index.html`. When revising a paper, check its proof scope and update the corresponding commit link and short hash together. An aiXiv link identifies an index record by its Hexagon source URL. Keep records for predecessors separate from direct matches.
