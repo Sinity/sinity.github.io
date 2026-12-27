@@ -40,6 +40,7 @@
   <div class="about">
     <p>Dziewiętnaście prac o&nbsp;parkietażach, słowach, trans&shy;wersalach niezależnych, rodzinach zbiorów, hiperdrzewach i&nbsp;entropii. Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
     <p>Program <a href="https://lean-lang.org/">Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.</p>
+    <p id="hypercube"><b>Wersja robocza · 27 grudnia 2026</b><br><a href="/math/preprints/hypercube/cube.pdf">Liczba cykli Hamiltona w&nbsp;hipersześcianie</a> · <a href="/math/preprints/hypercube/cube.tex">TeX</a><br>Ten trzystronicowy szkic przedstawia proponowane rozwiązanie problemu P12 o&nbsp;cyklicznych kodach Graya. Systemy AI opracowały i&nbsp;sprawdziły rozumowanie. Dowód czeka na weryfikację przez człowieka i&nbsp;formalizację w&nbsp;Leanie.</p>
     <nav class="research" aria-label="Tematy">
       <ul>
         <li><a href="/math/atlas/" style="--c:var(--oxblood)">Atlas ilustrowany (EN)</a></li>
@@ -157,6 +158,9 @@
     <p>Wersje 1–3 obejmowały <a href="../../math/papers/up-to-seven-rows.pdf">do siedmiu wierszy</a>. Wersja 4 dodała <a href="../../math/papers/degree-two-transversals.pdf">maksymalny stopień dwa</a>. <a href="#degree-two">Połączona praca</a> zawiera tabelę dawnych numerów twierdzeń.</p>
     <p><a href="../../math/papers/rows-without-conflicts.pdf">Wiersze bez konfliktów</a> i&nbsp;<a href="../../math/papers/sets-of-rows.pdf">Zbiory wierszy</a> łączy teraz praca <a href="#free-rows">Wolne wiersze</a>.</p>
     <p><a href="#transversals">Ogólna praca o&nbsp;zliczaniu</a> daje jako podstawę jedną dziesiątą stopnia. Wersja 7 pracy <a href="#one-half">Unikanie konfliktów</a> poprawia ją do jednej dziewiątej, z&nbsp;18 zamiast 20 w&nbsp;oszacowaniu prawdopodo&shy;bieństwa.</p>
+    <p>Wpisy w&nbsp;rejestrze Palomar dotyczą <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000268&amp;version=1">kwadratów każdego rozmiaru</a>, <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000267&amp;version=1">małych kwadratów</a>, <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000265&amp;version=1">uzupełnień do wersji 7 o&nbsp;nieparzystych płytkach</a> i&nbsp;<a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&amp;version=2">wcześniejszej pracy o&nbsp;dużych listach</a>. Wersje wpisów i&nbsp;prac mają osobną numerację.</p>
+    <p>Wcześniejsze prace w&nbsp;serwisie Diderot dotyczą <a href="https://projectdiderot.com/papers/7e559916-0a75-49a2-84ad-21b920ad66b1">nieparzystych płytek</a>, <a href="https://projectdiderot.com/papers/0bcc324f-5978-43e7-9d20-3e0d552fe175">kolejnych pokryć</a>, <a href="https://projectdiderot.com/papers/53877fbf-2c31-4e1b-821c-f46ffd1f7121">maksymalnego stopnia dwa</a> i&nbsp;<a href="https://projectdiderot.com/papers/8e39fc93-ff49-44d8-aa37-41d79670d61e">zbiorów wolnych wierszy</a>. Wcześniejszą pracę o&nbsp;nieparzystych płytkach można też znaleźć w&nbsp;serwisach <a href="https://hexagonmath.org/2612.05367v3">Hexagon</a> i&nbsp;<a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&amp;version=1">Palomar</a>.</p>
+    <p><a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-weighted-switches">Dowód o&nbsp;ważonych zamianach</a> obala dwie hipotezy. Ogólna hipoteza o&nbsp;liczbie wyborów pozostaje otwarta.</p>
   </section>
   <section class="open" id="open">
     <h2>Pytania otwarte</h2>
@@ -281,7 +285,7 @@
         <p class="status"><b>Lean:</b> wszystkie numerowane twierdzenia poza rozdziałem 9, a&nbsp;także przykłady dla boków nieparzystych. Z&nbsp;twierdzeń wynika, że co najmniej dziesięć boków nie dzieli się przez 4 i&nbsp;co najmniej dziesięć nie dzieli się przez daną liczbę pierwszą, dla każdej od 5 wzwyż. <b>Dowód na piśmie, nie w&nbsp;Leanie:</b> liczby jedenaście i&nbsp;dwanaście oraz zdanie o&nbsp;usunięciu dziewięciu kwadratów (rozdział 9). Ten dowód wymaga też przeszukiwania komputerowego.</p>
         <p class="links">
           <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/TilePrimes.lean" aria-label="Wersja Lean 71e7940: Odd tiles and the gcd of a perfect squared square">Wersja Lean 71e7940</a>
-          <a href="https://aixiv.online/abs/2612.08514" aria-label="aiXiv: Odd tiles and the gcd of a perfect squared square">aiXiv</a>
+          <a href="https://aixiv.online/abs/2612.08514" aria-label="aiXiv: Odd tiles and the gcd of a perfect squared square">aiXiv (wcześniejszy tytuł)</a>
           <a href="../../math/papers/tile-gcd.pdf" aria-label="Praca (PDF): Odd tiles and the gcd of a perfect squared square">Praca (PDF)</a>
           <a href="https://hexagonmath.org/2612.05700" aria-label="Hexagon: Odd tiles and the gcd of a perfect squared square">Hexagon</a>
           <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/tile-gcd" aria-label="Kod w Leanie: Odd tiles and the gcd of a perfect squared square">Kod w&nbsp;Leanie</a>
@@ -382,7 +386,7 @@
         <p class="status"><b>Lean:</b> wszystkie twierdzenia.</p>
         <p class="links">
           <a href="https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-few-rows" aria-label="Wersja Lean e0293ec: Counting independent transversals: maximum degree two, or at most seven rows">Wersja Lean e0293ec</a>
-          <a href="https://aixiv.online/abs/2612.09431" aria-label="aiXiv: Counting independent transversals: maximum degree two, or at most seven rows">aiXiv</a>
+          <a href="https://aixiv.online/abs/2612.09431" aria-label="aiXiv: Counting independent transversals: maximum degree two, or at most seven rows">aiXiv (wcześniejszy tytuł)</a>
           <a href="https://hexagonmath.org/2612.06326">Wcześniejsza praca</a>
           <a href="https://aixiv.online/abs/2612.09357">Wcześniejszy wpis w&nbsp;aiXiv</a>
           <a href="../../math/papers/degree-two-or-seven-rows.pdf" aria-label="Praca (PDF): Counting independent transversals: maximum degree two, or at most seven rows">Praca (PDF)</a>

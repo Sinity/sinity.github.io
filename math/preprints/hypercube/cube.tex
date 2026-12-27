@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Counting Hamilton cycles in the hypercube}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\F}{\mathcal F}
+\newcommand{\per}{\operatorname{per}}
+\pagestyle{plain}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small AI-assisted proof draft \quad $\cdot$ \quad 26 DECEMBER 2026}\\[12pt]
+{\LARGE\bfseries Counting Hamilton cycles in the hypercube}
+\end{center}
+\begin{abstract}
+We count cyclic binary Gray codes by joining spanning cycle covers in
+successive layers of a cube. A bound on collections of short cycles
+lets us prescribe two edges per component at small cost. Alternating
+these edges makes every join reversible and leaves only one layer fixed.
+\end{abstract}
+
+\section*{The root constant}
+Let $Q_d$ have vertex set $\{0,1\}^d$, with edges between words differing
+in one coordinate. For $d\ge2$ let $H(d)$ count undirected Hamilton cycles
+as edge sets. Reading the vertices around such a cycle gives a cyclic
+binary Gray code, unique up to rotation and reversal. Conversely,
+successive pairs, including the last and first words, recover the edge
+set. We keep all vertex labels and coordinate names. Logs are natural
+unless a base is shown.
+
+\begin{theorem}
+As $d\to\infty$,
+\[
+  \frac{\log H(d)}{2^d}=\log d-1+O\!\left(\frac{\log d}{d}\right),
+  \qquad H(d)^{1/2^d}=\frac d e+O(\log d).
+\]
+\end{theorem}
+
+Thus $\lambda=1$ in M\"utze's Problem P12 \cite[\S3.11]{M}, which
+asks to narrow the interval $[1/4,1]$ for the limiting multiplier of $d/e$.
+The survey credits the lower endpoint to Knuth (Vol.~4A, \S7.2.1.1,
+Ex.~47). Earlier work includes the count of spanning $2$-factors by
+Perezhogin and Potapov \cite{P} and the logarithmic equivalent
+$\log H(d)\sim 2^d\log d$ of Feder and Subi (2009, see \cite{M}).
+Any fixed positive multiplier gives that same equivalent.
+
+\section*{Two permanent estimates}
+Put $n=2^p$ and $m=n/2$. Assume $p\ge2$. A directed cover is a permutation sending each
+vertex of $Q_p$ to a neighbor. Those without $2$-cycles correspond
+bijectively to ordered pairs of edge-disjoint perfect matchings.
+Indeed, separate the arcs by the parity of the tail's Hamming weight.
+Each part matches the two parity classes because every vertex has one
+predecessor and one successor. A shared edge would be a $2$-cycle.
+Conversely, orient the first matching from even to odd and the second
+from odd to even.
+
+The permanent of a zero-one matrix counts permutations using its ones.
+For an $r$-regular bipartite graph with parts of size $m$, divide its
+biadjacency matrix by $r>0$ to obtain a doubly stochastic matrix.
+The van der Waerden bound of Egorychev and Falikman \cite{G} gives at
+least $r^m m!/m^m\ge(r/e)^m$ perfect matchings, since
+$\log m!\ge\int_1^m\log x\,dx$. After the first choice the degree
+drops from $p$ to $p-1$. Thus the number of directed covers without
+$2$-cycles is at least
+\[
+ L=(p/e)^m((p-1)/e)^m=(p/e)^n(1-1/p)^{n/2}.
+\]
+
+\newpage
+On any $n-v$ remaining vertices, use the full induced adjacency matrix $M$.
+A zero row precludes a permutation. Otherwise Br\'egman's inequality
+\cite[Thm.~1.1]{B} bounds its permanent by $\prod_i(r_i!)^{1/r_i}$
+for row sums $r_i$. The averages of $\log 1,\ldots,\log r$ increase with
+$r$, so for large $p$ this gives
+\[
+ \per(M)\le(p!)^{(n-v)/p}\le (p/e)^{n-v}\exp(n\log p/p).
+\]
+Indeed Stirling's formula gives $\log(p!)=p\log p-p+\tfrac12\log p+O(1)$.
+For $v=0$ each Hamilton cycle gives two such permutations, proving the
+upper bound with $p=d$.
+
+\section*{Selecting short cycles}
+Call a cycle short if its length is at most $p/128$. In a cover without
+$2$-cycles all lengths are even and at least four. From each cover with
+at least $k=\lceil 2n/p\rceil$ short cycles select $k$ of them. Record
+their lexicographic minima as a set, then describe the directed walks
+from those minima in sorted order. A closed walk of length $\ell$ flips
+each coordinate evenly often. Pair positions with equal flips. There
+are $(\ell-1)(\ell-3)\cdots1\le\ell^{\ell/2}$ pairings and $p^{\ell/2}$
+assignments of coordinates. Every walk has at least one description.
+
+For a valid selection of total length $v$, the remaining permutation
+has the preceding upper bound. Dividing by $(p/e)^n$ charges each walk
+a factor $(e/p)^\ell$. We may now sum over all descriptions, ignoring
+collisions and even including odd indices in the numerical bound. The
+cost per minimum is at most
+\[
+ S=\sum_{\ell=4}^{\lfloor p/128\rfloor}a_\ell,\qquad
+ a_\ell=(e^2\ell/p)^{\ell/2},\qquad
+ \frac{a_{\ell+1}}{a_\ell}
+ =e\sqrt{\frac{\ell+1}{p}}(1+1/\ell)^{\ell/2}
+ \le\frac{e^{3/2}}{\sqrt{128}}<\frac12
+\]
+when both indices occur. Hence $S\le2a_4=O(p^{-2})$. Since
+$-\log(1-1/p)\le1/(p-1)$ and $\binom nk\le(en/k)^k$, the number of
+these covers divided by $L$ is at most
+\[
+ e^{n\log p/p+n/p}\binom nk S^k
+ \le e^{n\log p/p+n/p}(C/p)^k
+ \le \exp\!\left(\frac np(-\log p+1+2\log C)\right)=o(1)
+\]
+for a constant $C$ and large $p$. Fewer than $k$ short cycles and at
+most $128n/p$ longer ones give at most $u=\lfloor130n/p\rfloor$
+components in each of at least $L/2$ covers.
+
+\paragraph{Common marks.}
+Forgetting directions identifies exactly $2^c$ covers per undirected
+$2$-factor with $c$ cycles, by independent reversal. At each cycle's
+minimum mark its two incident edges $A,B$ in increasing coordinate order.
+The minima and two coordinates per minimum specify all marks. For
+$u<n/2$ there are at most
+\[
+ \sum_{c=0}^u\binom nc p^{2c}\le (u+1)(enp^2/u)^u
+ =\exp(O(n\log p/p))
+\]
+lists, since $n/u=\Theta(p)$. Partition the at least $L/2^{u+1}$
+factors by list. A largest class $\F$ therefore satisfies
+$n^{-1}\log|\F|\ge\log p-1-O(\log p/p)$. Each list entry belongs
+to a distinct cycle in every member, and every cycle has an entry.
+
+\newpage
+\section*{Joining and recovering the layers}
+Set $b=\lceil\log_2 d\rceil$, $T=2^b$ and $p=d-b$. Write
+$Q_d=Q_p\square Q_b$. Order the $T$ layers by a Hamilton path of $Q_b$.
+Starting with $0,1$, repeatedly prefix the current list by $0$ and append its
+reverse prefixed instead by $1$. This visits both halves once and
+changes only the prefix at the join.
+
+In layer zero fix a Hamilton cycle containing all the $A$ edges.
+Indeed, take one member of $\F$ and on each even cycle select alternate
+edges starting with its $A$ edge. Their union is a perfect matching,
+which extends to a Hamilton cycle by Fink's theorem \cite{F} for $p\ge2$.
+In layers $1,\ldots,T-1$ choose members of $\F$ independently.
+
+Suppose we have a single cycle spanning layers $0,\ldots,i-1$. To attach
+layer $i$, use the $A$ edges for odd $i$ and the $B$ edges for even $i$.
+For each designated $xy$, writing subscripts for layers, perform
+\[
+ \{x_{i-1}y_{i-1},\,x_i y_i\}
+ \quad\longmapsto\quad
+ \{x_{i-1}x_i,\,y_{i-1}y_i\}.
+\]
+The two new edges exist by the layer order. The old edges lie on the
+growing cycle and an untouched cycle of layer $i$, respectively.
+Cutting them gives two paths whose ends the new edges join into one
+cycle. Indeed, different entries use disjoint vertices and reach
+different new cycles. Thus each exchange leaves all pending edges
+available, and the last exchange completes the prefix.
+
+For the next link the other mark at each minimum survives. Although
+the marks meet there, the two links lead to different layers, so the
+minimum ends up with two distinct cross edges. This works even on a
+square. Induction now gives a Hamilton cycle of $Q_d$.
+
+\paragraph{Decoding.}
+Keep only edges internal to each variable layer and take their set
+union with the entire fixed list of $A$ and $B$ edges in that layer.
+Every inserted edge ran between layers and every deleted edge was
+marked. All marks belonged to the input, including those still present
+in the last layer. This recovers the ordered tuple from the undirected
+edge set, giving a bijection onto the construction's image. Hence
+\[
+ \frac{\log H(d)}{2^d}\ge
+ (1-1/T)\frac{\log|\F|}{n}\ge\log d-1-O(\log d/d).
+\]
+Here $2^d=nT$, $T\ge d$, $p\sim d$ and $\log(d/p)=\log(1+b/p)\le b/p$.
+Exponentiating with $e^x=1+O(|x|)$ near zero gives the root estimate.
+\hfill$\square$
+
+\paragraph{Loss from the fixed layer.}
+Even with perfect layer counts $(p/e)^n$, this argument loses
+$\log(d/p)+2^{-b}(\log p-1)$ per vertex. For $p\sim d$, either
+$b\ge\tfrac12\log_2 d$ and $\log(d/p)\ge b/d$, or $2^{-b}>d^{-1/2}$.
+Thus tuning the layer count alone cannot give an $O(1/d)$ loss.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{B} D. Galvin, \href{https://academicweb.nd.edu/~dgalvin1/pdf/bregman.pdf}{Br\'egman's theorem and extensions} (2011).
+\bibitem{F} J. Fink, \href{https://iti.mff.cuni.cz/series/2006/331.pdf}{Perfect matchings extend to Hamilton cycles in hypercubes}, ITI 2006-331.
+\bibitem{G} L. Gurvits, \href{https://arxiv.org/abs/math/0504397v3}{A proof of hyperbolic van der Waerden conjecture}, arXiv:math/0504397v3, (12).
+\bibitem{M} T. M\"utze, \href{https://tmuetze.de/papers/survey.pdf}{Combinatorial Gray codes---an updated survey}, \S3.11, P12.
+\bibitem{P} A. L. Perezhogin and V. N. Potapov, \href{https://arxiv.org/abs/2610.11941v1}{On the number of Hamiltonian cycles in a Boolean cube} (2001), arXiv:2610.11941v1, pp.~1--2.
+\end{thebibliography}
+\end{document}

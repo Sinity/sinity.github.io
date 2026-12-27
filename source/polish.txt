@@ -884,3 +884,24 @@ Atlas ilustrowany (EN)
 
 Entropy experiment
 Eksperyment z entropią
+
+<b>Working paper · 27 December 2026</b>
+<b>Wersja robocza · 27 grudnia 2026</b>
+
+<a>Counting Hamilton cycles in the hypercube</a> · <a>TeX</a>
+<a>Liczba cykli Hamiltona w hipersześcianie</a> · <a>TeX</a>
+
+This three-page draft gives a proposed answer to problem P12 on cyclic Gray codes. AI systems developed and checked the argument. It has no human review or Lean proof.
+Ten trzystronicowy szkic przedstawia proponowane rozwiązanie problemu P12 o cyklicznych kodach Graya. Systemy AI opracowały i sprawdziły rozumowanie. Dowód czeka na weryfikację przez człowieka i formalizację w Leanie.
+
+Palomar records for <a>one square of each size</a>, <a>the small squares</a>, <a>additions to version 7 on odd tiles</a> and <a>the earlier large-list paper</a>. Registry versions and paper versions are numbered separately.
+Wpisy w rejestrze Palomar dotyczą <a>kwadratów każdego rozmiaru</a>, <a>małych kwadratów</a>, <a>uzupełnień do wersji 7 o nieparzystych płytkach</a> i <a>wcześniejszej pracy o dużych listach</a>. Wersje wpisów i prac mają osobną numerację.
+
+Earlier papers on Diderot include <a>odd tiles</a>, <a>more tilings</a>, <a>maximum degree two</a> and <a>clear sets of rows</a>. The earlier odd tiles paper also appears on <a>Hexagon</a> and <a>Palomar</a>.
+Wcześniejsze prace w serwisie Diderot dotyczą <a>nieparzystych płytek</a>, <a>kolejnych pokryć</a>, <a>maksymalnego stopnia dwa</a> i <a>zbiorów wolnych wierszy</a>. Wcześniejszą pracę o nieparzystych płytkach można też znaleźć w serwisach <a>Hexagon</a> i <a>Palomar</a>.
+
+The <a>weighted switches proof</a> rules out two proposed hypotheses. The general counting conjecture remains open.
+<a>Dowód o ważonych zamianach</a> obala dwie hipotezy. Ogólna hipoteza o liczbie wyborów pozostaje otwarta.
+
+aiXiv (earlier title)
+aiXiv (wcześniejszy tytuł)
