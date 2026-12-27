@@ -1014,8 +1014,8 @@ Davies, Sandhu i Tan
 <a>The second deletion inequality on six weighted rows</a> · <a>Lean</a>
 <a>Druga nierówność po usunięciu wiersza w układzie sześciu wierszy z wagami</a> · <a>Lean</a>
 
-Lean verifies that each deletion count is positive and the sum of their reciprocals is at most one. The equality classification has a written proof.
-W Leanie sprawdzono, że po usunięciu dowolnego wiersza liczba ważona jest dodatnia, a suma odwrotności tych liczb nie przekracza jedności. Klasyfikację przypadków równości udowodniono w tekście pracy.
+Lean verifies that each deletion count is positive and the sum of their reciprocals is at most one. It also verifies when equality holds, in terms of the conflict masses between rows and the six counts. The paper identifies these systems as rings.
+W Leanie sprawdzono, że po usunięciu dowolnego wiersza liczba ważona jest dodatnia, a suma odwrotności tych liczb nie przekracza jedności. Sprawdzono też, kiedy zachodzi równość, wyrażoną przez masy konfliktów między wierszami i sześć liczb. W pracy wykazano, że te układy są pierścieniami.
 
 <a>The cost of avoiding tangrams to bounded additive error</a> · <a>TeX</a> · <a>Lean</a>
 <a>Ilu liter potrzeba do unikania tangramów? Oszacowanie z ograniczonym błędem bezwzględnym</a> · <a>TeX</a> · <a>Lean</a>
@@ -1026,11 +1026,11 @@ Tniemy słowo na co najwyżej k + 1 części i układamy z nich dwa identyczne s
 @Extending independent sets of a fixed size in graphs of maximum degree eight
 Rozszerzanie zbiorów niezależnych ustalonego rozmiaru w grafach o stopniu maksymalnym osiem
 
-Fix the size of an independent set and sample it uniformly. For sufficiently large graphs of maximum degree at most eight, the average number of ways to add a vertex is at least that in the matching union of cliques, at every size where both samples exist.
-Ustal rozmiar zbioru niezależnego i wylosuj go jednostajnie. W dostatecznie dużym grafie o stopniu maksymalnym co najwyżej osiem średnia liczba możliwości dodania wierzchołka jest co najmniej taka jak w odpowiadającej mu sumie rozłącznej klik. Dotyczy to każdego rozmiaru, dla którego oba losowania są możliwe.
+Fix the size of an independent set and sample it uniformly. For sufficiently large graphs of maximum degree at most eight, the average number of ways to add a vertex is at least that in the matching union of cliques, at every size where both samples exist. The number of vertices can be arbitrary if the degrees outside the complete components take at most two values and the larger degree D and the smaller degree d satisfy D + 1 ≤ 2(d + 1).
+Ustal rozmiar zbioru niezależnego i losuj go jednostajnie. W dostatecznie dużych grafach o stopniu maksymalnym co najwyżej osiem średnia liczba sposobów dodania wierzchołka jest co najmniej taka jak w odpowiadającej im sumie rozłącznej klik, dla każdego rozmiaru, przy którym istnieją obie próby. Liczba wierzchołków może być dowolna, jeśli poza składowymi pełnymi występują co najwyżej dwa stopnie, a większy stopień D i mniejszy d spełniają D + 1 ≤ 2(d + 1).
 
-<b>Written proof, not in Lean:</b> the comparison at every rank. An exact rational computation checks one lemma.
-<b>Dowód na piśmie, nie w Leanie:</b> porównanie dla wszystkich rozmiarów. Jeden lemat sprawdzono dokładnymi obliczeniami na liczbach wymiernych.
+<b>Lean:</b> both theorems, the version for graphs with at least 5·10⁹ vertices outside the complete components, and small set sizes for every maximum degree.
+<b>Lean:</b> oba twierdzenia, wersja dla grafów o co najmniej 5·10⁹ wierzchołkach poza składowymi pełnymi oraz małe rozmiary zbiorów dla dowolnego stopnia maksymalnego.
 
 A six-cycle and two triangles. Both graphs have six vertices of degree two. Only the cycle lets you pick three pairwise nonadjacent vertices.
 Cykl długości sześć i dwa trójkąty. Oba grafy mają po sześć wierzchołków stopnia dwa. Tylko w cyklu można wybrać trzy parami niesąsiadujące wierzchołki.
@@ -1038,8 +1038,8 @@ Cykl długości sześć i dwa trójkąty. Oba grafy mają po sześć wierzchołk
 The degree counts must satisfy a divisibility condition. For each d the number of degree-d vertices must be a multiple of d + 1. Grouping them into cliques of size d + 1 gives the comparison graph. This is a bounded-degree case of a question of Davies, Sandhu and Tan.
 Liczebności klas stopni muszą spełniać warunek podzielności. Dla każdego d liczba wierzchołków stopnia d musi być wielokrotnością d + 1. Grupując je w kliki rozmiaru d + 1, otrzymujemy graf porównawczy. Jest to przypadek pytania Daviesa, Sandhu i Tana dla ograniczonego stopnia.
 
-Source 40bf7a0
-Źródło 40bf7a0
+Source e94ef9e
+Źródło e94ef9e
 
 Each row has total mass 2 and each label meets conflict mass at most 1. Weight a partial choice by its mass times t per chosen label. The probability of using any given row is always strictly above 1 − 1/√(1 + 4t) exactly for 0 &lt; t ≤ τ, where τ ≈ 3.07087. Lean covers both directions. The choice may skip rows.
 Każdy wiersz ma masę 2, a łączna masa etykiet w konflikcie z daną etykietą wynosi co najwyżej 1. Masę wyboru częściowego mnożymy przez t za każdą wybraną etykietę. Prawdopodobieństwo użycia dowolnego ustalonego wiersza jest zawsze ściśle większe od 1 − 1/√(1 + 4t) dokładnie dla 0 &lt; t ≤ τ, gdzie τ ≈ 3,07087. Lean obejmuje oba kierunki. Wybór może pomijać wiersze.
@@ -1068,8 +1068,8 @@ Source 346bf08
 Exact checks
 Dokładne obliczenia
 
-Lean 3f79c0f
-Lean 3f79c0f
+Lean 031d167
+Lean 031d167
 
 @Variance bounds for statistics of a random independent set
 Dolne ograniczenia wariancji statystyk losowego zbioru niezależnego
@@ -1077,8 +1077,8 @@ Dolne ograniczenia wariancji statystyk losowego zbioru niezależnego
 Replace the size of a random independent set by a statistic f, possibly nonlinear or vector-valued. If each vertex has a fixed direction along which inserting it always moves f by at least one, the same lower bound on the variance holds.
 Zastąp liczebność losowego zbioru niezależnego statystyką f. Może być nieliniowa lub wektorowa. Jeśli dla każdego wierzchołka istnieje ustalony kierunek, w którym dodanie go zawsze przesuwa f o co najmniej jeden, obowiązuje to samo dolne ograniczenie wariancji.
 
-<b>Lean:</b> the unit bound and equality cases, the covariance result, the characterization for real functions and the claw counterexample. <b>Written proof, not in Lean:</b> sufficiency for claw-free graphs, including the application to random matchings.
-<b>Lean:</b> ograniczenie dla jednostkowych przyrostów i przypadki równości, wynik o kowariancji, charakteryzacja dla funkcji rzeczywistych i kontrprzykład z pazurem. <b>Dowód na piśmie, nie w Leanie:</b> wystarczalność warunku dla grafów bez pazurów, w tym zastosowanie do losowych skojarzeń.
+<b>Lean:</b> the unit bound, the covariance result, both characterizations and the bound for random matchings, with the equality cases. <b>Written proof, not in Lean:</b> on general graphs the bound can fail once the squared scores differ by more than a factor of 2.
+<b>Lean:</b> ograniczenie dla jednostkowych przyrostów, wynik o kowariancji, obie charakteryzacje i ograniczenie dla losowych skojarzeń, wraz z przypadkami równości. <b>Dowód na piśmie, nie w Leanie:</b> w dowolnych grafach ograniczenie może zawieść, gdy kwadraty wartości różnią się więcej niż 2 razy.
 
 The five independent sets of a three-vertex path. Gold marks the chosen vertices. The shaded band covers these vertices and their neighbours.
 Pięć zbiorów niezależnych w ścieżce na trzech wierzchołkach. Wybrane wierzchołki oznaczono złotem. Pasek obejmuje je wraz z sąsiadami.
@@ -1086,11 +1086,11 @@ Pięć zbiorów niezależnych w ścieżce na trzech wierzchołkach. Wybrane wier
 For different insertion sizes the answer depends on the graph. The corresponding weighted bound holds for every real function exactly on disjoint unions of cliques. For sums of vertex scores the class expands to all claw-free graphs.
 Dla przyrostów różnej wielkości odpowiedź zależy od grafu. Odpowiednie ważone ograniczenie obowiązuje dla wszystkich funkcji rzeczywistych dokładnie na rozłącznych sumach klik. Dla sum wartości przypisanych wierzchołkom klasa ta rozszerza się do wszystkich grafów bez pazurów.
 
-Source 3f79c0f
-Źródło 3f79c0f
+Source 031d167
+Źródło 031d167
 
-Lean 8e5b143
-Lean 8e5b143
+Lean 22abdfe
+Lean 22abdfe
 
 @Partial independent transversals and the ring
 Częściowe transwersale niezależne i pierścień
@@ -1098,8 +1098,8 @@ Częściowe transwersale niezależne i pierścień
 We may now skip rows. Each row has 2d vertices and each vertex has at most d neighbours in other rows. A legal choice of k vertices has weight (t/d)ᵏ. For 0 &lt; t ≤ 4.54 the ring has the smallest total weight. For at least three rows it is the only minimizer up to relabelling.
 Można teraz pomijać wiersze. W każdym jest 2d wierzchołków, a każdy wierzchołek ma najwyżej d sąsiadów w innych wierszach. Poprawny wybór k wierzchołków ma wagę (t/d)ᵏ. Dla 0 &lt; t ≤ 4,54 pierścień ma najmniejszą sumę wag. Przy co najmniej trzech wierszach osiąga minimum jako jedyny z dokładnością do zmiany oznaczeń.
 
-<b>Lean:</b> the single-row threshold near 3.07087, in both directions. <b>Written proof, not in Lean:</b> the comparison up to 4.54 and the full single-row formula, with exact computations.
-<b>Lean:</b> próg dla pojedynczego wiersza w pobliżu 3,07087, w obu kierunkach. <b>Dowód na piśmie, nie w Leanie:</b> porównanie do 4,54 i pełny wzór dla pojedynczego wiersza, z dokładnymi obliczeniami.
+<b>Lean:</b> up to the threshold near 3.07087, a ring of the same size gives the least total weight and uses each row least often. The single-row statement fails beyond the threshold. <b>Written proof, not in Lean:</b> the equality cases, the comparison from there to 4.54 and the full single-row formula, with exact computations.
+<b>Lean:</b> do progu w pobliżu 3,07087 pierścień tej samej wielkości ma najmniejszą sumę wag i najrzadziej używa każdego wiersza. Powyżej progu wynik dla pojedynczego wiersza zawodzi. <b>Dowód na piśmie, nie w Leanie:</b> przypadki równości, porównanie od progu do 4,54 i pełny wzór dla pojedynczego wiersza, z dokładnymi obliczeniami.
 
 A ring of three rows with two vertices each. Dashed lines mark conflicts. The two gold vertices form a legal partial choice.
 Pierścień trzech wierszy po dwa wierzchołki. Przerywane linie oznaczają konflikty. Dwa złote wierzchołki tworzą poprawny wybór częściowy.
@@ -1107,5 +1107,8 @@ Pierścień trzech wierszy po dwa wierzchołki. Przerywane linie oznaczają konf
 The worst possible probability of using one specified row drops from above 0.67 to below 0.19 at an activity near 4.5373. The global comparison survives this drop.
 Najmniejsze możliwe w granicy prawdopodobieństwo użycia wskazanego wiersza spada z ponad 0,67 do poniżej 0,19 przy aktywności około 4,5373. Globalne porównanie pozostaje w mocy mimo tego spadku.
 
-Source d42ea8e
-Źródło d42ea8e
+Source 22abdfe
+Źródło 22abdfe
+
+Lean e94ef9e
+Lean e94ef9e
