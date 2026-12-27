@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Thirty-seven papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Forty-one papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -154,6 +154,7 @@
       <li><a href="#words-power"><span class="plate ochre"><img src="../figures/words-power.svg" alt=""></span><span>Power-free words from lists</span></a><span class="pdf"><a href="papers/power-free-lists.pdf" aria-label="PDF: Power-free words from lists">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../figures/transversals.svg" alt=""></span><span>Counting independent transversals at twice the maximum degree</span></a><span class="pdf"><a href="papers/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></span></li>
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
+      <li><a href="#four-rows"><span class="plate sky"><img src="../figures/four-rows.svg" alt=""></span><span>Four rows: stability of the ring</span></a><span class="pdf"><a href="papers/four-rows.pdf" aria-label="PDF: Four rows: stability of the ring">PDF</a></span></li>
       <li><a href="#three-marked-rows"><span class="plate sky"><img src="../figures/three-marked-rows.svg" alt=""></span><span>Eight rows need three marked rows</span></a><span class="pdf"><a href="papers/three-marked-rows.pdf" aria-label="PDF: Eight rows need three marked rows">PDF</a></span></li>
       <li><a href="#classes"><span class="plate sky"><img src="../figures/classes.svg" alt=""></span><span>When are there at least 2dⁿ independent transversals?</span></a><span class="pdf"><a href="papers/special-classes.pdf" aria-label="PDF: When are there at least 2dⁿ independent transversals?">PDF</a></span></li>
       <li><a href="#two-inequalities"><span class="plate sky"><img src="../figures/left-out.svg" alt=""></span><span>Two inequalities for counting independent transversals</span></a><span class="pdf"><a href="papers/two-inequalities.pdf" aria-label="PDF: Two inequalities for counting independent transversals">PDF</a></span></li>
@@ -173,6 +174,9 @@
       <li><a href="#local-limit"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>The local limit of uniform rational hypertrees</span></a><span class="pdf"><a href="papers/local-limit.pdf" aria-label="PDF: The local limit of uniform rational hypertrees">PDF</a></span></li>
       <li><a href="#simplicial-forests"><span class="plate sea"><img src="../figures/forests.svg" alt=""></span><span>Uniform simplicial forests beyond the homology threshold</span></a><span class="pdf"><a href="papers/forests.pdf" aria-label="PDF: Uniform simplicial forests beyond the homology threshold">PDF</a></span></li>
       <li><a href="#cubes"><span class="plate sea"><img src="../figures/cubes.svg" alt=""></span><span>Uniform cubical trees and the probability of collapse</span></a><span class="pdf"><a href="papers/cubes.pdf" aria-label="PDF: Uniform cubical trees and the probability of collapse">PDF</a></span></li>
+      <li><a href="#covers"><span class="plate sea"><img src="../figures/covers.svg" alt=""></span><span>Covers and connected covers in regular linear hypergraphs</span></a><span class="pdf"><a href="papers/covers.pdf" aria-label="PDF: Covers and connected covers in regular linear hypergraphs">PDF</a></span></li>
+      <li><a href="#one-out"><span class="plate sea"><img src="../figures/one-out.svg" alt=""></span><span>The permanent of a random 1-out complex</span></a><span class="pdf"><a href="papers/one-out.pdf" aria-label="PDF: The permanent of a random 1-out complex">PDF</a></span></li>
+      <li><a href="#torsion"><span class="plate sea"><img src="../figures/torsion.svg" alt=""></span><span>The torsion of uniform hypertrees</span></a><span class="pdf"><a href="papers/torsion.pdf" aria-label="PDF: The torsion of uniform hypertrees">PDF</a></span></li>
       <li><a href="#rates"><span class="plate sky"><img src="../figures/rates.svg" alt=""></span><span>Rényi entropy rates of stationary determinantal processes</span></a><span class="pdf"><a href="papers/rates.pdf" aria-label="PDF: Rényi entropy rates of stationary determinantal processes">PDF</a></span></li>
       <li><a href="#common-words"><span class="plate sky"><img src="../figures/common-words.svg" alt=""></span><span>Common words along determinantal processes with unequal sampling</span></a><span class="pdf"><a href="papers/common-words.pdf" aria-label="PDF: Common words along determinantal processes with unequal sampling">PDF</a></span></li>
       <li><a href="#entropy-extremes"><span class="plate sky"><img src="../figures/entropy-extremes.svg" alt=""></span><span>Entropy extremes of determinantal processes with a prescribed value distribution</span></a><span class="pdf"><a href="papers/entropy-extremes.pdf" aria-label="PDF: Entropy extremes of determinantal processes with a prescribed value distribution">PDF</a></span></li>
@@ -431,6 +435,21 @@
           <a href="maps/choices/#clashes" aria-label="Try it: Counting independent transversals: maximum degree two, or at most seven rows">Try it</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="four-rows">
+      <figure><div class="plate sky"><img src="../figures/four-rows.svg" alt="Four groups of four dots in a ring. Two red lines cross it between the groups."></div><figcaption>A ring of four groups with d = 2, in which two clashes were exchanged for the two red ones. Now four items have clashes in two groups, and 48 choices avoid all clashes. In the ring it is 32.</figcaption></figure>
+      <div>
+        <h3>Four rows: stability of the ring</h3>
+        <p class="claim">Take four groups of 2d items in which every item clashes with at most d items of other groups. At least 2d⁴ choices of one item per group avoid all clashes, and only the ring has so few. How close to the ring must an arrangement be if it has only a few more? This paper adds a term to the bound that grows when items have clashes in two different groups. In the ring no item does.</p>
+        <p class="more">The known bound already had a term for missing clashes. With both terms, an arrangement close to the minimum lacks few clashes, and most items have nearly all of theirs in a single group. The bound for four groups is due to BeiningWu, and the case of equality to science-prince.</p>
+        <p class="status"><b>Lean:</b> the bound with both terms. <b>Written proof, not in Lean:</b> the short derivation of the case of equality, and an example. <b>Open:</b> whether the coefficient 3/4 of the new term can be raised to 1.</p>
+        <p class="links">
+          <a href="papers/four-rows.pdf" aria-label="Paper (PDF): Four rows: stability of the ring">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/c6363f903d4cc7946946daafcddc2c86bc94d687/paper/four-rows.tex" aria-label="Source c6363f9: Four rows: stability of the ring">Source c6363f9</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/c6363f903d4cc7946946daafcddc2c86bc94d687/lean-four-rows" aria-label="Lean code: Four rows: stability of the ring">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/c6363f903d4cc7946946daafcddc2c86bc94d687/computations/four-rows" aria-label="Exact checks: Four rows: stability of the ring">Exact checks</a>
+        </p>
       </div>
     </article>
     <article id="three-marked-rows">
@@ -758,6 +777,48 @@
           <a href="https://github.com/Sinity/hypertrees/tree/ba82380d1bfc4910ebf86734bca2bc14ab20079c/lean" aria-label="Lean code: Uniform cubical trees and the probability of collapse">Lean code</a>
           <a href="https://github.com/Sinity/hypertrees/blob/bca2dbf557ed9b697cbbb2e6e85be1dedf797b2d/cubes.tex" aria-label="Source bca2dbf: Uniform cubical trees and the probability of collapse">Source bca2dbf</a>
           <a href="https://github.com/Sinity/hypertrees/tree/bca2dbf557ed9b697cbbb2e6e85be1dedf797b2d/computations/cubes" aria-label="Exact checks: Uniform cubical trees and the probability of collapse">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="covers">
+      <figure><div class="plate sea"><img src="../figures/covers.svg" alt="Three blocks form a triangle and share its corners. A fourth block stands beside them."></div><figcaption>Nine points and four blocks of three. The blocks cover every point, but the one on the right stands alone. Such separate trees are the reason why connected covers are rarer.</figcaption></figure>
+      <div>
+        <h3>Covers and connected covers in regular linear hypergraphs</h3>
+        <p class="claim">Take n points and pick random triangles on them, as many as a hypertree has. Suppose every edge happens to lie in one of the triangles. Is the result likely to be a hypertree? Gil Kalai asked this in 2008. The answer is no. The chance is exponentially small in the number of edges, even if the triangles also hang together through common edges. The same is true in every higher dimension.</p>
+        <p class="more">The answer comes from a more general count. Take a large system of blocks of equal size in which any two points share at most one block and every point lies in equally many. The paper counts the covers with about as many blocks as points, and the connected ones among them, up to a factor exp(o(D)) for D points.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result.</p>
+        <p class="links">
+          <a href="papers/covers.pdf" aria-label="Paper (PDF): Covers and connected covers in regular linear hypergraphs">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/covers.tex" aria-label="Source af2f338: Covers and connected covers in regular linear hypergraphs">Source af2f338</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/af2f338f12a03cec56cb57c690acdd8b18372fa8/computations/covers" aria-label="Exact checks: Covers and connected covers in regular linear hypergraphs">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="one-out">
+      <figure><div class="plate sea"><img src="../figures/one-out.svg" alt="Six dots above four triangles. Each dot has one bright and one faint line to a triangle."></div><figcaption>Top, the six edges on four points. Bottom, the four triangles. Bright lines show which triangle each edge picked. All four were picked, and there are 30 ways to give each an edge of its own.</figcaption></figure>
+      <div>
+        <h3>The permanent of a random 1-out complex</h3>
+        <p class="claim">Every edge on n points picks one triangle that contains it, at random. In how many ways can you now give each picked triangle an edge of its own? Linial and Peled asked whether the local picture around a typical edge can tell. It can: it determines the logarithm of this number up to an error that is small compared with the number of edges. The same holds in higher dimensions.</p>
+        <p class="more">In general the local picture is not enough. The paper gives two systems that differ in only three blocks, and one has exponentially more matchings than the other. The random choice makes such pairs very unlikely. The result also shows that these random complexes concentrate on exponentially fewer possibilities than there are hypertrees.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result. The constant has only been estimated numerically.</p>
+        <p class="links">
+          <a href="papers/one-out.pdf" aria-label="Paper (PDF): The permanent of a random 1-out complex">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/one-out.tex" aria-label="Source af2f338: The permanent of a random 1-out complex">Source af2f338</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/af2f338f12a03cec56cb57c690acdd8b18372fa8/computations/one-out" aria-label="Exact checks: The permanent of a random 1-out complex">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="torsion">
+      <figure><div class="plate sea"><img src="../figures/torsion.svg" alt="A hexagon divided into ten triangles. Opposite corners have the same colour."></div><figcaption>A hypertree with torsion: ten triangles on six points. Rim points of the same colour are one and the same point. The surface is a projective plane, and its torsion group has two elements.</figcaption></figure>
+      <div>
+        <h3>The torsion of uniform hypertrees</h3>
+        <p class="claim">A rational hypertree has no holes that rational numbers can see, but it can hide a finite group, its torsion. How large is this group? The usual random model favours hypertrees with a large group. If instead every hypertree is equally likely, the group is exponentially smaller, except with exponentially small probability.</p>
+        <p class="more">For equally likely hypertrees the paper also finds an exact upper edge. Larger groups are exponentially unlikely, while sizes close to the edge are not. By exchanging a small share of the faces of a typical hypertree you can reach the edge, but not go beyond it.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the typical size of the group when all hypertrees are equally likely.</p>
+        <p class="links">
+          <a href="papers/torsion.pdf" aria-label="Paper (PDF): The torsion of uniform hypertrees">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/torsion.tex" aria-label="Source af2f338: The torsion of uniform hypertrees">Source af2f338</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/af2f338f12a03cec56cb57c690acdd8b18372fa8/computations/torsion" aria-label="Exact checks: The torsion of uniform hypertrees">Exact checks</a>
         </p>
       </div>
     </article>

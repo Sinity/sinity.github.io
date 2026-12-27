@@ -47,3 +47,7 @@ partial-counts             independent-transversals  paper/partial-counts.pdf
 pair-information           determinantal-entropy     pair-information.pdf
 finite-range               determinantal-entropy     banded-history.pdf
 three-marked-rows          independent-transversals  paper/three-marked-rows.pdf
+covers                     hypertrees                covers.pdf
+one-out                    hypertrees                one-out.pdf
+torsion                    hypertrees                torsion.pdf
+four-rows                  independent-transversals  paper/four-rows.pdf

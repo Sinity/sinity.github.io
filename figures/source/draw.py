@@ -4,7 +4,7 @@ Run: python3 -I draw.py [CHROME]   writes ../*.svg, and with the path of a headl
 import math, random, re, subprocess, sys, tempfile
 from collections import Counter
 from fractions import Fraction
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent; OUT = HERE.parent
@@ -423,6 +423,44 @@ def three_marked_rows():
     body = [line(*u, *v, "q", 5) for u, v in E]
     for u, v in ring + free: body += [line(*u, *v, "k", 29), line(*u, *v, "s", 24), dot(*u, 8, "a"), dot(*v, 8, "b")]
     save("three-marked-rows", SKY, -118, -118, 236, 236, body)
+def covers():
+    """Nine points covered by four blocks of three: three around a triangle, and one block on its own."""
+    A, B, C = (-34, -72), (-92, 40), (24, 40); mid = lambda u, v: ((u[0] + v[0]) / 2, (u[1] + v[1]) / 2)
+    blocks = [(A, mid(A, B), B), (B, mid(B, C), C), (C, mid(C, A), A), ((80, -60), (80, -8), (80, 44))]; points = {x for b in blocks for x in b}
+    assert len(points) == 9 and sorted(len(set(u) & set(v)) for u, v in combinations(blocks, 2)) == [0, 0, 0, 1, 1, 1]
+    save("covers", SEA, -118, -118, 236, 236, [line(*b[0], *b[2], c, 32, ' opacity=".85"') for b, c in zip(blocks, "qqqr")] + [f'<circle fill="{INK}" cx="{f(x)}" cy="{f(y)}" r="8"/>' for x, y in sorted(points)])
+def one_out():
+    """The six edges and four triangles on four points; every edge picks one triangle that contains it."""
+    E, T = list(combinations(range(4), 2)), list(combinations(range(4), 3)); own = [[t for t in T if set(e) <= set(t)] for e in E]
+    pick = next(c for c in product(range(2), repeat=6) if len({o[k] for o, k in zip(own, c)}) == 4)
+    assert all(len(o) == 2 for o in own) and sum(all(t in own[E.index(e)] for e, t in zip(p, T)) for p in permutations(E, 4)) == 30
+    X = lambda k: (k - 2.5) * 37; Y = lambda t: (T.index(t) - 1.5) * 56
+    body = [line(X(i), -62, Y(t), 54, "q", 2.4) for i, o in enumerate(own) for k, t in enumerate(o) if k != pick[i]] + [line(X(i), -62, Y(o[pick[i]]), 54, "k", 6) for i, o in enumerate(own)]
+    body += [dot(X(i), -62, 10, "b") for i in range(6)] + [f'<path class="c" d="M{f(Y(t))} 36L{f(Y(t) + 21)} 72L{f(Y(t) - 21)} 72Z"/>' for t in T]
+    save("one-out", SEA, -118, -118, 236, 236, body)
+def torsion():
+    """The projective plane with six vertices: a hexagon with opposite points identified."""
+    at = lambda r, k: (r * math.sin(math.radians(60 * k)), -r * math.cos(math.radians(60 * k))); rim = [at(98, k) for k in range(6)]; mid = [at(46, 2 * i) for i in range(3)]
+    name = {**{x: k % 3 for k, x in enumerate(rim)}, **{x: 3 + i for i, x in enumerate(mid)}}
+    tri = [tuple(mid)] + [(mid[i], mid[(i + 1) % 3], rim[2 * i + 1]) for i in range(3)] + [(mid[i], rim[2 * i], rim[(2 * i + s) % 6]) for i in range(3) for s in (1, -1)]
+    pairs = [frozenset(e) for t in tri for e in combinations([name[x] for x in t], 2)]
+    assert len(tri) == 10 and all(pairs.count(frozenset(e)) == 2 for e in combinations(range(6), 2))
+    body = [f'<path class="p" stroke="{SEA["a"]}" d="M' + "L".join(f"{f(x)} {f(y)}" for x, y in t) + 'Z" stroke-width="4" stroke-linejoin="round"/>' for t in tri]
+    body += [dot(*x, 13, "abc"[k % 3]) for k, x in enumerate(rim)] + [f'<circle fill="{INK}" stroke="{SEA["a"]}" cx="{f(x)}" cy="{f(y)}" r="7" stroke-width="3"/>' for x, y in mid]
+    save("torsion", SEA, -118, -118, 236, 236, body)
+def four_rows():
+    """The ring of four groups with d = 2 after two clashes were exchanged for two others."""
+    I = list(product(range(4), range(4))); ring = {((i, a), ((i + 1) % 4, 2 + b)) for i in range(4) for a in (0, 1) for b in (0, 1)}
+    out, new = [((0, 0), (1, 2)), ((2, 0), (3, 2))], [((0, 0), (3, 2)), ((2, 0), (1, 2))]; kept = sorted(ring - set(out)); assert len(kept) == 14
+    free = lambda E: sum(not any({(i, c[i]), (j, c[j])} == set(e) for e in E for i, j in [(e[0][0], e[1][0])]) for c in product(range(4), repeat=4))
+    two = [v for v in I if len({x[0] for e in kept + new if v in e for x in e if x != v}) == 2]
+    assert free(ring) == 32 and free(kept + new) == 48 and len(two) == 4
+    def at(v):
+        i, k = v; t = (-10, -30, 10, 30)[k]; c, s_ = ((0, -1), (1, 0), (0, 1), (-1, 0))[i]
+        return c * 80 + s_ * t, s_ * 80 - c * t
+    body = [f'<rect class="p" x="{f(80 * c - (44 if s_ else 15))}" y="{f(80 * s_ - (15 if s_ else 44))}" width="{88 if s_ else 30}" height="{30 if s_ else 88}" rx="15"/>' for c, s_ in ((0, -1), (1, 0), (0, 1), (-1, 0))]
+    body += [line(*at(u), *at(v), "q", 2.6) for u, v in kept] + [line(*at(u), *at(v), "r", 5) for u, v in new]
+    save("four-rows", SKY, -118, -118, 236, 236, body + [dot(*at(v), 7.5, "b" if v in two else "a") for v in I])
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -678,7 +716,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

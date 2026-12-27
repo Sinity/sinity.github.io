@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Thirty-seven papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Trzydzieści siedem prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Forty-one papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Czterdzieści jeden prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -783,8 +783,8 @@ Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Four papers.
-Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Cztery prace.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Seven papers.
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Siedem prac.
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -1472,3 +1472,78 @@ Cztery pary kropek połączone w krąg, a pod nimi cztery pary bez linii.
 
 Source 7f7698f
 Źródło 7f7698f
+
+@Covers and connected covers in regular linear hypergraphs
+Pokrycia i spójne pokrycia w regularnych hipergrafach liniowych
+
+Take n points and pick random triangles on them, as many as a hypertree has. Suppose every edge happens to lie in one of the triangles. Is the result likely to be a hypertree? Gil Kalai asked this in 2008. The answer is no. The chance is exponentially small in the number of edges, even if the triangles also hang together through common edges. The same is true in every higher dimension.
+Weź n punktów i wylosuj na nich tyle trójkątów, ile ma hiperdrzewo. Załóż, że każda krawędź leży w którymś z trójkątów. Czy wynik jest zapewne hiperdrzewem? Gil Kalai zapytał o to w 2008 roku. Odpowiedź brzmi: nie. Szansa jest wykładniczo mała względem liczby krawędzi, nawet jeśli trójkąty są też połączone przez wspólne krawędzie. Tak samo jest w każdym wyższym wymiarze.
+
+The answer comes from a more general count. Take a large system of blocks of equal size in which any two points share at most one block and every point lies in equally many. The paper counts the covers with about as many blocks as points, and the connected ones among them, up to a factor exp(o(D)) for D points.
+Odpowiedź wynika z ogólniejszego zliczania. Weź duży układ bloków równej wielkości, w którym dwa punkty mają najwyżej jeden wspólny blok, a każdy punkt leży w tylu samo blokach. Praca podaje liczbę pokryć o mniej więcej tylu blokach, ile jest punktów, oraz liczbę spójnych wśród nich, z dokładnością do czynnika exp(o(D)) dla D punktów.
+
+Nine points and four blocks of three. The blocks cover every point, but the one on the right stands alone. Such separate trees are the reason why connected covers are rarer.
+Dziewięć punktów i cztery trójelementowe bloki. Bloki pokrywają każdy punkt, ale ten po prawej jest osobno. Takie oddzielne drzewa sprawiają, że spójne pokrycia są rzadsze.
+
+Three blocks form a triangle and share its corners. A fourth block stands beside them.
+Trzy bloki tworzą trójkąt i mają wspólne rogi. Czwarty blok stoi obok.
+
+Source af2f338
+Źródło af2f338
+
+@The permanent of a random 1-out complex
+Permanent losowego kompleksu 1-out
+
+Every edge on n points picks one triangle that contains it, at random. In how many ways can you now give each picked triangle an edge of its own? Linial and Peled asked whether the local picture around a typical edge can tell. It can: it determines the logarithm of this number up to an error that is small compared with the number of edges. The same holds in higher dimensions.
+Każda krawędź na n punktach wybiera losowo jeden trójkąt, który ją zawiera. Na ile sposobów można teraz przydzielić każdemu wybranemu trójkątowi jego własną krawędź? Linial i Peled zapytali, czy wystarczy znać obraz lokalny wokół typowej krawędzi. Wystarczy: wyznacza on logarytm tej liczby z błędem małym w porównaniu z liczbą krawędzi. To samo zachodzi w wyższych wymiarach.
+
+In general the local picture is not enough. The paper gives two systems that differ in only three blocks, and one has exponentially more matchings than the other. The random choice makes such pairs very unlikely. The result also shows that these random complexes concentrate on exponentially fewer possibilities than there are hypertrees.
+W ogólności obraz lokalny nie wystarcza. Praca podaje dwa układy różniące się tylko trzema blokami, z których jeden ma wykładniczo więcej skojarzeń niż drugi. Losowy wybór sprawia, że takie pary są bardzo mało prawdopodobne. Z wyniku wynika też, że te losowe kompleksy skupiają się na wykładniczo mniejszej liczbie możliwości, niż jest hiperdrzew.
+
+<b>Written proof, not in Lean:</b> the whole result. The constant has only been estimated numerically.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. Stałą oszacowano tylko numerycznie.
+
+Top, the six edges on four points. Bottom, the four triangles. Bright lines show which triangle each edge picked. All four were picked, and there are 30 ways to give each an edge of its own.
+U góry sześć krawędzi na czterech punktach, a na dole cztery trójkąty. Jasne linie pokazują, który trójkąt wybrała każda krawędź. Wybrano wszystkie cztery i jest 30 sposobów, by każdemu dać własną krawędź.
+
+Six dots above four triangles. Each dot has one bright and one faint line to a triangle.
+Sześć kropek nad czterema trójkątami. Od każdej kropki biegnie jedna jasna i jedna słaba linia do trójkąta.
+
+@The torsion of uniform hypertrees
+Torsja jednostajnych hiperdrzew
+
+A rational hypertree has no holes that rational numbers can see, but it can hide a finite group, its torsion. How large is this group? The usual random model favours hypertrees with a large group. If instead every hypertree is equally likely, the group is exponentially smaller, except with exponentially small probability.
+Hiperdrzewo nad ciałem liczb wymiernych nie ma dziur widocznych dla liczb wymiernych, ale może ukrywać skończoną grupę, czyli torsję. Jak duża jest ta grupa? Zwykły model losowy faworyzuje hiperdrzewa o dużej grupie. Gdy zamiast tego każde hiperdrzewo jest tak samo prawdopodobne, grupa jest wykładniczo mniejsza, poza przypadkami o wykładniczo małym prawdopodobieństwie.
+
+For equally likely hypertrees the paper also finds an exact upper edge. Larger groups are exponentially unlikely, while sizes close to the edge are not. By exchanging a small share of the faces of a typical hypertree you can reach the edge, but not go beyond it.
+Dla jednakowo prawdopodobnych hiperdrzew praca wyznacza też dokładną górną krawędź. Większe grupy są wykładniczo mało prawdopodobne, a rozmiary bliskie krawędzi nie. Wymieniając niewielką część ścian typowego hiperdrzewa, można dojść do krawędzi, ale nie dalej.
+
+<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the typical size of the group when all hypertrees are equally likely.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> typowy rozmiar grupy, gdy wszystkie hiperdrzewa są jednakowo prawdopodobne.
+
+A hypertree with torsion: ten triangles on six points. Rim points of the same colour are one and the same point. The surface is a projective plane, and its torsion group has two elements.
+Hiperdrzewo z torsją: dziesięć trójkątów na sześciu punktach. Punkty na brzegu w tym samym kolorze to jeden i ten sam punkt. Ta powierzchnia to płaszczyzna rzutowa, a jej grupa torsji ma dwa elementy.
+
+A hexagon divided into ten triangles. Opposite corners have the same colour.
+Sześciokąt podzielony na dziesięć trójkątów. Przeciwległe rogi mają ten sam kolor.
+
+@Four rows: stability of the ring
+Cztery wiersze: stabilność kręgu
+
+Take four groups of 2d items in which every item clashes with at most d items of other groups. At least 2d⁴ choices of one item per group avoid all clashes, and only the ring has so few. How close to the ring must an arrangement be if it has only a few more? This paper adds a term to the bound that grows when items have clashes in two different groups. In the ring no item does.
+Weź cztery grupy po 2d elementów, w których każdy element ma konflikt z najwyżej d elementami innych grup. Co najmniej 2d⁴ wyborów po jednym elemencie z grupy omija wszystkie konflikty, a tylko krąg ma ich tak mało. Jak bliski kręgu musi być układ, który ma ich niewiele więcej? Praca dodaje do ograniczenia składnik, który rośnie, gdy elementy mają konflikty w dwóch różnych grupach. W kręgu żaden element ich nie ma.
+
+The known bound already had a term for missing clashes. With both terms, an arrangement close to the minimum lacks few clashes, and most items have nearly all of theirs in a single group. The bound for four groups is due to BeiningWu, and the case of equality to science-prince.
+Znane ograniczenie miało już składnik za brakujące konflikty. Z obu składników wynika, że układowi bliskiemu minimum brakuje niewielu konfliktów, a większość elementów ma prawie wszystkie swoje konflikty w jednej grupie. Ograniczenie dla czterech grup pochodzi od BeiningWu, a przypadek równości od science-prince.
+
+<b>Lean:</b> the bound with both terms. <b>Written proof, not in Lean:</b> the short derivation of the case of equality, and an example. <b>Open:</b> whether the coefficient 3/4 of the new term can be raised to 1.
+<b>Lean:</b> ograniczenie z oboma składnikami. <b>Dowód na piśmie, nie w Leanie:</b> krótkie wyprowadzenie przypadku równości i przykład. <b>Otwarte:</b> czy współczynnik 3/4 nowego składnika można zwiększyć do 1.
+
+A ring of four groups with d = 2, in which two clashes were exchanged for the two red ones. Now four items have clashes in two groups, and 48 choices avoid all clashes. In the ring it is 32.
+Krąg czterech grup z d = 2, w którym dwa konflikty zamieniono na dwa czerwone. Teraz cztery elementy mają konflikty w dwóch grupach, a 48 wyborów omija wszystkie konflikty. W kręgu jest ich 32.
+
+Four groups of four dots in a ring. Two red lines cross it between the groups.
+Cztery grupy po cztery kropki w kręgu. Dwie czerwone linie biegną między grupami.
+
+Source c6363f9
+Źródło c6363f9

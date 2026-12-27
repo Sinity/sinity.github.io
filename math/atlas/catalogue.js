@@ -121,6 +121,18 @@ const catalogue = {
       "context": "The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis."
     },
     {
+      "slug": "four-rows",
+      "title": "Four rows: stability of the ring",
+      "group": "choices",
+      "claim": "Take four groups of 2d items in which every item clashes with at most d items of other groups. At least 2d⁴ choices of one item per group avoid all clashes, and only the ring has so few. How close to the ring must an arrangement be if it has only a few more? This paper adds a term to the bound that grows when items have clashes in two different groups. In the ring no item does.",
+      "status": "<b>Lean:</b> the bound with both terms. <b>Written proof, not in Lean:</b> the short derivation of the case of equality, and an example. <b>Open:</b> whether the coefficient 3/4 of the new term can be raised to 1.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/c6363f903d4cc7946946daafcddc2c86bc94d687/lean-four-rows",
+      "lean": true,
+      "pdf": "../papers/four-rows.pdf",
+      "record": "",
+      "context": "F is the number of choices divided by d⁴, and E the number of clashes divided by d². With all clashes in place E is 4. W counts the pairs of clashes that lead from one item into two different groups, and T counts triangles of clashes, both divided by d³."
+    },
+    {
       "slug": "three-marked-rows",
       "title": "Eight rows need three marked rows",
       "group": "choices",
@@ -347,6 +359,42 @@ const catalogue = {
       "pdf": "../papers/cubes.pdf",
       "record": "",
       "context": "This is the case of squares, with positive constants a and b. Both exponents grow without bound, but more slowly than D, the number of edges. In higher dimensions the exponent is proportional to D."
+    },
+    {
+      "slug": "covers",
+      "title": "Covers and connected covers in regular linear hypergraphs",
+      "group": "hypertrees",
+      "claim": "Take n points and pick random triangles on them, as many as a hypertree has. Suppose every edge happens to lie in one of the triangles. Is the result likely to be a hypertree? Gil Kalai asked this in 2008. The answer is no. The chance is exponentially small in the number of edges, even if the triangles also hang together through common edges. The same is true in every higher dimension.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result.",
+      "source": "https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/covers.tex",
+      "lean": false,
+      "pdf": "../papers/covers.pdf",
+      "record": "",
+      "context": "This is the case of triangles, and D is the number of edges on n points. There are far more ways to cover all edges than to build a hypertree. Asking for a connected cover changes the constant by only about 0.0002."
+    },
+    {
+      "slug": "one-out",
+      "title": "The permanent of a random 1-out complex",
+      "group": "hypertrees",
+      "claim": "Every edge on n points picks one triangle that contains it, at random. In how many ways can you now give each picked triangle an edge of its own? Linial and Peled asked whether the local picture around a typical edge can tell. It can: it determines the logarithm of this number up to an error that is small compared with the number of edges. The same holds in higher dimensions.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. The constant has only been estimated numerically.",
+      "source": "https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/one-out.tex",
+      "lean": false,
+      "pdf": "../papers/one-out.pdf",
+      "record": "",
+      "context": "P is the number of assignments, D the number of edges. L is an average of a logarithm over the spectrum of a random tree, the limit of what one sees around an edge. For triangles the estimate is about 0.19."
+    },
+    {
+      "slug": "torsion",
+      "title": "The torsion of uniform hypertrees",
+      "group": "hypertrees",
+      "claim": "A rational hypertree has no holes that rational numbers can see, but it can hide a finite group, its torsion. How large is this group? The usual random model favours hypertrees with a large group. If instead every hypertree is equally likely, the group is exponentially smaller, except with exponentially small probability.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the typical size of the group when all hypertrees are equally likely.",
+      "source": "https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/torsion.tex",
+      "lean": false,
+      "pdf": "../papers/torsion.pdf",
+      "record": "",
+      "context": "|H| is the size of the group, and both bounds hold up to small errors in the exponent. For triangles D is the number of edges, I is about 0.173 and g about 0.00014. The gap is small, but it is multiplied by D."
     },
     {
       "slug": "rates",

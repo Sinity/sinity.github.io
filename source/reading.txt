@@ -471,3 +471,43 @@ Here T is the value of one term. If a term has correction factors in at most two
 T oznacza tu wartość jednego składnika. Jeśli składnik ma czynniki poprawkowe w najwyżej dwóch grupach, spełnia tę nierówność. Spełniałaby ją więc także suma takich składników.
 But the count itself is exactly 8 times smaller when four of the eight groups form the ring. Once you subtract any positive bound from both counts, the inequality fails. So some term must have factors in a third group.
 Sama liczba wyborów jest jednak dokładnie 8 razy mniejsza, gdy cztery z ośmiu grup tworzą krąg. Po odjęciu od obu liczb dowolnej dodatniej granicy nierówność przestaje zachodzić. Jakiś składnik musi więc mieć czynniki w trzeciej grupie.
+
+covers
+A small cost, but an exponential one
+Mały koszt, ale wykładniczy
+Pr(hypertree | every edge covered) = exp(−(0.0182… + o(1)) D)
+Pr(hiperdrzewo | każda krawędź pokryta) = exp(−(0,0182… + o(1)) D)
+This is the case of triangles, and D is the number of edges on n points. There are far more ways to cover all edges than to build a hypertree. Asking for a connected cover changes the constant by only about 0.0002.
+To przypadek trójkątów, a D to liczba krawędzi na n punktach. Sposobów pokrycia wszystkich krawędzi jest znacznie więcej niż hiperdrzew. Warunek spójności zmienia stałą tylko o około 0,0002.
+The lower bound for connected covers starts from covers without separate trees and joins the remaining parts with few extra blocks. It works in every connected system of this kind, with no condition on how well connected it is.
+Dolne ograniczenie dla spójnych pokryć wychodzi od pokryć bez oddzielnych drzew i łączy pozostałe części niewieloma dodatkowymi blokami. Działa w każdym spójnym układzie tego rodzaju, bez warunku na to, jak dobrze jest on połączony.
+
+one-out
+Add up all outcomes before taking the limit
+Najpierw zsumuj wszystkie wyniki, potem przejdź do granicy
+log P = (L + o(1)) · D
+log P = (L + o(1)) · D
+P is the number of assignments, D the number of edges. L is an average of a logarithm over the spectrum of a random tree, the limit of what one sees around an edge. For triangles the estimate is about 0.19.
+P to liczba przydziałów, a D to liczba krawędzi. L jest średnią logarytmu po widmie losowego drzewa, czyli granicy tego, co widać wokół krawędzi. Dla trójkątów szacunek wynosi około 0,19.
+A count that also allows incomplete matchings, with a small penalty, does depend continuously on the local picture. The remaining step shows that the penalty changes little for a typical outcome. For that the proof sums over all outcomes at once.
+Liczba, która dopuszcza też niepełne skojarzenia z małą karą, zależy od obrazu lokalnego w sposób ciągły. Pozostaje pokazać, że przy typowym wyniku kara niewiele zmienia. W tym celu dowód sumuje wszystkie wyniki naraz.
+
+torsion
+Torsion tells the two models apart
+Torsja odróżnia oba modele
+equal weights: |H|² ≤ e<sup>(I − g) D</sup> &nbsp; · &nbsp; usual model: |H|² ≥ e<sup>(I + g) D</sup>
+równe wagi: |H|² ≤ e<sup>(I − g) D</sup> &nbsp; · &nbsp; zwykły model: |H|² ≥ e<sup>(I + g) D</sup>
+|H| is the size of the group, and both bounds hold up to small errors in the exponent. For triangles D is the number of edges, I is about 0.173 and g about 0.00014. The gap is small, but it is multiplied by D.
+|H| to rozmiar grupy, a oba ograniczenia zachodzą z małym błędem w wykładniku. Dla trójkątów D jest liczbą krawędzi, I wynosi około 0,173, a g około 0,00014. Różnica jest mała, ale mnoży się ją przez D.
+The usual model weights each hypertree by |H|². So |H|² says how much more likely a hypertree is there than under equal weights. The number of edges in exactly one triangle differs between the models, so typical outcomes of one are very rare in the other. This forces the gap.
+Zwykły model nadaje każdemu hiperdrzewu wagę |H|². Liczba |H|² mówi więc, o ile bardziej prawdopodobne jest tam dane hiperdrzewo niż przy równych wagach. Liczba krawędzi należących do dokładnie jednego trójkąta jest w obu modelach inna, więc typowe wyniki jednego są bardzo rzadkie w drugim. Stąd bierze się różnica.
+
+four-rows
+Two ways to leave the ring
+Dwa sposoby odejścia od kręgu
+F ≥ 2 + 2 (4 − E) + ¾ (W − T)
+F ≥ 2 + 2 (4 − E) + ¾ (W − T)
+F is the number of choices divided by d⁴, and E the number of clashes divided by d². With all clashes in place E is 4. W counts the pairs of clashes that lead from one item into two different groups, and T counts triangles of clashes, both divided by d³.
+F to liczba wyborów podzielona przez d⁴, a E to liczba konfliktów podzielona przez d². Gdy nie brakuje żadnego konfliktu, E wynosi 4. W zlicza pary konfliktów, które prowadzą od jednego elementu do dwóch różnych grup, a T trójkąty konfliktów, w obu przypadkach po podzieleniu przez d³.
+Every triangle contains three such pairs, so the new term is never negative. It is zero only if each item has all its clashes in one group. When no clash is missing, that leaves the ring as the only minimum.
+Każdy trójkąt zawiera trzy takie pary, więc nowy składnik nigdy nie jest ujemny. Jest zerem tylko wtedy, gdy każdy element ma wszystkie konflikty w jednej grupie. Jeśli żadnego konfliktu nie brakuje, jedynym minimum pozostaje krąg.
