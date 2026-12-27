@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinity: parkietaże, słowa i wybory</title>
-<meta name="description" content="Parkietaże, słowa, transwersale niezależne, rodziny zbiorów, hiperdrzewa i&nbsp;entropia. Dowody, programy i&nbsp;teksty opracowały systemy AI pod kierunkiem Sinity.">
+<meta name="description" content="Parkietaże, słowa, transwersale niezależne, rodziny zbiorów, hiperdrzewa, entropia i&nbsp;zbiory niezależne. Dowody, programy i&nbsp;teksty opracowały systemy AI pod kierunkiem Sinity.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://sinity.github.io/pl/math/">
 <link rel="alternate" hreflang="en" href="https://sinity.github.io/math/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sinity.github.io/math/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sinity: parkietaże, słowa i&nbsp;wybory">
-<meta property="og:description" content="Parkietaże, słowa, transwersale niezależne, rodziny zbiorów, hiperdrzewa i&nbsp;entropia. Dowody, programy i&nbsp;teksty opracowały systemy AI pod kierunkiem Sinity.">
+<meta property="og:description" content="Parkietaże, słowa, transwersale niezależne, rodziny zbiorów, hiperdrzewa, entropia i&nbsp;zbiory niezależne. Dowody, programy i&nbsp;teksty opracowały systemy AI pod kierunkiem Sinity.">
 <meta property="og:url" content="https://sinity.github.io/pl/math/">
 <meta property="og:image" content="https://sinity.github.io/figures/preview-math-pl.png">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Dziewiętnaście prac o&nbsp;parkietażach, słowach, trans&shy;wersalach niezależnych, rodzinach zbiorów, hiperdrzewach i&nbsp;entropii. Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
+    <p>Dwadzieścia prac o&nbsp;parkietażach, słowach, trans&shy;wersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i&nbsp;zbiorach niezależnych. Dowody znalazły, a&nbsp;programy i&nbsp;teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.</p>
     <p>Program <a href="https://lean-lang.org/">Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.</p>
     <p><a href="#working">Cztery prace w&nbsp;wersji roboczej</a></p>
     <nav class="research" aria-label="Tematy">
@@ -56,6 +56,7 @@
         <li class="topic"><a href="#families" style="--c:var(--oxblood)">Rodziny zbiorów</a></li>
         <li class="topic"><a href="#hypertrees" style="--c:var(--sea)">Hiperdrzewa nad ciałem liczb wymiernych</a></li>
         <li class="topic"><a href="#entropy" style="--c:var(--sky)">Entropia Rényiego</a></li>
+        <li class="topic"><a href="#independent-sets" style="--c:var(--sea)">Zbiory niezależne</a></li>
         <li><a href="#open" style="--c:var(--slate)">Pytania otwarte</a></li>
       </ul>
     </nav>
@@ -158,6 +159,7 @@
       <li><a href="#odd-counts"><span class="plate sky"><img src="../../figures/odd-counts.svg" alt=""></span><span>Zliczanie rodzin zbiorów o&nbsp;nieparzystych liczbach nadzbiorów</span></a><span class="pdf"><a href="../../math/papers/odd-upper-counts.pdf" aria-label="PDF: Zliczanie rodzin zbiorów o&nbsp;nieparzystych liczbach nadzbiorów">PDF</a></span></li>
       <li><a href="#collapse"><span class="plate sea"><img src="../../figures/collapse.svg" alt=""></span><span>Liczba etykietowanych hiperdrzew nad ciałem liczb wymiernych i&nbsp;wykładniczy koszt zapadalności</span></a><span class="pdf"><a href="../../math/papers/collapse.pdf" aria-label="PDF: Liczba etykietowanych hiperdrzew nad ciałem liczb wymiernych i&nbsp;wykładniczy koszt zapadalności">PDF</a></span></li>
       <li><a href="#rates"><span class="plate sky"><img src="../../figures/rates.svg" alt=""></span><span>Tempo wzrostu entropii Rényiego dla stacjonarnych procesów determinantalnych</span></a><span class="pdf"><a href="../../math/papers/rates.pdf" aria-label="PDF: Tempo wzrostu entropii Rényiego dla stacjonarnych procesów determinantalnych">PDF</a></span></li>
+      <li><a href="#variance"><span class="plate sea"><img src="../../figures/variance.svg" alt=""></span><span>Dolne ograniczenie wariancji w&nbsp;modelu twardego rdzenia w&nbsp;zależności od ciągu stopni</span></a><span class="pdf"><a href="../../math/papers/hard-core-variance.pdf" aria-label="PDF: Dolne ograniczenie wariancji w&nbsp;modelu twardego rdzenia w&nbsp;zależności od ciągu stopni">PDF</a></span></li>
     </ul>
   </section>
 
@@ -604,6 +606,43 @@
       </div>
     </article>
   </section>
+
+  <section class="subject" id="independent-sets">
+    <div class="head" style="--c:var(--sea)"><h2>Zbiory niezależne</h2><p>Wylosuj zbiór wierzchołków tak, aby żadne dwa nie były sąsiadami. Policz wybrane wierzchołki. Jak bardzo ich liczba zmienia się między losowaniami?</p>
+      <p>Każdy zbiór niezależny w&nbsp;grafie na trzech wierzchołkach ma jednakową szansę wylosowania. Dwie krawędzie tworzą ścieżkę. Gdy usuniemy krawędź lub domkniemy trójkąt, nowe ograniczenie staje się dokładne.</p>
+      <div class="keys" id="variance-choices" hidden>
+        <button type="button" data-edges="1" aria-pressed="false">Jedna krawędź</button>
+        <button type="button" data-edges="2" aria-pressed="true">Ścieżka</button>
+        <button type="button" data-edges="3" aria-pressed="false">Trójkąt</button>
+      </div>
+      <table id="variance-values" aria-live="polite">
+        <caption>Trzy wierzchołki o&nbsp;wadze 1 każdy</caption>
+        <tbody>
+          <tr><th scope="row">Liczba zbiorów niezależnych</th><td>5</td></tr>
+          <tr><th scope="row">Ograniczenie z&nbsp;maksymalnego stopnia</th><td>3/16</td></tr>
+          <tr><th scope="row">Ograniczenie z&nbsp;ciągu stopni</th><td>41/144</td></tr>
+          <tr><th scope="row">Rzeczywista wariancja</th><td>2/5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <article id="variance">
+      <figure><div class="plate sea"><img src="../../figures/variance.svg" alt="Jeden wybór pusty, trzy wybory jednego wierzchołka i&nbsp;jeden wybór obu końców."></div><figcaption>Pięć zbiorów niezależnych na ścieżce złożonej z&nbsp;trzech wierzchołków, pogrupowanych według liczebności. Złote kropki oznaczają wybrane wierzchołki.</figcaption></figure>
+      <div>
+        <h3><span lang="en">A degree-sequence lower bound for hard-core variance</span> <small>Dolne ograniczenie wariancji w&nbsp;modelu twardego rdzenia w&nbsp;zależności od ciągu stopni</small></h3>
+        <p class="claim">Dla każdego wierzchołka obliczamy składnik zależny od jego wagi i&nbsp;wag jego sąsiadów. Suma tych składników wyznacza dolne ograniczenie wariancji liczby wybranych wierzchołków. Równość zachodzi dokładnie wtedy, gdy wierzchołki o&nbsp;dodatnich wagach tworzą rozłączną sumę grafów pełnych.</p>
+        <p class="status"><b>Lean:</b> ograniczenie dla dowolnych nieujemnych wag wierzchołków, przypadek równych wag i&nbsp;warunki równości.</p>
+        <p class="links">
+          <a href="../../math/papers/hard-core-variance.pdf" aria-label="Praca (PDF): A degree-sequence lower bound for hard-core variance">Praca (PDF)</a>
+          <a href="https://github.com/Sinity/independent-sets" aria-label="GitHub: A degree-sequence lower bound for hard-core variance">GitHub</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/variance.tex" aria-label="Źródło f72c083: A degree-sequence lower bound for hard-core variance">Źródło f72c083</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/IndependentSets/Variance.lean" aria-label="Kod w Leanie f72c083: A degree-sequence lower bound for hard-core variance">Kod w&nbsp;Leanie f72c083</a>
+          <a href="https://arxiv.org/pdf/2505.13396v2#page=5">Davies, Sandhu i&nbsp;Tan</a>
+        </p>
+        <a class="back" href="#guide">↑ Sześć pytań</a>
+      </div>
+    </article>
+  </section>
+  <script src="../../figures/variance.js" defer></script>
 
   <section class="maps" id="maps">
     <h2>Mapy badań</h2>

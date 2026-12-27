@@ -387,3 +387,10 @@ th { font-weight: 700; }
 #families tr:nth-child(3) { color: var(--focus); font-weight: 600; }
 .back { display: inline-block; margin-top: .6rem; padding: .4rem 0; font-size: 1rem; }
 article:target { outline: 2px solid var(--focus); outline-offset: .5rem; }
+
+#variance-choices[hidden] { display: none; }
+#variance-choices { margin-block: 1.2rem; }
+#variance-values { margin-top: 1.15rem; }
+#variance-values td { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; padding-right: 0; }
+#variance-values th { text-align: left; }
+#variance-values caption { text-align: left; font-weight: 600; padding-bottom: .45rem; }

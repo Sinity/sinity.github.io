@@ -423,6 +423,24 @@ def collapse():
     body.extend(dot(x, y, 7, "b") for x, y in outer + [(0, 10)])
     save("collapse", SEA, -116, -116, 232, 210, body)
 
+def variance():
+    """The five independent sets on P3, all of equal weight."""
+    sizes = [sum(b) for b in product((0, 1), repeat=3) if not b[1] or not (b[0] or b[2])]
+    assert Counter(sizes) == {0: 1, 1: 3, 2: 1}
+    mean = Fraction(sum(sizes), len(sizes))
+    assert mean == 1 and sum((x-mean)**2 for x in sizes) / len(sizes) == Fraction(2, 5)
+    assert sum(Fraction(1, (d+2)**2) for d in [1, 2, 1]) == Fraction(41, 144)
+    body = []
+    for x, y, chosen in [(135, 23, 0), (43, 87, 1), (135, 87, 2), (227, 87, 4), (135, 151, 5)]:
+        body.append(line(x-24, y, x+24, y, "q", 3))
+        for j in range(3):
+            u = x + (j-1)*24
+            if chosen & (1 << j):
+                body.append(dot(u, y, 11, "c"))
+            else:
+                body.append(dot(u, y, 8, "f", 2.5))
+    save("variance", SEA, 0, 0, 270, 174, body)
+
 def rates():
     # Determinants, before taking powers. Use one scale for both series.
     joint = [Fraction(n, 400) for n in (621, 379, 379, 221)]
@@ -477,7 +495,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, rates): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

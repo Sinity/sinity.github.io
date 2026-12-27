@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinity: tilings, words and choices</title>
-<meta name="description" content="Tilings, words, independent transversals, set families, hypertrees and entropy. Proofs, programs and text by AI systems directed by Sinity.">
+<meta name="description" content="Tilings, words, independent transversals, set families, hypertrees, entropy and independent sets. Proofs, programs and text by AI systems directed by Sinity.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://sinity.github.io/math/">
 <link rel="alternate" hreflang="en" href="https://sinity.github.io/math/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sinity.github.io/math/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sinity: tilings, words and choices">
-<meta property="og:description" content="Tilings, words, independent transversals, set families, hypertrees and entropy. Proofs, programs and text by AI systems directed by Sinity.">
+<meta property="og:description" content="Tilings, words, independent transversals, set families, hypertrees, entropy and independent sets. Proofs, programs and text by AI systems directed by Sinity.">
 <meta property="og:url" content="https://sinity.github.io/math/">
 <meta property="og:image" content="https://sinity.github.io/figures/preview-math.png">
 <meta property="og:image:width" content="1200">
@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Nineteen papers on tilings, words, independent transversals, families of sets, hypertrees and entropy. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Twenty papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Four working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -56,6 +56,7 @@
         <li class="topic"><a href="#families" style="--c:var(--oxblood)">Families of sets</a></li>
         <li class="topic"><a href="#hypertrees" style="--c:var(--sea)">Rational hypertrees</a></li>
         <li class="topic"><a href="#entropy" style="--c:var(--sky)">Rényi entropy</a></li>
+        <li class="topic"><a href="#independent-sets" style="--c:var(--sea)">Independent sets</a></li>
         <li><a href="#open" style="--c:var(--slate)">Open questions</a></li>
       </ul>
     </nav>
@@ -158,6 +159,7 @@
       <li><a href="#odd-counts"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting set families with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-counts.pdf" aria-label="PDF: Counting set families with odd upper counts">PDF</a></span></li>
       <li><a href="#collapse"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Counting labelled rational hypertrees and the exponential cost of collapsibility</span></a><span class="pdf"><a href="papers/collapse.pdf" aria-label="PDF: Counting labelled rational hypertrees and the exponential cost of collapsibility">PDF</a></span></li>
       <li><a href="#rates"><span class="plate sky"><img src="../figures/rates.svg" alt=""></span><span>Rényi entropy rates of stationary determinantal processes</span></a><span class="pdf"><a href="papers/rates.pdf" aria-label="PDF: Rényi entropy rates of stationary determinantal processes">PDF</a></span></li>
+      <li><a href="#variance"><span class="plate sea"><img src="../figures/variance.svg" alt=""></span><span>A degree-sequence lower bound for hard-core variance</span></a><span class="pdf"><a href="papers/hard-core-variance.pdf" aria-label="PDF: A degree-sequence lower bound for hard-core variance">PDF</a></span></li>
     </ul>
   </section>
 
@@ -604,6 +606,43 @@
       </div>
     </article>
   </section>
+
+  <section class="subject" id="independent-sets">
+    <div class="head" style="--c:var(--sea)"><h2>Independent sets</h2><p>Pick a set of vertices at random, with no two neighbours allowed. Count the vertices you picked. How much does that count fluctuate from one draw to the next?</p>
+      <p>Take a graph on three vertices. Give each independent set the same chance of being drawn. With two edges the vertices form a path. Remove an edge or close the triangle and the new bound becomes exact.</p>
+      <div class="keys" id="variance-choices" hidden>
+        <button type="button" data-edges="1" aria-pressed="false">One edge</button>
+        <button type="button" data-edges="2" aria-pressed="true">Path</button>
+        <button type="button" data-edges="3" aria-pressed="false">Triangle</button>
+      </div>
+      <table id="variance-values" aria-live="polite">
+        <caption>Three vertices, each of weight 1</caption>
+        <tbody>
+          <tr><th scope="row">Number of independent sets</th><td>5</td></tr>
+          <tr><th scope="row">Maximum-degree bound</th><td>3/16</td></tr>
+          <tr><th scope="row">Degree-sequence bound</th><td>41/144</td></tr>
+          <tr><th scope="row">Actual variance</th><td>2/5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <article id="variance">
+      <figure><div class="plate sea"><img src="../figures/variance.svg" alt="One empty selection, three selections with one vertex and one with both endpoints."></div><figcaption>The five independent sets of a three-vertex path, grouped by size. Gold dots mark selected vertices.</figcaption></figure>
+      <div>
+        <h3>A degree-sequence lower bound for hard-core variance</h3>
+        <p class="claim">Each vertex contributes a term that depends on its weight and the weights of its neighbours. Add these contributions to bound the variance of the count. Equality holds exactly when the vertices of positive weight form a disjoint union of complete graphs.</p>
+        <p class="status"><b>Lean:</b> the bound for all nonnegative vertex weights, its common-weight form and the equality cases.</p>
+        <p class="links">
+          <a href="papers/hard-core-variance.pdf" aria-label="Paper (PDF): A degree-sequence lower bound for hard-core variance">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-sets" aria-label="GitHub: A degree-sequence lower bound for hard-core variance">GitHub</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/variance.tex" aria-label="Source f72c083: A degree-sequence lower bound for hard-core variance">Source f72c083</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/IndependentSets/Variance.lean" aria-label="Lean snapshot f72c083: A degree-sequence lower bound for hard-core variance">Lean snapshot f72c083</a>
+          <a href="https://arxiv.org/pdf/2505.13396v2#page=5">Davies, Sandhu and Tan</a>
+        </p>
+        <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+  </section>
+  <script src="../figures/variance.js" defer></script>
 
   <section class="maps" id="maps">
     <h2>Research maps</h2>

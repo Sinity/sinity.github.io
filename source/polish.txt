@@ -15,8 +15,8 @@ Kwadrat o boku 112 podzielony na 21 kwadratów różnej wielkości. Kwadraty, kt
 Mathematics
 Matematyka
 
-Nineteen papers, from tilings and words to hypertrees and entropy. Lean checks most of the main results. Each entry says which proofs it covers. No human mathematical review is claimed.
-Dziewiętnaście prac, od parkietaży i słów po hiperdrzewa i entropię. Lean sprawdził większość głównych wyników. Przy każdej pracy podajemy, które dowody sprawdził. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Prace są po angielsku.
+Twenty papers, from tilings and words to hypertrees and entropy. Lean checks most of the main results. Each entry says which proofs it covers. No human mathematical review is claimed.
+Dwadzieścia prac, od parkietaży i słów po hiperdrzewa i entropię. Lean sprawdził większość głównych wyników. Przy każdej pracy podajemy, które dowody sprawdził. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka. Prace są po angielsku.
 
 One tile of each size
 Po jednym kafelku każdej wielkości
@@ -80,8 +80,8 @@ Zapisuje w Linuksie, w plikach dziennika na komputerze użytkownika, to, co uży
 Sinity: tilings, words and choices
 Sinity: parkietaże, słowa i wybory
 
-Tilings, words, independent transversals, set families, hypertrees and entropy. Proofs, programs and text by AI systems directed by Sinity.
-Parkietaże, słowa, transwersale niezależne, rodziny zbiorów, hiperdrzewa i entropia. Dowody, programy i teksty opracowały systemy AI pod kierunkiem Sinity.
+Tilings, words, independent transversals, set families, hypertrees, entropy and independent sets. Proofs, programs and text by AI systems directed by Sinity.
+Parkietaże, słowa, transwersale niezależne, rodziny zbiorów, hiperdrzewa, entropia i zbiory niezależne. Dowody, programy i teksty opracowały systemy AI pod kierunkiem Sinity.
 
 Tilings, words and choices. A rectangle cut into nine different squares, with drawings from the papers.
 Parkietaże, słowa i wybory. Prostokąt podzielony na dziewięć różnych kwadratów, z rysunkami z prac.
@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Nineteen papers on tilings, words, independent transversals, families of sets, hypertrees and entropy. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Dziewiętnaście prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach i entropii. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Twenty papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Dwadzieścia prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -950,3 +950,63 @@ W Leanie sprawdzono oszacowanie dla pięciu wierszy i opis wszystkich przypadkó
 
 The paper proves the second inequality and classifies equality for five and six weighted rows. The six-row argument is a written proof.
 Praca zawiera dowód drugiej nierówności i klasyfikację przypadków równości dla pięciu i sześciu wierszy z wagami. Dowód dla sześciu wierszy jest pisemny.
+
+@A degree-sequence lower bound for hard-core variance
+Dolne ograniczenie wariancji w modelu twardego rdzenia w zależności od ciągu stopni
+
+Independent sets
+Zbiory niezależne
+
+How much can the size of a random independent set fluctuate? One paper.
+Jak bardzo może się zmieniać liczebność losowego zbioru niezależnego? Jedna praca.
+
+Pick a set of vertices at random, with no two neighbours allowed. Count the vertices you picked. How much does that count fluctuate from one draw to the next?
+Wylosuj zbiór wierzchołków tak, aby żadne dwa nie były sąsiadami. Policz wybrane wierzchołki. Jak bardzo ich liczba zmienia się między losowaniami?
+
+Take a graph on three vertices. Give each independent set the same chance of being drawn. With two edges the vertices form a path. Remove an edge or close the triangle and the new bound becomes exact.
+Każdy zbiór niezależny w grafie na trzech wierzchołkach ma jednakową szansę wylosowania. Dwie krawędzie tworzą ścieżkę. Gdy usuniemy krawędź lub domkniemy trójkąt, nowe ograniczenie staje się dokładne.
+
+One edge
+Jedna krawędź
+
+Path
+Ścieżka
+
+Triangle
+Trójkąt
+
+Three vertices, each of weight 1
+Trzy wierzchołki o wadze 1 każdy
+
+Number of independent sets
+Liczba zbiorów niezależnych
+
+Maximum-degree bound
+Ograniczenie z maksymalnego stopnia
+
+Degree-sequence bound
+Ograniczenie z ciągu stopni
+
+Actual variance
+Rzeczywista wariancja
+
+One empty selection, three selections with one vertex and one with both endpoints.
+Jeden wybór pusty, trzy wybory jednego wierzchołka i jeden wybór obu końców.
+
+The five independent sets of a three-vertex path, grouped by size. Gold dots mark selected vertices.
+Pięć zbiorów niezależnych na ścieżce złożonej z trzech wierzchołków, pogrupowanych według liczebności. Złote kropki oznaczają wybrane wierzchołki.
+
+Each vertex contributes a term that depends on its weight and the weights of its neighbours. Add these contributions to bound the variance of the count. Equality holds exactly when the vertices of positive weight form a disjoint union of complete graphs.
+Dla każdego wierzchołka obliczamy składnik zależny od jego wagi i wag jego sąsiadów. Suma tych składników wyznacza dolne ograniczenie wariancji liczby wybranych wierzchołków. Równość zachodzi dokładnie wtedy, gdy wierzchołki o dodatnich wagach tworzą rozłączną sumę grafów pełnych.
+
+<b>Lean:</b> the bound for all nonnegative vertex weights, its common-weight form and the equality cases.
+<b>Lean:</b> ograniczenie dla dowolnych nieujemnych wag wierzchołków, przypadek równych wag i warunki równości.
+
+Source f72c083
+Źródło f72c083
+
+Lean snapshot f72c083
+Kod w Leanie f72c083
+
+Davies, Sandhu and Tan
+Davies, Sandhu i Tan

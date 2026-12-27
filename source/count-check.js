@@ -60,3 +60,8 @@ for (const x of [1, -1]) for (const y of [1, -1]) {
 }
 assert.ok(gap > 1 / 4000000);
 console.log('Two-site table checked. Numerical difference of averages:', gap);
+
+const onThree = require('../figures/variance.js');
+assert.deepEqual(onThree(1), ['6', '1/3', '17/36', '17/36']);
+assert.deepEqual(onThree(2), ['5', '3/16', '41/144', '2/5']);
+assert.deepEqual(onThree(3), ['4', '3/16', '3/16', '3/16']);

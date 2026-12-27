@@ -25,3 +25,4 @@ local-lemma                independent-transversals paper/local-lemma.pdf
 odd-upper-counts           odd-upper-counts         paper/odd-upper-counts.pdf
 collapse                   hypertrees               hypertrees.pdf
 rates                      determinantal-entropy    rates.pdf
+hard-core-variance         independent-sets         variance.pdf
