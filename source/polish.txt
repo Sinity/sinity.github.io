@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Thirty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Trzydzieści cztery prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Thirty-seven papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Trzydzieści siedem prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -810,20 +810,17 @@ Zacznij od dolnej krawędzi. Należy tylko do złotego trójkąta. Po jego usuni
 For each fixed dimension <i>d</i> ≥ 2 the paper determines the exponential constant in the count of labelled rational hypertrees as the number of vertices grows. Among hypertrees on the same vertices, the fraction that can shed all their top-dimensional faces this way is exponentially small in the number of those faces.
 Dla każdego ustalonego wymiaru <i>d</i> ≥ 2 praca wyznacza stałą wzrostu wykładniczego liczby etykietowanych hiperdrzew nad ciałem liczb wymiernych, gdy przybywa wierzchołków. Wśród hiperdrzew na tych samych wierzchołkach odsetek tych, z których można tak usunąć wszystkie ściany najwyższego wymiaru, jest wykładniczo mały względem liczby tych ścian.
 
-<b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound. <b>Lean:</b> only the finite counting inequalities in Section 2 under their stated hypotheses. The repository omits that formalization.
-<b>Dowody na piśmie, nie w Leanie:</b> asymptotyka liczby hiperdrzew i oszacowanie prawdopodobieństwa zapadania. <b>Lean:</b> tylko skończone nierówności zliczające z rozdziału 2 przy podanych tam założeniach. Repozytorium nie zawiera tej formalizacji.
+<b>Lean:</b> the finite statements. These are the upper bounds for the number of hypertrees on n vertices, the rank of the boundary matrix, and the exact code for collapsible sets. <b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound.
+<b>Lean:</b> twierdzenia skończone. Są to górne ograniczenia liczby hiperdrzew na n wierzchołkach, rząd macierzy brzegu i dokładny kod dla zbiorów zapadalnych. <b>Dowody na piśmie, nie w Leanie:</b> asymptotyka liczby hiperdrzew i oszacowanie prawdopodobieństwa zapadania.
 
 Linial and Peled
 Linial i Peled
 
-Source 4ab5366
-Źródło 4ab5366
-
 Rényi entropy
 Entropia Rényiego
 
-How much uncertainty does each new observation add? Six papers.
-O ile rośnie niepewność z każdą kolejną obserwacją? Sześć prac.
+How much uncertainty does each new observation add? Eight papers.
+O ile rośnie niepewność z każdą kolejną obserwacją? Osiem prac.
 
 Can a limit survive a failed inequality?
 Czy granica istnieje mimo fałszywej nierówności?
@@ -1119,8 +1116,8 @@ Lokalna granica jednostajnych hiperdrzew nad ciałem liczb wymiernych
 Choose a rational hypertree uniformly at random and look at the faces around a random face one dimension lower. For every fixed dimension <i>d</i> ≥ 2 the picture converges to an explicit random tree as the number of vertices grows. This answers a question of András Mészáros, who found the limit when each hypertree is weighted by the square of its torsion. The two limits differ already in the number of top faces at the starting face.
 Wybierz jednostajnie losowe hiperdrzewo nad ciałem liczb wymiernych i obejrzyj otoczenie losowej ściany o wymiar niższej niż ściany najwyższe. Dla każdego ustalonego wymiaru <i>d</i> ≥ 2 obraz ten zbiega do jawnie opisanego losowego drzewa, gdy przybywa wierzchołków. To odpowiedź na pytanie Andrása Mészárosa, który znalazł granicę dla hiperdrzew ważonych kwadratem rzędu torsji. Obie granice różnią się już liczbą najwyższych ścian przy ścianie początkowej.
 
-<b>Written proofs, not in Lean:</b> all results. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence.
-<b>Dowody na piśmie, nie w Leanie:</b> wszystkie wyniki. Oszacowania prawdopodobieństwa błędu są wykładnicze względem liczby ścian przy ustalonym promieniu. Dowód nie podaje tempa zbieżności.
+<b>Lean:</b> two finite steps, the rank of the boundary matrix and a counting lemma. <b>Written proofs, not in Lean:</b> the results themselves. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence.
+<b>Lean:</b> dwa skończone kroki: rząd macierzy brzegu i lemat o zliczaniu. <b>Dowody na piśmie, nie w Leanie:</b> same wyniki. Oszacowania prawdopodobieństwa błędu są wykładnicze względem liczby ścian przy ustalonym promieniu. Dowód nie podaje tempa zbieżności.
 
 For triangles: the share of edges in exactly 1, 2, 3, … triangles. Gold is the uniform choice, white the torsion-weighted one. An edge lies in just one triangle with probability 16.1% against 13.5%.
 Dla trójkątów: odsetek krawędzi należących do dokładnie 1, 2, 3, … trójkątów. Złote słupki to wybór jednostajny, białe to wybór ważony torsją. Krawędź należy do jednego trójkąta z prawdopodobieństwem 16,1% wobec 13,5%.
@@ -1197,11 +1194,11 @@ Sześć grup po cztery kropki ułożonych w krąg. Połowa kropek jest mała i b
 Source 9fc5133
 Źródło 9fc5133
 
-<a>How many factors make a Cartesian product Hamiltonian?</a> · <a>TeX</a> · <a>Source 48c51f1</a>
-<a>How many factors make a Cartesian product Hamiltonian?</a> · <a>TeX</a> · <a>Źródło 48c51f1</a>
+<a>How many factors make a Cartesian product Hamiltonian?</a> · <a>TeX</a> · <a>Lean</a> · <a>Source 822edaa</a>
+<a>How many factors make a Cartesian product Hamiltonian?</a> · <a>TeX</a> · <a>Lean</a> · <a>Źródło 822edaa</a>
 
-Combine connected graphs with 2 to m vertices each into a Cartesian product. If every factor is bipartite with parts of different sizes, no Hamilton cycle exists. Otherwise one exists as soon as there are enough factors. In the worst case the number needed is ½ m log m + (log 2) m + o(m), with natural logarithms. The exact number is open. The proof is written and has no Lean or human review.
-Połącz spójne grafy, każdy o liczbie wierzchołków od 2 do m, w iloczyn kartezjański. Jeśli każdy czynnik jest dwudzielny i ma części różnej wielkości, cykl Hamiltona nie istnieje. W przeciwnym razie istnieje, gdy tylko czynników jest dość dużo. W najgorszym przypadku potrzeba ich ½ m log m + (log 2) m + o(m), z logarytmem naturalnym. Dokładna liczba pozostaje otwarta. Dowód jest na piśmie, bez formalizacji w Leanie i bez recenzji człowieka.
+Combine connected graphs with 2 to m vertices each into a Cartesian product. If every factor is bipartite with parts of different sizes, no Hamilton cycle exists. Otherwise one exists as soon as there are enough factors. In the worst case the number needed is ½ m log m + (log 2) m + o(m), with natural logarithms. The exact number is open. Lean verifies the inequality behind the lower bound. The upper bound is a written proof without human review.
+Połącz spójne grafy, każdy o liczbie wierzchołków od 2 do m, w iloczyn kartezjański. Jeśli każdy czynnik jest dwudzielny i ma części różnej wielkości, cykl Hamiltona nie istnieje. W przeciwnym razie istnieje, gdy tylko czynników jest dość dużo. W najgorszym przypadku potrzeba ich ½ m log m + (log 2) m + o(m), z logarytmem naturalnym. Dokładna liczba pozostaje otwarta. Lean potwierdza nierówność, z której wynika dolne ograniczenie. Górne ograniczenie ma dowód na piśmie, bez recenzji człowieka.
 
 @Uniform simplicial forests beyond the homology threshold
 Jednostajne lasy symplicjalne powyżej progu homologii
@@ -1233,8 +1230,8 @@ Weź kwadraty kostki w n wymiarach. Drzewo kwadratowe zachowuje wszystkie krawę
 Can you fold up a random tree by removing squares at free edges? The chance tends to zero. For faces of dimension three or more it is exponentially small. For squares it falls more slowly than that.
 Czy losowe drzewo można złożyć, usuwając kwadraty przy wolnych krawędziach? Szansa dąży do zera. Dla ścian wymiaru trzy i wyższego jest wykładniczo mała. Dla kwadratów maleje wolniej.
 
-<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> how fast the chance falls for squares.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> jak szybko maleje ta szansa dla kwadratów.
+<b>Lean:</b> three finite steps, namely the extension inequality, a count that bounds torsion, and the example of twenty squares in dimension five. <b>Written proof, not in Lean:</b> the results themselves. <b>Open:</b> how fast the chance falls for squares.
+<b>Lean:</b> trzy skończone kroki: nierówność o uzupełnianiu, zliczanie dające ograniczenie torsji i przykład dwudziestu kwadratów w wymiarze pięć. <b>Dowód na piśmie, nie w Leanie:</b> same wyniki. <b>Otwarte:</b> jak szybko maleje ta szansa dla kwadratów.
 
 Five of the six faces of a cube, seen through the open side. They form a tree. The sixth face would close the surface.
 Pięć z sześciu ścian sześcianu, widzianych przez otwartą stronę. Tworzą drzewo. Szósta ściana zamknęłaby powierzchnię.
@@ -1412,3 +1409,66 @@ Losowy cykl Hamiltona przechodzi przez wszystkie N = 2<sup>d</sup> wierzchołkó
 
 Supplement with Lean
 Dodatek z Leanem
+
+@Pair information of determinantal processes
+Informacja w parach procesów determinantalnych
+
+How much do the bits of a random sequence depend on each other in total, and how much of this can you see by looking at two bits at a time? For determinantal processes the pairs show almost everything. The total is at least the sum over all pairs, and at most a constant times that sum and a logarithmic factor.
+Jak bardzo bity losowego ciągu zależą od siebie łącznie i ile z tego widać, gdy patrzy się na dwa bity naraz? W procesach determinantalnych pary pokazują prawie wszystko. Łączna zależność jest co najmniej równa sumie po wszystkich parach, a najwyżej tej sumie razy stała i czynnik logarytmiczny.
+
+In general this fails. If the third bit says whether the first two agree, all pairs of fair bits look independent, but the three together are not. The bound holds for every finite Hermitian kernel, with no condition on its size, rank or density. The logarithm cannot be left out.
+W ogólności tak nie jest. Jeśli trzeci bit mówi, czy dwa pierwsze są zgodne, każda para rzetelnych bitów wygląda na niezależną, a cała trójka już nie. Ograniczenie zachodzi dla każdego skończonego jądra hermitowskiego, bez warunków na jego rozmiar, rząd ani gęstość. Logarytmu nie można pominąć.
+
+<b>Written proof, not in Lean:</b> the whole result. The constant is not computed.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. Stała nie jest obliczona.
+
+Eight neighbouring bits of the discrete sine process at density one half. A wider arc means that two bits tell more about each other. Bits at even distance tell nothing.
+Osiem sąsiednich bitów dyskretnego procesu sinusowego o gęstości jedna druga. Szerszy łuk oznacza, że dwa bity mówią o sobie więcej. Bity w parzystej odległości nie mówią nic.
+
+Eight dots in a row joined by arcs. The arcs between neighbours are the widest.
+Osiem kropek w rzędzie połączonych łukami. Łuki między sąsiadami są najszersze.
+
+Source 47919c9
+Źródło 47919c9
+
+@Determinantal processes of finite range forget exponentially fast
+Procesy determinantalne o skończonym zasięgu zapominają wykładniczo szybko
+
+Suppose the kernel of a determinantal process links only positions at distance at most b. To predict the next bit, how much do you lose if you remember only the last w bits? The loss falls exponentially in w, at a rate that depends only on b.
+Załóżmy, że jądro procesu determinantalnego łączy tylko pozycje odległe o najwyżej b. Ile tracisz przy przewidywaniu następnego bitu, jeśli pamiętasz tylko ostatnie w bitów? Strata maleje wykładniczo wraz z w, w tempie zależnym tylko od b.
+
+Such results usually need the spectrum of the kernel to stay away from 0 and 1. Here it may touch both. The same holds for two long blocks: given w bits between them, they share exponentially little information. For one kernel of range 1 the loss is at least about 4 to the power −w, so nothing faster than exponential is possible in general.
+Takie wyniki zwykle wymagają, by widmo jądra było oddzielone od 0 i 1. Tutaj może ich dotykać. To samo dotyczy dwóch długich bloków: przy danych w bitach między nimi mają wykładniczo mało wspólnej informacji. Dla pewnego jądra o zasięgu 1 strata wynosi co najmniej około 4 do potęgi −w, więc w ogólności nie da się szybciej niż wykładniczo.
+
+<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the best rate for each range.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> najlepsze tempo dla każdego zasięgu.
+
+A kernel of range 2 on 13 positions. Only entries within two places of the diagonal can differ from zero.
+Jądro o zasięgu 2 na 13 pozycjach. Tylko wyrazy odległe o najwyżej dwa miejsca od przekątnej mogą być różne od zera.
+
+A square grid with a diagonal band of coloured cells.
+Kwadratowa siatka z ukośnym pasem kolorowych pól.
+
+Source ba82380
+Źródło ba82380
+
+@Eight rows need three marked rows
+Osiem wierszy wymaga trzech zaznaczonych
+
+For up to seven groups, a computer found a short certificate for the bound 2dⁿ. It writes the difference as a sum of terms that cannot be negative. Can the same kind of certificate settle eight groups? Not in the same form. Every certificate for eight groups needs a term with correction factors in at least three different groups. Up to seven groups, two were enough.
+Dla co najwyżej siedmiu grup komputer znalazł krótki certyfikat dla granicy 2dⁿ. Zapisuje on różnicę jako sumę składników, które nie mogą być ujemne. Czy taki certyfikat rozstrzygnie osiem grup? Nie w tej samej postaci. Każdy certyfikat dla ośmiu grup musi mieć składnik z czynnikami poprawkowymi w co najmniej trzech różnych grupach. Do siedmiu grup wystarczały dwie.
+
+This holds even if the certificate only has to prove some positive bound. If every half of a group clashes with at most one other half, three are enough: the paper gives an exact identity with 19 terms. Certificates with larger terms are not excluded.
+Dotyczy to nawet certyfikatów, które mają dowieść jakiejkolwiek dodatniej granicy. Gdy każda połowa grupy wchodzi w konflikt z najwyżej jedną inną połową, trzy wystarczają: praca podaje dokładną tożsamość z 19 składnikami. Certyfikatów z większymi składnikami praca nie wyklucza.
+
+<b>Written proof, not in Lean:</b> the need for three groups. <b>Computation:</b> the identity with 19 terms, checked exactly in all 75 cases. <b>Open:</b> the bound for eight groups.
+<b>Dowód na piśmie, nie w Leanie:</b> konieczność trzech grup. <b>Obliczenia:</b> tożsamość z 19 składnikami, sprawdzona dokładnie we wszystkich 75 przypadkach. <b>Otwarte:</b> granica dla ośmiu grup.
+
+One of the two systems in the proof. Each pair of dots is a group cut into halves, and lines are clashes. Four groups form a ring and four have no clashes. The other system has no clashes at all.
+Jeden z dwóch układów z dowodu. Każda para kropek to grupa podzielona na połowy, a linie to konflikty. Cztery grupy tworzą krąg, a cztery nie mają konfliktów. Drugi układ nie ma żadnych konfliktów.
+
+Four pairs of dots joined in a ring, and below them four pairs without lines.
+Cztery pary kropek połączone w krąg, a pod nimi cztery pary bez linii.
+
+Source 7f7698f
+Źródło 7f7698f

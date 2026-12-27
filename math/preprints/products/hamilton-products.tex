@@ -9,7 +9,7 @@
 \newcommand{\cp}{\mathbin{\square}}
 \title{How many factors make a Cartesian product Hamiltonian?}
 \author{Sinity}
-\date{27 December 2026\\[2pt]\small Research preprint}
+\date{27 December 2026, revised 28 December 2026\\[2pt]\small Research preprint}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -36,9 +36,9 @@ The consequence follows from $1/a=m/2+O(1)$. The bound $2^{128}$ is chosen for c
 
 \paragraph{Context.} Diskin and Geisler \cite{DG} proved that a product of more than $2\log m$ connected \emph{regular} graphs of order at most $m$ has a matching missing at most one vertex. Geisler \cite{G} proved in December 2026 that such products have a Hamilton cycle if the number of factors is large in terms of $m$, and noted that stars make regularity necessary there. We replace regularity by the weakest possible condition and determine the threshold up to a lower order term. In an earlier working paper \cite{C} we showed that the lower bound in Theorem~\ref{main} is the exact threshold, for $m\ge512$, for a spanning family of disjoint cycles. We do not know whether $T(m)$ equals this number for large $m$. Batagelj and Pisanski \cite{BP} characterized the Hamiltonian products of a tree and a cycle. We use their construction, which is also behind \cite[Lemma~3.1]{G}.
 
-\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proof was checked by other AI systems and has had no independent human review. It is not formally verified. A literature search on the date above found no earlier determination of $T(m)$. The search was not exhaustive and we make no claim of priority.
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proof was checked by other AI systems and has had no independent human review. The inequality behind the lower bound is verified in Lean, see Section~\ref{lower}. The upper bound is not formally verified. A literature search on 27 December 2026 found no earlier determination of $T(m)$. The search was not exhaustive and we make no claim of priority.
 
-\section{Lower bound}
+\section{Lower bound}\label{lower}
 Let $F$ consist of a star with centre $v$ and $m-4$ leaves, a triangle, and one edge, the \emph{bridge}, from $v$ to the triangle. It has $m$ vertices and is not bipartite. Let $G$ be the product of $F$ with $j$ stars $K_{1,m-1}$. Give the leaves of every star, including the one in $F$, the sign $+1$ and the centres $-1$. Let $W$ be the set of tuples whose first coordinate is in the star of $F$, and give a tuple in $W$ the product of its signs. The signs of adjacent tuples in $W$ differ, and the sum of all signs is $(m-5)(m-2)^j$.
 
 Suppose $G$ has a Hamilton cycle $C$, or just a spanning family of disjoint cycles. Sum over $W$ the sign times the degree in $C$. The result is $2(m-5)(m-2)^j$. Edges of $C$ inside $W$ cancel. The other edges leave $W$ over copies of the bridge. There is one copy at each tuple with first coordinate $v$, used at most once, and $\frac12(m^j-(m-2)^j)$ of these tuples are positive. Hence
@@ -46,6 +46,8 @@ Suppose $G$ has a Hamilton cycle $C$, or just a spanning family of disjoint cycl
  2(m-5)(m-2)^j\le\tfrac12\big(m^j-(m-2)^j\big),\qquad\text{that is,}\qquad(4m-19)\,q^j\le1 .
 \]
 This fails if $j=\lceil\log(4m-19)/a\rceil-1$. So $T(m)$ exceeds $1+j$.
+
+The file \texttt{StarProduct.lean} contains a formal proof of this argument in Lean 4 with Mathlib. With $a=m-4$, the theorem \texttt{StarProduct.two\_regular} says that a spanning subgraph of $G$ in which all degrees are $2$ implies $(4m-19)(m-2)^j\le m^j$. The theorem \texttt{StarProduct.not\_hamiltonian} says that $G$ has no Hamilton cycle if the opposite strict inequality holds. The file also shows that the factors are connected graphs with $m$ vertices and that $F$ is not bipartite. The proofs use only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The logarithm in the last step is not part of the formal proof.
 
 \section{A cube with one-way streets}
 Let $h=\lfloor\sqrt{(\log_2m)/8}\rfloor\ge4$, so $n=2^h\ge16$ and $m\ge2^{8h^2}=n^{8h}$. Let $g(0),\dots,g(n-1)$ be the cyclic reflected Gray code of $\{0,1\}^h$, $g(t)=t\oplus\lfloor t/2\rfloor$. Labelling by $(g(t),g(u))$, we use pairs $(t,u)\in(\mathbb Z/n)^2$ for the vertices of the cube $Q_{2h}$, and write the bits as signs $b_1,\dots,b_{2h}\in\{1,-1\}$. Then $\prod_ib_i=(-1)^{t+u}$, which we call the \emph{parity} of the label. We allow only the arcs

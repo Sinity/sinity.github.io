@@ -121,6 +121,18 @@ const catalogue = {
       "context": "The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis."
     },
     {
+      "slug": "three-marked-rows",
+      "title": "Eight rows need three marked rows",
+      "group": "choices",
+      "claim": "For up to seven groups, a computer found a short certificate for the bound 2dⁿ. It writes the difference as a sum of terms that cannot be negative. Can the same kind of certificate settle eight groups? Not in the same form. Every certificate for eight groups needs a term with correction factors in at least three different groups. Up to seven groups, two were enough.",
+      "status": "<b>Written proof, not in Lean:</b> the need for three groups. <b>Computation:</b> the identity with 19 terms, checked exactly in all 75 cases. <b>Open:</b> the bound for eight groups.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/7f7698f21233cf6bc42143d6c8eb94a8be49be69/paper/three-marked-rows.tex",
+      "lean": false,
+      "pdf": "../papers/three-marked-rows.pdf",
+      "record": "",
+      "context": "Here T is the value of one term. If a term has correction factors in at most two groups, this inequality holds for it. So it would hold for a sum of such terms too."
+    },
+    {
       "slug": "classes",
       "title": "When are there at least 2dⁿ independent transversals?",
       "group": "choices",
@@ -293,9 +305,9 @@ const catalogue = {
       "title": "Counting labelled rational hypertrees and the exponential cost of collapsibility",
       "group": "hypertrees",
       "claim": "For each fixed dimension <i>d</i> ≥ 2 the paper determines the exponential constant in the count of labelled rational hypertrees as the number of vertices grows. Among hypertrees on the same vertices, the fraction that can shed all their top-dimensional faces this way is exponentially small in the number of those faces.",
-      "status": "<b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound. <b>Lean:</b> only the finite counting inequalities in Section 2 under their stated hypotheses. The repository omits that formalization.",
-      "source": "https://github.com/Sinity/hypertrees/blob/4ab53668dc6dc46a0106a47016fef558550edd77/hypertrees.tex",
-      "lean": false,
+      "status": "<b>Lean:</b> the finite statements. These are the upper bounds for the number of hypertrees on n vertices, the rank of the boundary matrix, and the exact code for collapsible sets. <b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound.",
+      "source": "https://github.com/Sinity/hypertrees/tree/ba82380d1bfc4910ebf86734bca2bc14ab20079c/lean",
+      "lean": true,
       "pdf": "../papers/collapse.pdf",
       "record": "",
       "context": "For fixed dimension d ≥ 2 and sufficiently many vertices, a positive constant c<sub>d</sub> works. Here T counts all labelled rational hypertrees and C counts the collapsible ones. Each hypertree has s top faces. The scale of the exponent is therefore quadratic in n for triangles."
@@ -305,9 +317,9 @@ const catalogue = {
       "title": "The local limit of uniform rational hypertrees",
       "group": "hypertrees",
       "claim": "Choose a rational hypertree uniformly at random and look at the faces around a random face one dimension lower. For every fixed dimension <i>d</i> ≥ 2 the picture converges to an explicit random tree as the number of vertices grows. This answers a question of András Mészáros, who found the limit when each hypertree is weighted by the square of its torsion. The two limits differ already in the number of top faces at the starting face.",
-      "status": "<b>Written proofs, not in Lean:</b> all results. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence.",
-      "source": "https://github.com/Sinity/hypertrees/blob/5ca8713c8e3b2b156c07ce82a6374d6a98686de4/local-limit.tex",
-      "lean": false,
+      "status": "<b>Lean:</b> two finite steps, the rank of the boundary matrix and a counting lemma. <b>Written proofs, not in Lean:</b> the results themselves. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence.",
+      "source": "https://github.com/Sinity/hypertrees/tree/ba82380d1bfc4910ebf86734bca2bc14ab20079c/lean",
+      "lean": true,
       "pdf": "../papers/local-limit.pdf",
       "record": "",
       "context": "For triangles d = 2, λ ≈ 2.149 and x ≈ 0.284. A typical edge belongs to L + K triangles, where L is a Poisson variable of mean λ conditioned to be positive, and K is an independent Poisson variable of mean dx. The average is d + 1 = 3, since a hypertree has almost as many triangles as there are edges, and every triangle has three sides."
@@ -329,9 +341,9 @@ const catalogue = {
       "title": "Uniform cubical trees and the probability of collapse",
       "group": "hypertrees",
       "claim": "Take the squares of a cube in n dimensions. A square tree keeps all edges and as many squares as possible, so that no combination of the squares has zero boundary. The paper counts these trees up to a factor exp(o(D)), where D is the number of edges, and describes what surrounds a typical edge. It does the same for faces of every fixed dimension.",
-      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> how fast the chance falls for squares.",
-      "source": "https://github.com/Sinity/hypertrees/blob/bca2dbf557ed9b697cbbb2e6e85be1dedf797b2d/cubes.tex",
-      "lean": false,
+      "status": "<b>Lean:</b> three finite steps, namely the extension inequality, a count that bounds torsion, and the example of twenty squares in dimension five. <b>Written proof, not in Lean:</b> the results themselves. <b>Open:</b> how fast the chance falls for squares.",
+      "source": "https://github.com/Sinity/hypertrees/tree/ba82380d1bfc4910ebf86734bca2bc14ab20079c/lean",
+      "lean": true,
       "pdf": "../papers/cubes.pdf",
       "record": "",
       "context": "This is the case of squares, with positive constants a and b. Both exponents grow without bound, but more slowly than D, the number of edges. In higher dimensions the exponent is proportional to D."
@@ -390,7 +402,7 @@ const catalogue = {
       "group": "entropy",
       "claim": "Keep each whole number with probability t, independently of the others, and use the kept numbers as frequencies. Can sums of these pure waves approximate every square-integrable function on a given part E of the circle? Almost surely yes if t is at least the share of the circle that E covers, and almost surely no otherwise. The case of equality is included.",
       "status": "<b>Written proof, not in Lean:</b> the whole result.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/random-sampling.tex",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/random-sampling.tex",
       "lean": false,
       "pdf": "../papers/random-sampling.pdf",
       "record": "",
@@ -407,6 +419,30 @@ const catalogue = {
       "pdf": "../papers/short-memory.pdf",
       "record": "",
       "context": "The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product."
+    },
+    {
+      "slug": "pair-information",
+      "title": "Pair information of determinantal processes",
+      "group": "entropy",
+      "claim": "How much do the bits of a random sequence depend on each other in total, and how much of this can you see by looking at two bits at a time? For determinantal processes the pairs show almost everything. The total is at least the sum over all pairs, and at most a constant times that sum and a logarithmic factor.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. The constant is not computed.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/pair-information.tex",
+      "lean": false,
+      "pdf": "../papers/pair-information.pdf",
+      "record": "",
+      "context": "D is the total dependence: how far the process is from independent bits with the same densities. I₂ adds up the information that each pair shares, and s is the sum of the variances of the bits. C is the same constant for all processes."
+    },
+    {
+      "slug": "finite-range",
+      "title": "Determinantal processes of finite range forget exponentially fast",
+      "group": "entropy",
+      "claim": "Suppose the kernel of a determinantal process links only positions at distance at most b. To predict the next bit, how much do you lose if you remember only the last w bits? The loss falls exponentially in w, at a rate that depends only on b.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the best rate for each range.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/banded-history.tex",
+      "lean": false,
+      "pdf": "../papers/finite-range.pdf",
+      "record": "",
+      "context": "The loss is measured in nats per prediction. The numbers 40 and 2 are not claimed to be best possible. What matters is that the bound does not depend on the kernel in any other way."
     },
     {
       "slug": "variance",

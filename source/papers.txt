@@ -44,3 +44,6 @@ short-memory               determinantal-entropy     short-memory.pdf
 dense-matchings            dense-matchings           dense-matchings.pdf
 lorentzian-colourings      lorentzian-colourings     lorentzian-colourings.pdf
 partial-counts             independent-transversals  paper/partial-counts.pdf
+pair-information           determinantal-entropy     pair-information.pdf
+finite-range               determinantal-entropy     banded-history.pdf
+three-marked-rows          independent-transversals  paper/three-marked-rows.pdf

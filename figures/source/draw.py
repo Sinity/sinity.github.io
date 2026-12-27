@@ -401,6 +401,28 @@ def partial_counts():
     proved = [k for k in range(1, n + 1) if 130 * k <= 53 * n + 260]; assert proved == list(range(1, 15))
     body = [f'<rect class="{"b" if k in proved else "p"}" x="{f(7.2 * (k - 1))}" y="{f(-7 * math.log(R[k]))}" width="5.4" height="{f(7 * math.log(R[k]))}"/>' for k in range(1, n + 1)]
     save("partial-counts", SKY, -10, -210, 234, 234, body + [line(-2, 0, 216, 0, "k", 2)])
+def pair_information():
+    """Mutual information of each pair among eight neighbouring bits of the discrete sine process at density 1/2."""
+    n = 8; X = lambda k: (k - (n - 1) / 2) * 29; info = {}
+    for i, j in combinations(range(n), 2):
+        d = (math.sin(math.pi * (j - i) / 2) / (math.pi * (j - i)))**2
+        info[i, j] = 2 * sum(q * math.log(4 * q) for q in (.25 - d, .25 + d))
+    assert all((info[i, j] < 1e-9) == ((j - i) % 2 == 0) for i, j in info) and max(info.values()) == info[0, 1] > 8 * info[0, 3]
+    body = [f'<path class="r" d="M{f(X(i))} 62A{f((X(j) - X(i)) / 2)} {f((X(j) - X(i)) / 2)} 0 0 1 {f(X(j))} 62" stroke-width="{f(26 * math.sqrt(v))}" opacity=".8"/>' for (i, j), v in sorted(info.items(), key=lambda x: x[1]) if v > 1e-9]
+    save("pair-information", SKY, -118, -118, 236, 236, body + [dot(X(k), 62, 8, "a") for k in range(n)])
+def finite_range():
+    """The entries of a kernel of range 2 on 13 positions."""
+    n, b, c = 13, 2, 17; at = lambda k: (k - n / 2) * c
+    cells = [(i, j) for i in range(n) for j in range(n)]; near = [x for x in cells if abs(x[0] - x[1]) <= b]; assert len(near) == n * (2 * b + 1) - b * (b + 1)
+    save("finite-range", SKY, -118, -118, 236, 236, [f'<rect class="{"p" if abs(i - j) > b else "a" if i == j else "b"} s" x="{f(at(j))}" y="{f(at(i))}" width="{c}" height="{c}" stroke-width="2"/>' for i, j in cells])
+def three_marked_rows():
+    """Eight rows of two halves: a ring of four rows, and four rows without conflicts."""
+    ring = [((c * 52 - s * 17, s * 52 + c * 17 - 32), (c * 52 + s * 17, s * 52 - c * 17 - 32)) for c, s in ((0, -1), (1, 0), (0, 1), (-1, 0))]
+    free = [((x - 12, 86), (x + 12, 86)) for x in (-84, -28, 28, 84)]; E = [(ring[i][0], ring[(i + 1) % 4][1]) for i in range(4)]
+    assert len({p for e in E for p in e}) == 8 and all(abs(math.dist(*e) - math.dist(*E[0])) < 1e-9 < math.dist(*e) < 52 for e in E)
+    body = [line(*u, *v, "q", 5) for u, v in E]
+    for u, v in ring + free: body += [line(*u, *v, "k", 29), line(*u, *v, "s", 24), dot(*u, 8, "a"), dot(*v, 8, "b")]
+    save("three-marked-rows", SKY, -118, -118, 236, 236, body)
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -656,7 +678,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

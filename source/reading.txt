@@ -441,3 +441,33 @@ The number of Hamilton cycles is known up to a bounded shift of its growth rate.
 Liczbę cykli Hamiltona znamy z dokładnością do ograniczonego przesunięcia tempa wzrostu. Większości cykli nie da się więc opisać dużo krócej, niż wynosi logarytm tej liczby. Każda reguła, która dobrze zgaduje, dałaby krótszy opis.
 The proof cuts the cycle into blocks and reveals them in random order. Vertices that were revealed earlier already save the one nat, and the rule would have to save more on top. For this to work, few edges of the cube may run inside a block. That needs a separate argument about random signs on the blocks.
 Dowód tnie cykl na bloki i odsłania je w losowej kolejności. Wierzchołki odsłonięte wcześniej już dają oszczędność jednego nata, a reguła musiałaby oszczędzić jeszcze więcej. Wymaga to, by niewiele krawędzi kostki leżało wewnątrz bloków. Potrzebny jest do tego osobny argument z losowymi znakami na blokach.
+
+pair-information
+Look at two bits at a time
+Patrz na dwa bity naraz
+I₂ ≤ D ≤ C · I₂ · (1 + log₊(s / I₂))
+I₂ ≤ D ≤ C · I₂ · (1 + log₊(s / I₂))
+D is the total dependence: how far the process is from independent bits with the same densities. I₂ adds up the information that each pair shares, and s is the sum of the variances of the bits. C is the same constant for all processes.
+D to łączna zależność: odległość procesu od niezależnych bitów o tych samych gęstościach. I₂ sumuje informację wspólną dla każdej pary, a s jest sumą wariancji bitów. C to ta sama stała dla wszystkich procesów.
+The proof of the upper bound reveals the bits one at a time in random order. A revealed bit can make the others more dependent. The order therefore adapts: bits whose situation has changed too much are set aside, and a weighted count of closed walks shows that this happens rarely enough.
+Dowód górnego ograniczenia odsłania bity po jednym w losowej kolejności. Odsłonięty bit może zwiększyć zależność pozostałych. Kolejność więc się dostosowuje: bity, których sytuacja zmieniła się za bardzo, odkłada się na bok, a ważone zliczanie zamkniętych spacerów pokazuje, że zdarza się to dostatecznie rzadko.
+
+finite-range
+A short memory is almost as good as a long one
+Krótka pamięć jest prawie tak dobra jak długa
+loss ≤ (1 − 1 / (40 b²))<sup>⌊w / 2b⌋</sup>
+strata ≤ (1 − 1 / (40 b²))<sup>⌊w / 2b⌋</sup>
+The loss is measured in nats per prediction. The numbers 40 and 2 are not claimed to be best possible. What matters is that the bound does not depend on the kernel in any other way.
+Stratę mierzy się w natach na jedno przewidywanie. Nie twierdzimy, że liczby 40 i 2 są najlepsze. Ważne, że ograniczenie nie zależy od jądra w żaden inny sposób.
+Given the bits in between, the two sides interact only through small matrices. The proof follows how one such matrix changes when another stretch of 2b bits is revealed. On average its size shrinks by a fixed factor, because the count of ones in the stretch has a bounded variance.
+Przy danych bitach pośrodku obie strony oddziałują tylko przez małe macierze. Dowód śledzi, jak taka macierz zmienia się po odsłonięciu kolejnych 2b bitów. Średnio jej rozmiar maleje o stały czynnik, bo liczba jedynek w tym odcinku ma ograniczoną wariancję.
+
+three-marked-rows
+Two systems no short certificate can satisfy
+Dwa układy, z którymi krótki certyfikat sobie nie radzi
+8 · T(ring and four free groups) &nbsp;≥&nbsp; T(no clashes)
+8 · T(krąg i cztery wolne grupy) &nbsp;≥&nbsp; T(bez konfliktów)
+Here T is the value of one term. If a term has correction factors in at most two groups, this inequality holds for it. So it would hold for a sum of such terms too.
+T oznacza tu wartość jednego składnika. Jeśli składnik ma czynniki poprawkowe w najwyżej dwóch grupach, spełnia tę nierówność. Spełniałaby ją więc także suma takich składników.
+But the count itself is exactly 8 times smaller when four of the eight groups form the ring. Once you subtract any positive bound from both counts, the inequality fails. So some term must have factors in a third group.
+Sama liczba wyborów jest jednak dokładnie 8 razy mniejsza, gdy cztery z ośmiu grup tworzą krąg. Po odjęciu od obu liczb dowolnej dodatniej granicy nierówność przestaje zachodzić. Jakiś składnik musi więc mieć czynniki w trzeciej grupie.

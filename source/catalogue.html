@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Thirty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Thirty-seven papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -69,7 +69,7 @@
     <p id="history-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/history/path.pdf">The cost of limited history on a determinantal path</a> · <a href="/math/preprints/history/path.tex">TeX</a><br>How much prediction accuracy does each extra read buy? The answer depends on the structure of the source. The main rate has a written proof.</p>
     <p id="weighted-cuts-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/weighted-cuts/weighted-cuts.pdf">Small cuts in the weighted independent transversal problem</a> · <a href="/math/preprints/weighted-cuts/weighted-cuts.tex">TeX</a><br>A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open.</p>
     <p id="cycle-covers"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/covers/thresholds.pdf">Exact thresholds for cycle covers of Cartesian products</a> · <a href="/math/preprints/covers/thresholds.tex">TeX</a><br>How many factors force disjoint cycles to cover every vertex? This draft treats two definitions of a cycle cover. The proofs have no Lean or human review.</p>
-    <p id="hamilton-products"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/products/hamilton-products.pdf">How many factors make a Cartesian product Hamiltonian?</a> · <a href="/math/preprints/products/hamilton-products.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/48c51f1b706a97e0918c4b3ff9ea1463ed7fdc2f/products">Source 48c51f1</a><br>Combine connected graphs with 2 to m vertices each into a Cartesian product. If every factor is bipartite with parts of different sizes, no Hamilton cycle exists. Otherwise one exists as soon as there are enough factors. In the worst case the number needed is ½ m log m + (log 2) m + o(m), with natural logarithms. The exact number is open. The proof is written and has no Lean or human review.</p>
+    <p id="hamilton-products"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/products/hamilton-products.pdf">How many factors make a Cartesian product Hamiltonian?</a> · <a href="/math/preprints/products/hamilton-products.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/blob/822edaa35e44914705dea130555bc8f92fc2e993/products/StarProduct.lean">Lean</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/822edaa35e44914705dea130555bc8f92fc2e993/products">Source 822edaa</a><br>Combine connected graphs with 2 to m vertices each into a Cartesian product. If every factor is bipartite with parts of different sizes, no Hamilton cycle exists. Otherwise one exists as soon as there are enough factors. In the worst case the number needed is ½ m log m + (log 2) m + o(m), with natural logarithms. The exact number is open. Lean verifies the inequality behind the lower bound. The upper bound is a written proof without human review.</p>
     <p id="hypercube"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/hypercube/hamilton-cubes.pdf">Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a href="/math/preprints/hypercube/hamilton-cubes.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/2cb6a3297085bdd0dead50356924561c16a6d178/cube">Source 2cb6a32</a><br>How many ways are there to visit all words of d bits by flipping one bit at a time and return to the start? Written as a power with one factor per word, the factor lies between (d − 0.2105)/e and d/e + O(d<sup>−1/10</sup>) for all large d. This answers problem P12 of Mütze’s survey, which had asked for the leading multiplier. The proof is written and has no Lean or human review. The constant uses a short exact computation.</p>
     <p id="hamilton-prediction"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/prediction/hamilton-prediction.pdf">Predicting the next step of a random Hamilton cycle</a> · <a href="/math/preprints/prediction/hamilton-prediction.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/blob/5b0e820234696c00cc9c1c359193d452badc089a/prediction/TourRank.lean">Lean</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/5b0e820234696c00cc9c1c359193d452badc089a/prediction">Source 5b0e820</a><br>Follow a random Hamilton cycle and guess each next vertex. On graphs with many Hamilton cycles it is almost optimal to choose uniformly among the neighbours not yet visited. On the d-dimensional cube the logarithmic loss per step is log d − 1, with an average error O(√(log d / d)). So knowing the visited vertices is worth one nat per step, and the rest of the past is worth almost nothing. Lean verifies the central inequality and the general bound for the loss. The step to the cube is a written proof without human review.</p>
     <p id="hamilton-memory"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/memory/hamilton-memory.pdf">Predicting a random Hamilton cycle of the hypercube takes linear memory</a> · <a href="/math/preprints/memory/hamilton-memory.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/587253ed411352007c8f784b75560577bbed76a1/memory">Source 587253e</a><br>A random Hamilton cycle runs through all N = 2<sup>d</sup> vertices of a cube. Remembering every visited vertex saves one nat per step when you guess the next one. With b = o(N) bits of memory you save almost nothing, even if you know the current vertex and the time. The saving is O(1 / log(N / b)) except on a set of cycles of probability at most 2 exp(−N / d). It follows that a random generator with so little memory, which cannot read its own output, does not come close to a uniform random cycle. The proof is written and has no Lean or human review.</p>
@@ -154,6 +154,7 @@
       <li><a href="#words-power"><span class="plate ochre"><img src="../figures/words-power.svg" alt=""></span><span>Power-free words from lists</span></a><span class="pdf"><a href="papers/power-free-lists.pdf" aria-label="PDF: Power-free words from lists">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../figures/transversals.svg" alt=""></span><span>Counting independent transversals at twice the maximum degree</span></a><span class="pdf"><a href="papers/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></span></li>
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
+      <li><a href="#three-marked-rows"><span class="plate sky"><img src="../figures/three-marked-rows.svg" alt=""></span><span>Eight rows need three marked rows</span></a><span class="pdf"><a href="papers/three-marked-rows.pdf" aria-label="PDF: Eight rows need three marked rows">PDF</a></span></li>
       <li><a href="#classes"><span class="plate sky"><img src="../figures/classes.svg" alt=""></span><span>When are there at least 2dⁿ independent transversals?</span></a><span class="pdf"><a href="papers/special-classes.pdf" aria-label="PDF: When are there at least 2dⁿ independent transversals?">PDF</a></span></li>
       <li><a href="#two-inequalities"><span class="plate sky"><img src="../figures/left-out.svg" alt=""></span><span>Two inequalities for counting independent transversals</span></a><span class="pdf"><a href="papers/two-inequalities.pdf" aria-label="PDF: Two inequalities for counting independent transversals">PDF</a></span></li>
       <li><a href="#union"><span class="plate sky"><img src="../figures/union.svg" alt=""></span><span>Independent transversals under a union condition</span></a><span class="pdf"><a href="papers/union-transversals.pdf" aria-label="PDF: Independent transversals under a union condition">PDF</a></span></li>
@@ -178,6 +179,8 @@
       <li><a href="#sine-variance"><span class="plate sky"><img src="../figures/sine-variance.svg" alt=""></span><span>The discrete sine process maximizes entropy among processes with the same count variances</span></a><span class="pdf"><a href="papers/sine-variance.pdf" aria-label="PDF: The discrete sine process maximizes entropy among processes with the same count variances">PDF</a></span></li>
       <li><a href="#random-sampling"><span class="plate sky"><img src="../figures/random-sampling.svg" alt=""></span><span>Random exponentials at critical density and the words of a determinantal process</span></a><span class="pdf"><a href="papers/random-sampling.pdf" aria-label="PDF: Random exponentials at critical density and the words of a determinantal process">PDF</a></span></li>
       <li><a href="#short-memory"><span class="plate sky"><img src="../figures/short-memory.svg" alt=""></span><span>The price of a short memory for one-dependent bits</span></a><span class="pdf"><a href="papers/short-memory.pdf" aria-label="PDF: The price of a short memory for one-dependent bits">PDF</a></span></li>
+      <li><a href="#pair-information"><span class="plate sky"><img src="../figures/pair-information.svg" alt=""></span><span>Pair information of determinantal processes</span></a><span class="pdf"><a href="papers/pair-information.pdf" aria-label="PDF: Pair information of determinantal processes">PDF</a></span></li>
+      <li><a href="#finite-range"><span class="plate sky"><img src="../figures/finite-range.svg" alt=""></span><span>Determinantal processes of finite range forget exponentially fast</span></a><span class="pdf"><a href="papers/finite-range.pdf" aria-label="PDF: Determinantal processes of finite range forget exponentially fast">PDF</a></span></li>
       <li><a href="#variance"><span class="plate sea"><img src="../figures/variance.svg" alt=""></span><span>A degree-sequence lower bound for hard-core variance</span></a><span class="pdf"><a href="papers/hard-core-variance.pdf" aria-label="PDF: A degree-sequence lower bound for hard-core variance">PDF</a></span></li>
       <li><a href="#fixed-size"><span class="plate sea"><img src="../figures/fixed-size.svg" alt=""></span><span>Extending independent sets of a fixed size in graphs of maximum degree eight</span></a><span class="pdf"><a href="papers/fixed-size.pdf" aria-label="PDF: Extending independent sets of a fixed size in graphs of maximum degree eight">PDF</a></span></li>
       <li><a href="#statistics"><span class="plate sea"><img src="../figures/coverage.svg" alt=""></span><span>Variance bounds for statistics of a random independent set</span></a><span class="pdf"><a href="papers/statistics.pdf" aria-label="PDF: Variance bounds for statistics of a random independent set">PDF</a></span></li>
@@ -428,6 +431,20 @@
           <a href="maps/choices/#clashes" aria-label="Try it: Counting independent transversals: maximum degree two, or at most seven rows">Try it</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="three-marked-rows">
+      <figure><div class="plate sky"><img src="../figures/three-marked-rows.svg" alt="Four pairs of dots joined in a ring, and below them four pairs without lines."></div><figcaption>One of the two systems in the proof. Each pair of dots is a group cut into halves, and lines are clashes. Four groups form a ring and four have no clashes. The other system has no clashes at all.</figcaption></figure>
+      <div>
+        <h3>Eight rows need three marked rows</h3>
+        <p class="claim">For up to seven groups, a computer found a short certificate for the bound 2dⁿ. It writes the difference as a sum of terms that cannot be negative. Can the same kind of certificate settle eight groups? Not in the same form. Every certificate for eight groups needs a term with correction factors in at least three different groups. Up to seven groups, two were enough.</p>
+        <p class="more">This holds even if the certificate only has to prove some positive bound. If every half of a group clashes with at most one other half, three are enough: the paper gives an exact identity with 19 terms. Certificates with larger terms are not excluded.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the need for three groups. <b>Computation:</b> the identity with 19 terms, checked exactly in all 75 cases. <b>Open:</b> the bound for eight groups.</p>
+        <p class="links">
+          <a href="papers/three-marked-rows.pdf" aria-label="Paper (PDF): Eight rows need three marked rows">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/7f7698f21233cf6bc42143d6c8eb94a8be49be69/paper/three-marked-rows.tex" aria-label="Source 7f7698f: Eight rows need three marked rows">Source 7f7698f</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/7f7698f21233cf6bc42143d6c8eb94a8be49be69/computations/three-marked-rows" aria-label="Exact checks: Eight rows need three marked rows">Exact checks</a>
+        </p>
       </div>
     </article>
     <article id="classes">
@@ -689,11 +706,12 @@
       <div>
         <h3>Counting labelled rational hypertrees and the exponential cost of collapsibility</h3>
         <p class="claim">For each fixed dimension <i>d</i> ≥ 2 the paper determines the exponential constant in the count of labelled rational hypertrees as the number of vertices grows. Among hypertrees on the same vertices, the fraction that can shed all their top-dimensional faces this way is exponentially small in the number of those faces.</p>
-        <p class="status"><b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound. <b>Lean:</b> only the finite counting inequalities in Section 2 under their stated hypotheses. The repository omits that formalization.</p>
+        <p class="status"><b>Lean:</b> the finite statements. These are the upper bounds for the number of hypertrees on n vertices, the rank of the boundary matrix, and the exact code for collapsible sets. <b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound.</p>
         <p class="links">
           <a href="papers/collapse.pdf" aria-label="Paper (PDF): Counting labelled rational hypertrees and the exponential cost of collapsibility">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/ba82380d1bfc4910ebf86734bca2bc14ab20079c/lean" aria-label="Lean code: Counting labelled rational hypertrees and the exponential cost of collapsibility">Lean code</a>
           <a href="https://github.com/Sinity/hypertrees" aria-label="GitHub: Counting labelled rational hypertrees and the exponential cost of collapsibility">GitHub</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/4ab53668dc6dc46a0106a47016fef558550edd77/hypertrees.tex" aria-label="Source 4ab5366: Counting labelled rational hypertrees and the exponential cost of collapsibility">Source 4ab5366</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/ba82380d1bfc4910ebf86734bca2bc14ab20079c/hypertrees.tex" aria-label="Source ba82380: Counting labelled rational hypertrees and the exponential cost of collapsibility">Source ba82380</a>
           <a href="https://arxiv.org/abs/1801.02423v1" aria-label="Linial and Peled: Counting labelled rational hypertrees and the exponential cost of collapsibility">Linial and Peled</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
@@ -704,9 +722,10 @@
       <div>
         <h3>The local limit of uniform rational hypertrees</h3>
         <p class="claim">Choose a rational hypertree uniformly at random and look at the faces around a random face one dimension lower. For every fixed dimension <i>d</i> ≥ 2 the picture converges to an explicit random tree as the number of vertices grows. This answers a question of András Mészáros, who found the limit when each hypertree is weighted by the square of its torsion. The two limits differ already in the number of top faces at the starting face.</p>
-        <p class="status"><b>Written proofs, not in Lean:</b> all results. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence.</p>
+        <p class="status"><b>Lean:</b> two finite steps, the rank of the boundary matrix and a counting lemma. <b>Written proofs, not in Lean:</b> the results themselves. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence.</p>
         <p class="links">
           <a href="papers/local-limit.pdf" aria-label="Paper (PDF): The local limit of uniform rational hypertrees">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/ba82380d1bfc4910ebf86734bca2bc14ab20079c/lean" aria-label="Lean code: The local limit of uniform rational hypertrees">Lean code</a>
           <a href="https://github.com/Sinity/hypertrees" aria-label="GitHub: The local limit of uniform rational hypertrees">GitHub</a>
           <a href="https://github.com/Sinity/hypertrees/blob/5ca8713c8e3b2b156c07ce82a6374d6a98686de4/local-limit.tex" aria-label="Source 5ca8713: The local limit of uniform rational hypertrees">Source 5ca8713</a>
           <a href="https://arxiv.org/abs/2101.11504v3" aria-label="Mészáros: The local limit of uniform rational hypertrees">Mészáros</a>
@@ -733,9 +752,10 @@
         <h3>Uniform cubical trees and the probability of collapse</h3>
         <p class="claim">Take the squares of a cube in n dimensions. A square tree keeps all edges and as many squares as possible, so that no combination of the squares has zero boundary. The paper counts these trees up to a factor exp(o(D)), where D is the number of edges, and describes what surrounds a typical edge. It does the same for faces of every fixed dimension.</p>
         <p class="more">Can you fold up a random tree by removing squares at free edges? The chance tends to zero. For faces of dimension three or more it is exponentially small. For squares it falls more slowly than that.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> how fast the chance falls for squares.</p>
+        <p class="status"><b>Lean:</b> three finite steps, namely the extension inequality, a count that bounds torsion, and the example of twenty squares in dimension five. <b>Written proof, not in Lean:</b> the results themselves. <b>Open:</b> how fast the chance falls for squares.</p>
         <p class="links">
           <a href="papers/cubes.pdf" aria-label="Paper (PDF): Uniform cubical trees and the probability of collapse">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/ba82380d1bfc4910ebf86734bca2bc14ab20079c/lean" aria-label="Lean code: Uniform cubical trees and the probability of collapse">Lean code</a>
           <a href="https://github.com/Sinity/hypertrees/blob/bca2dbf557ed9b697cbbb2e6e85be1dedf797b2d/cubes.tex" aria-label="Source bca2dbf: Uniform cubical trees and the probability of collapse">Source bca2dbf</a>
           <a href="https://github.com/Sinity/hypertrees/tree/bca2dbf557ed9b697cbbb2e6e85be1dedf797b2d/computations/cubes" aria-label="Exact checks: Uniform cubical trees and the probability of collapse">Exact checks</a>
         </p>
@@ -820,7 +840,7 @@
         <p class="status"><b>Written proof, not in Lean:</b> the whole result.</p>
         <p class="links">
           <a href="papers/random-sampling.pdf" aria-label="Paper (PDF): Random exponentials at critical density and the words of a determinantal process">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/random-sampling.tex" aria-label="Source ade1868: Random exponentials at critical density and the words of a determinantal process">Source ade1868</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/random-sampling.tex" aria-label="Source 47919c9: Random exponentials at critical density and the words of a determinantal process">Source 47919c9</a>
         </p>
       </div>
     </article>
@@ -835,6 +855,32 @@
           <a href="papers/short-memory.pdf" aria-label="Paper (PDF): The price of a short memory for one-dependent bits">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/short-memory.tex" aria-label="Source ade1868: The price of a short memory for one-dependent bits">Source ade1868</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/enclose.py" aria-label="Exact checks: The price of a short memory for one-dependent bits">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="pair-information">
+      <figure><div class="plate sky"><img src="../figures/pair-information.svg" alt="Eight dots in a row joined by arcs. The arcs between neighbours are the widest."></div><figcaption>Eight neighbouring bits of the discrete sine process at density one half. A wider arc means that two bits tell more about each other. Bits at even distance tell nothing.</figcaption></figure>
+      <div>
+        <h3>Pair information of determinantal processes</h3>
+        <p class="claim">How much do the bits of a random sequence depend on each other in total, and how much of this can you see by looking at two bits at a time? For determinantal processes the pairs show almost everything. The total is at least the sum over all pairs, and at most a constant times that sum and a logarithmic factor.</p>
+        <p class="more">In general this fails. If the third bit says whether the first two agree, all pairs of fair bits look independent, but the three together are not. The bound holds for every finite Hermitian kernel, with no condition on its size, rank or density. The logarithm cannot be left out.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result. The constant is not computed.</p>
+        <p class="links">
+          <a href="papers/pair-information.pdf" aria-label="Paper (PDF): Pair information of determinantal processes">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/pair-information.tex" aria-label="Source 47919c9: Pair information of determinantal processes">Source 47919c9</a>
+        </p>
+      </div>
+    </article>
+    <article id="finite-range">
+      <figure><div class="plate sky"><img src="../figures/finite-range.svg" alt="A square grid with a diagonal band of coloured cells."></div><figcaption>A kernel of range 2 on 13 positions. Only entries within two places of the diagonal can differ from zero.</figcaption></figure>
+      <div>
+        <h3>Determinantal processes of finite range forget exponentially fast</h3>
+        <p class="claim">Suppose the kernel of a determinantal process links only positions at distance at most b. To predict the next bit, how much do you lose if you remember only the last w bits? The loss falls exponentially in w, at a rate that depends only on b.</p>
+        <p class="more">Such results usually need the spectrum of the kernel to stay away from 0 and 1. Here it may touch both. The same holds for two long blocks: given w bits between them, they share exponentially little information. For one kernel of range 1 the loss is at least about 4 to the power −w, so nothing faster than exponential is possible in general.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the best rate for each range.</p>
+        <p class="links">
+          <a href="papers/finite-range.pdf" aria-label="Paper (PDF): Determinantal processes of finite range forget exponentially fast">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/banded-history.tex" aria-label="Source 47919c9: Determinantal processes of finite range forget exponentially fast">Source 47919c9</a>
         </p>
       </div>
     </article>
