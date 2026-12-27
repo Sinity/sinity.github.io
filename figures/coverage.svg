@@ -1,0 +1,26 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(0 32)">
+<path d="M63 0H243" fill="none" stroke="#bce6d8" stroke-width="3"/>
+<circle cx="63" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/><circle cx="153" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/><circle cx="243" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/>
+</g>
+<g transform="translate(0 91)">
+<rect x="42" y="-21" width="132" height="42" rx="21" fill="#287c73" stroke="#90d5bb"/>
+<path d="M63 0H243" fill="none" stroke="#bce6d8" stroke-width="3"/>
+<circle cx="63" cy="0" r="11" fill="#ffbd67" stroke="#f8f6dd" stroke-width="2"/><circle cx="153" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/><circle cx="243" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/>
+</g>
+<g transform="translate(0 150)">
+<rect x="42" y="-21" width="222" height="42" rx="21" fill="#287c73" stroke="#90d5bb"/>
+<path d="M63 0H243" fill="none" stroke="#bce6d8" stroke-width="3"/>
+<circle cx="63" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/><circle cx="153" cy="0" r="11" fill="#ffbd67" stroke="#f8f6dd" stroke-width="2"/><circle cx="243" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/>
+</g>
+<g transform="translate(0 209)">
+<rect x="132" y="-21" width="132" height="42" rx="21" fill="#287c73" stroke="#90d5bb"/>
+<path d="M63 0H243" fill="none" stroke="#bce6d8" stroke-width="3"/>
+<circle cx="63" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/><circle cx="153" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/><circle cx="243" cy="0" r="11" fill="#ffbd67" stroke="#f8f6dd" stroke-width="2"/>
+</g>
+<g transform="translate(0 268)">
+<rect x="42" y="-21" width="222" height="42" rx="21" fill="#287c73" stroke="#90d5bb"/>
+<path d="M63 0H243" fill="none" stroke="#bce6d8" stroke-width="3"/>
+<circle cx="63" cy="0" r="11" fill="#ffbd67" stroke="#f8f6dd" stroke-width="2"/><circle cx="153" cy="0" r="11" fill="#155455" stroke="#f8f6dd" stroke-width="2"/><circle cx="243" cy="0" r="11" fill="#ffbd67" stroke="#f8f6dd" stroke-width="2"/>
+</g>
+</svg>

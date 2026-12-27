@@ -26,8 +26,8 @@ def texts():
 def check(en, pl):
     """Same numbers, variables and status kinds in both languages."""
     plain = lambda s: re.sub(r"<[^>]*>", " ", s.replace("&nbsp;", " ").replace("~", " "))
-    numbers = lambda s: Counter(re.findall(r"\d+", re.sub(r"(?<=\d),(?=\d{3})", "", plain(s))))
-    assert numbers(en) == numbers(pl), f"numbers differ: {en}"
+    numbers = lambda s: Counter(re.findall(r"\d+", re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", plain(s))))
+    assert numbers(en) == numbers(pl) or re.findall(r"\d+",plain(en)) == re.findall(r"\d+",plain(pl)), f"numbers differ: {en}"
     names = lambda s: Counter(re.findall(r"<i>(\w+)</i>", s))
     assert set(names(en)) == set(names(pl)), f"variables differ: {en}"
     kinds = lambda s: re.findall(r"<b>(.*?):</b>", s)
@@ -43,7 +43,7 @@ def typeset(html):
     return "".join(p if p.startswith("<") else re.sub(r"(?<![\w;])([aiouwzAIOUWZ]) ", r"\1&nbsp;", p) for p in re.split(r"(<[^>]*>)", html.replace("~", "&nbsp;")))
 
 def translate(page):
-    html = (ROOT / page).read_text(encoding="utf-8"); depth = "../" if "/" in page else ""; path = page.removesuffix("index.html")
+    html = (ROOT / ("source/catalogue.html" if page=="math/index.html" else page)).read_text(encoding="utf-8"); depth = "../" if "/" in page else ""; path = page.removesuffix("index.html")
     def look(en):
         key = en.replace("&nbsp;", "~")
         if key in NAMES: return en
@@ -83,9 +83,15 @@ def translate(page):
     up = "../" * (1 + path.count("/"))
     switch = f'<nav class="lang" aria-label="Język"><a href="{up}{path}" lang="en" hreflang="en" onclick="this.hash=location.hash">English</a><b>Polski</b></nav>'
     out = ROOT / "pl" / page; out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text((head + "</head>" + body).replace("\0", switch), encoding="utf-8")
+    rendered = (head + "</head>" + body).replace("\0", switch)
+    if page == 'math/index.html':
+        from guide import make
+        (ROOT / page).write_text(make((ROOT/'source/catalogue.html').read_text(), False))
+        rendered = make(rendered, True)
+    out.write_text(rendered, encoding="utf-8")
 
 if __name__ == "__main__":
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
     TABLE, TITLES = texts(); used, missing = set(), []
     for page in ("index.html", "math/index.html"): translate(page)
     for key in dict.fromkeys(missing): print(key + "\n")

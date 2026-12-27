@@ -109,7 +109,7 @@ function mount() {
   get('groups').onchange = rebuild;
   closed.onchange = drawRing;
   rebuild();
-  document.querySelectorAll('#lab .board').forEach(el => { el.hidden = false; });
+  document.querySelectorAll('#ring .board, #family .board').forEach(el => { el.hidden = false; });
 }
 
 if (typeof document !== 'undefined') mount();

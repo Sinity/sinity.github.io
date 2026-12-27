@@ -3,154 +3,290 @@ const catalogue = {
     {
       "slug": "one-square",
       "title": "One square of each size, and other tilings by different squares",
+      "group": "tiles",
       "claim": "With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, or exactly half of it.",
       "status": "<b>Lean:</b> all eight theorems.",
       "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/OneSquare.lean",
-      "record": "https://hexagonmath.org/2612.06070"
+      "lean": true,
+      "pdf": "../papers/one-square-of-each-size.pdf",
+      "record": "https://hexagonmath.org/2612.06070",
+      "context": "A strip extending to infinity has infinite area. Deep inside a strip of fixed integer width w, a square can have side at most w. Even using every one of those sizes gives only a finite area. Enlarging the strip changes w, yet the same obstruction remains."
     },
     {
       "slug": "triangles",
       "title": "Every triangle twice",
+      "group": "tiles",
       "claim": "Equilateral triangles can tile the plane so that every side 1, 2, 3, … occurs exactly twice.",
       "status": "<b>Lean:</b> Theorems 1 to 4, on tilings that exist, and Theorem 7: infinitely many sides are repeated. Theorem 7 also shows that no tiling uses every side 1, 2, 3, … just once.",
       "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/Triangles.lean",
-      "record": "https://hexagonmath.org/2612.06327"
+      "lean": true,
+      "pdf": "../papers/triangles.pdf",
+      "record": "https://hexagonmath.org/2612.06327",
+      "context": "Map the two unit coordinate vectors to unit vectors at 60 degrees. A square becomes a rhombus. Its short diagonal has exactly the side length, so cutting along it gives two equilateral triangles. Applying the same linear map everywhere preserves all the joins."
     },
     {
       "slug": "connected",
       "title": "The small squares cannot stay together",
+      "group": "tiles",
       "claim": "Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece, even if touching at a corner counts. There is a tiling in which they form one for every <i>n</i> up to 18.",
       "status": "<b>Lean:</b> both theorems.",
       "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConnectedSquares.lean",
-      "record": "https://hexagonmath.org/2612.06334"
+      "lean": true,
+      "pdf": "../papers/connected-squares.pdf",
+      "record": "https://hexagonmath.org/2612.06334",
+      "context": "A picture of 18 touching squares is only part of the evidence. Cover up the largest square. Do the rest stay connected? Repeat this until you reach the unit square. This checks the entire chain of finite conditions in reverse."
     },
     {
       "slug": "consecutive",
       "title": "Consecutive squares in disjoint rectangles",
+      "group": "tiles",
       "claim": "If <i>n</i> is large enough, the squares of sides 1 to <i>n</i> can be sorted into at least two groups, each of at least two squares, so that every group exactly fills a rectangle.",
       "status": "<b>Lean:</b> the theorem.",
       "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConsecutiveSquares.lean",
-      "record": "https://hexagonmath.org/2612.05604"
+      "lean": true,
+      "pdf": "../papers/consecutive-squares.pdf",
+      "record": "https://hexagonmath.org/2612.05604",
+      "context": "For example, the first eleven squares have total area 506, which factors as 22 × 23. Even an exact area match says nothing about whether edges and corners can be made to fit. Partitioning the sizes adds another constraint. No size may be shared between the rectangles."
     },
     {
       "slug": "odd-tiles",
       "title": "Odd tiles and the gcd of a perfect squared square",
+      "group": "squared",
       "claim": "Cut a square into at least two different squares with whole-number sides. Remove any seven of them: the greatest common divisor of the sides is still the same. Removing eight can at most double it, and removing nine multiplies it by 1, 2 or 3.",
       "status": "<b>Lean:</b> all numbered theorems outside Section 9, and the examples for odd sides. The theorems give at least ten sides not divisible by 4, and at least ten not divisible by any given prime number from 5 on. <b>Written proof, not in Lean:</b> the numbers eleven and twelve, and the statement about removing nine squares (Section 9). This proof also needs computer searches.",
       "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/TilePrimes.lean",
-      "record": "https://hexagonmath.org/2612.05700"
+      "lean": true,
+      "pdf": "../papers/tile-gcd.pdf",
+      "record": "https://hexagonmath.org/2612.05700",
+      "context": "Add the areas modulo two. For an odd outer side the number of odd tiles must be odd. This explains why a lower bound of eight automatically rises to nine in that case. The parity calculation alone would also allow one, three, five or seven."
     },
     {
       "slug": "words-three",
       "title": "Square-free words from adaptive lists",
+      "group": "words",
       "claim": "Write a word letter by letter, never the same block twice in a row. If three letters are offered at every step, the same three every time leave you the fewest words, for every length.",
       "status": "<b>Lean:</b> the main theorems, including a very large computer-generated case check.",
       "source": "https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean-three-letters/Check.lean",
-      "record": "https://hexagonmath.org/2612.05606"
+      "lean": true,
+      "pdf": "../papers/square-free-lists.pdf",
+      "record": "https://hexagonmath.org/2612.05606",
+      "context": "After AB the next letter can be A. A later B would complete ABAB. Thus two histories of the same length need not have the same continuation count. Optimizing the next move alone can miss the worst tree."
     },
     {
       "slug": "words-large",
       "title": "Square-free words from large lists",
-      "claim": "To avoid a block repeated twice in a row, suppose four letters are offered at every step, or five, or any larger fixed number: the same letters every time leave the fewest words without a repeated block.",
+      "group": "words",
+      "claim": "The same holds if four letters are offered at every step, or five, or any larger fixed number: the same letters every time leave the fewest words without a repeated block.",
       "status": "<b>Lean:</b> all three theorems, including one on random letters.",
       "source": "https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean/Check/LargeLists.lean",
-      "record": "https://hexagonmath.org/2612.06026"
+      "lean": true,
+      "pdf": "../papers/square-free-large-lists.pdf",
+      "record": "https://hexagonmath.org/2612.06026",
+      "context": "With q fixed letters, exclude adjacent repeats first. The only remaining way to fail at length four is an alternating pair ABAB with A different from B. Setting q to four gives 108 candidates minus 12, hence 96."
     },
     {
       "slug": "words-power",
       "title": "Power-free words from lists",
+      "group": "words",
       "claim": "Forbid three equal blocks in a row and allow two, or forbid four and allow three, and so on. With at least three letters on offer, the same letters every time again leave the fewest words.",
       "status": "<b>Lean:</b> all theorems, among them those on random letters and on circular words. <b>Computation:</b> some numbers, and three counterexamples for a related question with five letters.",
       "source": "https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean/Check/PowerFree.lean",
-      "record": "https://hexagonmath.org/2612.06314"
+      "lean": true,
+      "pdf": "../papers/power-free-lists.pdf",
+      "record": "https://hexagonmath.org/2612.06314",
+      "context": "The first example passes the cube-free test. Appending AB makes it fail. Allowing squares changes which suffixes can become dangerous and how long the proof has to remember them."
     },
     {
       "slug": "transversals",
       "title": "Counting independent transversals at twice the maximum degree",
+      "group": "choices",
       "claim": "Take <i>n</i> groups of 2<i>d</i> items, where every item clashes with at most <i>d</i> others. There are at least (<i>d</i>/10)<sup><i>n</i></sup> ways to choose one item from each group without a clash.",
       "status": "<b>Lean:</b> every theorem in the main table of the paper.",
       "source": "https://github.com/Sinity/independent-transversals/blob/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/Challenge.lean",
-      "record": "https://hexagonmath.org/2612.05701"
+      "lean": true,
+      "pdf": "../papers/independent-transversals.pdf",
+      "record": "https://hexagonmath.org/2612.05701",
+      "context": "Choose independently and uniformly in each row. Every complete choice has the same probability. A lower bound on the chance of avoiding all conflicts therefore gives a counting bound by multiplication. The improvement from 20 to 18 is recorded in <a href=\"#one-half\">the later paper</a>."
     },
     {
       "slug": "degree-two",
       "title": "Counting independent transversals: maximum degree two, or at most seven rows",
+      "group": "choices",
       "claim": "Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. If <i>d</i>&nbsp;=&nbsp;2, or if there are four, five, six or seven groups, there are at least 2<i>d</i><sup><i>n</i></sup> choices without clashes.",
       "status": "<b>Lean:</b> all theorems.",
       "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-few-rows",
-      "record": "https://hexagonmath.org/2612.06302"
+      "lean": true,
+      "pdf": "../papers/degree-two-or-seven-rows.pdf",
+      "record": "https://hexagonmath.org/2612.06302",
+      "context": "The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis."
     },
     {
       "slug": "classes",
       "title": "When are there at least 2dⁿ independent transversals?",
+      "group": "choices",
       "claim": "Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes? The paper lists the arrangements for which this is proved, with sources, and adds new ones.",
       "status": "<b>Lean:</b> Theorems A (rows filled in layers, containing Theorem 3.1 and Lin–Mudrock), 3.1 (the condition with 1.47<i>d</i>), 3.2, 3.3, 4.1, 4.3, 4.4, 9.1 and 10.5 (weights and capacity), and special cases of Theorems 10.1 and 10.4. <b>Written proofs, not in Lean:</b> the other new theorems; Theorem B.1 also uses a computation. For each known class the paper says whether its proof is in Lean.",
       "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-layered-rows",
-      "record": "https://hexagonmath.org/2612.06850"
+      "lean": true,
+      "pdf": "../papers/special-classes.pdf",
+      "record": "https://hexagonmath.org/2612.06850",
+      "context": "Fix the target row first. Each other row sends its most damaging single label towards that target. Adding these maxima measures how much of a row could be ruled out by a coordinated choice. In the ring the two neighbours each contribute d, putting it outside this test."
     },
     {
       "slug": "two-inequalities",
       "title": "Two inequalities for counting independent transversals",
+      "group": "choices",
       "claim": "Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Two inequalities concern the number of choices without clashes from all groups and the numbers when one group is left out. If both always hold, also for items with weights, there are always at least 2<i>d</i><sup><i>n</i></sup> choices, as conjectured. If the second always holds in this sense, there are always more than <i>d</i><sup><i>n</i></sup>.",
       "status": "<b>Lean:</b> all theorems. <b>Written proofs, not in Lean:</b> two remarks, and the partial results on the open questions in Section 7, one of them with a computation.",
       "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-two-inequalities",
-      "record": "https://hexagonmath.org/2612.07419"
+      "lean": true,
+      "pdf": "../papers/two-inequalities.pdf",
+      "record": "https://hexagonmath.org/2612.07419",
+      "context": "Normalize each row to mass two. Let Dᵢ be the total weight of legal choices after deleting row i. A small Dᵢ makes a large contribution. The reciprocal sum therefore detects a single hard deletion even when the arithmetic mean looks comfortable."
     },
     {
       "slug": "union",
       "title": "Independent transversals under a union condition",
+      "group": "choices",
       "claim": "For any two clashing items, let the items that clash with at least one of them be at most as many as one group contains. For up to five groups we prove a lower bound for the number of choices without clashes that cannot be improved in general.",
       "status": "<b>Lean:</b> all theorems except Theorems 2.2, 3.6 and 5.6. <b>Written proofs, not in Lean:</b> these three. For three groups, Theorem 3.6 also uses a certificate that a program checked.",
       "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-union",
-      "record": "https://hexagonmath.org/2612.06339"
+      "lean": true,
+      "pdf": "../papers/union-transversals.pdf",
+      "record": "https://hexagonmath.org/2612.06339",
+      "context": "Give each row five labelled columns and forbid using the same column twice. A legal selection is a permutation of the columns. For a conflicting pair, the union of their neighbourhoods consists of the five labels of that column, including the pair itself."
     },
     {
       "slug": "free-rows",
       "title": "Clear rows: a counting conjecture for independent transversals",
-      "claim": "Each group has 2<i>d</i> items and each item has at most <i>d</i> clashes. Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. We prove this if <i>n</i> is at least 3000<i>m</i>, and for <i>m</i> up to 4.",
+      "group": "choices",
+      "claim": "Choose one item from each of <i>n</i> groups at random, then pick <i>m</i> of the groups at random, but not all. We conjecture: with probability at least 1/2<sup><i>m</i></sup> none of the picked groups takes part in a clash. We prove this if <i>n</i> is at least 3000<i>m</i>, and for <i>m</i> up to 4.",
       "status": "<b>Lean:</b> all theorems, corollaries and propositions outside Section 13. <b>Written proofs, not in Lean:</b> Section 13, on choices in only <i>k</i> groups. <b>Computation:</b> a counterexample with 1002 groups to a stronger inequality. <b>Open:</b> most smaller <i>n</i> for <i>m</i> from 5 on.",
       "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-free-rows",
-      "record": "https://hexagonmath.org/2612.06839"
+      "lean": true,
+      "pdf": "../papers/clear-rows.pdf",
+      "record": "https://hexagonmath.org/2612.06839",
+      "context": "Suppose exactly C rows have no conflict in a particular draw. Sampling m rows without replacement succeeds in precisely the fraction shown. Averaging this ratio over draws converts the question to one about the distribution of C."
     },
     {
       "slug": "soft",
       "title": "Independent transversals with soft conflicts: the ring bound for weak conflicts",
+      "group": "choices",
       "claim": "This paper is about weak clashes only. It does not prove the conjecture that there are always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes. A clash is not forbidden here: every clash multiplies the weight of a choice by 1&nbsp;−&nbsp;<i>u</i>. If <i>u</i> is above 0 and at most 1/220, the total weight of all choices is smallest for the ring, and only for the ring.",
       "status": "<b>Lean:</b> both theorems. <b>Open:</b> in general, every <i>u</i> above 1/220, the conjecture included.",
       "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-soft-conflicts",
-      "record": "https://hexagonmath.org/2612.06847"
+      "lean": true,
+      "pdf": "../papers/soft-conflicts.pdf",
+      "record": "https://hexagonmath.org/2612.06847",
+      "context": "At zero every complete selection contributes one. At one only conflict-free selections contribute. In between, a choice with three clashes contributes the cube of the penalty factor. The ring theorem controls an interval near zero. Continuing it all the way to one would settle the conjecture."
     },
     {
       "slug": "one-half",
       "title": "Avoiding conflicts up to load one half",
+      "group": "choices",
       "claim": "Make <i>n</i> random choices independently. If for every possible outcome of each choice the probabilities of a conflict with the others add up to at most 1/2, then there is no conflict at all with probability at least 1/18<sup><i>n</i></sup>.",
       "status": "<b>Lean:</b> the main theorem (with 18<sup>−<i>n</i></sup>, and also with 20<sup>−<i>n</i></sup>), the bound 1/2<sup><i>n</i>−1</sup> for at most seven choices, and the limits beyond which the main theorem fails. <b>Written proofs, not in Lean:</b> the bound 0.82<sup><i>n</i></sup> for averages, Theorem 9, and Section 7.",
       "source": "https://github.com/Sinity/independent-transversals/blob/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/CheckNine.lean",
-      "record": "https://hexagonmath.org/2612.06371"
+      "lean": true,
+      "pdf": "../papers/local-lemma.pdf",
+      "record": "https://hexagonmath.org/2612.06371",
+      "context": "Condition on one label. Each conflicting label has probability 1/(2d) under uniform choice in its own row. Summing at most d of these terms gives the half-load hypothesis. This application uses a bound for every possible label."
+    },
+    {
+      "slug": "more-transversals",
+      "title": "More independent transversals",
+      "group": "choices",
+      "claim": "With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/7.629)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row.",
+      "status": "<b>Written proof, not in Lean:</b> the improved general count and the degree-specific bounds. <b>Computation:</b> the numerical steps use exact arithmetic. The earlier bound with divisor 9 is verified in Lean.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/346bf085c180fbdbddf1f5f00bb19a339c31227e/paper",
+      "lean": false,
+      "pdf": "../papers/more-transversals.pdf",
+      "record": "",
+      "context": "At fixed degree the ratio grows by about 18 percent with each added row. This is a comparison of two lower bounds on the same count. It makes no prediction about how many selections a particular graph actually has."
+    },
+    {
+      "slug": "partial-transversals",
+      "title": "Partial independent transversals and the ring",
+      "group": "choices",
+      "claim": "We may now skip rows. Each row has 2d vertices and each vertex has at most d neighbours in other rows. A legal choice of k vertices has weight (t/d)ᵏ. For 0 &lt; t ≤ 4.54 the ring has the smallest total weight. For at least three rows it is the only minimizer up to relabelling.",
+      "status": "<b>Lean:</b> the single-row threshold near 3.07087, in both directions. <b>Written proof, not in Lean:</b> the comparison up to 4.54 and the full single-row formula, with exact computations.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/8e5b143a1825d37ba6ec01ca7d45eb7c72c55aba/lean-two-inequalities/CheckActivity.lean",
+      "lean": true,
+      "pdf": "../papers/partial-transversals.pdf",
+      "record": "",
+      "context": "Take the three rows in the diagram, with d = 1. There is one empty choice and there are six singletons. Each pair of rows allows three of the four possible pairs. Filling all three rows forces the same direction around the ring, leaving just two choices."
     },
     {
       "slug": "odd-counts",
       "title": "Counting set families with odd upper counts",
+      "group": "families",
       "claim": "Collect subsets of a set with <i>n</i> elements so that every member of the collection is contained in an odd number of members, itself included. The logarithm of the number of such collections, divided by 2<sup><i>n</i></sup>, tends to the logarithm of 3/2.",
       "status": "<b>Lean:</b> the theorem.",
       "source": "https://github.com/Sinity/odd-upper-counts/blob/fb451ccbcf1f94e52c22cf4187f4deb64f453cfb/Solution.lean",
-      "record": "https://hexagonmath.org/2612.05298"
+      "lean": true,
+      "pdf": "../papers/odd-upper-counts.pdf",
+      "record": "https://hexagonmath.org/2612.05298",
+      "context": "Each of the 2ⁿ subsets can be present or absent. Without the rule there are two choices per subset. With the oddness rule the effective number of choices tends to one and a half. This is a geometric average. It does not assert that the decisions are independent."
     },
     {
       "slug": "collapse",
       "title": "Counting labelled rational hypertrees and the exponential cost of collapsibility",
-      "claim": "For each fixed dimension <i>d</i> ≥ 2 the paper determines the exponential constant in the count of labelled rational hypertrees as the number of vertices grows. Among hypertrees on the same vertices, the fraction that can shed all their top-dimensional faces by successive free-face removals is exponentially small in the number of those faces.",
+      "group": "hypertrees",
+      "claim": "For each fixed dimension <i>d</i> ≥ 2 the paper determines the exponential constant in the count of labelled rational hypertrees as the number of vertices grows. Among hypertrees on the same vertices, the fraction that can shed all their top-dimensional faces this way is exponentially small in the number of those faces.",
       "status": "<b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound. <b>Lean:</b> only the finite counting inequalities in Section 2 under their stated hypotheses. The repository omits that formalization.",
       "source": "https://github.com/Sinity/hypertrees/blob/4ab53668dc6dc46a0106a47016fef558550edd77/hypertrees.tex",
-      "record": null
+      "lean": false,
+      "pdf": "../papers/collapse.pdf",
+      "record": "",
+      "context": "For fixed dimension d ≥ 2 and sufficiently many vertices, a positive constant c<sub>d</sub> works. Here T counts all labelled rational hypertrees and C counts the collapsible ones. Each hypertree has s top faces. The scale of the exponent is therefore quadratic in n for triangles."
     },
     {
       "slug": "rates",
       "title": "Rényi entropy rates of stationary determinantal processes",
-      "claim": "For stationary determinantal processes on a lattice, entropy per site converges on growing cubes in every dimension for every positive order. A proposed shortcut fails.",
+      "group": "entropy",
+      "claim": "For stationary determinantal processes on a lattice, entropy per site converges on growing cubes in every dimension for every positive order. A proposed shortcut fails. Raise each number in the last two columns to the power 101/100, then average each column. The joint average exceeds the product average by more than 1/4,000,000. For integer orders above one the inequality goes the other way.",
       "status": "<b>Lean:</b> the two-site counterexample in Theorem 2, from the Fourier coefficients to the strict inequality. <b>Written proofs, not in Lean:</b> existence of the rates, the mutual information argument and the sharp two-site threshold.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/rates.tex",
-      "record": null
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean",
+      "lean": true,
+      "pdf": "../papers/rates.pdf",
+      "record": "",
+      "context": "After dividing the determinant columns by four, each becomes a probability distribution. The second is the product of the marginals of the first. Differentiating the difference of the powered sums at one brings down a logarithm. What remains is mutual information."
+    },
+    {
+      "slug": "variance",
+      "title": "A degree-sequence lower bound for hard-core variance",
+      "group": "independent-sets",
+      "claim": "Each vertex contributes a term that depends on its weight and the weights of its neighbours. Add these contributions to bound the variance of the count. Equality holds exactly when the vertices of positive weight form a disjoint union of complete graphs.",
+      "status": "<b>Lean:</b> the bound for all nonnegative vertex weights, its common-weight form and the equality cases.",
+      "source": "https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/IndependentSets/Variance.lean",
+      "lean": true,
+      "pdf": "../papers/hard-core-variance.pdf",
+      "record": "",
+      "context": "List the independent sets of a three-vertex path. The empty set, three singletons and the two endpoints have sizes 0, 1, 1, 1 and 2. At unit activity these are equiprobable. The exact variance comes directly from those five numbers."
+    },
+    {
+      "slug": "fixed-size",
+      "title": "Extending independent sets of a fixed size in graphs of maximum degree eight",
+      "group": "independent-sets",
+      "claim": "Fix the size of an independent set and sample it uniformly. For sufficiently large graphs of maximum degree at most eight, the average number of ways to add a vertex is at least that in the matching union of cliques, at every size where both samples exist.",
+      "status": "<b>Written proof, not in Lean:</b> the comparison at every rank. An exact rational computation checks one lemma.",
+      "source": "https://github.com/Sinity/independent-sets/tree/40bf7a078fb69fda6d69485ef7acb30692d91993/fixed-size",
+      "lean": false,
+      "pdf": "../papers/fixed-size.pdf",
+      "record": "",
+      "context": "Let a and b count independent sets in the original graph and the comparison graph. Every independent set of size k + 1 can be reached by adding a vertex in exactly k + 1 ways, depending on which vertex was last. The mean number of extensions is therefore (k + 1)a<sub>k+1</sub>/a<sub>k</sub>. Cross-multiplication keeps the statement meaningful even when a denominator vanishes."
+    },
+    {
+      "slug": "statistics",
+      "title": "Variance bounds for statistics of a random independent set",
+      "group": "independent-sets",
+      "claim": "Replace the size of a random independent set by a statistic f, possibly nonlinear or vector-valued. If each vertex has a fixed direction along which inserting it always moves f by at least one, the same lower bound on the variance holds.",
+      "status": "<b>Lean:</b> the unit bound and equality cases, the covariance result, the characterization for real functions and the claw counterexample. <b>Written proof, not in Lean:</b> sufficiency for claw-free graphs, including the application to random matchings.",
+      "source": "https://github.com/Sinity/independent-sets/blob/3f79c0f2cc4b3ca8d512ed6691c75104da77482e/statistics/Statistics/Theorems.lean",
+      "lean": true,
+      "pdf": "../papers/statistics.pdf",
+      "record": "",
+      "context": "Here x(N[v]) sums the activities of v and its neighbours. Give all three vertices of a path activity one. Each of the five sets in the figure then has probability 1/5. Their sizes are 0, 1, 1, 1, 2. Count the vertices they cover instead, including neighbours, and the list becomes 0, 2, 3, 2, 3."
     }
   ],
   "tiles": [

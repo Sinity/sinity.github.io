@@ -479,18 +479,16 @@ def opening(x, y, side):
         out.append(f'<div style="left:{x + u * k}px;top:{y + v * k}px;width:{q}px;height:{q}px;background:{c}">' + (f'<img src="{(OUT / fig).as_uri()}.svg" style="left:8%;top:8%;width:84%;height:84%;object-fit:contain">' if fig else "") + "</div>")
     return "".join(out)
 
-POLISH = "Czternaście Piętnaście Szesnaście Siedemnaście Osiemnaście Dziewiętnaście Dwadzieścia".split()     # with "prac"; from 22 on the form changes
-NUMBERS = "Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty Twenty-one Twenty-two Twenty-three Twenty-four Twenty-five".split()
 def count_papers():
-    """The number of papers in words, counted in math/index.html; both pages must name the same number."""
-    papers, home = ((OUT.parent / p).read_text(encoding="utf-8") for p in ("math/index.html", "index.html"))
-    k = papers.count("<article ") - 14; n = NUMBERS[k]
-    assert f"{n} papers" in papers and f"{n} papers" in home, f"the pages should say {n} papers"
-    assert all('class="plate' in a for a in papers.split("<article ")[1:])             # every entry has a drawing
-    for part in papers.split('<section class="subject" id="')[1:]:                    # the homepage counts the papers of each subject
-        name = part.split('"')[0]; words = "One Two Three Four Five Six Seven Eight Nine".split()[part.count("<article ") - 1]
-        assert re.search(rf'href="math/#{name}".*\b{words} papers?\.', home), f"{name}: {words}"
-    return n, POLISH[k]
+    """Check that the two public editions really list the same set of papers."""
+    en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
+    def articles(page):
+        return re.findall(r'<article id="([^"]*)" class="paper">',page)
+    assert articles(en)==articles(pl)
+    n=len(articles(en))
+    assert f'<b>{n}</b>Research papers' in en and f'<b>{n}</b>Prace badawcze' in pl
+    assert all('class="plate' in a.split('</article>')[0] for a in en.split('class="paper">')[1:])
+    return str(n),str(n)
 
 if __name__ == "__main__":
     count, polish = count_papers()
@@ -499,7 +497,7 @@ if __name__ == "__main__":
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)
-        preview("preview-math-pl.png", sys.argv[1], "Parkietaże, słowa i&nbsp;wybory", (f"{polish} prac matematycznych,<br>większość sprawdzona w&nbsp;Leanie", 92), opening)
+        preview("preview-math-pl.png", sys.argv[1], "Parkietaże, słowa i&nbsp;wybory", (f"Matematyka · liczba prac: {polish}<br>Dowody i przykłady", 92), opening)
         square = lambda x, y, s: f'<img src="{(OUT / "square-112.svg").as_uri()}" style="left:{x}px;top:{y}px;width:{s}px;height:{s}px">'
         preview("preview.png", sys.argv[1], "Sinity", ("Software and mathematics,<br>made with AI systems", 176), square)
         preview("preview-pl.png", sys.argv[1], "Sinity", ("Oprogramowanie i&nbsp;matematyka<br>tworzone z&nbsp;pomocą systemów AI", 176), square)

@@ -18,7 +18,7 @@ def blob(data): return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 rows = [l.split() for l in (Path(__file__).parent / "papers.txt").read_text().splitlines() if l and not l.startswith("#")]
 listed = {name for name, _, _ in rows}
 assert len(listed) == len(rows), "a name is listed twice"
-MATH = ROOT / "math/index.html"
+MATH = ROOT / "source/catalogue.html"
 page = MATH.read_text(encoding="utf-8")
 linked = re.findall(r'href="papers/([^"]+)\.pdf"', page)
 assert all(a.split("</article>")[0].count('href="papers/') == 1 for a in page.split("<article ")[1:]), "not one paper for every entry"

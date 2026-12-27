@@ -26,3 +26,7 @@ odd-upper-counts           odd-upper-counts         paper/odd-upper-counts.pdf
 collapse                   hypertrees               hypertrees.pdf
 rates                      determinantal-entropy    rates.pdf
 hard-core-variance         independent-sets         variance.pdf
+fixed-size                 independent-sets           fixed-size/fixed-size.pdf
+more-transversals          independent-transversals   paper/more-transversals.pdf
+statistics                 independent-sets           statistics/statistics.pdf
+partial-transversals       independent-transversals   paper/partial-transversals.pdf

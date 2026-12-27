@@ -1,0 +1,119 @@
+variance
+Activity
+Aktywność
+A weight paid once for including a vertex. Multiplying the activities of selected vertices gives an unnormalized weight. Zero removes a vertex from every positive-weight selection.
+Waga wnoszona przez wybrany wierzchołek. Iloczyn aktywności daje nieznormalizowaną wagę wyboru. Aktywność zero wyklucza wierzchołek z każdego wyboru o dodatniej wadze.
+
+words-three
+Adaptive list
+Lista adaptacyjna
+A set of available letters chosen after seeing the prefix. Two branches of the word tree may receive different lists at the same depth.
+Zbiór dostępnych liter wybierany po poznaniu prefiksu. Dwie gałęzie drzewa słów mogą na tej samej głębokości otrzymać różne listy.
+
+collapse
+Boundary
+Brzeg
+For a triangle with ordered vertices a, b, c the signed boundary is bc − ac + ab. A linear relation between these boundary vectors describes cancellation along edges.
+Dla trójkąta o uporządkowanych wierzchołkach a, b, c brzeg ze znakami to bc − ac + ab. Zależność liniowa między takimi wektorami opisuje znoszenie się krawędzi.
+
+cycle-covers
+Cartesian product
+Iloczyn kartezjański
+A graph whose vertices are tuples. Two tuples are adjacent when they agree except in one coordinate, where they follow an edge of the corresponding factor.
+Graf, którego wierzchołkami są krotki. Krotki sąsiadują, gdy różnią się na jednej współrzędnej, a jej wartości są końcami krawędzi odpowiedniego czynnika.
+
+independent-sets
+Clique
+Klika
+A set of vertices in which every distinct pair is joined by an edge. A single isolated vertex also forms a clique.
+Zbiór wierzchołków, w którym każdą parę różnych elementów łączy krawędź. Pojedynczy izolowany wierzchołek również tworzy klikę.
+
+peel
+Collapse
+Redukcja
+Remove a top face together with a boundary face that belongs only to it. In dimension two this means one triangle and a free edge.
+Usunięcie ściany najwyższego wymiaru wraz z należącą tylko do niej ścianą brzegu. W wymiarze dwa to trójkąt i wolna krawędź.
+
+choices
+Degree
+Stopień
+The number of neighbours of a vertex. In the transversal problem only conflicts across different rows count.
+Liczba sąsiadów wierzchołka. W problemie transwersal liczą się tylko konflikty pomiędzy różnymi wierszami.
+
+rates
+Determinantal process
+Proces determinantalny
+A random subset specified by a matrix K. The probability of containing every site of a finite set S is the determinant of K restricted to the rows and columns indexed by S.
+Losowy podzbiór określony przez macierz K. Prawdopodobieństwo zawierania wszystkich pozycji ze skończonego zbioru S to wyznacznik K ograniczonej do wierszy i kolumn o indeksach z S.
+
+degree-two
+Extremal construction
+Konstrukcja ekstremalna
+An example attaining the proposed limit. It rules out a stronger universal bound. Proving that every example obeys the bound is a separate task.
+Przykład osiągający proponowaną granicę. Wyklucza mocniejsze ograniczenie ogólne. Osobnym zadaniem jest wykazanie, że oszacowanie obejmuje wszystkie przykłady.
+
+squared
+Greatest common divisor
+Największy wspólny dzielnik
+The largest positive integer dividing all lengths. A dissection is primitive if this number is one.
+Największa dodatnia liczba całkowita dzieląca wszystkie długości. Podział jest pierwotny, gdy liczba ta wynosi jeden.
+
+walk
+Gray code
+Kod Graya
+An ordering of all bit strings of a given length with one bit changed between successive strings. In a cyclic code the last and first also differ in exactly one bit.
+Uporządkowanie wszystkich ciągów bitów danej długości ze zmianą jednego bitu między kolejnymi ciągami. W kodzie cyklicznym ostatni i pierwszy ciąg też różnią się dokładnie jednym bitem.
+
+hypercube
+Hamilton cycle
+Cykl Hamiltona
+A closed walk visiting each vertex once before returning to the start. In the d-dimensional cube it runs through all 2ᵈ bit strings.
+Zamknięty spacer odwiedzający każdy wierzchołek raz przed powrotem do początku. W kostce d-wymiarowej przechodzi przez wszystkie 2ᵈ ciągów bitów.
+
+weighted
+Independent set
+Zbiór niezależny
+A selection of vertices with no edge joining any two selected vertices. The empty selection is allowed.
+Zbiór wierzchołków, w którym żadne dwa nie są połączone krawędzią. Zbiór pusty jest dozwolony.
+
+transversals
+Independent transversal
+Transwersala niezależna
+An independent set choosing exactly one vertex in every row of a partition. A partial transversal may skip rows.
+Zbiór niezależny zawierający dokładnie jeden wierzchołek z każdego wiersza podziału. Transwersala częściowa może pomijać wiersze.
+
+one-half
+Load
+Obciążenie
+At a fixed outcome of one variable, sum the probabilities that each other independent variable conflicts with this outcome. The events need not be disjoint.
+Dla ustalonej wartości jednej zmiennej zsumuj prawdopodobieństwa konfliktu pozostałych niezależnych zmiennych z tą wartością. Zdarzenia nie muszą być rozłączne.
+
+hypertrees
+Rational hypertree
+Hiperdrzewo nad liczbami wymiernymi
+Start from all faces of dimension below d. Choose d-dimensional faces so that their boundaries form a basis for the cycle space one dimension down, using rational coefficients.
+Zacznij od wszystkich ścian wymiaru poniżej d. Wybierz ściany d-wymiarowe tak, aby ich brzegi tworzyły bazę przestrzeni cykli o wymiar mniejszej nad liczbami wymiernymi.
+
+entropy
+Rényi entropy
+Entropia Rényiego
+A measure of uncertainty indexed by a positive order. The order-one limit is Shannon entropy. Larger orders put more emphasis on the most probable outcomes.
+Miara niepewności zależna od dodatniego rzędu. W granicy dla rzędu jeden otrzymujemy entropię Shannona. Wyższe rzędy przypisują większe znaczenie najczęstszym wynikom.
+
+words
+Square
+Kwadrat w słowie
+Two consecutive copies of a nonempty block, such as abcabc. A square-free word contains no such contiguous factor anywhere.
+Dwie kolejne kopie niepustego bloku, na przykład abcabc. Słowo bez kwadratów nie zawiera takiego spójnego fragmentu w żadnym miejscu.
+
+tangrams
+Tangram
+Tangram
+A nonempty word with an even number of occurrences of every letter. Its cut number counts the fewest cuts allowing two identical strings to be assembled from the pieces without reversals.
+Niepuste słowo o parzystej liczbie wystąpień każdej litery. Liczba cięć to najmniejsza liczba rozcięć pozwalająca ułożyć dwa identyczne słowa z części bez ich odwracania.
+
+odd-counts
+Upper count
+Liczba nadzbiorów
+For a set A, count all members of the family containing A. Include A itself whenever it belongs to the family.
+Dla zbioru A policz wszystkie elementy rodziny zawierające A. Uwzględnij sam zbiór A, jeśli należy do rodziny.

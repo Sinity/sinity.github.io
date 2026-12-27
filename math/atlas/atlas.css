@@ -37,7 +37,7 @@ button,input{color:inherit;font:inherit;background:transparent;padding:8px 14px;
 button{cursor:pointer;font-size:16px}
 button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
 output{display:block;font-size:17px}
-.subjects{border-block:1.5px solid;display:grid;grid-template-columns:repeat(6,1fr)}
+.subjects{border-block:1.5px solid;display:grid;grid-template-columns:repeat(7,1fr)}
 .subjects a{padding:18px 12px;display:grid;gap:3px 12px;grid-template-columns:32% auto;align-items:center;position:relative;line-height:1.15}
 .subjects a+a{border-left:1px solid var(--line)}
 .subjects svg{grid-row:span 2;width:100%}
@@ -89,3 +89,5 @@ button{padding:7px 10px}
 .entry{grid-template-columns:25px 1fr auto}
 }
 @media(max-width:365px){.index span{display:none}.subjects a{font-size:14px}.row{gap:4px}}
+
+.reader .links {flex-wrap:wrap}

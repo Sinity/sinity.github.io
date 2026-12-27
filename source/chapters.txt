@@ -1,0 +1,179 @@
+tiles
+How long can the squares stay together?
+Jak długo kwadraty mogą trzymać się razem?
+Start with a unit square. Add a square of side two, then three, then four. Each new square must touch the growing patch. If the patch has to belong to a tiling of the entire plane, how far can you go?
+Zacznij od kwadratu jednostkowego. Dokładaj kolejno kwadraty o bokach dwa, trzy, cztery. Każdy nowy kwadrat musi dotykać poprzednich. Jak daleko można dojść, jeśli układ ma być częścią parkietażu całej płaszczyzny?
+A condition on every prefix
+Warunek na każdym etapie
+1, 2, …, 18 &nbsp; ✓ &nbsp; · &nbsp; 1, 2, …, 19 &nbsp; ×
+1, 2, …, 18 &nbsp; ✓ &nbsp; · &nbsp; 1, 2, …, 19 &nbsp; ×
+Touching just at a corner counts. It is easy to line up any number of squares in isolation. The difficulty comes from the space they leave behind. A small pocket may need precisely the sizes you have already used.
+Wystarczy zetknięcie w narożniku. Dowolnie wiele kwadratów łatwo ustawić w rzędzie. Trudność tkwi w wolnej przestrzeni. Mała luka może wymagać właśnie tych rozmiarów, które już wykorzystano.
+Try turning a corner. A move that leaves plenty of room on the outside can trap a gap on the inside. The local tests in this puzzle can rule out a position. Passing them does not guarantee an infinite extension.
+Spróbuj skręcić. Ruch zostawiający mnóstwo miejsca na zewnątrz może uwięzić lukę w środku. Lokalne testy w tej łamigłówce potrafią wykluczyć pozycję. Ich przejście nie gwarantuje nieskończonego rozszerzenia.
+The number 19 is the first impossible run of connected prefixes. Once a gap in the sequence is allowed, a larger square might connect two previously separate pieces. That is the point of <a href="#open">the return question</a>.
+Liczba 19 wyznacza pierwszą niemożliwą serię spójnych początków. Po przerwie w serii większy kwadrat może połączyć dwa rozdzielone fragmenty. Stąd <a href="#open">pytanie o powrót spójności</a>.
+
+squared
+Which squares carry the arithmetic?
+Które kwadraty decydują o podzielności?
+A square of side 110 is partitioned into 22 squares of different integer sides. The greatest common divisor of those sides is one. How many tiles would you have to take out to change it?
+Kwadrat o boku 110 podzielono na 22 kwadraty o różnych całkowitych długościach boków. Ich największy wspólny dzielnik to jeden. Ile kwadratów trzeba usunąć, żeby go zmienić?
+Find the eight exceptions
+Znajdź osiem wyjątków
+gcd(60, 50, 23, …, 17) = 1
+NWD(60, 50, 23, …, 17) = 1
+You can remove large squares, including the two that fill the top edge, without destroying the arithmetic information. Try removing all the odd sides instead. The remaining lengths have a common factor of two.
+Możesz usunąć duże kwadraty, nawet oba przy górnym brzegu, zachowując informację o podzielności. Teraz usuń wszystkie nieparzyste boki. Pozostałe długości mają wspólny czynnik dwa.
+Put back just one odd tile. The divisor immediately drops back to one. The example proves that eight removals can suffice. The difficult half of the paper shows why seven never suffice in any such dissection.
+Przywróć choć jeden nieparzysty kwadrat. Dzielnik od razu spadnie do jednego. Przykład pokazuje, że osiem usunięć może wystarczyć. Trudniejsza część pracy wyjaśnia, dlaczego w żadnym takim podziale nie wystarcza siedem.
+Here “remove” means omit the lengths from the gcd calculation. Nobody has to retile the holes.
+Usunięcie oznacza pominięcie długości przy obliczaniu NWD. Luk nie trzeba ponownie wypełniać.
+
+words
+Can fewer choices come from more variety?
+Czy większa różnorodność ogranicza wybór?
+A square in a word is an immediate repeat of a nonempty block. The word “banana” contains the square “nana”. Even if you never repeat a single letter twice in a row, you can get caught four steps later.
+Kwadrat w słowie to dwa identyczne niepuste bloki obok siebie. Słowo „banan” zawiera kwadrat „anan”. Nawet jeśli nigdy nie powtórzysz litery bezpośrednio po sobie, możesz wpaść w pułapkę po czterech krokach.
+Who controls the alphabet?
+Kto wybiera alfabet?
+3 → 6 → 12 → 18
+3 → 6 → 12 → 18
+Keep the same three letters available. For the first letter you have three choices. At steps two and three you have two each. Step four would give 24 words if only adjacent repeats mattered. Six words of the form ABAB disappear, leaving 18.
+Zostaw te same trzy litery. Na początku są trzy możliwości. W krokach drugim i trzecim są po dwie. W czwartym byłoby 24 słów, gdyby liczyły się tylko powtórzenia pojedynczych liter. Odpada sześć słów postaci ABAB, zostaje 18.
+Now switch sides. In each row cross out one of four letters. The right column counts the surviving words. A changed offer can revive branches that would otherwise end in a repetition.
+Teraz zamień się rolami. W każdym wierszu skreśl jedną z czterech liter. Prawa kolumna zlicza słowa, które przetrwały. Zmiana listy może ożywić gałęzie, które inaczej zakończyłyby się powtórzeniem.
+These six lists are set in advance. The theorem lets the list maker see every letter you have already chosen before deciding what to offer next.
+Tutaj sześć list ustalasz z góry. W twierdzeniu autor listy może poznać wszystkie wybrane dotąd litery, zanim zdecyduje o kolejnej propozycji.
+
+choices
+How few choices can survive conflicts?
+Ile wyborów przetrwa konflikty?
+Choose a single label from each row. An edge rules out one pair of labels. A selection avoiding every edge is an independent transversal. The central question is whether any pattern of conflicts can do more damage than a ring.
+Wybierz po jednej etykiecie z każdego wiersza. Krawędź wyklucza parę etykiet. Wybór omijający wszystkie krawędzie to transwersala niezależna. Czy jakikolwiek układ konfliktów może wykluczyć więcej wyborów niż pierścień?
+The ring sets the target
+Pierścień wyznacza cel
+2dⁿ &nbsp; / &nbsp; (2d)ⁿ &nbsp; = &nbsp; 2¹⁻ⁿ
+2dⁿ &nbsp; / &nbsp; (2d)ⁿ &nbsp; = &nbsp; 2¹⁻ⁿ
+Give each of n rows two halves of size d. Join every label in the right half to every label in the next left half, wrapping around. Every label has d neighbours. If one choice points right, the next must point right, all the way around.
+W każdym z n wierszy utwórz dwie połowy po d etykiet. Połącz całą prawą połowę z lewą połową następnego wiersza, domykając pierścień. Każda etykieta ma d sąsiadów. Wybór prawej strony wymusza taki sam wybór w kolejnym wierszu i tak aż do końca.
+Only two directions survive. Each still gives d choices in every row. With four rows and d = 2 there are 32 successful selections out of 256. Try changing the edges to push the number lower.
+Zostają tylko dwa kierunki. Każdy daje d możliwości w każdym wierszu. Dla czterech wierszy i d = 2 poprawne są 32 z 256 wyborów. Spróbuj zmienić krawędzie tak, by zmniejszyć tę liczbę.
+The proposed minimum is proved for this small experiment. The first pair outside the general small-parameter results has eight rows and d = 3. Increasing either parameter rapidly makes enumeration unhelpful.
+Dla tego małego przykładu proponowane minimum jest udowodnione. Pierwsza para poza ogólnymi wynikami dla małych parametrów to osiem wierszy i d = 3. Wraz ze wzrostem parametrów przegląd wszystkich możliwości szybko traci użyteczność.
+
+families
+How can removal break an oddness rule?
+Jak usunięcie zbioru zmienia parzystość?
+Take any collection of subsets. Every member must be contained in an odd number of members, including itself. The test only applies at the sets you have chosen.
+Weź dowolną rodzinę podzbiorów. Każdy jej element musi się zawierać w nieparzystej liczbie elementów rodziny, wliczając siebie. Sprawdzamy wyłącznie wybrane zbiory.
+One implication matters
+Liczy się kierunek implikacji
+A ∈ F &nbsp; ⇒ &nbsp; |{ B ∈ F ∶ A ⊆ B }| ≡ 1 (mod 2)
+A ∈ F &nbsp; ⇒ &nbsp; |{ B ∈ F ∶ A ⊆ B }| ≡ 1 (mod 2)
+Start with the empty set and two singletons. The empty set sees all three members. Each singleton sees just itself. Take a singleton away and the empty set sees two.
+Zacznij od zbioru pustego i dwóch singletonów. Zbiór pusty widzi wszystkie trzy zbiory. Każdy singleton widzi tylko siebie. Usuń singleton, a zbiór pusty zobaczy dwa zbiory.
+Now remove the empty set as well. Its even count no longer matters. This distinction between failing the test and being exempt is why counting families is subtler than solving a system of parity equations.
+Teraz usuń także zbiór pusty. Jego parzysty wynik przestaje mieć znaczenie. Różnica między niespełnieniem warunku a zwolnieniem z niego komplikuje zliczanie rodzin w porównaniu z rozwiązywaniem układu równań modulo dwa.
+The small cases reveal the scale of the problem. Adding a letter doubles the number of subsets and squares the number of candidate families.
+Małe przypadki pokazują skalę problemu. Dodanie litery podwaja liczbę podzbiorów i podnosi do kwadratu liczbę możliwych rodzin.
+
+hypertrees
+Two hypertrees, ten triangles each
+Dwa hiperdrzewa po dziesięć trójkątów
+Connect every pair of six vertices. Select ten triangles whose oriented boundaries span the cycle space over the rationals. A free edge belongs to exactly one remaining triangle. Removing that pair is a collapse step.
+Połącz każdą parę spośród sześciu wierzchołków. Wybierz dziesięć trójkątów, których zorientowane brzegi rozpinają przestrzeń cykli nad liczbami wymiernymi. Wolna krawędź należy do dokładnie jednego pozostałego trójkąta. Usunięcie tej pary jest krokiem redukcji.
+The rank cannot see the difference
+Rząd nie rozróżnia tych przykładów
+15 − 6 + 1 = 10
+15 − 6 + 1 = 10
+In the cone, each triangle joins vertex 1 to a different pair of the other vertices. Every pair away from the apex is a free edge. Pick any one of them to start. The order can vary and the process will still finish.
+W stożku każdy trójkąt łączy wierzchołek 1 z inną parą pozostałych wierzchołków. Każda para poza wierzchołkiem 1 jest wolną krawędzią. Zacznij od dowolnej z nich. Kolejność może się zmieniać, a proces i tak dobiegnie końca.
+Switch to the six-vertex triangulation of the real projective plane. Every edge now occurs twice. The boundaries still have rank ten over the rationals, yet you cannot make even the first move.
+Przełącz na triangulację rzeczywistej płaszczyzny rzutowej o sześciu wierzchołkach. Każda krawędź występuje teraz dwa razy. Brzegi nadal mają rząd dziesięć nad liczbami wymiernymi, ale nie da się wykonać nawet pierwszego ruchu.
+Read the drawing as a projection. Crossing lines are not extra vertices. The highlighted triangle and the list of free edges determine the move. These examples separate the two properties. The asymptotic paper asks how often they separate.
+Rysunek jest rzutem. Przecięcia linii nie są nowymi wierzchołkami. Wyróżniony trójkąt i lista wolnych krawędzi określają ruch. Te przykłady rozdzielają dwie własności. Praca asymptotyczna pyta, jak często się one rozchodzą.
+
+entropy
+What can two sites tell us about infinity?
+Co mówią dwie pozycje o nieskończoności?
+Consider a binary pattern on a lattice. To measure how unpredictable a block is, take a power of each possible pattern’s probability and add the results. Different powers give different emphasis to common patterns.
+Rozważ binarny wzór na kracie. Aby zmierzyć nieprzewidywalność bloku, podnieś prawdopodobieństwo każdego możliwego wzoru do potęgi i dodaj wyniki. Różne wykładniki nadają różną wagę częstym wzorom.
+Watch the sign change
+Obserwuj zmianę znaku
+Δ(q) = ¼ Σ (Jᵢ<sup>q</sup> − Pᵢ<sup>q</sup>)
+Δ(q) = ¼ Σ (Jᵢ<sup>q</sup> − Pᵢ<sup>q</sup>)
+One tempting shortcut is to compare a joint determinant J with the product P of the two one-site factors, averaging over four pairs of signs. An inequality in the same direction at every scale would make a limiting argument much easier.
+Kusi, by porównać wspólny wyznacznik J z iloczynem P dwóch czynników dla pojedynczych pozycji, uśredniając po czterech parach znaków. Nierówność w tym samym kierunku w każdej skali znacznie ułatwiłaby przejście do granicy.
+At q = 1 the differences cancel. At 1.01 the joint column pulls ahead by less than a millionth. At 2 it falls behind. The display uses floating point. The proof of the strict sign at 1.01 uses certified bounds in Lean.
+Dla q = 1 różnice się znoszą. Przy 1,01 wspólna kolumna wygrywa o mniej niż jedną milionową. Przy 2 przegrywa. Wykres korzysta z arytmetyki zmiennoprzecinkowej. Ścisły znak dla 1,01 potwierdzają oszacowania w Leanie.
+The rate theorem survives. Its proof compares large blocks with collections of smaller cubes after adding a little independent noise. The cost of the seams can then be made small per site.
+Twierdzenie o granicy pozostaje prawdziwe. Dowód porównuje duże bloki ze zbiorami mniejszych kostek po dodaniu odrobiny niezależnego szumu. Koszt granic między kostkami w przeliczeniu na pozycję można wtedy uczynić małym.
+
+independent-sets
+How much must the count fluctuate?
+Jak bardzo musi się wahać liczebność?
+Draw a set of vertices with no adjacent pair. Give every vertex a nonnegative weight. A set gets the product of its weights, with weight one for the empty set. Divide by the total to obtain a probability.
+Wylosuj zbiór wierzchołków bez pary sąsiadów. Każdemu wierzchołkowi przypisz nieujemną wagę. Wagą zbioru jest iloczyn wag jego elementów, a zbioru pustego jeden. Po podzieleniu przez sumę wag otrzymasz prawdopodobieństwo.
+The middle vertex is different
+Środkowy wierzchołek ma inną rolę
+Var |I| ≥ Σᵥ xᵥ / (1 + sᵥ)²
+Var |I| ≥ Σᵥ xᵥ / (1 + sᵥ)²
+Here sᵥ includes vertex v itself and all its neighbours. A single high-degree vertex need not weaken every term in the estimate. On the three-vertex path at unit weight the two endpoints each contribute 1/9, the centre contributes 1/16. Switch from size to the number of vertices covered, or score the centre −1 and each endpoint +1. The <a href="#statistics">same lower bound</a> works for all three statistics.
+Suma sᵥ obejmuje sam wierzchołek v i jego sąsiadów. Jeden wierzchołek o dużym stopniu nie musi osłabiać każdego składnika oszacowania. Na ścieżce z trzema wierzchołkami i wagami jeden każdy koniec wnosi 1/9, a środek 1/16. Zamiast rozmiaru policz pokryte wierzchołki albo przypisz środkowi −1, a końcom po +1. <a href="#statistics">Ta sama dolna granica</a> działa dla wszystkich trzech statystyk.
+Select Size and set the weight of the centre to zero on the path. The endpoints are now independent coin flips. The lower bound becomes exact. Close the triangle with all three weights positive and it becomes exact again, for a different reason. You can pick at most one vertex.
+Wybierz Rozmiar i ustaw wagę środka ścieżki na zero. Końce odpowiadają teraz niezależnym rzutom monetą. Dolne ograniczenie staje się dokładne. Domknij trójkąt przy wszystkich wagach dodatnich. Znów zachodzi równość, tym razem dlatego, że można wybrać najwyżej jeden wierzchołek.
+For size, the exact equality condition looks only at vertices with positive weight. Each connected component they induce must be a clique.
+Przy zliczaniu wierzchołków warunek równości dotyczy tylko tych o dodatniej wadze. W grafie przez nie indukowanym każda składowa spójna musi być kliką.
+
+codes
+Around the cube, one bit at a time
+Wokół kostki po jednym bicie
+Write out the binary strings of a fixed length. Can you visit each exactly once, change a single bit at each step and return to the start? The order in the opening diagram is one such cycle.
+Wypisz wszystkie ciągi bitów ustalonej długości. Czy możesz odwiedzić każdy dokładnie raz, zmieniając w każdym kroku jeden bit, i wrócić na początek? Kolejność z pierwszego rysunku tworzy taki cykl.
+Reflect, prefix, join
+Odbij, dopisz, połącz
+G(i) = i ⊕ ⌊i / 2⌋
+G(i) = i ⊕ ⌊i / 2⌋
+Take the list for one smaller dimension. Write it forwards with a leading zero, then backwards with a leading one. At the join, the lower bits agree. The same holds at the wraparound. Inside each half the old one-bit property survives.
+Weź listę dla wymiaru o jeden mniejszego. Wypisz ją od początku z zerem z przodu, a potem od końca z jedynką z przodu. Na styku niższe bity są identyczne. Tak samo na zamknięciu cyklu. W obu połówkach pozostaje własność zmiany jednego bitu.
+The formula uses bitwise exclusive-or. Select any step to see exactly which coordinate changes. The path joins vertices in a projection, so crossings need not be vertices.
+Wzór używa alternatywy wykluczającej dla poszczególnych bitów. Wybierz krok, by zobaczyć, która współrzędna się zmienia. Ścieżka łączy wierzchołki w rzucie, więc przecięcia odcinków nie muszą być wierzchołkami.
+Existence is the easy part here. The counting paper studies how many different cycles there are in high dimensions. An intermediate object is a collection of cycles that covers all vertices, possibly with many separate components.
+Istnienie to łatwiejsza część. W pracy o zliczaniu chodzi o liczbę różnych cykli w wysokich wymiarach. Obiektem pośrednim jest rodzina cykli pokrywająca wszystkie wierzchołki, czasem złożona z wielu składowych.
+
+threshold
+<strong>What changes if you allow a two-step return?</strong>
+<strong>Co zmieni zgoda na powrót w dwóch krokach?</strong>
+One definition of a cover lets a vertex point to a neighbour and that neighbour point straight back. In a simple 2-factor, every cycle must instead visit at least three vertices. A single edge separates the two definitions immediately.
+Jedna definicja pokrycia pozwala przejść do sąsiada i od razu wrócić. W prostym 2-faktorze każdy cykl musi odwiedzić co najmniej trzy wierzchołki. Pojedyncza krawędź od razu rozdziela te definicje.
+The calculator evaluates both proposed thresholds for products of connected factors of order 2 through m. At least one factor must be nonbipartite or have a balanced bipartition. Without that assumption, multiplying the imbalances across the factors gives a permanent obstruction.
+Kalkulator wylicza oba proponowane progi dla iloczynów spójnych czynników mających od 2 do m wierzchołków. Co najmniej jeden czynnik musi być niedwudzielny lub mieć zrównoważony podział dwudzielny. Bez tego założenia iloczyn różnic liczebności klas daje trwałą przeszkodę.
+Both formulas apply throughout the displayed range. The difference grows roughly as m log(2)/2. These are thresholds for a guarantee over all allowed products. A particular graph may already admit a cover in much lower dimension.
+Oba wzory dotyczą całego pokazanego zakresu. Różnica rośnie w przybliżeniu jak m log(2)/2. Te progi gwarantują istnienie pokrycia we wszystkich dopuszczalnych iloczynach. Konkretny graf może mieć pokrycie już w znacznie mniejszym wymiarze.
+
+gain
+<strong>How much does a smaller denominator buy?</strong>
+<strong>Co daje mniejszy mianownik?</strong>
+Compare the three general estimates on a logarithmic scale. Each bar shows the base-ten logarithm of a bound. A difference of one on this scale is a factor of ten. Both the vertical gap and the row count matter.
+Porównaj trzy ogólne oszacowania w skali logarytmicznej. Wykres przedstawia logarytm dziesiętny dolnego ograniczenia. Różnica o jeden oznacza mnożnik dziesięć. Znaczenie ma zarówno odległość między wynikami, jak i liczba wierszy.
+The <a href="#more-transversals">new paper</a> replaces 9 by 7.629 in the denominator. The stronger bound has a written proof with exact computations. The Lean proof still gives 9. Neither reaches the ring target in general. The comparison omits degree-specific improvements.
+<a href="#more-transversals">Nowa praca</a> zastępuje w mianowniku 9 przez 7,629. Mocniejsze oszacowanie ma dowód pisemny z dokładnymi obliczeniami. Dowód w Leanie nadal daje 9. Żadne z tych ogólnych oszacowań nie osiąga celu wyznaczonego przez pierścień. Porównanie pomija ulepszenia dla poszczególnych stopni.
+
+extend
+<strong>What happens when the size is fixed?</strong>
+<strong>Co się dzieje, gdy ustalimy rozmiar?</strong>
+Compare a cycle on n vertices with n/3 disjoint triangles. Everyone has exactly two neighbours in either graph. Select a size k, then count how many vertices can be added to a uniformly chosen independent k-set on average.
+Porównaj cykl na n wierzchołkach z n/3 rozłącznymi trójkątami. W obu grafach każdy wierzchołek ma dokładnie dwóch sąsiadów. Wybierz rozmiar k i sprawdź, ile wierzchołków można średnio dodać do jednostajnie wylosowanego niezależnego k-zbioru.
+The experiment enumerates all independent sets in these small graphs. The <a href="#fixed-size">preprint</a> compares a general graph of maximum degree at most eight with a union of cliques under a divisibility assumption and for sufficiently large order. The small examples illustrate the statistic directly.
+Eksperyment wylicza wszystkie zbiory niezależne tych małych grafów. <a href="#fixed-size">Preprint</a> porównuje dowolny dostatecznie duży graf o maksymalnym stopniu co najwyżej osiem z sumą rozłączną klik przy założeniu podzielności. Małe przykłady bezpośrednio ilustrują badaną wielkość.
+
+partition
+<strong>Which sizes matter?</strong>
+<strong>Które rozmiary mają znaczenie?</strong>
+Keep two labels per row. Compare a single ring (green) with rows grouped into separate pairs (orange). In each pair, the right label of either row clashes with the left label of the other. Every label has one conflict in either system.
+Zostaw po dwie etykiety w wierszu. Porównaj jeden pierścień (zieleń) z wierszami połączonymi w osobne pary (pomarańcz). W każdej parze prawa etykieta jednego wiersza jest w konflikcie z lewą etykietą drugiego i odwrotnie. Każda etykieta ma jeden konflikt w obu układach.
+Column k gives the number of choices using k rows, multiplied by tᵏ. At t = 1 read off the counts. Move t up to give larger choices more influence. The two horizontal bars add the weights across all columns. The ratio divides the total for pairs by the total for the ring.
+Kolumna k przedstawia liczbę wyborów zajmujących k wierszy pomnożoną przez tᵏ. Przy t = 1 widać same liczebności. Zwiększenie t daje większym wyborom większy wpływ. Dwa poziome paski sumują wagi ze wszystkich kolumn. Iloraz dzieli sumę dla par przez sumę dla pierścienia.
+The <a href="#partial-transversals">proof for general conflicts</a> reaches t = 4.54. You can move past it in this example. The last column alone answers the question about full choices for these two graphs.
+<a href="#partial-transversals">Dowód dla dowolnych konfliktów</a> sięga t = 4,54. W tym przykładzie można przekroczyć tę granicę. Dla tych dwóch grafów wystarczy ostatnia kolumna, aby odpowiedzieć na pytanie o pełne wybory.

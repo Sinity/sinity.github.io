@@ -1,0 +1,273 @@
+one-square
+A corner and a strip
+Narożnik i pas
+1² + 2² + ⋯ + w² &lt; ∞
+1² + 2² + ⋯ + w² &lt; ∞
+A strip extending to infinity has infinite area. Deep inside a strip of fixed integer width w, a square can have side at most w. Even using every one of those sizes gives only a finite area. Enlarging the strip changes w, yet the same obstruction remains.
+Nieskończony pas ma nieskończone pole. W głębi pasa o ustalonej całkowitej szerokości w kwadrat może mieć bok co najwyżej w. Wszystkie te rozmiary razem dają skończone pole. Po powiększeniu pasa zmieni się w, lecz przeszkoda pozostanie.
+In the quadrant there is room for a different strategy. At each enlargement the smallest unused size has a reserved place. This matters because a construction that only covers more and more area might quietly skip a size forever.
+W ćwiartce płaszczyzny można postąpić inaczej. Przy każdym powiększeniu rezerwujemy miejsce na najmniejszy niewykorzystany rozmiar. To ważne, bo samo pokrywanie coraz większego obszaru mogłoby na zawsze pominąć pewien rozmiar.
+
+triangles
+From squares to pairs
+Od kwadratów do par
+90° → 60° &nbsp; · &nbsp; 21 × 2 = 42
+90° → 60° &nbsp; · &nbsp; 21 × 2 = 42
+Map the two unit coordinate vectors to unit vectors at 60 degrees. A square becomes a rhombus. Its short diagonal has exactly the side length, so cutting along it gives two equilateral triangles. Applying the same linear map everywhere preserves all the joins.
+Przekształć jednostkowe wektory osi w wektory jednostkowe pod kątem 60 stopni. Kwadrat stanie się rombem. Jego krótsza przekątna ma długość boku, więc po przecięciu powstają dwa trójkąty równoboczne. Ta sama mapa liniowa zastosowana wszędzie zachowuje wszystkie połączenia.
+The converse question has a trap. A construction using distinct sizes might skip some integers. To force repetitions the statement explicitly requires every positive integer to occur.
+W pytaniu odwrotnym kryje się pułapka. Konstrukcja z różnymi rozmiarami może pomijać pewne liczby. Żeby wymusić powtórzenia, w twierdzeniu trzeba zażądać wystąpienia każdej dodatniej liczby całkowitej.
+
+connected
+Every step matters
+Liczy się każdy krok
+∀ k ≤ 18 &nbsp; · &nbsp; {1, …, k}
+∀ k ≤ 18 &nbsp; · &nbsp; {1, …, k}
+A picture of 18 touching squares is only part of the evidence. Cover up the largest square. Do the rest stay connected? Repeat this until you reach the unit square. This checks the entire chain of finite conditions in reverse.
+Rysunek 18 stykających się kwadratów to tylko część świadectwa. Zasłoń największy kwadrat. Czy reszta jest nadal spójna? Powtarzaj aż do kwadratu jednostkowego. W ten sposób sprawdzisz od końca cały ciąg warunków skończonych.
+The other requirement is global. The patch must admit a completion using each remaining side exactly once. An argument ruling out 19 can discard a branch of the search as soon as a forced hole cannot be filled.
+Drugi wymóg jest globalny. Układ trzeba uzupełnić, używając każdego pozostałego rozmiaru dokładnie raz. Wykluczając 19, można odrzucić gałąź przeszukiwania, gdy tylko powstanie luka niemożliwa do wypełnienia.
+
+consecutive
+Area is only the first test
+Pole to dopiero pierwszy test
+22 × 23 = 1² + 2² + ⋯ + 11² = 506
+22 × 23 = 1² + 2² + ⋯ + 11² = 506
+For example, the first eleven squares have total area 506, which factors as 22 × 23. Even an exact area match says nothing about whether edges and corners can be made to fit. Partitioning the sizes adds another constraint. No size may be shared between the rectangles.
+Na przykład pierwszych jedenaście kwadratów ma łączne pole 506, czyli 22 × 23. Nawet przy równych polach nie wiadomo, czy da się dopasować boki i narożniki. Podział rozmiarów dodaje kolejny warunek. Prostokąty nie mogą współdzielić żadnego rozmiaru.
+The quantifier “every sufficiently large n” is stronger than an infinite list of successful examples. A proof has to handle all gaps between those examples as well.
+Warunek „dla każdego dostatecznie dużego n” jest silniejszy od nieskończonej listy udanych przykładów. Dowód musi uwzględnić również wszystkie przerwy między tymi przykładami.
+
+odd-tiles
+Parity sees only part of the story
+Parzystość to tylko część obrazu
+s² ≡ s (mod 2)
+s² ≡ s (mod 2)
+Add the areas modulo two. For an odd outer side the number of odd tiles must be odd. This explains why a lower bound of eight automatically rises to nine in that case. The parity calculation alone would also allow one, three, five or seven.
+Dodaj pola modulo dwa. Gdy bok zewnętrzny jest nieparzysty, liczba nieparzystych kwadratów musi być nieparzysta. Dlatego ograniczenie dolne osiem rośnie wtedy do dziewięciu. Sama parzystość dopuszczałaby też jeden, trzy, pięć lub siedem.
+A useful reformulation for any prime p is to mark each tile whose side survives reduction modulo p. To make p divide all remaining lengths, every marked tile must go. A lower bound on marked tiles becomes a guarantee against deletion.
+Dla dowolnej liczby pierwszej p zaznacz kwadraty, których bok jest niezerowy modulo p. Aby p dzieliła wszystkie pozostałe długości, musisz usunąć wszystkie zaznaczone kwadraty. Dolne ograniczenie ich liczby chroni przed skutkami usuwania.
+
+words-three
+Count the leaves
+Policz liście drzewa
+3 · 2 · 2 · 2 − 3 · 2 = 18
+3 · 2 · 2 · 2 − 3 · 2 = 18
+After AB the next letter can be A. A later B would complete ABAB. Thus two histories of the same length need not have the same continuation count. Optimizing the next move alone can miss the worst tree.
+Po AB kolejna litera może być A. Późniejsze B domknęłoby ABAB. Dwie historie tej samej długości mogą zatem mieć różne liczby kontynuacji. Optymalizacja wyłącznie następnego kroku może ominąć najgorsze drzewo.
+The adaptive theorem compares the total number of legal leaves at a fixed depth. The finite check used in the proof is large. The accompanying source records the criterion and its attribution to BeiningWu.
+Twierdzenie adaptacyjne porównuje łączną liczbę dopuszczalnych liści na ustalonej głębokości. Dowód wykorzystuje duże sprawdzenie skończone. Materiały źródłowe opisują kryterium i przypisują je BeiningWu.
+
+words-large
+Count four-letter words directly
+Policz słowa długości cztery
+q(q − 1)³ − q(q − 1) = q²(q − 1)(q − 2)
+q(q − 1)³ − q(q − 1) = q²(q − 1)(q − 2)
+With q fixed letters, exclude adjacent repeats first. The only remaining way to fail at length four is an alternating pair ABAB with A different from B. Setting q to four gives 108 candidates minus 12, hence 96.
+Przy q ustalonych literach wyklucz najpierw powtórzenia sąsiadów. Dla długości cztery jedyną pozostałą przeszkodą jest ABAB dla różnych A i B. Po podstawieniu czterech otrzymujemy 108 kandydatów minus 12, czyli 96.
+A fresh alphabet at each step breaks the symmetry of this calculation. The theorem nevertheless gives the fixed-alphabet count as a lower bound for every depth.
+Nowy alfabet w każdym kroku łamie symetrię rachunku. Mimo to twierdzenie daje liczbę słów dla stałego alfabetu jako dolne ograniczenie na każdej głębokości.
+
+words-power
+The last binary exception
+Ostatni wyjątek binarny
+(AB)² = ABAB &nbsp; · &nbsp; (AB)³ = ABABAB
+(AB)² = ABAB &nbsp; · &nbsp; (AB)³ = ABABAB
+The first example passes the cube-free test. Appending AB makes it fail. Allowing squares changes which suffixes can become dangerous and how long the proof has to remember them.
+Pierwszy przykład nie zawiera sześcianu. Po dopisaniu AB warunek przestaje zachodzić. Dopuszczenie kwadratów zmienia zbiór groźnych końcówek i to, jak długo trzeba je pamiętać w dowodzie.
+Two letters and three consecutive copies remain the delicate case. Computations through length 14 agree with the proposed answer. They leave all longer words to be explained.
+Dwie litery i trzy kolejne kopie pozostają trudnym przypadkiem. Obliczenia do długości 14 są zgodne z przewidywaniem. Dłuższe słowa wciąż wymagają wyjaśnienia.
+
+transversals
+From probability to a count
+Od prawdopodobieństwa do liczby wyborów
+(2d)ⁿ · 20⁻ⁿ = (d/10)ⁿ
+(2d)ⁿ · 20⁻ⁿ = (d/10)ⁿ
+Choose independently and uniformly in each row. Every complete choice has the same probability. A lower bound on the chance of avoiding all conflicts therefore gives a counting bound by multiplication. The improvement from 20 to 18 is recorded in <a href="#one-half">the later paper</a>.
+Losuj niezależnie i jednostajnie w każdym wierszu. Każdy pełny wybór ma to samo prawdopodobieństwo. Mnożenie przekształca więc dolne ograniczenie szansy uniknięcia konfliktów w ograniczenie liczby wyborów. Poprawę z 20 do 18 opisuje <a href="#one-half">późniejsza praca</a>.
+
+degree-two
+An extremal example
+Przykład ekstremalny
+n = 6, d = 2 &nbsp; → &nbsp; 2 · 2⁶ = 128
+n = 6, d = 2 &nbsp; → &nbsp; 2 · 2⁶ = 128
+The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis.
+Przykład z sześcioma wierszami spełnia oba warunki małych parametrów. By rozróżnić ich role, weź osiem wierszy po cztery etykiety. Teraz działa tylko warunek na stopień. Przy siedmiu wierszach po dwadzieścia etykiet działa tylko warunek na liczbę wierszy.
+
+classes
+Concentrated or dispersed?
+Skupione czy rozproszone?
+Σⱼ max<sub>v ∈ Vⱼ</sub> |N(v) ∩ Vᵢ| ≤ 1.47d &nbsp; (j ≠ i)
+Σⱼ max<sub>v ∈ Vⱼ</sub> |N(v) ∩ Vᵢ| ≤ 1,47d &nbsp; (j ≠ i)
+Fix the target row first. Each other row sends its most damaging single label towards that target. Adding these maxima measures how much of a row could be ruled out by a coordinated choice. In the ring the two neighbours each contribute d, putting it outside this test.
+Najpierw ustal wiersz docelowy. Z każdego innego wiersza wybierz etykietę najsilniej blokującą cel. Suma maksimów mierzy, ile etykiet może wykluczyć skoordynowany wybór. W pierścieniu dwaj sąsiedzi wnoszą po d, więc test nie obejmuje pierścienia.
+
+two-inequalities
+Delete one row at a time
+Usuń po jednym wierszu
+Σᵢ 1 / Dᵢ ≤ 1
+Σᵢ 1 / Dᵢ ≤ 1
+Normalize each row to mass two. Let Dᵢ be the total weight of legal choices after deleting row i. A small Dᵢ makes a large contribution. The reciprocal sum therefore detects a single hard deletion even when the arithmetic mean looks comfortable.
+Unormuj każdy wiersz do masy dwa. Niech Dᵢ będzie łączną wagą poprawnych wyborów po usunięciu wiersza i. Małe Dᵢ daje duży składnik. Suma odwrotności wykrywa zatem pojedyncze trudne usunięcie nawet wtedy, gdy średnia arytmetyczna wygląda dobrze.
+The second inequality is a conjecture in general. For a ring with n rows, cutting at one row leaves a chain with n possible direction patterns. Each has mass one in this normalization, so Dᵢ = n for every i and the reciprocal sum equals one.
+Druga nierówność jest ogólnie hipotezą. Po przecięciu pierścienia o n wierszach w jednym wierszu zostaje łańcuch o n możliwych układach kierunków. W tej normalizacji każdy ma masę jeden, więc każde Dᵢ = n, a suma odwrotności wynosi jeden.
+
+union
+Why a factorial appears
+Skąd bierze się silnia
+5! = 5 · 4 · 3 · 2 · 1 = 120
+5! = 5 · 4 · 3 · 2 · 1 = 120
+Give each row five labelled columns and forbid using the same column twice. A legal selection is a permutation of the columns. For a conflicting pair, the union of their neighbourhoods consists of the five labels of that column, including the pair itself.
+Nadaj każdemu wierszowi pięć oznaczonych kolumn i zabroń powtarzania kolumny. Poprawny wybór jest permutacją kolumn. Dla skonfliktowanej pary suma jej sąsiedztw obejmuje pięć etykiet tej kolumny, w tym samą parę.
+
+free-rows
+Inspect just a sample
+Sprawdź tylko próbkę
+Pr(all m clear | C) = (C choose m) / (n choose m)
+P(wszystkie m wolne | C) = (C po m) / (n po m)
+Suppose exactly C rows have no conflict in a particular draw. Sampling m rows without replacement succeeds in precisely the fraction shown. Averaging this ratio over draws converts the question to one about the distribution of C.
+Załóżmy, że w konkretnym losowaniu dokładnie C wierszy nie uczestniczy w konflikcie. Przy próbkowaniu m wierszy bez zwracania sukces daje dokładnie wskazany ułamek. Uśrednienie go po losowaniach sprowadza pytanie do rozkładu C.
+Inspecting all but one row catches every conflict, because a conflict has two ends. This explains why the far end of the sequence recovers the full counting conjecture.
+Sprawdzenie wszystkich wierszy poza jednym wykrywa każdy konflikt, bo ma on dwa końce. Dlatego koniec tego ciągu odpowiada pełnej hipotezie o liczbie wyborów.
+
+soft
+A dial for the cost of a clash
+Jak wycenić konflikt
+Z(u) = Σ<sub>choices</sub> (1 − u)<sup>clashes</sup>
+Z(u) = Σ<sub>wybory</sub> (1 − u)<sup>konflikty</sup>
+At zero every complete selection contributes one. At one only conflict-free selections contribute. In between, a choice with three clashes contributes the cube of the penalty factor. The ring theorem controls an interval near zero. Continuing it all the way to one would settle the conjecture.
+Przy zerze każdy pełny wybór wnosi jeden. Przy jedynce liczą się tylko wybory bez konfliktu. Pomiędzy tymi wartościami wybór z trzema konfliktami wnosi sześcian współczynnika kary. Twierdzenie o pierścieniu obejmuje przedział blisko zera. Rozszerzenie go aż do jedynki rozstrzygnęłoby hipotezę.
+
+one-half
+The bound at each label
+Ograniczenie dla każdej etykiety
+d / (2d) = ½ &nbsp; · &nbsp; (2d)ⁿ · 18⁻ⁿ = (d/9)ⁿ
+d / (2d) = ½ &nbsp; · &nbsp; (2d)ⁿ · 18⁻ⁿ = (d/9)ⁿ
+Condition on one label. Each conflicting label has probability 1/(2d) under uniform choice in its own row. Summing at most d of these terms gives the half-load hypothesis. This application uses a bound for every possible label.
+Ustal jedną etykietę. Każda skonfliktowana z nią etykieta ma prawdopodobieństwo 1/(2d) przy jednostajnym losowaniu w swoim wierszu. Suma co najwyżej d takich składników daje warunek obciążenia połową. Ograniczenie musi zachodzić dla każdej możliwej etykiety.
+
+odd-counts
+Normalize by the number of subsets
+Normalizacja przez liczbę podzbiorów
+Fₙ<sup>1/2ⁿ</sup> → 3/2
+Fₙ<sup>1/2ⁿ</sup> → 3/2
+Each of the 2ⁿ subsets can be present or absent. Without the rule there are two choices per subset. With the oddness rule the effective number of choices tends to one and a half. This is a geometric average. It does not assert that the decisions are independent.
+Każdy z 2ⁿ podzbiorów można włączyć albo pominąć. Bez reguły daje to dwie możliwości na podzbiór. Przy warunku nieparzystości efektywna liczba możliwości dąży do półtorej. To średnia geometryczna. Decyzje mogą zależeć od siebie.
+
+collapse
+An exponential penalty
+Wykładnicza strata
+s = (n − 1 choose d) &nbsp; · &nbsp; C / T ≤ exp(−c<sub>d</sub> s)
+s = (n − 1 po d) &nbsp; · &nbsp; C / T ≤ exp(−c<sub>d</sub> s)
+For fixed dimension d ≥ 2 and sufficiently many vertices, a positive constant c<sub>d</sub> works. Here T counts all labelled rational hypertrees and C counts the collapsible ones. Each hypertree has s top faces. The scale of the exponent is therefore quadratic in n for triangles.
+Przy ustalonym wymiarze d ≥ 2 i dostatecznie wielu wierzchołkach istnieje dodatnia stała c<sub>d</sub>. T oznacza liczbę wszystkich etykietowanych hiperdrzew nad liczbami wymiernymi, a C liczbę redukowalnych. Każde ma s ścian najwyższego wymiaru. Dla trójkątów wykładnik jest więc rzędu n².
+The count gives equal weight to every labelled hypertree. A sum weighted by the square of the torsion answers a different question. The proof compares an unrestricted count with the extra constraint visible partway through a successful collapse order.
+Każde etykietowane hiperdrzewo ma tę samą wagę. Suma ważona kwadratem rzędu torsji odpowiada na inne pytanie. Dowód porównuje zliczanie bez ograniczeń z dodatkowym warunkiem widocznym w trakcie udanej redukcji.
+
+rates
+A derivative at one
+Pochodna w jedynce
+H<sub>q</sub>(p) = log(Σ pᵢ<sup>q</sup>) / (1 − q) &nbsp; · &nbsp; q ≠ 1
+H<sub>q</sub>(p) = log(Σ pᵢ<sup>q</sup>) / (1 − q) &nbsp; · &nbsp; q ≠ 1
+After dividing the determinant columns by four, each becomes a probability distribution. The second is the product of the marginals of the first. Differentiating the difference of the powered sums at one brings down a logarithm. What remains is mutual information.
+Po podzieleniu obu kolumn wyznaczników przez cztery każda staje się rozkładem prawdopodobieństwa. Druga jest iloczynem rozkładów brzegowych pierwszej. Różniczkowanie różnicy sum potęg w jedynce wprowadza logarytm. Pozostaje informacja wzajemna.
+Positive mutual information predicts the direction close to one. The explicit two-site calculation makes that prediction into a numerical counterexample. Establishing convergence for large blocks requires a separate argument.
+Dodatnia informacja wzajemna przewiduje znak w pobliżu jedynki. Jawny rachunek dla dwóch pozycji daje konkretny kontrprzykład. Ustalenie zbieżności dla dużych bloków wymaga osobnego argumentu.
+
+variance
+A five-outcome calculation
+Rachunek dla pięciu wyników
+E[X²] − E[X]² = 7/5 − (5/5)² = 2/5
+E[X²] − E[X]² = 7/5 − (5/5)² = 2/5
+List the independent sets of a three-vertex path. The empty set, three singletons and the two endpoints have sizes 0, 1, 1, 1 and 2. At unit activity these are equiprobable. The exact variance comes directly from those five numbers.
+Wypisz zbiory niezależne ścieżki o trzech wierzchołkach. Zbiór pusty, trzy singletony i para końców mają rozmiary 0, 1, 1, 1 i 2. Przy aktywności jeden wszystkie są jednakowo prawdopodobne. Wariancję odczytujemy z tych pięciu liczb.
+Taking the maximum degree at all three vertices gives 3/16. Restoring each local degree raises it to 41/144. The remaining gap to 2/5 is consistent with the missing edge between the endpoints.
+Użycie maksymalnego stopnia dla wszystkich trzech wierzchołków daje 3/16. Przywrócenie lokalnych stopni podnosi ograniczenie do 41/144. Pozostaje odstęp od 2/5, bo pomiędzy końcami brakuje krawędzi.
+
+tangrams
+Why parity is a starting point
+Dlaczego zaczynamy od parzystości
+L = log₂ k &nbsp; · &nbsp; t(k) = L + log₂ L − log₂ log₂ L + O(1)
+L = log₂ k &nbsp; · &nbsp; t(k) = L + log₂ L − log₂ log₂ L + O(1)
+Record the parity of each letter after every prefix, including the empty one. On q letters there are only 2ᵠ possible records. A word of length 2ᵠ already has one prefix too many. Two equal records enclose a block with all counts even.
+Po każdym prefiksie, również pustym, zapisz parzystość liczby wystąpień każdej litery. Dla q liter istnieje tylko 2ᵠ możliwych zapisów. Słowo długości 2ᵠ ma już o jeden prefiks za dużo. Dwa identyczne zapisy wyznaczają blok z samymi parzystymi licznościami.
+Cutting that block down to letters works but wastes cuts. Pairing equal longer blocks first saves enough to rule out a bounded additive correction to log₂ k. The full two-sided estimate has a written upper bound with a very large threshold. Lean covers the negative answer.
+Cięcie bloku na litery działa, ale marnuje cięcia. Wcześniejsze parowanie dłuższych identycznych bloków wyklucza stałą poprawkę do log₂ k. Obustronne oszacowanie korzysta z pisemnego dowodu górnej granicy z bardzo dużym progiem. Lean obejmuje odpowiedź przeczącą.
+
+history-paper
+What one more read buys
+Co daje dodatkowy odczyt
+4<sup>−w</sup> / (w + 1)
+4<sup>−w</sup> / (w + 1)
+A predictor may read w past bits anew at each position. The displayed quantity gives the order of the worst average excess logarithmic loss for tridiagonal Hermitian determinantal kernels, uniformly when n ≥ w + 2. The exact loss depends on the source.
+Predyktor może na każdej pozycji wybrać od nowa w przeszłych bitów. Wzór podaje rząd najgorszej średniej nadwyżki straty logarytmicznej dla trójdiagonalnych hermitowskich jąder determinantalnych, jednostajnie przy n ≥ w + 2. Dokładna strata zależy od źródła.
+For unrestricted one-dependent binary sources the worst total loss in the draft is ⌊n/(w + 2)⌋ bits. The extra determinant structure changes how far dependence can propagate through a string of observations.
+Dla dowolnych binarnych źródeł 1-zależnych wersja robocza podaje najgorszą łączną stratę ⌊n/(w + 2)⌋ bitów. Struktura wyznacznika zmienia zasięg zależności w ciągu obserwacji.
+
+weighted-cuts-paper
+What a counterexample must cross
+Jak duży musi być przekrój
+d ≥ 44 &nbsp; ⇒ &nbsp; |cut| ≥ 4d − 2
+d ≥ 44 &nbsp; ⇒ &nbsp; |przekrój| ≥ 4d − 2
+Assume a failure of the weighted inequality and minimize the number of rows at fixed d. Split the rows into two nonempty parts. The cut counts all conflict edges between the parts. At d = 44 the proposed bound requires at least 174 crossing edges in every split.
+Załóż porażkę nierówności ważonej i zminimalizuj liczbę wierszy przy ustalonym d. Podziel wiersze na dwie niepuste części. Przekrój zlicza wszystkie konflikty pomiędzy częściami. Przy d = 44 proponowane ograniczenie wymaga co najmniej 174 takich krawędzi w każdym podziale.
+At equality the argument leaves a highly specific pattern. A single row has one isolated label and all its other labels have two neighbours each. Necessary conditions on this pattern still leave its existence unsettled.
+Przy równości argument zostawia szczególny wzór. Jeden wiersz ma izolowaną etykietę, a każda pozostała ma dwóch sąsiadów. Uzyskane warunki konieczne wciąż nie rozstrzygają istnienia takiego przykładu.
+
+cycle-covers
+The price of forbidding digons
+Cena wykluczenia cykli długości dwa
+a = −log(1 − 2/m) &nbsp; · &nbsp; T₂(m) = 1 + ⌈log(4m − 19) / a⌉
+a = −log(1 − 2/m) &nbsp; · &nbsp; T₂(m) = 1 + ⌈log(4m − 19) / a⌉
+For m ≥ 512 the draft gives the displayed threshold for simple covers. Allowing digons changes 4m − 19 to 2m − 7, with that latter formula valid from m = 5. The ceiling matters because the threshold is an integer number of factors.
+Dla m ≥ 512 w pracy podano widoczny próg dla pokryć prostych. Dopuszczenie cykli długości dwa zmienia 4m − 19 na 2m − 7. Drugi wzór obowiązuje już od m = 5. Zaokrąglenie w górę jest potrzebne, bo liczba czynników jest całkowita.
+
+hypercube
+From one cycle to the count
+Od jednego cyklu do zliczania
+H(d)<sup>1/2ᵈ</sup> = d/e + O(log d)
+H(d)<sup>1/2ᵈ</sup> = d/e + O(log d)
+The draft proposes the leading multiplier one for Mütze’s problem P12. Taking a root of order 2ᵈ expresses the count per vertex. A single explicit Gray code shows existence but says little about this scale.
+W pracy zaproponowano mnożnik jeden w problemie P12 Mützego. Pierwiastek stopnia 2ᵈ wyraża liczbę cykli w przeliczeniu na wierzchołek. Pojedynczy kod Graya pokazuje istnienie, ale niewiele mówi o tej skali.
+The argument starts with many cycle covers in separate layers. It needs enough ways to join their components, and a way to control how many starting choices give the same final cycle. This is a written proposal without Lean verification.
+Punktem wyjścia jest wiele pokryć cyklami w osobnych warstwach. Potrzeba dostatecznie wielu sposobów łączenia składowych i kontroli liczby wyborów początkowych prowadzących do tego samego cyklu. To propozycja pisemna bez weryfikacji w Leanie.
+
+fixed-size
+Double-count an extension
+Policz rozszerzenie na dwa sposoby
+a<sub>k+1</sub> b<sub>k</sub> ≥ a<sub>k</sub> b<sub>k+1</sub>
+a<sub>k+1</sub> b<sub>k</sub> ≥ a<sub>k</sub> b<sub>k+1</sub>
+Let a and b count independent sets in the original graph and the comparison graph. Every independent set of size k + 1 can be reached by adding a vertex in exactly k + 1 ways, depending on which vertex was last. The mean number of extensions is therefore (k + 1)a<sub>k+1</sub>/a<sub>k</sub>. Cross-multiplication keeps the statement meaningful even when a denominator vanishes.
+Niech a i b zliczają zbiory niezależne w grafie wyjściowym i porównawczym. Zbiór rozmiaru k + 1 można otrzymać na dokładnie k + 1 sposobów, zależnie od tego, który wierzchołek dodano jako ostatni. Średnia liczba rozszerzeń wynosi więc (k + 1)a<sub>k+1</sub>/a<sub>k</sub>. Mnożenie na krzyż zachowuje sens twierdzenia nawet przy zerowym mianowniku.
+For a small illustration, both graphs in the drawing have nine independent pairs. The cycle has two independent triples and the pair of triangles has none. Averaging over the nine pairs gives 2/3 against zero. This calculation is direct and needs no large-order assumption.
+Dla przykładu oba grafy na rysunku mają po dziewięć niezależnych par. Cykl ma dwie niezależne trójki, a para trójkątów żadnej. Średnie dla dziewięciu par to 2/3 i zero. Ten bezpośredni rachunek nie wymaga założenia o dużej liczbie wierzchołków.
+
+more-transversals
+A gain in the exponential base
+Poprawa podstawy potęgi
+(d / 7.629)ⁿ ÷ (d / 9)ⁿ = (9 / 7.629)ⁿ
+(d / 7,629)ⁿ ÷ (d / 9)ⁿ = (9 / 7,629)ⁿ
+At fixed degree the ratio grows by about 18 percent with each added row. This is a comparison of two lower bounds on the same count. It makes no prediction about how many selections a particular graph actually has.
+Przy ustalonym stopniu iloraz rośnie o około 18 procent z każdym dodatkowym wierszem. To porównanie dwóch dolnych ograniczeń tej samej liczby. Nie przewiduje ono liczby wyborów w konkretnym grafie.
+The component statement means the bound survives even when you start from one legal choice and can change just one row at a time, keeping every intermediate choice legal. A large number of possible choices need not make all of them reachable from the same starting point.
+Wynik dla składowej obowiązuje nawet wtedy, gdy zaczynasz od jednego poprawnego wyboru i zmieniasz po jednym wierszu, zachowując poprawność na każdym kroku. Duża liczba możliwych wyborów nie gwarantuje, że wszystkie są osiągalne z tego samego punktu.
+
+statistics
+Fluctuations beyond size
+Wahania inne niż zmiany liczebności
+Var f(I) ≥ ∑ᵥ xᵥ / (1 + x(N[v]))²
+Var f(I) ≥ ∑ᵥ xᵥ / (1 + x(N[v]))²
+Here x(N[v]) sums the activities of v and its neighbours. Give all three vertices of a path activity one. Each of the five sets in the figure then has probability 1/5. Their sizes are 0, 1, 1, 1, 2. Count the vertices they cover instead, including neighbours, and the list becomes 0, 2, 3, 2, 3.
+Symbol x(N[v]) oznacza sumę aktywności v i jego sąsiadów. Nadaj wszystkim trzem wierzchołkom ścieżki aktywność jeden. Każdy z pięciu zbiorów na rysunku ma wtedy prawdopodobieństwo 1/5. Ich rozmiary to 0, 1, 1, 1, 2. Jeśli policzymy pokryte wierzchołki wraz z sąsiadami, otrzymamy 0, 2, 3, 2, 3.
+The variance changes from 2/5 to 6/5. Both are above the same floor, 41/144. Why does coverage qualify? A vertex that can legally be added has no chosen neighbour, so it always adds at least itself to the covered set.
+Wariancja rośnie z 2/5 do 6/5. Obie wartości przekraczają wspólną dolną granicę 41/144. Dlaczego możemy liczyć pokryte wierzchołki? Wierzchołek, który można dodać, nie ma wybranego sąsiada, więc zbiór pokrytych wierzchołków powiększy się co najmniej o niego samego.
+
+partial-transversals
+When a nearly empty row is compatible with a large total
+Jak prawie pusty wiersz może współistnieć z dużą sumą wag
+Q₃(t) = 1 + 6t + 9t² + 2t³
+Q₃(t) = 1 + 6t + 9t² + 2t³
+Take the three rows in the diagram, with d = 1. There is one empty choice and there are six singletons. Each pair of rows allows three of the four possible pairs. Filling all three rows forces the same direction around the ring, leaving just two choices.
+Weź trzy wiersze z rysunku, gdzie d = 1. Jest jeden wybór pusty i sześć jednoelementowych. Każda para wierszy dopuszcza trzy z czterech możliwych par. Wypełnienie wszystkich trzech wierszy wymusza ten sam kierunek wokół pierścienia, więc zostają tylko dwa wybory.
+At t = 1 this gives 18 choices. A large value of t puts more weight on larger choices. To isolate the count with no skipped rows, one would need control of the leading coefficient. A comparison on a bounded interval alone cannot do that.
+Przy t = 1 otrzymujemy 18 wyborów. Duże t mocniej premiuje większe wybory. Aby wyodrębnić liczbę wyborów bez pominiętych wierszy, trzeba kontrolować współczynnik wiodący. Samo porównanie na ograniczonym przedziale do tego nie wystarcza.

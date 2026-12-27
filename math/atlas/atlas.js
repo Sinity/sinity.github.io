@@ -12,7 +12,7 @@ const chapters=[
   ['choices','Choices','Which way will you <em>turn?</em>',
    'Six people sit around a table. Each looks one seat left or right. Two people who face each other clash. Can you change direction anywhere and keep the peace?',
    'Only two patterns survive around a closed ring. Give each direction two versions per seat and those patterns become 2 × 2⁶ = 128 choices. For n groups with 2d items each and at most d conflicts per item, is 2dⁿ always a lower bound? That remains open.',
-   ['degree-two','transversals','classes','two-inequalities','union','free-rows','soft','one-half'],['All clockwise','Flip one','Alternate'],ring],
+   papers.filter(p=>p.group==='choices').map(p=>p.slug),['All clockwise','Flip one','Alternate'],ring],
   ['families','Families','What breaks when a set <em>leaves?</em>',
    'Take the sets A, B and AB, plus the empty set. For each member, count the members that contain it, itself included. Can you make every count odd?',
    'Remove AB. Both singletons now count only themselves, and the empty set counts three. The paper asks how fast the number of families passing this test grows.',
@@ -24,7 +24,11 @@ const chapters=[
   ['entropy','Entropy','Can a shortcut <em>fail?</em>',
    'Four sign pairs give four joint determinants and four products of single-site values. Raise both columns to the same power, then compare their averages.',
    'At order 1.01 the joint average wins by a hair. That reverses a proposed inequality. The entropy rate still exists for every positive order, by a different argument.',
-   ['rates'],['Order 1.01','Order 1','Order 2'],rates]
+   ['rates'],['Order 1.01','Order 1','Order 2'],rates],
+  ['sets','Independent sets','When is the bound <em>exact?</em>',
+   'Choose a set of vertices uniformly, forbidding adjacent pairs. Add or remove edges. Compare the variance with the bound calculated from the degrees.',
+   'Equality occurs precisely for a disjoint union of cliques. The path is the only one of these three examples with a gap.',
+   papers.filter(p=>p.group==='independent-sets').map(p=>p.slug),['Path','Triangle','One edge'],sets]
 ].map(([id,name,title,intro,lesson,ids,options,draw])=>({id,name,title,intro,lesson,ids,options,draw}));
 const ink='#1d211f', red='#f2512b', gold='#ffc839', blue='#6897ed', paper='#f8f6ec', teal='#59bba5';
 const pad=n=>String(n).padStart(2,'0');
@@ -104,29 +108,15 @@ function rates(mode){
   return [art,`Joint (orange) − product (black), averaged ≈ ${delta.toFixed(9)}`];
 }
 
+function sets(mode) {
+  const edges=[[0,1],[1,2],[0,2]].slice(0,[2,3,1][mode]);
+  const xy=[[68,253],[200,67],[332,253]];
+  const art=edges.map(([a,b])=>line(xy[a],xy[b])).join('')+xy.map(([x,y],i)=>dot(x,y,42,teal)+label(x,y,edges.filter(e=>e.includes(i)).length,29)).join('');
+  return [art+label(200,350,'Degree at each vertex',21),['Bound 41/144 · Variance 2/5','Bound = variance = 3/16','Bound = variance = 17/36'][mode]];
+}
 const main=document.querySelector('main');
 const order=chapters.flatMap(c=>c.ids).map(id=>papers.find(p=>p.slug===id));
-const context={
- 'odd-tiles':'The side lengths have a greatest common divisor of one in the 139-square example. An odd outer side then forces at least nine odd tiles. Eight suffice for some even outer sides.',
- 'one-square':'Every size is used exactly once, with no gaps or overlaps. The construction extends the whole-plane tiling of Frederick and James Henle.',
- 'triangles':'Using every side once is impossible. Even a finite supply of extra triangles cannot repair that plan.',
- connected:'The threshold concerns all the prefixes together. It does not say that the first 19 squares must themselves be disconnected.',
- consecutive:'The argument establishes eventual success. The first point after which it always works remains unknown.',
- 'words-three':'The list can change after every choice, even in response to what was written. With ABC on offer every time, just 18 words of length four survive.',
- 'words-large':'With four fixed letters, only 96 of the 256 four-letter words survive. Both AA and ABAB are forbidden patterns.',
- 'words-power':'For two letters the result covers four or more repetitions. The three-repeat case with two letters is open.',
- transversals:'The bound becomes informative beyond d = 10. For d up to 10 the existence theorem of Penny Haxell already gives at least as much.',
- 'degree-two':'In the six-seat example each direction comes in two versions. The ring reaches the lower bound with exactly 128 choices.',
- classes:'Fix a target group. In each other group find the largest number of target items that any one item blocks. If the sum of those maxima is at most 1.47d for every target, the bound holds.',
- 'two-inequalities':'Both weighted inequalities are open in general. Proving them for particular classes leaves the full conjecture unresolved.',
- union:'A sharp example uses a five-by-five grid. Pick one item in each row and forbid repeated columns. Exactly 5 × 4 × 3 × 2 × 1 = 120 permutations survive.',
- 'free-rows':'A picked group has to avoid clashes with all groups, even those outside the sample.',
- soft:'Each group has 2d items and each item clashes with at most d others. Setting u to one would forbid clashes completely. The result stops well before that point.',
- 'one-half':'Allow even a little more than one half in the hypothesis and a conflict can become certain.',
- 'odd-counts':'Start with every subset of a two-element set. Four members contain the empty set. Remove the largest set and all three remaining counts become odd.',
- collapse:'A triangle can be peeled along an edge used by no other triangle. In higher dimensions the same move uses a free face of codimension one.',
- rates:'At order 101/100, the joint power average exceeds the product power average by more than 1/4,000,000. The linked exhibit follows the exact calculation.'
-};
+const context=Object.fromEntries(papers.map(p=>[p.slug,p.context]));
 const exhibit='<a href="../entropy/index.html">Two sites, one correction ↗</a>';
 const entry=p=>`<a class="entry" href="#${p.slug}"><small>${pad(order.indexOf(p)+1)}</small>${p.title}<span>↗</span></a>`;
 function subjects(current){
@@ -136,7 +126,7 @@ function subjects(current){
 function story(c){
   const i=chapters.indexOf(c);
   main.innerHTML=`<div class="hero"><div>
-    <div class="row meta"><span><strong>${pad(i+1)} / 06</strong> &nbsp; ${c.name}</span>
+    <div class="row meta"><span><strong>${pad(i+1)} / ${pad(chapters.length)}</strong> &nbsp; ${c.name}</span>
     <a aria-label="Previous story" href="#${chapters.at(i-1).id}">←</a>
     <a aria-label="Next story" href="#${chapters[(i+1)%chapters.length].id}">→</a></div>
     <h1>${c.title}</h1><p class="lead">${c.intro}</p>
@@ -164,12 +154,12 @@ function reader(p){
     <a href="#${c.id}" class="meta">← ${c.name} · Explore the figure</a>
     <h1>${p.title}</h1>
     <p>${p.claim}</p><p>${context[p.slug]}</p>
-    <div class="links">
+    <div class="links"><a href="${p.pdf}">PDF ↗</a><a href="../#${p.slug}">Full entry ↗</a>
     ${p.record?`<a class="cta" href="${p.record}">Paper on Hexagon ↗</a>`:''}
-    <a class="${p.record?'':'cta'}" href="${p.source}">${p.record?'Lean snapshot':'Paper source'} ↗</a>
+    <a class="${p.record?'':'cta'}" href="${p.source}">${p.lean?'Lean snapshot':'Paper source'} ↗</a>
     ${p.slug==='rates'?exhibit:''}</div>
     <div class="notes"><small>Reported proof coverage</small><p>${p.status}</p></div>
-    <nav><a href="#${order.at(i-1).slug}">← Previous</a><a href="#index" class="meta">${pad(i+1)} / 19</a><a href="#${order[(i+1)%order.length].slug}">Next →</a></nav>
+    <nav><a href="#${order.at(i-1).slug}">← Previous</a><a href="#index" class="meta">${pad(i+1)} / ${order.length}</a><a href="#${order[(i+1)%order.length].slug}">Next →</a></nav>
     </article>${subjects(c)}`;
 }
 function library(){
@@ -180,7 +170,7 @@ function library(){
   input.oninput=()=>{
     const query=input.value.toLowerCase().trim();
     const matches=order.filter(p=>(chapters.find(c=>c.ids.includes(p.slug)).name+' '+p.title).toLowerCase().includes(query));
-    main.querySelector('[role=status]').textContent=matches.length?matches.length+' of 19 papers':'No matches. Try “square” or “entropy”.';
+    main.querySelector('[role=status]').textContent=matches.length?matches.length+' of '+order.length+' papers':'No matches. Try “square” or “entropy”.';
     main.querySelector('#results').innerHTML=chapters.map(c=>{
       const group=matches.filter(p=>c.ids.includes(p.slug));
       return group.length?`<h3 class="group"><a href="#${c.id}">${c.name} →</a></h3>${group.map(entry).join('')}`:'';
