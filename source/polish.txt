@@ -921,8 +921,8 @@ Ile czynników wystarczy, by rozłączne cykle pokryły wszystkie wierzchołki? 
 The proof in Lean covers weighted forests with any number of rows. The general inequality remains open.
 Dowód w Leanie obejmuje lasy z wagami i dowolną liczbą wierszy. Ogólny przypadek nierówności pozostaje otwarty.
 
-Four working papers
-Cztery prace w wersji roboczej
+Five working papers
+Pięć prac w wersji roboczej
 
 Working papers
 Prace w wersji roboczej
@@ -1016,3 +1016,9 @@ Davies, Sandhu i Tan
 
 Lean verifies that each deletion count is positive and the sum of their reciprocals is at most one. The equality classification has a written proof.
 W Leanie sprawdzono, że po usunięciu dowolnego wiersza liczba ważona jest dodatnia, a suma odwrotności tych liczb nie przekracza jedności. Klasyfikację przypadków równości udowodniono w tekście pracy.
+
+<a>The cost of avoiding tangrams to bounded additive error</a> · <a>TeX</a> · <a>Lean</a>
+<a>Ilu liter potrzeba do unikania tangramów? Oszacowanie z ograniczonym błędem bezwzględnym</a> · <a>TeX</a> · <a>Lean</a>
+
+Cut a word into at most k + 1 pieces and rearrange them into two identical words. How many letters do you need to avoid this pattern in arbitrarily long words? No fixed number of letters beyond log₂ k suffices. Lean verifies this answer to Problem 1 of Dębski and coauthors. The matching upper bound has a written proof.
+Tniemy słowo na co najwyżej k + 1 części i układamy z nich dwa identyczne słowa. Ilu liter potrzeba, by uniknąć tego wzorca w dowolnie długich słowach? Żadna stała liczba dodatkowych liter ponad log₂ k nie wystarczy. W Leanie sprawdzono tę odpowiedź na pytanie 1 z pracy Dębskiego i współautorów. Dowód oszacowania z góry podano w tekście.

@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{135765}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={The cost of avoiding tangrams to bounded additive error},pdfauthor={Sinity (direction), OpenAI Codex (text)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\log}{\operatorname{log}_2}
+\newcommand{\parthead}[1]{\par{\color{ink}\Large\bfseries #1}\par\smallskip}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}}
+\newcommand{\src}[2]{\href{https://arxiv.org/pdf/2407.03819v1\#page=#1}{#2}}
+\pagestyle{myheadings}
+\markright{\small\scshape Tangram avoidance\quad /\quad Working paper}
+\begin{document}
+\thispagestyle{plain}
+{\color{ink}\LARGE\bfseries The cost of avoiding tangrams\\[2pt] to bounded additive error\par}
+{\small Working paper $\cdot$ 27 December 2026 $\cdot$ Directed by Sinity, proofs and text by OpenAI Codex.}
+
+A \emph{tangram} is a nonempty word in which every letter has even multiplicity.
+Its cut number is the fewest cuts between letters needed to permute the resulting
+nonempty pieces into two copies of the same nonempty word, with a piece boundary
+between copies. Pieces keep their orientation. Such a rearrangement forces even
+counts, and conversely cutting into letters always suffices for a tangram.
+
+Call a word legal if no contiguous factor has cut number at most $k$. For integers
+$k\ge1$, let $t(k)$ be the least alphabet size admitting arbitrarily long legal words
+\src{2}{[1, pp.~1--2]}. D\k{e}bski et al.\ ask whether $t(k)\le\log k+C$ for an
+absolute constant $C$ \src{12}{[1, Problem~1]}. The answer is \textbf{no}.
+
+\lead{Theorem} All logs are binary. Put $L=\log k$ and $S=L+\log L-\log\log L$.
+For $L\ge 2^{56}$,
+\[
+  \boxed{\quad S-4\ \le\ t(k)\ \le\ S+9 .\quad}
+\]
+The lower bound holds already for $L\ge16$. The large upper threshold is for
+convenience. Pairing repeated blocks proves the negative answer on its own.
+
+\parthead{1. Saving cuts}
+Take any legal word of length $2^q$ over $q$ letters. Among its $2^q+1$ prefixes
+two have identical parity vectors. Their difference gives a tangram of length
+$n\le2^q$ \src{11}{[1, Proposition~1]}. Cutting it into singles gives $n\ge k+2$.
+
+For an integer $b\ge1$, read $h=\lfloor n/b\rfloor$ whole blocks and a tail of
+length $a<b$. Pair equal blocks maximally, leaving $u\le q^b$ unmatched.
+Split those and the tail into singles. Their counts remain even since every
+removed pair contributed twice the same inventory. Pair these singles too.
+In the original order the pieces partition the factor. In the new order list
+one of each pair, then its mates in the same order. This works even if $n<b$.
+As $p$ pieces cost $p-1$ cuts,
+\[
+ k+2\le h-u+bu+a\le\lfloor 2^q/b\rfloor+bq^b+b . \tag{1}
+\]
+\lead{The short answer} Fix any real $C$ and choose an integer $b>2^C$.
+If $q\le L+C$, dividing (1) by $k$ gives
+\[
+ 1+2/k\le 2^C/b+\bigl(b(L+C)^b+b\bigr)/k .
+\]
+The right side tends to a number below one. Thus $t(k)-L\to\infty$.
+
+\lead{A sharper lower bound} As $k$ grows, choose $b=\lfloor q/\log q\rfloor-3$.
+Eventually $b>0$ since $q\ge L$. Now $q^{b+3}\le2^q$, so after multiplying (1)
+by $b$ the error $b^2(q^b+1)$ is $o(2^q)$. Since $b\sim q/\log q$ and
+$u/\log u$ increases for $u>e$,
+\[
+ kL/\log L\le kq/\log q\le(1+o(1))2^q.
+\]
+Thus $q>S-\varepsilon$ eventually for every $\varepsilon>0$. This only needs
+one legal word of length $2^q$. We give an explicit threshold on the next page.
+\newpage
+\parthead{2. The scale of the correction}
+\lead{Growing blocks} Let $q=t(k)$ and $L\ge16$. Then $q\ge L$ by the singles
+bound. Take $b=\lfloor q/(2\log q)\rfloor$. The expression inside the floor
+increases from two at $q=16$, so $b\ge q/(4\log q)$ and $q^b\le 2^{q/2}$.
+Also $q^2\le 2^{q/2}$ by induction from 16, since $(17/16)^2<\sqrt2$.
+Thus $bq^b+b\le 2\cdot 2^q/q$ and (1) gives
+\[
+ k+2\le 5\,2^q(\log q)/q,\qquad q\ge L+\log q-\log\log q-\log 5 .
+\]
+If $q<2L$, use $\log q\ge\log L$ in the positive term and $\log q\le2\log L$
+in the subtracted term. This gives $q\ge S-4$. If $q\ge2L$, this is immediate.
+
+\lead{Two tools for the upper bounds} A cyclic Gray order lists the binary
+vectors of length $r$ once each, consecutive vectors differing in one bit even
+at the wrap. Starting with $0,1$, prefix zero to the list and one to its reverse,
+then concatenate. Equivalently entry $i$ is $g(i)=i\mathbin{\mathrm{xor}}\lfloor i/2\rfloor$
+for $0\le i<2^r$ (the recursion follows by inspecting the leading bits).
+Read each step as the letter naming the flipped bit. Even counts mean a return
+to the starting vector. Thus in the repeated tour a positive even-inventory
+factor has length divisible by $2^r$.
+
+On $q$ letters the number of forbidden factors of length $m\ge2$ is at most
+\[
+ m^{k+2}q^{m/2}. \tag{2}
+\]
+Odd $m$ gives none. For $c\le\min(k,m-1)$ cuts, positions and permutation
+cost $\binom{m-1}{c}(c+1)!\le(c+1)m^c$ choices. Sum over at most $m$ values.
+Specify also one half. Double it, slice by the permuted lengths and undo the
+permutation. This recovers the word without knowing the split index.
+
+\lead{An elementary comparison} For $L\ge16$ we first get $t(k)\le
+\lceil L+\log L\rceil+10$. As in \src{7}{[1, Lemmas~4--5]}, separate long and
+short factors. Put $M=\lceil64kL\rceil$ and $r=\lceil\log M\rceil=\lceil L+\log L\rceil+6$.
+On four letters forbid only bad factors of length $m\ge M$. By (2) there are
+at most $2^{5m/4}$ at each length, since $\log u/u$ decreases here and
+$(k+2)\log(64kL)\le 2k\cdot5L\le64kL/4$.
+
+Let $N_j$ count surviving words, $N_0=1$. Inductively assume growth by a
+factor of at least three through $j$. A failed extension ends in a forbidden
+suffix. Its prefix has at most $N_{j+1-m}\le3^{1-m}N_j$ choices, so
+\[
+ 4N_j-N_{j+1}\le3N_j\sum_{m\ge M}(2^{5/4}/3)^m<N_j
+\]
+by $2^{5/4}/3<4/5$ and $M\ge16$. This proves the induction.
+
+Alternate such a word with an equally long Gray stream prefix on $r$ fresh
+letters. Any bad factor has even length, hence equal positive projection
+lengths. Erasure preserves contiguity and the witness in each projection. We
+drop empty pieces, and both identical halves survive. The Gray projection
+forces length at least $2^r\ge M$ in each, contradicting the four-letter rule.
+\newpage
+\parthead{3. Many simple paths in five layers}
+To save the remaining $\log\log L$ letters we need choice inside the parity
+construction itself. A simple path gives a word with no even-inventory factor.
+Many such words let us discard concatenations with long forbidden factors.
+
+For the rest of the proof let $L\ge2^{56}$ and set
+\[
+ D=kL/\log L,\quad d=\lceil\log D\rceil,\quad N=2^d,\quad B=5N,\quad q=d+8 .
+\]
+We have $5D\le B<10D$ and $L\le q<S+9$. We construct $A\ge q^{0.65B}$
+distinct words of length $B-1$ on $d+4$ letters. The other four are markers.
+
+\lead{The central cycle} Use five copies of the $d$-cube in the $(d+4)$-cube,
+indexed by zero and the four unit vectors in the extra bits. In the central
+copy (index zero), distinguish a coordinate $x$. Traverse the Gray cycle of
+the other $d-1$ bits, crossing $x$ at every vertex before moving on. The number
+of crossings is even, so this closes and visits both lifts of each vertex
+once. Every $x$-edge is available for attaching an outer cycle.
+
+\lead{Outer cycle covers} Make \emph{one common} partition of the remaining
+$d-1$ coordinates into four groups as equal as possible. Label each vertex
+by $x$ in bit 2 (numbering from zero) and the four group parities in a fixed
+order in the other bits. Each label occurs $s=N/32$ times per layer, since
+these five independent bits can be prescribed by fixing one bit per group
+and $x$ after all other choices.
+
+In each outer layer follow the cyclic Gray order on the 32 labels. The four
+transitions changing $x$ are exactly
+\[
+\begin{array}{c|rrrr}
+ i &4&12&20&28\\ \hline
+ (g(i-1),g(i)) &(2,6)&(14,10)&(26,30)&(22,18)
+\end{array}
+\]
+Use the forced $x$-matching there. At each other transition choose independently
+a perfect matching along the changing group. For group size $h$, each vertex
+on either side has $h$ neighbors on the other side. Divide the adjacency
+matrix between classes by $h$ to get a doubly stochastic matrix. By the
+\href{https://arxiv.org/pdf/math/0504397v3\#page=9}{van der Waerden permanent theorem [2]},
+the number of matchings is at least $h^s s!/s^s\ge(h/e)^s$, using
+$\ln(s!)\ge\int_1^s\ln u\,du$.
+
+\lead{Splicing} Every vertex has one successor and one predecessor. Each cycle
+visits every label, possibly many times. Assign a different column of the table
+to each outer layer. On each cycle select just one edge of its assigned transition.
+Their central copies are vertex-disjoint by disjoint cycles within a layer and
+disjoint label pairs across layers. Replace each selected central edge by a
+step to the corresponding outer endpoint, the entire outer cycle minus its
+selected edge, and a step back at the other endpoint. This inserts each cycle
+once and leaves all pending edges intact.
+
+\lead{Recovery} Start at zero, choose the lexicographically smaller orientation
+and omit the closing edge. The flip word recovers all vertices by cumulative
+XOR. Restore the last edge to zero. Every variable matching survives and is
+identified by layer and unordered label pair. Thus choices inject into words.
+Since $h\ge(d-4)/4$, $e<3$ and $\log q\ge56$,
+\[
+ A\ge(q/16)^{4\cdot28s}=(q/16)^{0.70B}\ge q^{0.65B}.
+\]
+\newpage
+\parthead{4. Paying for the two ends}
+Append one marker to each local word. The markers follow the flips of a
+repeated four-bit Gray cycle on their own alphabet. A marker-free factor lies
+in a simple path. Otherwise even inventory forces a positive multiple of
+16 markers by projection. Hence any bad factor touches $r\ge16$ consecutive
+blocks. The two extreme markers may themselves be the endpoints, so we
+allow $r=16$.
+
+Fix an interval of $r$ blocks, including the phase of its first marker. Let
+$F_r$ bound, uniformly in phase, the number of fillings having a forbidden
+factor touching both extreme blocks. There are at most $B^2$ endpoint pairs.
+For a fixed pair the length $m$ leaves at most $2(B-1)$ letters outside.
+By (2) we can encode the factor and then specify every outside letter freely.
+Since $m/2+rB-m\le rB/2+B$, we may take
+\[
+ F_r=B^2(rB)^{k+2}q^{rB/2+B}\le q^{0.61rB}. \tag{3}
+\]
+Indeed $\log(16B)\le L+\log L+8\le1.1L$. By monotonicity of $\log u/u$,
+$B\ge5kL/\log L$ and $q\ge L$, the exponent per letter in base $q$ is at most
+\[
+ \frac12+\frac1{16}+\frac{(k+4)\log(16B)}{16B\log q}
+ \le \frac12+\frac1{16}+\frac{2.2}{80}<0.61 .
+\]
+
+\lead{Growth} Let $C_n$ count legal fillings of the first $n$ blocks, $C_0=1$.
+A failed extension of a legal prefix has a bad factor ending in the new block,
+possibly before its marker. Erasing all $r$ touched blocks leaves a legal prefix
+with the same initial phase. Thus
+\[
+ C_n\ge A C_{n-1}-\sum_{r=16}^n F_r C_{n-r}.
+\]
+Assume inductively that growth has been at least $A/2$ at each earlier step.
+Then $C_{n-r}\le(2/A)^{r-1} C_{n-1}$. The fraction lost is at most
+\[
+ \frac12\sum_{r\ge16}(2q^{-0.04B})^r<\frac12 ,
+\]
+since the ratio is at most $1/2$. This closes the induction and gives arbitrarily
+long legal words on $q<S+9$ letters. Truncation gives every length. Smaller
+$k$ also admit finite alphabets by using any larger covered cut budget.\hfill$\square$
+
+\lead{Formal scope} \href{https://sinity.github.io/math/preprints/tangrams/Tangrams.lean}{The Lean proof}
+checks (1), the negative answer to Problem~1 and, for each $\varepsilon>0$,
+the eventual lower bound $S-\varepsilon$. It assumes no existence theorem
+for infinite words. The explicit thresholds, existence and upper bounds
+have written proofs. There has been no human mathematical review.
+
+\lead{Reproduction} Run \texttt{lake env lean Tangrams.lean} in a project with
+Lean and Mathlib v4.37.1. The direct answer is \texttt{Tangram.problem\_one}.
+
+{\small
+[1] M.~D\k{e}bski, J.~Grytczuk, B.~Pawlik, J.~Przyby\l o and M.~\'Sleszy\'nska-Nowak,
+\href{https://doi.org/10.1007/s00026-024-00736-9}{\emph{Words Avoiding Tangrams}}.
+Page references follow \src{1}{arXiv:2407.03819v1} (2024).
+
+[2] L.~Gurvits, \emph{A proof of hyperbolic van der Waerden conjecture},
+\href{https://arxiv.org/pdf/math/0504397v3\#page=9}{arXiv:math/0504397v3,
+p.~9, (12)} (2005). The diagonal case gives the permanent bound.}
+\end{document}
