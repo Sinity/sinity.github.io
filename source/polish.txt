@@ -920,3 +920,21 @@ Ile czynników wystarczy, by rozłączne cykle pokryły wszystkie wierzchołki? 
 
 The proof in Lean covers weighted forests with any number of rows. The general inequality remains open.
 Dowód w Leanie obejmuje lasy z wagami i dowolną liczbą wierszy. Ogólny przypadek nierówności pozostaje otwarty.
+
+Four working papers
+Cztery prace w wersji roboczej
+
+Working papers
+Prace w wersji roboczej
+
+<a>The cost of limited history on a determinantal path</a> · <a>TeX</a>
+<a>Koszt ograniczonego dostępu do historii w procesie determinantalnym na ścieżce</a> · <a>TeX</a>
+
+How much prediction accuracy does each extra read buy? The answer depends on the structure of the source. The main rate has a written proof.
+O ile poprawia się prognoza po każdym dodatkowym odczycie? Zależy to od struktury źródła. Główny wynik ma dowód pisemny.
+
+<a>Small cuts in the weighted independent transversal problem</a> · <a>TeX</a>
+<a>Małe przekroje w problemie ważonych transwersal niezależnych</a> · <a>TeX</a>
+
+A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open.
+W najmniejszym kontrprzykładzie do hipotezy ważonej każdy przekrój musi zawierać wiele konfliktów. W dowodzie pozostaje otwarty jeden przypadek graniczny.

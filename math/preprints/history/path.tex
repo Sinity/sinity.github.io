@@ -1,0 +1,604 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=26mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{HTML}{154E61}
+\hypersetup{colorlinks,allcolors=ink,pdfauthor={Sinity},pdftitle={The cost of limited history on a determinantal path}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\sffamily\color{ink} LIMITED HISTORY ON A DETERMINANTAL PATH}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{ink} Sinity · WORKING PAPER\hfill 27 DECEMBER 2026}
+\par\smallskip\hrule\vspace{14pt}
+\noindent{\LARGE\bfseries The cost of limited history\\[3pt] on a determinantal path\par}
+\vspace{10pt}
+\begin{abstract}
+A predictor knows the law of a binary sequence and may inspect any $w$ past
+bits afresh at each site. How much does it lose against full history?
+For finite determinantal processes with a Hermitian tridiagonal kernel, the
+worst average excess log loss is of order $4^{-w}/(w+1)$. The estimate is
+uniform for $n\ge w+2$ and requires no spectral gap. Its key step bounds
+the sum of endpoint conditional mutual informations over $d$ overlapping
+intervals of span $d$ by $C4^{-d}$. A varying, singular kernel gives a
+matching lower bound. For comparison, unrestricted binary one-dependence
+gives exactly $\lfloor n/(w+2)\rfloor$ bits of worst total excess.
+\end{abstract}
+
+\section{Prediction with a fresh budget}
+Fix a law of $X=(X_1,\ldots,X_n)\in\{0,1\}^n$, $n\ge1$, and an integer $w\ge0$.
+Before predicting $X_i$, a player knows the law and $i$ and has independent
+randomness. It can read at most $w$ coordinates strictly before $i$, choosing
+each index from the answers so far. Repeats count. No information about the
+sample carries over between predictions. A forecast $Q_i$ incurs loss
+$-\log_2 Q_i(X_i)$, infinite on a realized zero. Write
+\[
+ \ex_w(X)=\inf_{\text{players}}\sum_i\mathbb E[-\log_2 Q_i(X_i)]-H_2(X)
+\]
+for total excess in bits over the full-history Bayes rule. The law is fixed
+before optimization. Here $H_2$ denotes entropy in bits. Only access to raw bits is charged.
+
+A \emph{path kernel} is a Hermitian tridiagonal matrix $0\le K\le I$.
+Its determinantal process has $\pr(X_j=1\text{ for all }j\in S)=\det K_S$
+for each principal submatrix. Put $R_n(w)=\sup_K\ex_w(X)/n$ and
+$R(w)=\sup_{n\ge1}R_n(w)$.
+
+\begin{thm}\label{main}
+For $w\ge1$, $R_n(w)=0$ when $n\le w+1$. For $n\ge w+2$,
+\[
+ \frac{\lfloor n/(w+2)\rfloor}{10n}\,4^{-w}<R_n(w)
+ \le C\frac{4^{-w}}{w+1}.
+\]
+In particular $R(w)>4^{-w}/[10(w+2)]$. The least budget guaranteeing
+$R(w)\le\epsilon$ is $L-\log_4 L+O(1)$ as $\epsilon\downarrow0$,
+where $L=\log_4(1/\epsilon)$.
+\end{thm}
+
+The factor $1/(w+1)$ concerns the average over sites. A single target
+can lose order $4^{-w}$. The proof counts how often this can happen
+on the same path.
+
+The main difficulty is that conditioning can transmit dependence over
+arbitrary distances even when the unconditioned endpoints are independent.
+We first show that the best adaptive policy can always read a suffix.
+We then bound each interval in two ways. If its elimination pivots stay
+near their extremal values at both ends, most of its conditional information
+is lost there. Otherwise the deviations from those values reduce the
+contribution of neighboring intervals. Sections~3--6 combine these bounds.
+Section~7 builds a kernel whose two constant interior words alone suffice
+for the lower bound. Constants $c,C>0$ are absolute and may change between uses.
+
+\newpage
+\section{From decisions to intervals}
+Call a line \emph{one-dependent} if the entire left and right sides of
+each omitted site are independent. Path kernels have this property since
+inclusion minors across an omission factor, and inclusion--exclusion
+recovers every pattern probability.
+
+\begin{lem}\label{suffix}
+On a one-dependent line an optimal player at each target reads the last
+$w$ available bits, or all earlier bits if fewer exist.
+\end{lem}
+\begin{proof}
+Fix the coins. At each positive leaf the conditional law minimizes
+expected loss by nonnegativity of relative entropy. Repeated reads can
+be dropped, and extra reads can be ignored. Restrict to the prefix ending
+at the target and truncate the budget to the past length.
+
+Induct from $w=0$. Condition on the first answer and delete its site.
+Every surviving cut still gives independence, since the conditioning event
+belongs to one side. On each positive branch the last $w-1$ remaining
+bits are therefore optimal. A first read among the last $w$ buys precisely
+that suffix. An earlier first read is independent of the target jointly
+with the last $w-1$ bits across the skipped $w$th bit. Its expected value
+is thus no better than reading the suffix. Averaging over coins preserves
+the bound.
+\end{proof}
+
+Use natural logarithms for information without a subscript. For $l<r$ set
+$J_{lr}=I(X_l;X_r\mid X_{l+1},\ldots,X_{r-1})$. Adding the omitted
+past nearest first gives
+\begin{equation}\label{chain}
+ (\ln 2)\ex_w(X)=\sum_{d=w+1}^{n-1}\sum_{l=1}^{n-d}J_{l,l+d}.
+\end{equation}
+
+\begin{prop}[Binary benchmark]\label{bench}
+Over all one-dependent binary laws the maximum of $\ex_w(X)$ is
+$\lfloor n/(w+2)\rfloor$ bits.
+\end{prop}
+\begin{proof}
+Use the interval quantities and parity examples of
+Weilenmann and Colbeck \cite[Appendix A]{WC}. At a site $k$, write
+$A=X_{<k}$, $B=X_k$, $D=X_{>k}$. Summing first over left endpoints,
+then over right endpoints, gives
+\[
+ \sum_{l\le k\le r,\ l<r}J_{lr}
+ = I(A;B)+I(A,B;D)=I(B;A,D)\le\ln 2,
+\]
+since $A,D$ are independent. Every interval in \eqref{chain} contains a
+multiple of $w+2$. Sum the inequality there and use nonnegativity.
+
+Take independent uniform even-parity blocks of length $w+2$ and an
+independent fair remainder. Omitting any bit of a block leaves independent
+fair bits there, giving one-dependence. A positive leaf with coins fixed
+specifies at most $w$ earlier bits. Even with the target these use a proper
+subset of its block, so the target stays fair. Full history saves one bit
+per complete block. This includes equal pairs at $w=0$.
+\end{proof}
+
+\begin{thm}[Overlap bound]\label{pack}
+For every path kernel, $1\le d<n$ and any block $B$ of at most $d$
+consecutive starts in $\{1,\ldots,n-d\}$,
+$\displaystyle\sum_{l\in B}J_{l,l+d}\le C4^{-d}$.
+\end{thm}
+There are $\lceil(n-d)/d\rceil\le n/d$ such blocks in a partition.
+Thus \eqref{chain} gives the upper bound in Theorem~\ref{main} since
+$\sum_{d>w}4^{-d}/d\le4^{-w}/[3(w+1)]$.
+
+\newpage
+\section{Two bounds for a single interval}
+First assume $0<K<I$. For completeness, inclusion minors then define
+a law. With $L=K(I-K)^{-1}$ assign the exact set $S$ of ones mass
+$\det L_S/\det(I+L)$. Expanding principal minors gives generating
+function $\det(I+ZL)/\det(I+L)=\det(I+(Z-I)K)$ for diagonal $Z$.
+Expanding in $Z-I$ proves the inclusion formula. Singular laws follow by
+continuity.
+
+Observing a bit of diagonal $p$ and column $v$ to the remaining sites
+changes their kernel $H$ to
+\[
+ H-vv^*/p\quad\text{on a one},\qquad H+vv^*/(1-p)\quad\text{on a zero}.
+\]
+The first rule follows by Schur complementation in each inclusion minor.
+For the second, subtract the joint inclusion probability with the bit
+from the unrestricted probability and expand the rank-one determinant.
+Both rules preserve strictness by Schur complementation in $K$ or $I-K$
+and the sign of the update.
+
+In particular, when predicting from a contiguous past, the same
+one-bit update is iterated. The as yet untouched next diagonal and
+outgoing edge keep their original values until the current bit is read.
+
+Fix $[l,r]$. Write $t_i=|K_{i,i+1}|$ and $h=\prod_{i=l}^{r-1}t_i$.
+If $h=0$ an independent split gives $J_{lr}=0$. Otherwise, for each
+interior word $s$ let $q_s$ be its probability, $b_s$ the magnitude of the
+remaining endpoint edge and $u_s,v_s$ the conditional endpoint variances
+in left-to-right order.
+
+\begin{lem}\label{width}
+The following identities and bounds hold, including for the empty word:
+\begin{align}
+ q_sb_s&=h, &
+ \sum_s b_s^2/u_s&\le1, & \sum_s b_s^2/v_s&\le1, &
+ \sum_s b_s^3&\le1.\label{widths}
+\end{align}
+\begin{equation}\label{KL}
+ J_{lr}\le2h,\qquad J_{lr}\le h\sum_s b_s^3/(u_sv_s).
+\end{equation}
+\end{lem}
+\begin{proof}
+Eliminating an interior bit joins its neighbors with edge magnitude
+equal to the product of the incident magnitudes divided by the answer
+probability. Multiplication proves the identity. The two-site minor gives
+covariance $-b_s^2$, so the distance between the predictions of $X_r$
+for the two values of $X_l$ given $s$ is $b_s^2/u_s$.
+
+To see disjointness of these prediction intervals, predict along the path
+starting with each value of $X_l$. Given current prediction $p$, next
+diagonal $x$ and outgoing edge magnitude $t$, the updates are
+\[
+ p\longmapsto x-t^2/p\quad(1),\qquad
+ p\longmapsto x+t^2/(1-p)\quad(0).
+\]
+Both increase on $(0,1)$ and their images lie on opposite sides of $x$.
+Intervals separate at the last differing bit and remain separated through
+the common tail. The endpoints of
+each interval are realized predictions, hence lie in $[0,1]$.
+For $r=l+1$ there is just one interval. Reverse for the second width bound.
+The cube sum follows from $b_s,u_s\le1$.
+
+Given $s$, each joint cell differs from its product mass by $\pm b_s^2$.
+For $z\ge0$, $z\ln z-z+1\le|z-1|^{3/2}$ by $\ln z\le z-1$ below one
+and integration of $\ln(1+t)\le\sqrt t$ above one. Apply this to cell
+ratios. The inverse square roots of product masses sum to at most
+$2/\sqrt{u_sv_s}$, giving conditional divergence at most
+$2b_s^3/\sqrt{u_sv_s}$. Average with $q_s=h/b_s$ and apply
+Cauchy--Schwarz to the width sums. Using instead the bound
+$(z-1)^2$ gives the other inequality since inverse product masses sum to
+$1/(u_sv_s)$.
+\end{proof}
+
+\newpage
+\section{Elimination from the ends of the full path}
+For $\sigma=1,0$ use respectively $x_i^1=K_{ii}$ and $x_i^0=1-K_{ii}$.
+Starting at site $1$ of the \emph{full} path set
+\[
+ g_1^\sigma=0,\qquad p_i^\sigma=x_i^\sigma-g_i^\sigma,\qquad
+ g_{i+1}^\sigma=t_i^2/p_i^\sigma\quad(i<n).
+\]
+These $p_i^\sigma$ are the positive elimination pivots of $K$ and $I-K$.
+Define the tuple $\xi_i=(p_i^0,p_i^1,g_i^0,g_i^1)$ of sum one, the
+deviation $e_i=\max_{z\in\xi_i}|z-1/4|$ and the sentinel $e_0=1$.
+Use hats for the reverse quantities, starting at $n$ with sentinel
+$\widehat e_{n+1}=1$.
+
+\lead{The product penalty}
+Since $t_i^4=p_i^0p_i^1g_{i+1}^0g_{i+1}^1$, for $r=l+d$ we have
+\begin{equation}\label{penalty}
+\begin{split}
+ P_l:=4^d h
+ &=4(p_l^0p_l^1g_r^0g_r^1)^{1/4}
+ \prod_{i=l+1}^{r-1}\left[4\left(\prod_{z\in\xi_i}z\right)^{1/4}\right]\\
+ &\le2\exp\left(-\tfrac18\sum_{i=l+1}^{r-1}e_i^2\right).
+\end{split}
+\end{equation}
+The boundary factor is at most two by the arithmetic--geometric mean
+inequality on each pair. For interior factors average
+$\ln u\le u-1-(u-1)^2/32$ at $u=4z$ using $(\ln u)''\le-1/16$
+on $(0,4]$. Zero factors give the bound directly. Reversal gives the
+same inequality with hats.
+
+For $d<8$, \eqref{KL} and \eqref{penalty} prove Theorem~\ref{pack}.
+Suppose $d\ge8$ and put $M=\lfloor d/4\rfloor$. Define $m_L$ to be
+the largest integer $1\le k\le M$ such that
+\begin{equation}\label{regular}
+ \sum_{i=l-1}^{l+k+1}e_i\le1/8,
+\end{equation}
+or zero if there is none. Define $m_R$ from $r$ in reverse and set
+$m=\min(m_L,m_R)$. We will prove
+\begin{equation}\label{gain}
+ J_{lr}\le Ch/(m+1)^3.
+\end{equation}
+When $m=0$ use \eqref{KL}. If $m>0$ the sentinel forces $l>1$ and
+$r<n$. Also $t_{l-1}^2=p_{l-1}^1g_l^1\ge1/64$, and $t_r^2\ge1/64$
+by reversal. Retain the two exterior neighbors during interior
+observations. Neither exterior edge changes, since neither neighbor
+touches an eliminated site. For the conditional kernel $H$, the diagonal
+of $H-H^2\ge0$ bounds each endpoint variance below by the squared
+exterior edge. Hence $u_s,v_s\ge1/64$. By \eqref{KL} it suffices to
+gain a factor $(m+1)^{-3}$ in the cube sum of \eqref{widths}.
+
+\lead{Why both estimates matter}
+The penalty controls windows with many deviations in their interior.
+A window with few deviations near both ends has a different obstruction
+to large information. Conditioning through either end produces a small
+effective edge relative to what the remaining middle can support.
+The next section quantifies this comparison.
+
+\newpage
+\section{Summing over a short word at one end}
+Assume $m>0$ and $h>0$. Read a word $U$ on $l+1,\ldots,l+m$
+in that order, with no other data. Write $a=l+m+1$. Let $y_i^\sigma$
+predict bit $\sigma$ at $i$ given only the portion of $U$ preceding $i$,
+through $i=a$, and put $\delta_i^\sigma=y_i^\sigma-p_i^\sigma$. Set
+\[
+ B_U=\frac{\prod_{i=l}^{a-1}t_i}{\pr(U)},\qquad
+ \Delta_U=\min_\sigma\delta_a^\sigma,\qquad
+ A_U=\frac{B_U}{\sqrt{\Delta_U/2}}.
+\]
+Here $B_U$ is the edge magnitude from $l$ to $a$ after observing $U$.
+The denominator in $A_U$ will be an edge to an auxiliary fair bit.
+
+\begin{lem}\label{runs}
+Every $\Delta_U$ is positive, and $\sum_U A_U^3\le C(m+1)^{-3/2}$.
+\end{lem}
+\begin{proof}
+Split the word into maximal constant runs. On a run of bit $\sigma$
+from $i$ through $j$, suppress the superscript. At its start $y_i\ge x_i$
+by initialization or a switch from the opposite bit. The update rule gives
+\[
+ \delta_i\ge g_i,\qquad
+ \delta_{v+1}=g_{v+1}\frac{\delta_v}{p_v+\delta_v}\quad(i\le v\le j).
+\]
+Writing each factor as $1+\delta_v/p_v$ and telescoping the increments
+of the partial products yields, with $k=j-i+1$,
+\begin{align*}
+ \prod_{v=i}^j\frac{y_v}{p_v}
+ &=1+\frac{\delta_i}{p_i}
+       \left(1+\sum_{v=i+1}^j\prod_{h'=i+1}^v\frac{g_{h'}}{p_{h'}}\right)
+ \ge(k+1)\exp\left(-16\sum_{v=i}^j e_v\right).
+\end{align*}
+Indeed $|\ln(4z)|\le8e_v$ for each entry of $\xi_v$ by
+\eqref{regular}, so each nonconstant term is bounded below using the
+ratios $g_v/p_v$. The product of pivots is at least
+$4^{-k}\exp(-8\sum_{v=i}^j e_v)$. For run lengths $k_1,\ldots,k_s$,
+the log penalties add over disjoint runs. Thus
+\[
+ \pr(U)\ge e^{-3}4^{-m}\prod_{\nu=1}^s(k_\nu+1),\qquad
+ B_U\le C\prod_{\nu=1}^s(k_\nu+1)^{-1}
+\]
+by \eqref{penalty} on $[l,a]$. The constant is paid once per word.
+
+On the final run,
+$\delta_{v+1}^{-1}=g_{v+1}^{-1}+(p_v/g_{v+1})\delta_v^{-1}$.
+Consecutive products of these ratios are at most $e^2$ by
+\eqref{regular}, and $g_v\ge1/8$. Iterating yields
+$\delta_a^\sigma\ge[8e^2(k_s+1)]^{-1}$. The other bit has
+$\delta_a^{1-\sigma}\ge g_a^{1-\sigma}\ge1/8$ by the switch rule.
+Consequently
+\[
+ A_U^3\le C(k_s+1)^{-3/2}\prod_{\nu<s}(k_\nu+1)^{-3}.
+\]
+Choose a longest run in at most $s$ ways. Its length is determined by the
+others and its factor is at most $(s/(m+1))^{3/2}$. For $s\ge2$,
+summing the other lengths freely costs at most
+$C\rho^{s-2}$, where $\rho=\sum_{k\ge1}(k+1)^{-3}<1$ and
+$\sum_{k\ge1}(k+1)^{-3/2}<\infty$. Sum over $s$ and both starting
+bits, including the one-run term separately.
+\end{proof}
+
+\newpage
+\section{Replacing both ends and summing the overlaps}
+Read the analogous word $V$ from the right, with next site
+$b=r-m-1$. We have $b-a=d-2m-2\ge2$. Given $U,V$, retain
+$l,[a,b],r$. The new edges have magnitudes $B_U,B_V$ and the middle
+kernel has diagonal $y_a^1$ at $a$ and its right analogue at $b$.
+Each observation segment touches only its own end of the middle.
+
+\lead{Two auxiliary bits}
+Keep that middle kernel and attach endpoints of diagonal $1/2$ with
+squared edges $\Delta_U/2,\Delta_V/2$. This matrix is a strict positive
+contraction. Indeed eliminating the new endpoints subtracts
+$\Delta_U,\Delta_V$ from the boundary diagonals, leaving at least
+$p_a^1,\widehat p_b^1$. Setting the diagonals to those two pivots gives
+exactly the positive definite Schur complement obtained by eliminating
+$[1,a-1]$ and $[b+1,n]$ in the original $K$. Those pieces are disjoint
+and uncoupled. For the complement the same argument uses
+$p_a^0,\widehat p_b^0$ in $I-K$. This explains the use of full-path pivots.
+
+A word $T$ on $[a,b]$ has the same mass in the two paths because their
+middle kernels agree. Applying the edge identity in \eqref{widths} to
+both paths cancels this mass. Writing $\widetilde b_T$ for the
+auxiliary effective magnitude and $s$ for the entire interior word,
+\[
+ \frac{b_s}{\widetilde b_T}=
+ \frac{B_U B_V\prod_{i=a}^{b-1}t_i}
+ {\sqrt{\Delta_U/2}\sqrt{\Delta_V/2}\prod_{i=a}^{b-1}t_i}
+ = A_U A_V .
+\]
+This comparison uses $h>0$. A zero edge already gives \eqref{gain}. For each fixed $U,V$, the auxiliary
+cube sum is at most one. Hence
+\[
+ \sum_s b_s^3\le\left(\sum_U A_U^3\right)\left(\sum_V A_V^3\right)
+ \le C(m+1)^{-3}.
+\]
+This proves \eqref{gain} with no assumption on the middle.
+
+\lead{The cost of stopping early}
+Split $B$ into at most three blocks of at most $\lfloor d/2\rfloor$
+starts and fix one such block $D$. For each offset $-1\le j\le M+1$ let
+$S_l=\sum_{l'\in D,\ l'\ge l}e_{l'+j}^2$. All indices lie between
+$l-1$ and $l+d-1$. At most two terms fall outside the interior sum
+in \eqref{penalty}, each at most one. With $S_l=0$ past the block,
+\begin{equation}\label{offset}
+ \sum_{l\in D}P_l e_{l+j}^2
+ \le 2e^{1/4}\sum_{l\in D}e^{-S_l/8}(S_l-S_{l+1})
+ \le 2e^{1/4}\int_0^\infty e^{-u/8}\,\dd u.
+\end{equation}
+Group starts by $k\le m+1<2k$ for powers of two $k$. When $m=m_L<M$,
+failure of \eqref{regular} at $m+1$ implies
+$\sum_{j=-1}^{m+2} e_{l+j}^2\ge1/[64(m+4)]$ by Cauchy--Schwarz.
+Multiply by $P_l$ and sum using \eqref{offset} over $O(k)$ possible
+offsets. Thus these starts have $\sum P_l\le Ck^2$.
+Reverse for $m=m_R<M$. If $m=M$, the bound $2d=O(k)$ suffices.
+Thus \eqref{gain} gives
+\[
+ 4^d\sum_{l\in D:\, k\le m(l)+1<2k} J_{l,l+d}
+ \le Ck^{-3}\sum_{l\in D:\, k\le m(l)+1<2k} P_l\le C/k.
+\]
+
+Summing over the blocks and the powers of two $k>T/2$ gives the tail bound
+\[
+ 4^d\sum_{l\in B:\,m(l)+1\ge T}J_{l,l+d}\le C/T
+\]
+for $T\ge1$ in the strict case. Take $T=1$ and let
+$(1-\eta)K+\eta I/2\to K$. Finite joint entropies are continuous, so
+Theorem~\ref{pack} follows for all path kernels.
+
+\newpage
+\section{A singular path with large endpoint information}
+Renumber sites $0,\ldots,N$, where $N=w+s+1$. First take $s=0$.
+We also allow $s=\lfloor w/2\rfloor$ to study overlaps below. Define
+\[
+ f_j=(1+\operatorname{dist}(j,\{0,s,w,w+s\}))^{-2}\quad(0\le j<N),
+ \qquad a_i=\frac{f_i}{f_{i-1}+f_i}\quad(0<i<N),
+\]
+with $a_0=0$, $a_N=1$. In row $i$ of an $(N+1)\times N$ matrix $B$
+place $\sqrt{a_i},\sqrt{1-a_i}$ in columns $i-1,i$, omitting outside
+zeros. All other entries vanish. Set $K=BB^*/2$. Its diagonal is $1/2$,
+so conjugating by alternating signs gives $I-K$. Thus it is a positive
+contraction. The law is invariant under bit complementation since
+inclusion--exclusion gives hole probabilities $\det(I-K)_S$.
+
+For $l=0$ or $s$ let $r=l+w+1$ and put
+\[
+ F=\sum_{j=l}^{r-1}f_j,\qquad
+ P=\prod_{i=l+1}^{r-1}2(1-a_i)=\prod_{i=l+1}^{r-1}2\sqrt{a_i(1-a_i)}.
+\]
+The ratio telescopes since $f_l=f_{r-1}=1$. In the interior rows
+restricted to columns $l,\ldots,r-1$, deleting column $j$ leaves a
+squared minor
+$\prod_{i=l+1}^j a_i\prod_{i=j+1}^{r-1}(1-a_i)
+=f_j\prod_{i=l+1}^{r-1}(1-a_i)$.
+By Cauchy--Binet the all-one interior mass $q$ and the magnitude $c_*$ of
+the conditional covariance satisfy
+\begin{equation}\label{witness}
+ q=4^{-w}PF,\qquad c_*=\frac{h^2}{q^2}=\frac{(1-a_l)a_r}{4F^2}.
+\end{equation}
+Here $t_i^2=(1-a_i)a_{i+1}/4$, and the edge formula extends by continuity
+since $q>0$. Each step between levels $k^{-2}$ and $(k+1)^{-2}$
+contributes $(1+1/[2k(k+1)])^{-1}$ to $P$. Flat steps cost nothing.
+
+\lead{One block}
+For $s=0$ adding either endpoint to the interior selects the corresponding
+end minor with a further factor $1/2$. Adding both exceeds rank.
+Thus the conditional table in order $00,01,10,11$ is $(1-2p,p,p,0)$
+with $p=1/(2F)$. Its information is
+\[
+ I(p)=(1-2p)\ln(1-2p)-2(1-p)\ln(1-p)
+ =\sum_{j\ge2}\frac{2^j-2}{j(j-1)}p^j.
+\]
+Both constant words contribute, so $4^w J_{0,w+1}\ge2PFI(p)$.
+Each level and each change between adjacent levels occurs at most twice.
+Using integral comparison for $F$ and $\ln(1+x)\le x$ for $P$ yields
+\[
+ F\le2\sum_{k=1}^{10} k^{-2}+\frac2{10}<\frac{33}{10},\qquad
+ P\ge\frac{10}{11}\prod_{k=1}^{10}
+ \left(1+\frac{1}{2k(k+1)}\right)^{-2}>\frac{39}{100},
+\]
+since the remaining product is at least $\exp(-1/11)\ge10/11$.
+The series makes $F I(1/(2F))$ decreasing. Use terms $2,3,4$ at
+$p_0=5/33$ and $\ln2<25/36$ (expand $2\operatorname{arctanh}(1/3)$,
+bounding odd denominators after the first below by three). In bits,
+\[
+ \frac{4^w J_{0,w+1}}{\ln2}>
+ 2\frac{39}{100}\frac{33}{10}
+ \left(p_0^2+p_0^3+\tfrac76p_0^4\right)\frac{36}{25}
+ =\frac{100087}{998250}>\frac1{10}.
+\]
+
+\newpage
+\section{Sharp order and the question of the constant}
+As a check, for $w=1$ the isolated block has three sites, each of
+diagonal $1/2$, and both squared edge magnitudes are $1/8$.
+Here $P=1$, $F=2$, and $q=1/2$. The middle bit is either zero or one,
+so the two constant words exhaust the possibilities. The total excess
+is exactly $I(1/4)/\ln2$ bits.
+
+Only the final target contributes in a block of length $w+2$.
+Repeat independent copies by taking a block diagonal kernel, padding
+with independent sites. Equation~\eqref{chain} retains all the within-block
+contributions. This proves the claimed finite lower bound, which retains
+at least half the one-block average since $\lfloor x\rfloor\ge x/2$ for
+$x\ge1$. With $n\le w+1$ all past bits fit. Finally, for the least
+adequate budget $W$, apply the lower estimate at $W$ and the upper at
+$W-1$ as $\epsilon\downarrow0$. This gives
+$W+\log_4 W=L+O(1)$, hence $W=L-\log_4 L+O(1)$,
+completing Theorem~\ref{main}.
+
+\lead{Two starts on one path}
+Take $w\ge2$ and $s=\lfloor w/2\rfloor$. Each window in
+\eqref{witness} spans two gaps between successive peaks of $f$. Thus
+each level and each step occurs at most four times, giving
+$F\le4\sum_{k\ge1}k^{-2}\le8$ and
+$P\ge\exp(-2\sum_{k\ge1}1/[k(k+1)])=e^{-2}$.
+One factor in $(1-a_l)a_r$ is one, and the other is at least $1/5$
+since a neighbor of a peak has height at least $1/4$. Grouping the
+off-diagonal cells gives a shift of $2c_*$ from product probability.
+Binary relative entropy has second derivative at least four in its first
+argument, so the log-sum inequality gives divergence at least $8c_*^2$.
+The all-one word alone yields
+\[
+ 4^w J_{l,r}\ge8PFc_*^2\ge\frac{e^{-2}}{50\cdot8^3},
+ \qquad l\in\{0,s\}.
+\]
+Thus two distinct targets can each contribute at leading order in the
+same block of starts. A proof retaining only the largest window would
+need to account for the rest even at the scale of the leading constant.
+
+\lead{Open question}
+Does $w4^w R(w)$ converge? Separately, is
+$R(w)/R_{w+2}(w)\to1$? The overlapping example gives no comparison
+with an optimized isolated block. The bounds also allow the maximizing
+kernels to vary with $w$.
+
+\section{Relation to earlier work}
+The distinction between two forms of dependence matters here.
+In a Markov chain an observed separator splits the chain, a property
+used in adaptive observation planning by Krause and Guestrin
+\cite[Theorem 2]{KG}. On a one-dependent line it is omission that
+gives independence. Observing the middle of three even-parity bits
+makes the endpoints determine one another. The interval information
+coordinates and parity distributions in Proposition~\ref{bench} occur
+in the entropy-cone argument of Weilenmann and Colbeck
+\cite[Appendix A, Lemmas 2--4]{WC}. The benchmark applies those
+ingredients to the fresh prediction game using Lemma~\ref{suffix}.
+
+Borodin, Diaconis and Fulman \cite[Theorem 7.1]{BDF} give a general
+determinantal representation for every one-dependent point process
+on a segment. Their kernel need not be Hermitian. Sadeghi and Rinaldo
+\cite[Theorems 1--2]{SR} relate exact independence to kernel zeros
+and independence given inclusions to inverse zeros under their hypotheses.
+Theorem~\ref{pack} instead estimates the magnitude of conditional
+information averaged over all interior words.
+
+\newpage
+For stationary degree-one symbols, Broman \cite[Theorem 1.3]{Br} gives
+a two-block factor representation. Cifarelli and Fortini
+\cite[Theorem 1, equation (6)]{CF} give the homogeneous predictive
+recursion used in the interval argument. Lyons and Steif
+\cite[Proposition 6.10]{LS} bound entropy for a particular stationary
+symbol. The issue here is uniform control of overlapping intervals for
+finite, potentially inhomogeneous kernels, including singular limits.
+
+Aragon\'es-Soria et al.\ \cite[Theorem 4]{AS} prove exponential decay
+of classical conditional information for injective matrix product states
+under a purity condition, with constants depending on the matrices.
+Negari et al.\ \cite[Theorem V.2]{N} bound quantum conditional information
+for fermionic Gaussian states with clustering mutual information.
+Measuring the conditioning region can change conditional independence.
+The present estimate is for classical occupation variables.
+
+\lead{Scope and disclosure}
+The results concern a known law, an absolute read cap at every target,
+and ideal log loss. They do not address learning, persistent memory,
+larger bandwidth, or actual coded length. In particular a predictor
+allowed to carry a real-valued probability can update along the whole
+path by the recursion in Lemma~\ref{width}. No priority claim is made.
+
+OpenAI Codex drafted this manuscript from AI-assisted research notes.
+AI systems contributed to the mathematical arguments, their review,
+computational checks and literature search. The path theorems are
+hand proofs. The finite computations do not certify them, and no
+independent human peer review is claimed.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{AS} Y. Aragon\'es-Soria, J. \AA berg, C.-Y. Park and M. J. Kastoryano.
+Classical restrictions of generic matrix product states are quasi-locally
+Gibbsian. \arx{2010.11643}.
+
+\bibitem{BDF} A. Borodin, P. Diaconis and J. Fulman.
+On adding a list of numbers (and other one-dependent determinantal processes).
+\arx{0904.3740}.
+
+\bibitem{Br} E. I. Broman.
+One-dependent trigonometric determinantal processes are two-block-factors.
+\arx{math/0503654}.
+
+\bibitem{CF} D. M. Cifarelli and S. Fortini.
+Recursive equations for the predictive distributions of some determinantal
+processes. \emph{Statistics \& Probability Letters} 81 (2011), 8--15.
+\href{https://doi.org/10.1016/j.spl.2010.09.012}{doi:10.1016/j.spl.2010.09.012}.
+
+\bibitem{KG} A. Krause and C. Guestrin.
+Optimal value of information in graphical models. \arx{1401.3474}.
+
+\bibitem{LS} R. Lyons and J. E. Steif.
+Stationary determinantal processes: phase multiplicity, Bernoullicity,
+entropy, and domination. \arx{math/0204324}.
+
+\bibitem{N} A.-R. Negari, F. Salek, Z. Zimbor\'as, A. Harrow, P. Hayden and J. Eisert.
+Approximation theorems for fermionic Gaussian states. \arx{2610.01860}.
+
+\bibitem{SR} K. Sadeghi and A. Rinaldo.
+Markov properties of discrete determinantal point processes. \arx{1810.02294}.
+
+\bibitem{WC} M. Weilenmann and R. Colbeck.
+Inability of the entropy vector method to certify nonclassicality in
+linelike causal structures. \arx{1603.02553}.
+\end{thebibliography}
+\end{document}

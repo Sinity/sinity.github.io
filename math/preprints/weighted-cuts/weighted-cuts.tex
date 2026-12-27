@@ -1,0 +1,609 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\hypersetup{pdftitle={Small cuts in the weighted independent transversal problem},
+pdfsubject={Working paper. Written proofs. The one-row star remains open.}}
+\field{GRAPH THEORY}\version{Working paper}\paperdate{27 December 2026}
+\shorttitle{Small cuts and independent transversals}
+\footlinks{Working paper\slashsep\hyperref[sec:1]{Theorem}\slashsep\hyperref[sec:7]{The open case}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\IT}{\mathcal T}
+
+\newcommand{\subhead}[1]{\subsection*{#1}}
+\newcommand{\lemma}[1]{\stmt[clay]{LEMMA #1}}
+\newcommand{\prop}[1]{\stmt[clay]{PROPOSITION #1}}
+\setlength{\bibwidth}{3.8em}
+\begin{document}
+\papertitle[26]{Small cuts in the weighted\\independent transversal problem}{Directed by Sinity. Mathematical arguments, checks and text by AI systems. No human mathematical review.}
+
+{\small\lead{Abstract.}
+How many conflicts must join two groups of rows before they can obstruct a weighted count of independent transversals? We couple the choices on the two sides at a cost of at most one bit of entropy. For maximum degree $d\ge44$, this excludes cuts smaller than $4d-2$ in a smallest weighted counterexample. At equality we mix several ways of adding conflicts within each side. The only case left by the argument is a single row of two-leaf stars. We give necessary conditions on all choices of one leaf per star.\par}
+
+\parttitle{1}{The cut theorem}
+Let $G$ be a finite simple graph on $n\ge1$ disjoint \emph{rows} of $k=2d$ labels each, where $d\ge2$ is an integer. Edges are conflicts between different rows. Each label has degree at most $d$. Write $\IT$ for the independent transversals, sets choosing one label from each row and containing no conflict. We ask whether, for every choice of positive real label weights,
+\begin{equation}
+ \sum_{T\in\IT}\ \prod_{v\in T} w_v
+ \ \ge\ 2d^n \left(\prod_{v\in V(G)}w_v\right)^{1/k}.
+ \label{eq:weight}
+\end{equation}
+Unit weights give the counting conjecture of Buys, Kang and Ozeki \cite[Conjecture 3.1]{BKO} in the numerical form of \cite[Conjecture 4]{CHKW}. A \emph{minimal failure} here has the fewest rows at fixed $d$ among graphs violating \eqref{eq:weight} for \emph{some} weights. A cut partitions the rows into two nonempty groups. Its size counts the edges between them.
+
+\thmbox{THEOREM 1.1 \quad / \quad WRITTEN PROOF}{
+In a minimal failure every cut has size at least $4d-3$. For $d\ge44$ the lower bound is $4d-2$. In this latter range every cut of size $4d-2$ isolates one row with an isolated label and $2d-1$ labels of degree two. Their $4d-2$ neighbours are distinct. Neighbours of different centres lie in different rows and do not conflict. The opposite side contains at least $4d-4$ rows.}
+
+\fig{1.1}{
+\begin{tikzpicture}[x=1cm,y=.75cm]
+\draw[rounded corners=5pt,fill=paper,draw=thinrule] (-1,-.46) rectangle (9,.46);
+\node[left,text=ink,font=\small\sffamily] at (-1.1,0) {one row};
+\draw[ink,fill=white] (0,0) circle (4pt);
+\node[below,font=\small\sffamily] at (0,-.55) {blank};
+\foreach \x/\i in {2/1,4/2,8/m}{
+ \foreach \s in {-1,1}{
+ \draw[ink] (\x,0)--(\x+.55*\s,-1.6);
+ \draw[ink,fill=white] (\x+.55*\s,-1.6) circle (3.3pt);}
+ \fill[jade] (\x,0) circle (4pt);
+ \node[above,font=\small] at (\x,.42) {$c_{\i}$};
+}
+\node at (6,0) {$\cdots$};
+\node at (6,-1.6) {$\cdots$};
+\node[left,font=\small\sffamily,text=ink] at (-1.1,-1.6) {leaves};
+\end{tikzpicture}
+}{The surviving cut, with $m=2d-1$. Only crossing edges are drawn. Two leaves of the same centre may be in one row or in different rows.}
+
+Minimality for the ordinary count would give only unweighted information on smaller graphs. Our proof needs \eqref{eq:weight} there for \emph{all} weights. The theorem leaves open whether the indicated star cut can occur in a minimal failure.
+
+\clearpage
+\parttitle{2}{One bit for joining two sides}
+Write $p=1/k$, $m=k-1$ and use natural logarithms. A \emph{good law} on $\IT$ gives each label probability $p$ and has Shannon entropy at least $H_n=n\log d+\log 2$. The extra $\log 2$ is exactly what two good laws can spend on mutual information when they are joined into one.
+
+\lead{Why uniform marginals?}
+For $z_v=\log w_v$ the logarithm of the left side of \eqref{eq:weight} equals
+\[
+  \max_{\mu}\left(H(\mu)+\sum_v z_v\,\mu\{T:v\in T\}\right).
+\]
+Indeed Jensen gives the upper bound on the expression in parentheses, with equality for the law proportional to the transversal weights. A good law therefore suffices. Conversely, the pairs of a marginal vector and a real number at most the corresponding entropy form a closed convex set, by compactness, continuity and concavity. If $(p\mathbf1,H_n)$ lies outside, strictly separate it above the set by a linear functional. Its last coefficient is nonnegative by downward closure. If zero, increase it slightly, preserving separation since entropy is bounded above. Scale it to one. The other coefficients now supply $z$ violating \eqref{eq:weight}. Empty $\IT$ gives immediate failure in both formulations.
+
+\lead{Patterns.}
+Delete the $N$ crossing edges, retaining their indices on each side. We may add internal edges up to the degree cap, a step we call a \emph{fill}. For a transversal on one side its pattern is the set of indices whose endpoint it selects, counting every occurrence of a repeated label. Each index has probability $p$ under a good law. A pair of transversals is legal across the cut precisely when their patterns are disjoint.
+
+Couple the two patterns, then independently sample the original transversals conditional on their respective patterns. This preserves both laws. The ratio of the joint probability to the product is the same for transversals as for patterns, so their mutual informations agree. A disjoint coupling of information at most $\log 2$ thus gives entropy at least $H_{n_1}+H_{n_2}-\log 2=H_n$. We may even mix good laws from different fills on one side before coupling. Their mixture on the original side is good by concavity.
+
+\lemma{2.1} Let $K$ indicate forbidden pairs under two finite probability laws with positive supports. Let $r,s$ be its row and column probabilities, both at most $B$, and its product mean at most $E$. Suppose $1/2\le B<1$. If $E\le B(1-B)$, or if $B=1/2$ with any mean, there is an allowed coupling of information at most $\log 2$. When $G_0=1-B-E/B>0$, the cost is at most
+\begin{equation}
+ R(B,E)=\log\left(1+\frac{E}{G_0+E}\right).
+ \label{eq:R}
+\end{equation}
+\pf Use $K$ also as the operator integrating in the second variable against its law, and $K^*$ for the transpose. The key estimates are
+\[
+ Ks\le\min(Br,E)\le r(1-r),\qquad K^*r\le s(1-s).
+\]
+For $r\le 1-B$ the first term suffices. Otherwise $r(1-r)\ge B(1-B)$ by concavity on $[1-B,B]$. At $B=1/2$ the first case covers all $r$.
+
+\newpage
+For $0<t<1$, put $Tg=tKg/(1-tr)$ and $Uh=tK^*h/(1-ts)$. Start $a,c$ at one and iterate simultaneously
+\[
+ a\gets1+Tc,\qquad c\gets1+Ua.
+\]
+The first increments are at most $tr/(1-tB)$ and $ts/(1-tB)$. Since $Ts\le tr$ and $Ur\le ts$, subsequent increments are bounded by these times successive powers of $t$. At the increasing limit, integrating $(1-tK)(a+c-1)$ along a row gives the mean of $c$, since $(1-tr)(a-1)=tKc$. Along a column it gives the mean of $a$. The means therefore coincide, say at $M$. The density
+\[
+ f=(1-tK)(a+c-1)/M
+\]
+has the prescribed marginals. With integration against the product law,
+\[
+ \int f^2\le\int f(a+c-1)/M=2-1/M.
+\]
+As $t\uparrow1$ take a convergent subsequence. Each $a(x)/M$ is bounded by the reciprocal of its atom probability, and likewise for $c$. Thus the limit vanishes on forbidden pairs. Jensen under the coupling gives $\int f\log f\le\log\int f^2$.
+
+For the refinement work at $t=1$. For $0<r\le B$,
+$r+\min(B,E/r)\le B+E/B$ by splitting at $E/B$ and using convexity above it. Hence $Ks\le r(1-r-G_0)$. Substitution shows that $1+r/G_0,1+s/G_0$ bound the iterates from above. Thus $M\le1+E/G_0$, proving \eqref{eq:R}.\pmark
+
+\lead{A sharp boundary for Lemma~2.1.}
+For $B>1/2$ forbid a rectangle of masses $B$ and $1-B+\delta$, where $0<\delta\le2B-1$. Both degrees are at most $B$, but the first set can send mass only to a set of mass $B-\delta$. The area approaches $B(1-B)$ from above. At $\delta=0$ the two classes must be sent to complementary classes. Conditional independence within each allowed block gives squared density integral $B^2/B^2+(1-B)^2/(1-B)^2=2$, minimal by Jensen on each block.
+
+\subhead{Small cuts and a family of examples}
+If every supported pattern has at most $L$ indices on both sides, the forbidden probabilities are at most $L/k$ by the union bound. Under independence the forbidden area is at most $N/k^2$. Thus for $d\le L<k$ it suffices that $N\le L(k-L)$, and for $L=d$ no area restriction is needed.
+
+For $N\le 2k-4$ take $L=k-2$. On each side list occurrences grouped by endpoint label and deal cyclically into $L$ bins. No label repeats within a bin since its multiplicity is at most $d\le L$. Each bin has at most two entries. Forbid selecting both by adding an edge if needed. Entries in the same row already exclude each other. Every new incidence is paid for by a deleted occurrence, so both fills respect the degree cap. Minimality supplies the good laws and $N\le L(k-L)$. This proves the first bound of Theorem~1.1.
+
+\lead{Iteration.}
+Place groups of one or two rows at the leaves of a binary tree. If every tree edge separates at most $2k-4$ original conflicts, \eqref{eq:weight} holds. Split along a tree edge and recurse. For any surviving cut, consider its side away from the split. Every new edge crossing this cut uses a distinct former occurrence there going to the discarded tree, so its count cannot increase. A single row is uniform and two rows use Lemma~2.1 at $B=1/2$. The same argument works through $2k-3$ for $d\ge44$ by the next section.
+
+\clearpage
+\parttitle{3}{When only full patterns matter}
+From here on $k=2d\ge88$. The two remaining sizes are $N=2m-1$ and $N=2m$. In both cases use $m$ bins, with one singleton bin in the odd case. A pattern of size $D=m$ is called \emph{full}. A side is \emph{deficient} if its probability of $D\le1$ is less than $2p$. Write $\Gamma(\calA)$ for the right patterns disjoint from at least one member of a left family $\calA$.
+
+\lemma{3.1} Suppose both pattern laws have $D\le m$ and every index has probability $p$. If neither is deficient they admit a disjoint coupling of information at most $\log 2$. If the right is deficient, it suffices to check
+\begin{equation}
+ \nu(\Gamma(\calA))\ge\mu(\calA)
+ \quad\text{for families of full left patterns with }p<\mu(\calA)\le2p.
+ \label{eq:hall}
+\end{equation}
+Here $\mu,\nu$ denote the left and right laws. Either side may be designated right when both are deficient.
+
+\pf We first obtain a disjoint flow. For a deficient right law the identity $\E D=Np\le 2-2p$ gives
+\[
+ \E(D-2)_+=\E D-2+2\Prob(D=0)+\Prob(D=1)<2p.
+\]
+Every left pattern sees disjoint mass at least $p$, and a nonfull one sees at least $2p$. A family of mass greater than $2p$ sees every right pattern of size at most two, by the union bound in the reverse direction. This supplies more than $1-2p$. Above $1-2p$ only size $m$ can be missed, of mass less than $2p/(m-2)<p$. Above $1-p$ nothing is missed. These observations and \eqref{eq:hall} give all Hall inequalities. Indeed, in a network from the source through the left and right supports to the sink, put their probabilities on the outer arcs and unlimited capacity on disjoint pairs. The least cut keeping a left family $\calA$ on the source side costs $1-\mu(\calA)+\nu(\Gamma(\calA))$.
+
+\lead{Neither side deficient.}
+We can cap each disjoint arc at $2k$ times its product probability. A cut with left source-side set $X$ and right sink-side set $Y$ costs $2-x-y+2kA$, where $x,y$ are the set masses and $A$ is disjoint product area in $X\times Y$. By symmetry take $x\le y=1-t$ and suppose $t<x$. We need $A\ge p(x-t)/2$.
+
+Each row allows at least $p$ overall, giving $A\ge x(p-t)_+$, enough for $x\le p$. For $x>p$ the columns of size at most one give
+\[
+ A\ge(2p-t)_+(x-p).
+\]
+For $t\le p$ the larger bound is at least half the sum of $p(p-t)$ and $p(x-p)$. For $p\le t<x\le2p$ the column bound exceeds or equals $p(x-t)$ since the difference is $(2p-x)(t-p)$.
+
+If $x>2p$ and $y\ge3/4$, Markov's inequality gives mass at least $3/4-2/3=1/12$ in $Y$ of size at most two. This yields $A\ge p(x-2p)$. Combine by maximum with $p(2p-t)_+$ from the small columns. Finally $y<3/4$ gives $x>1/4$, $y>1/2$, and $A\ge xy-Np^2>1/8-2p>p$. Max-flow/min-cut proves the cap.
+
+\newpage
+\subhead{Paying for information}
+Keep the flow on pairs with either size greater than $\alpha k$, where $\alpha=0.72$. Write $w$ for this mass and $q=1-w$. Then $w\le h/k$, with
+\[
+\begin{array}{lll}
+ \text{right deficient} & h=2.82 & 2/\alpha+2/(\alpha k-2)<h,\\
+ \text{neither deficient} & h=5.56 & 4/\alpha<h.
+\end{array}
+\]
+Use the mean bound on each side, replacing it on a deficient right side by the excess estimate above. Normalize the two remaining submarginals by $q$. They are supported on light patterns and dominated by the originals divided by $q$. Thus their forbidden degrees and area are bounded by
+\[
+ B=\alpha/q,\qquad E=2p/q^2.
+\]
+Recouple by \eqref{eq:R}, writing $R=R(B,E)$. The bounds below verify $G_0>0$.
+
+With a deficient right side, revealing the retained flag costs at most its binary entropy, at most $w\log(\mathrm e/w)$. Indeed $I(X;Y)\le H(F)+I(X;Y\mid F)$ for the flag $F$. The retained conditional information times $w$ is bounded by the corresponding right entropy times $w$. If $u$ is the integral of right size on the retained part, this is at most
+\[
+ u\log(\mathrm e\,2kw/u),\qquad u\le2w+2p.
+\]
+Use subadditivity over the $N$ membership indicators, concavity of binary entropy and $N\le2k$. Enlarge $w$ to $hp$, then $u$ to $(2h+2)p$ within the increasing range. Zero masses follow by continuity.
+
+In the other case the retained density is at most $2k$. On the disjoint residual region the density relative to the original product is at most the normalized new density divided by $q$, by submarginal domination. The extra charge $-q\log q$ is at most $w$. The two bounds on total information, in the same order as above, are therefore
+\begin{align}
+ &R+p\left[h(1+\log(k/h))+v(1+\log(2kh/v))\right],\quad v=2h+2,\label{eq:deftail}\\
+ &R+ph(1+\log(2k)).\label{eq:captail}
+\end{align}
+With $q$ replaced by $1-h/k$ both decrease for $k\ge88$. Indeed $B,E,E/B$ decrease and so does each tail term. At $88$ these are less than $0.687$ and $0.502$ respectively, below $\log 2$ (Section~\ref{sec:8}).\pmark
+
+\lead{The odd cut.}
+A full selection must use the singleton bin, an event of probability at most $p$. Thus \eqref{eq:hall} is vacuous in either orientation. Joining the good filled laws excludes $2m-1=4d-3$ edges. This proves the numerical bound for $d\ge44$.
+
+\lead{Why the even cut is different.}
+Take $2m$ disjoint crossing edges indexed $A_i,B_i$ modulo $m$, each endpoint in a private row with $k-1$ unmarked alternatives. There are no other original conflicts. Pair $A_i$ with $B_i$ on the left and with $B_{i+1}$ on the right. On the left take all $A$ marks with probability $p$, all $B$ marks with probability $p$, otherwise none. On the right take $\{A_i,B_i\}$ with probability $p$ for each $i$, otherwise none. Complete independently and uniformly on unmarked alternatives in the remaining rows.
+
+Both laws respect their fills and are uniform in each row. Even ignoring the pattern entropy, their entropy exceeds $H_{2m}$, since
+$2m[(1-p)\log(k-1)-\log d]=2m[\log2-H_{\rm bin}(p)]>\log2$
+by $H_{\rm bin}(p)\le p(1+\log k)$. Yet both nonempty left patterns require the empty right pattern, of probability only $p$. This obstructs coupling the supplied laws. The next step is to choose the laws together.
+
+\clearpage
+\parttitle{4}{Choosing the fills at equality}
+Fix a cut of $N=2m=4d-2$ edges in a minimal failure. A \emph{response} on a side consists of a pairing of its indices with different labels in each pair and a good law for the resulting fill. Up to three prescribed disjoint pairs of this kind can always be completed. With $j\le3$ pairs fixed, sort the remaining occurrences by label and pair opposite positions. The maximum multiplicity is at most $d\le m-j$. Full patterns take exactly one index from each pair of their own fill.
+
+By Lemma~3.1 one side, called right, is deficient for \emph{every} response, since otherwise we could choose a nondeficient law on each side. This persists under mixtures. Throughout Sections~4 and~5 measure mass in units of $p$, so the total is $k$ and each index has mass one. Write $c,b$ for right masses at sizes zero and one and $e$ for the integral of $(D-2)_+$ in these units. Then
+\begin{equation}
+ 2c+b=2+e,\qquad Z=2-c-b=1-(b+e)/2\in(0,1].
+ \label{eq:deficit}
+\end{equation}
+Sum $2-D$ for the first identity. After counting all empty and size-one patterns, a family of mass two still needs $Z$ units.
+
+\subhead{Repeated labels}
+A full left pattern containing two indices of one right label already sees at least two units of disjoint mass, since it forbids at most $m-1$ distinct labels. If a right label has at least three indices, pair two of them on the left. Their left labels are distinct by simplicity. A full pattern takes one, so to avoid duplication it must omit the third and take its mate. Such patterns together have mass at most one. Every family tested in \eqref{eq:hall} therefore passes, a contradiction.
+
+Thus right labels on the cut occur once or twice. Call the corresponding groups singletons and doubletons, with counts $U$ and $M=m-U/2$. In particular $U$ is even. Three distinct repeated left labels would let us prescribe three pairs forming a triangle on those labels, using two occurrences of each. Fullness would require exactly one chosen end of each triangle edge, which is impossible.
+
+Every repeated left label must meet every doubleton. Otherwise pair two of its occurrences with the two indices of a missed doubleton, respectively. A family of full patterns of mass greater than one contains a pattern omitting the repeated label, hence taking both indices of that doubleton. Again all tests pass. By simplicity each repeat thus uses exactly $M$ incidences on doubletons and at most $d-M$ on singletons.
+
+If $U=2$, pair the two singletons on the right. They cannot co-occur, and any pattern containing one has odd size. Each such pattern contributes at least its mass to $b+e$, giving $b+e\ge2$ against \eqref{eq:deficit}.
+
+\subhead{A packing lemma for the remaining singletons}
+Suppose $U\ge4$. Group the singleton indices by their left labels into \emph{classes}. There are at least three classes. Indeed, if any left label repeats, at least $U-2(d-M)=2d-2$ singleton indices lie outside the repeats. For a right response let $w$ record the masses of patterns consisting of exactly two singleton indices, aggregated by unordered class pair. A pair within one class is a loop. A \emph{wedge} consists of two distinct nonloop pairs $uv,uw$ with common class $u$.
+
+\lemma{4.1} Fix $L>0$. Suppose for each matching $F$ of nonloop class pairs some right response puts at least $LZ$ mass outside $F$ in $w$. Then some mixture satisfies $w\ge LZ\sum_i\theta_i h_i$ coordinatewise, with its own deficit $Z$. Here $\theta_i$ form a probability vector and each $h_i$ puts unit mass on a loop or half a unit on each edge of a wedge.\upr
+
+\newpage
+\pf Choose one response for each matching. If the convex hull of their vectors $w/Z$ misses $L\operatorname{conv}\{h_i\}$ plus the nonnegative orthant, strictly separate the compact hull below the latter closed convex set. The separating prices must be nonnegative because of the orthant. Let $t$ be the minimum price of an $h_i$. Every loop costs at least $t$. Edges cheaper than $t$ form a matching, since two adjacent ones would give a cheaper wedge. The chosen response to that matching scores at least $Lt$ after normalization, contradicting strict separation. Finally, for convex weights $\lambda_j$ on normalized responses, mix the actual laws with weights proportional to $\lambda_j/Z_j$. The resulting $w/Z$ is exactly the required combination, by affinity of $Z$.\pmark
+
+\fig{4.1}{
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \x/\name in {0/{right wedge},4.6/{left fill},9.2/{one exposed pair}}{
+ \node[font=\sffamily\small\bfseries,text=ink] at (\x,-.55) {\name};
+}
+\foreach \x in {0,4.6,9.2}{
+ \draw[jade,thick] (\x-1,0)--(\x,1.15)--(\x+1,0);
+ \foreach \dx/\dy/\letter in {-1/0/v,0/1.15/u,1/0/w}{
+ \draw[fill=white,draw=ink] (\x+\dx,\dy) circle (3.8pt);
+ \node[above=3pt] at (\x+\dx,\dy) {$\letter$};}}
+\foreach \x in {4.6,9.2}{\draw[clay,thick,dashed] (\x-.85,0)--(\x+.85,0);}
+\fill[ink] (8.2,0) circle (3.8pt);
+\draw[jade,line width=2pt] (9.30,1.035)--(10.10,.115);
+\end{tikzpicture}
+}{Pair representatives of $v,w$ on the left (dashed). A full selection takes exactly one, here $v$ (solid dot). If it omits $u$, it also omits both ends of the highlighted right pair $uw$.}
+
+\lead{Turning the packing into Hall inequalities.}
+For a wedge, pair representatives of $v,w$ on the left and complete the fill. For a loop use any left fill. Mix these left responses with weights $\theta_i$. Fix a family $\calA$ of supported full patterns of mixed mass $x>1$. It has no common index, so it sees all empty and size-one patterns. Say a pair is exposed when some member omits both classes. All loops are exposed, as indices in a class are selected together.
+
+Let $H$ be the sum of $\theta_i$ for terms having at least one exposed pair. Each left response gives $\calA$ mass at most two, by the two index marginals of any fill pair. In a wedge term with neither edge exposed, every supported member of $\calA$ in that response must select $u$ by Figure~4.1, so its mass is at most one. Consequently
+\[
+ x\le1+H,\qquad \operatorname{mass}\Gamma(\calA)\ge2-Z+(L/2)ZH.
+\]
+The surplus is at least $(1-Z)(1-H)+(L/2-1)ZH$, nonnegative for $L\ge2$. Only the two marginal mixtures enter Lemma~3.1. No common choice of wedge is imposed on the coupling.
+
+\subhead{Verifying the matching hypothesis}
+Fix $F$. Prescribe on the right all its edges between classes of size one. This forbids the corresponding exact pairs. Let $W$ be the sum of the entries of $w$.
+
+\lead{Four singletons.}
+Here $M=m-2>d$, so all left labels are distinct. Complete the matching on the four singletons and pair the doubleton occurrences separately by opposite positions. At most two singletons can occur together. Above size two their number is at most $D-2$, since at size three parity permits just one. Counting singleton incidences gives
+\[
+ 4\le b+2W+e,\qquad W\ge1+Z\ge2Z.
+\]
+No mass lies on $F$. This case needs the non-strict Hall inequality, including $Z=1$.
+
+\lead{Six or more singletons.}
+Remaining right multiplicities are at most two. Opposite pairing works unless exactly two occurrences of the same doubleton remain. In that case drop one prescribed pair and pair its ends separately with these occurrences. We claim the mass on $F$ is at most $U/2-3$.
+
+If no label repeats on the left, the only possible loss is the dropped pair, of mass at most one. A drop requires $M=1$, hence $U=2m-2$. If a label repeats, put $r=d-M\ge0$. At most two classes have size greater than one, each of size at most $r$. Matching edges touching them contribute at most $\max(2,r)$ by incidence marginals. They either use at most two size-one partners or join the two large classes to each other. Even with one drop, $\max(2,r)+1\le d-4+r=U/2-3$.
+
+Since $D\le3(D-2)$ above size two, we have $U\le b+2W+3e$. The mass outside $F$ is at least
+\[
+ W-(U/2-3)\ge3-(b+3e)/2=3Z+b.
+\]
+Lemma~4.1 applies with $L=3$ here and $L=2$ at four. Both cases give a disjoint coupling and a good law, a contradiction. This leaves $U=0$.
+
+\parttitle{5}{Replacing the centres by one row}
+With $M=m>d$ all left endpoints are distinct. On the right each selected centre contributes two indices, so $D$ is even and at most $m-1$. In a right response the number $J=D/2$ of selected centres satisfies
+\[
+ \int (J-1)_+=m-(k-c)=c-1.
+\]
+In particular $c\ge1$. Each individual centre occurs alone with mass at least $1-(c-1)=2-c>0$, since the integral bounds its mass in multiple selections.
+
+Let $\rho$ put one unit on each single centre and one on the empty pattern. Subtract the largest fraction of $\rho$ possible. Any nonzero remainder, normalized to total mass $k$, has the same index marginals. Its empty mass is at least two. Indeed some atom of $\rho$ was exhausted, and the preceding estimates would force every such atom positive if the new empty mass were less than two.
+
+\lead{Suppose the right has at least two rows.}
+For the $\rho$ component replace the right by a single proxy row whose $k$ labels represent its patterns. Keep all original crossing incidences at their left ends and join them to their respective proxy centres. The new degrees are legal and the number of rows falls. Minimality gives a good law on this graph. Returning to probabilities, let $X$ denote the left transversal and $P$ the right pattern. The proxy is uniform, so
+\[
+ H(X\mid P)\ge H_{n_1+1}-\log k=n_1\log d.
+\]
+For a nonzero remainder use any good left fill. The remainder is nondeficient and has no full patterns. If the left is deficient, reverse the orientation in Lemma~3.1, making the family tests vacuous. Otherwise use its nondeficient case. The information cost at most $\log 2$ gives the same conditional bound.
+
+Mix with the subtraction proportions, retaining a component flag $F$. In each component $X$ has uniform marginals. Sample the original right transversal $Y$ from its good law conditional on $P$, independently of $(X,F)$ given $P$. The right law is restored exactly, and
+\[
+ H(X,Y)=H(Y)+H(X\mid P)\ge H_{n_2}+H(X\mid P,F)\ge H_n.
+\]
+Thus the right is one row with $m$ centres, their $2m$ distinct neighbours (the leaves) on the left, and one blank. A proxy would now leave the row count unchanged.
+
+\clearpage
+\parttitle{6}{Exchanging choices at the star}
+Return to probabilities. Delete the centre row, leaving $l$ rows. For each star $i$ name either leaf $a_i$ and the other $b_i$. Choose any cyclic order, indexed modulo $m$, and forbid $a_i$ together with $b_{i+1}$. These are legal fills since each leaf occurs once. A transversal hitting every star must take exactly one leaf per star and per fill pair. Choosing $a_i$ forces $a_{i+1}$, so full hits are precisely the two events $A$ and $B$ of taking all $a_i$ or all $b_i$.
+
+\prop{6.1} For every such choice and order, both $A$ and $B$ occur in the filled graph. The rows of the $a_i$, called terminals, are distinct. Some transversal $X$ in $A$ simultaneously blocks at least $k-1$ distinct labels across every partition of the $l$ rows separating terminals. A label is blocked across a partition if it conflicts in the filled graph with an $X$ choice on the other side.\upr
+
+\pf First suppose a uniform-marginal filled law of entropy at least $H_l-0.23$ has full-hit probability $f\le p$. We can match it to a uniform centre row. Full hits see the blank, a nonfull outcome sees at least two choices, and any family of mass greater than $2p$ sees all choices, since each centre is blocked with probability at most $2p$. This verifies Hall.
+
+Keep this coupling on outcomes hitting more than $k/2$ centres. Their mass $w$ is at most $4p$ by the mean hit count at most $2mp$. The density is at most $k$ since the centre row is uniform. With $q=1-w$ the normalized remaining marginals have forbidden probabilities at most $1/(2q)$ and $2p/q$, and forbidden area at most $2p/q^2$. Apply \eqref{eq:R} and the same disjoint-region estimate as in \eqref{eq:captail}. This costs at most
+\begin{equation}
+ 4p(1+\log k)+R(1/(2q),2p/q^2)<0.31.
+ \label{eq:star}
+\end{equation}
+Indeed at $k=88$ and $q=1-4p$ we have $G_0>0.42$, $E<0.025$, and $\log 88<4.48$. These bounds on $G_0,E$ only improve at larger $k$ and $p(1+\log k)$ decreases. Since $0.23+0.31<\log 2$, this would give a good joint law.
+
+\subhead{A penalty for excess full hits}
+Maximize over all uniform-marginal filled laws the continuous objective
+\[
+ H(\mu)-\Phi((f-p)_+),\qquad
+ \Phi(u)=2u(1+\log(k/u))\ (u>0),\qquad \Phi(0)=0.
+\]
+The feasible set is compact and contains a good law by minimality. By considering one star, $f\le2p$. The penalty is increasing up to $p$, with $\Phi(p)=(2+4\log k)/k<0.23$. Hence a maximizer $\mu$ has entropy at least $H_l-0.23$. The preceding argument forces $s=f-p>0$. Each of $A,B$ has probability at most $p$, so both have probability at least $s$.
+
+This works for every orientation. Any two leaves from different stars can be designated together, so they cannot share a row or conflict in the original graph. The $a_i$ therefore give $m$ distinct terminal rows. All other rows of the filled side are called helpers.
+
+\lead{An exchange inequality.}
+Let $X,Y$ be independent draws from $\mu$. If interchanging choices on some rows gives legal $X',Y'$ and decreases the number of full outcomes among the pair by $r\ge0$, then
+\begin{equation}
+ \mu(X)\mu(Y)\le \exp(-r\Phi'(s))\,\mu(X')\mu(Y'),
+ \qquad \exp(-\Phi'(s))=s^2/k^2.
+ \label{eq:swap}
+\end{equation}
+For positive inputs move equal infinitesimal masses from the inputs to the outputs. All marginals are preserved. A new zero-probability atom would give infinite positive entropy derivative against a finite slope. Otherwise the derivative of the objective is the logarithm of the input product divided by the output product, plus $r\Phi'(s)$. It is nonpositive at the maximum. This also covers coincident terms by cancellation.
+
+\newpage
+\subhead{The exchange graph}
+Draw an arc from row $i$ to row $j$ when $X_i$ conflicts with $Y_j$. Work with connected components ignoring direction. Swapping the two choices on a whole component is legal, because no arc leaves or enters it. The undirected graph persists, with the internal arcs reversed.
+
+Suppose $X\in A$ and the terminals on which $X,Y$ differ meet at least two components. Swap the component of the first differing terminal in a fixed order. The differing terminals and components are unchanged, so the rule is injective on ordered pairs. Both outputs lose $A$, since each misses at least one designated leaf. As $X$ has no $b_i$, an output in $B$ requires $Y\in B$, and at most one output can be in $B$. Thus the number of full outcomes drops by at least one.
+
+Sum \eqref{eq:swap} over these pairs and put $a=\mu(A)$. For $X$ now drawn conditional on $A$ and independent $Y$ from $\mu$,
+\begin{equation}
+ \Prob(\text{differing terminals disconnected})\le
+ \varepsilon=\frac{s^2}{k^2a}\le\frac{a}{k^2}.
+ \label{eq:mean}
+\end{equation}
+Zero or one differing terminal counts as connected. The varying slope in \eqref{eq:swap} keeps this bound useful even for small $a$.
+
+\lead{One witness for all partitions.}
+Choose an $X$ in $A$ with conditional failure probability at most $\varepsilon$ against $Y$. Fix any partition separating two specified terminals. With probability at least $1-2p+a$, $Y$ differs from $X$ at both, since $Y\in A$ agrees at both. Except on probability $\varepsilon$, a path between them forces $Y$ to choose a label blocked across the partition. The probability of a blocked choice exceeds $1-2p$. Each label has probability $p$, so at least $k-1$ distinct targets are needed. The choice of $X$ preceded the choice of partition.\pmark
+
+\fig{6.1}{
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\top/\bot in {0/X/Y,6/{X'}/{Y'}}{
+ \node[left] at (\x-.2,1.35) {$\top$};
+ \node[left] at (\x-.2,0) {$\bot$};
+ \draw[rounded corners=5pt,draw=thinrule,fill=paper] (\x-.3,-.33) rectangle (\x+1.5,1.68);
+ \foreach \i in {0,1.2,2.7,3.9}{
+ \draw[thinrule,densely dashed] (\x+\i,0)--(\x+\i,1.35);
+ \foreach \y in {0,1.35}{\draw[ink,fill=white] (\x+\i,\y) circle (3.5pt);}}
+ \draw[clay,thick,-{Stealth},shorten >=5pt,shorten <=5pt] (\x+2.7,1.35)--(\x+3.9,0);
+ \fill[jade] (\x+2.7,1.35) circle (3.5pt);
+}
+\fill[jade] (0,1.35) circle (3.5pt);
+\fill[jade] (6,0) circle (3.5pt);
+\draw[clay,thick,-{Stealth},shorten >=5pt,shorten <=5pt] (0,1.35)--(1.2,0);
+\draw[clay,thick,-{Stealth},shorten >=5pt,shorten <=5pt] (7.2,1.35)--(6,0);
+\draw[ink,-{Stealth},thick] (4.38,.67)--(5.1,.67);
+\end{tikzpicture}
+}{Each dotted column is one row. The solid dots are designated leaves in two different components. Swapping the shaded component reverses its arc and splits the two leaves between the outputs. Neither output can contain all designated leaves.}
+
+\lead{A local consequence.}
+Separate a terminal from all other rows. Its chosen leaf $a_i$ blocks $g(a_i)$ targets outside, so at least $k-1-g(a_i)\ge d-1$ labels inside the row are blocked from outside. At most one of these targets can depend on a newly added edge. Indeed the only other leaf possible there is $b_i$, reached by the fill from the preceding designated leaf. Thus the original graph gives at least $d-2$ such incoming targets, and at least $d-1$ if $b_i$ is elsewhere.
+
+\clearpage
+\parttitle{7}{The open case and two degree bounds}
+We quantify how many conflicts the helpers must supply. Fix the orientation and cyclic fill of Section~6. All degrees in this section are in the filled graph. For a label $c$ let $g(c)$ be its degree and $L(c)$ its largest number of neighbours in any one row, zero for an isolated label. For helper row $j$ put
+\[
+ B_j=\sum_{\substack{h\ne j\\h\ \mathrm{helper}}}\max_{z\in h}|N(z)\cap j|.
+\]
+For $c\in j$ define
+\[
+ \begin{aligned}
+ R_c&=g(c)-L(c), & q_c&=(k-g(c)-B_j-L(c))_+,\\
+ e_c&=(R_c-q_c)_+, & w_c&=
+ \begin{cases}\min(1,R_c/q_c)&q_c>0,\\0&q_c=0.\end{cases}
+ \end{aligned}
+\]
+For each helper define two bounds by
+\[
+ C_j=\min\left\{\max_{c\in j}R_c,\ \max_{c\in j} e_c+\sum_{c\in j}w_c\right\},
+ \qquad
+ D_j=\frac12\left(\max_{c\in j}g(c)+\sum_{c\in j}\frac{g(c)}{k-g(c)}\right).
+\]
+
+\wthm{7.1} For every orientation and cyclic order in a minimal failure with the star cut,
+\begin{equation}
+ \min\left\{\sum_j C_j,\sum_j D_j\right\}>
+ m(k-1)-k-\sum_{i=1}^m g(a_i)\ \ge\ m(d-2)-1,
+ \label{eq:budgets}
+\end{equation}
+where both sums run over helpers. In particular there are at least $m-2$ helpers.\upr
+
+\pf Return to the conditional \emph{mean} in \eqref{eq:mean}, with $X$ drawn given $A$ and $Y$ independent from $\mu$. The fixed witness of Proposition~6.1 alone would not justify the next exchanges.
+
+\lead{Two ways to count arcs.}
+First discard components with no terminal and subtract one per incident helper in the remaining components from the number of retained arcs. Second, keep every arc and subtract half per incident helper. Both scores are nonnegative. A component with $t\ge1$ terminals and $h$ helpers has at least $t+h-1$ arcs. A helper-only component of size $v\ge2$ has at least $v-1\ge v/2$ arcs. Hence on connectivity each score is at least the number of differing terminals minus one if any differ. As $Y\in A$ implies agreement at all terminals, each expected score multiplied by $k$ is at least
+\begin{equation}
+ k\{m(1-p)-(1-a)-m\varepsilon\}>m(k-1)-k,
+ \label{eq:lower}
+\end{equation}
+using $m\varepsilon<a$. Each terminal contributes at most $g(a_i)$ in these units by uniformity of $Y$.
+
+\newpage
+\subhead{Swapping one helper}
+Fix $X$, put $x=X_j$, and let $b$ count labels in $j$ blocked by choices of $X$ elsewhere. Let $t$ count those blocked by terminal choices alone, so $b\le t+B_j$. Swap row $j$ with a fresh independent draw $Z$ from $\mu$. The swap is legal with probability at least $(k-g(x)-b)_+/k$, by bounding the two ways it can fail. The new $X$ still belongs to $A$. The label $x$ is no leaf, since $X$ contains all $a_i$ and the fill excludes every $b_i$. Thus giving $x$ to $Z$ cannot create a full hit.
+
+Apply \eqref{eq:swap} with $r\ge0$. For fixed $x=c$ the swap is injective and its image lies in $A$ times the event of choosing $c$ in row $j$. Under the unconditioned comparison product this has mass $a/k$. Divide by $a$ and use the lower bound on legality to obtain
+\begin{equation}
+ \E_{X\mid A}\big[\mathbf1_{\{X_j=c\}}(k-g(c)-b)_+\big]\le1.
+ \label{eq:helper}
+\end{equation}
+
+\lead{First score.}
+Charge each arc to its source and each subtraction to the helper concerned. The contribution at $j$ is at most its original outgoing count minus the indicator of outgoing or terminal-incoming incidence. Indeed a discarded helper with outgoing arcs loses at least one, and terminal-incoming arcs are retained. The two incidence probabilities are at least $L(x)/k$ and $t/k$, respectively, by disjointness of alternatives within a row. Its conditional mean times $k$ is therefore at most
+\[
+ g(x)-\max(t,L(x))\le e_x+w_x(k-g(x)-b)_+.
+\]
+To see this, replace $b$ on the right by $t+B_j$. At $t=L(x)$ the result is $e_x+w_xq_x=R_x$. It increases weakly as $t$ decreases, and falls at rate at most one as $t$ increases. The left side is also at most $R_x$. Average over $X$ using \eqref{eq:helper} to obtain $C_j$.
+
+\lead{Second score.}
+The probability of incoming incidence is $b/k$. The scaled conditional mean is bounded by
+\[
+ g(x)-b/2\le\frac12\left(g(x)+(k-g(x)-b)_+\frac{g(x)}{k-g(x)}\right),
+\]
+since $g(x)\le k-g(x)$. Averaging with \eqref{eq:helper} gives $D_j$. Combining each score separately with \eqref{eq:lower} proves \eqref{eq:budgets}. We cannot take the minimum separately at each helper by this argument.
+
+Finally $C_j\le d-1$ since $L(c)\ge1$ for positive degree. The number of helpers exceeds $m-k/(d-1)$, hence is at least $m-2$. Together with the $m$ terminals this proves the remaining row bound in Theorem~1.1.\pmark
+
+\lead{What the bounds detect.}
+If helpers have no conflicts with each other, $B_j=0$ and $q_c\ge R_c$. Thus $e_c=0$, so a helper with just one label having $R_c>0$ contributes at most one to the first sum even when that label has degree $d$. For dense helpers the bounds can be much larger.
+
+\notebox{paper}{\bd{Open question.} Can a minimal weighted failure have the one-row star cut? In particular, can exchanges on several helpers rule it out when every helper label has degree $d$ and both sums in \eqref{eq:budgets} pass? Even excluding this cut would leave larger cuts to treat.}
+
+\clearpage
+\parttitle{8}{Endpoint estimates and sources}
+Here are reproducible rational bounds for the logarithms in Sections~3 and~6. The decimals below are exact rationals. For each row put $k=88$, $q=1-h/88$, $B=0.72/q$, $E=2/(88q^2)$ and $G_0=1-B-E/B$. In the first row $v=2h+2$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$h$ & $G_0$ exceeds & $R$ below & Tail logarithms below & Total below\\
+\midrule
+$2.82$ & $0.22$ & $0.094$ & $\log(88/h)<3.45,\quad\log(176h/v)<4.18$ & $0.687$\\
+$5.56$ & $0.19$ & $0.111$ & $\log(176)<5.18$ & $0.502$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each logarithmic bound $\log z<t$, including $z=1+E/(G_0+E)$ and $\log88<4.48$, substitution gives $z<\sum_{i=0}^{31}t^i/i!$. The two totals follow by substitution into \eqref{eq:deftail} and \eqref{eq:captail}. Also $\log 2>\sum_{i=0}^3 2/((2i+1)3^{2i+1})>0.693$ by the series for twice the inverse hyperbolic tangent at $1/3$. For \eqref{eq:star} use $\log(1+z)\le z$. The bound on $\Phi(p)$ follows at $88$ and decreases thereafter.
+
+\subhead{Scope of the proof}
+The weighted induction uses smaller instances only for the two filled sides and for the proxy graph of Section~5. In particular, the law on a remainder after subtraction need not itself have large entropy. It is the restored right law that contributes its full entropy.
+
+The transport lemma requires only the index marginals and the size cap. After mixing fills there need not be a single pairing respected by every pattern. In Section~4 each application of the one-per-pair rule is made within the response that supplies that pairing. The boundary $U=4$, $b=e=0$ gives $Z=1$, and the guaranteed mass $W\ge2$ then gives exactly the coefficient needed for Hall.
+
+The exchange argument uses two different consequences of \eqref{eq:mean}. One transversal works for all separating partitions. Bounding the helper sums requires the full conditional distribution. These are necessary conditions only.
+
+\references
+\bibentry{BKO}{P. Buys, R. J. Kang and K. Ozeki. \emph{Reconfiguration of independent transversals}. Random Structures \& Algorithms 67 (2025), e70025. \href{https://arxiv.org/abs/2407.04367}{arXiv:2407.04367}.}
+\bibentry{CHKW}{W. Cames van Batenburg, P. Haxell, R. J. Kang and R. Wdowinski. \emph{Supersaturation and reconfiguration diameter of independent transversals}. \href{https://arxiv.org/abs/2611.21966}{arXiv:2611.21966}.}
+\provenance{Sinity directed this research. AI systems developed the mathematical arguments, reviewed the component proofs and wrote the text. The theorem concerns minimal failures of the positive-weight inequality. It does not settle the counting conjecture. The proofs are written arguments, with no full formal verification, human review or claim of priority.}
+\end{document}
