@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Twenty-two papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Dwadzieścia dwie prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Twenty-five papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Dwadzieścia pięć prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -450,11 +450,11 @@ Transwersale niezależne z miękkimi konfliktami: oszacowanie przez krąg dla s�
 This paper is about weak clashes only. It does not prove the conjecture that there are always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes. A clash is not forbidden here: every clash multiplies the weight of a choice by 1~−~<i>u</i>. If <i>u</i> is above 0 and at most 1/220, the total weight of all choices is smallest for the ring, and only for the ring.
 Ta praca dotyczy tylko słabych konfliktów. Nie dowodzi hipotezy, że wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>. Konflikt nie jest tu zakazany: każdy konflikt mnoży wagę wyboru przez 1~−~<i>u</i>. Jeśli <i>u</i> jest większe od 0 i nie większe niż 1/220, to łączna waga wszystkich wyborów jest najmniejsza dla kręgu i tylko dla niego.
 
-A choice takes one item from each of <i>n</i> groups of 2<i>d</i> items, and every item has at most <i>d</i> clashes. The result holds for every <i>n</i> from 3 on and every <i>d</i>. The conjecture, by Buys, Kang and Ozeki, is the case <i>u</i>~=~1, in which clashes are forbidden. Our limit 1/220 is far from it.
-Wybór to po jednym elemencie z każdej z <i>n</i> grup po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Wynik zachodzi dla każdego <i>n</i> od 3 wzwyż i dla każdego <i>d</i>. Hipoteza Buysa, Kanga i Ozekiego to przypadek <i>u</i>~=~1, w którym konflikty są zakazane. Nasza granica 1/220 jest od niego daleka.
+A choice takes one item from each of <i>n</i> groups of 2<i>d</i> items, and every item has at most <i>d</i> clashes. The result holds for every <i>n</i> from 3 on and every <i>d</i>. The conjecture, by Buys, Kang and Ozeki, is the case <i>u</i>~=~1, in which clashes are forbidden. The newer paper reaches <i>u</i>~=~18/25.
+Wybór to po jednym elemencie z każdej z <i>n</i> grup po 2<i>d</i> elementów, a każdy element ma najwyżej <i>d</i> konfliktów. Wynik zachodzi dla każdego <i>n</i> od 3 wzwyż i dla każdego <i>d</i>. Hipoteza Buysa, Kanga i Ozekiego to przypadek <i>u</i>~=~1, w którym konflikty są zakazane. Nowsza praca dochodzi do <i>u</i>~=~18/25.
 
-<b>Lean:</b> both theorems. <b>Open:</b> in general, every <i>u</i> above 1/220, the conjecture included.
-<b>Lean:</b> oba twierdzenia. <b>Otwarte:</b> w ogólności każde <i>u</i> większe niż 1/220, łącznie z hipotezą.
+<b>Lean:</b> both theorems. <b>Open:</b> in general, every <i>u</i> above 18/25, the conjecture included.
+<b>Lean:</b> oba twierdzenia. <b>Otwarte:</b> w ogólności każde <i>u</i> większe niż 18/25, łącznie z hipotezą.
 
 @Avoiding conflicts up to load one half
 Unikanie konfliktów przy obciążeniu nie większym niż jedna druga
@@ -783,8 +783,8 @@ Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Two papers.
-Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Dwie prace.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Three papers.
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Trzy prace.
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -1154,3 +1154,72 @@ Cztery pary słupków, malejące od około jednej drugiej przy d = 10 do około 
 
 Source 2cf2ae0
 Źródło 2cf2ae0
+
+@The ring bound for soft conflicts up to strength 18/25
+Ograniczenie z pierścieniem dla konfliktów o sile do 18/25
+
+Every clash multiplies the weight of a choice by 1 − u instead of being forbidden. For every u up to 0.72 the total weight of all choices is smallest for the ring, and only for the ring. The earlier paper reached 1/220.
+Każdy konflikt mnoży wagę wyboru przez 1 − u, zamiast być zakazany. Dla każdego u do 0,72 łączna waga wszystkich wyborów jest najmniejsza dla kręgu i tylko dla niego. Poprzednia praca dochodziła do 1/220.
+
+This holds for three or more groups of 2d items with at most d clashes per item, for every d. The conjecture of Buys, Kang and Ozeki is the case u = 1. The paper also shows an obstacle on the way there: in one system with 456 groups the ratio to the ring falls when u is very close to 1.
+Wynik obejmuje co najmniej trzy grupy po 2d elementów i najwyżej d konfliktów na element, dla każdego d. Hipoteza Buysa, Kanga i Ozekiego to przypadek u = 1. Praca pokazuje też przeszkodę na tej drodze: w pewnym układzie 456 grup stosunek do kręgu maleje, gdy u jest bardzo bliskie 1.
+
+<b>Written proof, not in Lean:</b> the whole result. <b>Computation:</b> an exact interval computation is part of the proof. <b>Open:</b> in general, every u above 18/25, the conjecture included.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Obliczenia:</b> częścią dowodu jest dokładny rachunek na przedziałach. <b>Otwarte:</b> w ogólności każde u większe niż 18/25, łącznie z hipotezą.
+
+Total weight of all choices in the ring of six groups, as u grows from 0 to 1. The solid part is where the ring is proved to be the minimum. The dashed part is open.
+Łączna waga wszystkich wyborów w kręgu sześciu grup, gdy u rośnie od 0 do 1. Na odcinku ciągłym udowodniono, że krąg daje minimum. Odcinek przerywany jest otwarty.
+
+A falling curve, solid over almost three quarters of the width and dashed after that.
+Malejąca krzywa, ciągła na prawie trzech czwartych szerokości, a dalej przerywana.
+
+Source d2083af
+Źródło d2083af
+
+@When does an independent transversal survive?
+Kiedy przetrwa transwersala niezależna?
+
+Keep each item with the same probability, independently of the others. How likely is it that a choice without clashes is still left? In the ring the chance is 2qⁿ − q²ⁿ, where q is the chance that at least one of d given items is kept. No system does worse if its groups are linked like a forest, if it is built from simple systems by splitting groups, or if nearly all items are kept.
+Zachowaj każdy element z tym samym prawdopodobieństwem, niezależnie od pozostałych. Jaka jest szansa, że zostanie jakiś wybór bez konfliktów? W kręgu wynosi ona 2qⁿ − q²ⁿ, gdzie q to szansa, że zostanie co najmniej jeden z d ustalonych elementów. Żaden układ nie wypada gorzej, jeśli jego grupy są powiązane jak las, jeśli powstaje z prostych układów przez dzielenie grup albo jeśli zostają prawie wszystkie elementy.
+
+What counts as nearly all depends on the system. The ring also has the most minimum sets of items that block every choice: n² of them, and every other system has fewer. If each group supplies a fixed number of random draws instead, the ring is not always the worst case. With six draws a system of ten groups does worse.
+To, co znaczy „prawie wszystkie”, zależy od układu. Krąg ma też najwięcej najmniejszych zbiorów elementów, które blokują każdy wybór: jest ich n², a każdy inny układ ma ich mniej. Jeśli natomiast z każdej grupy losujemy ustaloną liczbę elementów, krąg nie zawsze jest najgorszy. Przy sześciu losowaniach gorzej wypada pewien układ dziesięciu grup.
+
+<b>Lean:</b> parts of the proofs, among them the induction for forests and the counting lemma for families of sets. The step from graphs to these statements and the topological argument are written proofs. <b>Open:</b> general systems at a general probability.
+<b>Lean:</b> części dowodów, w tym indukcja dla lasów i lemat o liczebności rodzin zbiorów. Przejście od grafów do tych stwierdzeń i argument topologiczny to dowody na piśmie. <b>Otwarte:</b> dowolne układy przy dowolnym prawdopodobieństwie.
+
+The ring of six groups after half of the 24 items were removed (small dots). Exactly two choices without clashes are left. One of them is shown in red.
+Krąg sześciu grup po usunięciu połowy z 24 elementów (małe kropki). Zostały dokładnie dwa wybory bez konfliktów. Jeden z nich zaznaczono na czerwono.
+
+Six groups of four dots in a ring. Half of the dots are small and pale. One large red dot in each group marks a surviving choice.
+Sześć grup po cztery kropki ułożonych w krąg. Połowa kropek jest mała i blada. Jedna duża czerwona kropka w każdej grupie oznacza ocalały wybór.
+
+Source 9fc5133
+Źródło 9fc5133
+
+<a>How many factors make a Cartesian product Hamiltonian?</a> · <a>TeX</a> · <a>Source 48c51f1</a>
+<a>How many factors make a Cartesian product Hamiltonian?</a> · <a>TeX</a> · <a>Źródło 48c51f1</a>
+
+Combine connected graphs with 2 to m vertices each into a Cartesian product. If every factor is bipartite with parts of different sizes, no Hamilton cycle exists. Otherwise one exists as soon as there are enough factors. In the worst case the number needed is ½ m log m + (log 2) m + o(m), with natural logarithms. The exact number is open. The proof is written and has no Lean or human review.
+Połącz spójne grafy, każdy o liczbie wierzchołków od 2 do m, w iloczyn kartezjański. Jeśli każdy czynnik jest dwudzielny i ma części różnej wielkości, cykl Hamiltona nie istnieje. W przeciwnym razie istnieje, gdy tylko czynników jest dość dużo. W najgorszym przypadku potrzeba ich ½ m log m + (log 2) m + o(m), z logarytmem naturalnym. Dokładna liczba pozostaje otwarta. Dowód jest na piśmie, bez formalizacji w Leanie i bez recenzji człowieka.
+
+@Uniform simplicial forests beyond the homology threshold
+Jednostajne lasy symplicjalne powyżej progu homologii
+
+Fill in triangles on n points so that no combination of them has zero boundary. Such a set is a forest, and a largest forest is a hypertree. The paper counts the forests with a given number of triangles up to a factor exp(o(n²)), and it treats every higher dimension in the same way. Up to a density found by Linial and Peled it costs almost nothing to be a forest. Beyond it the cost grows.
+Wypełnij trójkąty na n punktach tak, by żadna ich kombinacja nie miała zerowego brzegu. Taki zbiór to las, a największy las to hiperdrzewo. Praca podaje liczbę lasów o danej liczbie trójkątów z dokładnością do czynnika exp(o(n²)) i tak samo traktuje każdy wyższy wymiar. Do gęstości wyznaczonej przez Liniala i Peleda bycie lasem prawie nic nie kosztuje. Powyżej niej koszt rośnie.
+
+From this density on, almost every forest contains a large core, in which no edge belongs to exactly one triangle. Removing triangles at free edges never breaks it up. In a uniform hypertree made of triangles the core has about 71.6% of all edges. The paper also describes what surrounds a typical edge at every density.
+Od tej gęstości prawie każdy las zawiera duży rdzeń, w którym żadna krawędź nie należy do dokładnie jednego trójkąta. Usuwanie trójkątów przy wolnych krawędziach nigdy go nie rozbije. W jednostajnym hiperdrzewie z trójkątów rdzeń ma około 71,6% wszystkich krawędzi. Praca opisuje też otoczenie typowej krawędzi przy każdej gęstości.
+
+<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the narrow window around the threshold density.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> wąskie okno wokół gęstości progowej.
+
+The cost of being a forest for triangles, from 80% to 100% of the size of a hypertree. It is zero up to the dot at 91.8% and then rises.
+Koszt bycia lasem dla trójkątów, od 80% do 100% rozmiaru hiperdrzewa. Do kropki przy 91,8% jest równy zeru, a potem rośnie.
+
+A curve that runs flat along the axis, passes a yellow dot and then bends upwards.
+Krzywa, która biegnie płasko wzdłuż osi, mija żółtą kropkę i zakrzywia się w górę.
+
+Source 8270e37
+Źródło 8270e37

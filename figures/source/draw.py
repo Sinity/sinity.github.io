@@ -300,6 +300,31 @@ def soft():
     for i in range(n):
         for k in range(4): body.append(dot(*at(i, k), 10 if c[i] == k else 5, "b" if c[i] == k else "m"))
     save("soft", SKY, -118, -118, 236, 236, body)
+def soft_ring():
+    """Total weight of the ring of six groups against u, solid where the ring is proved to be the minimum."""
+    n, w, h, cut = 6, 216, 168, Fraction(18, 25)
+    y = lambda u: ((1 + math.sqrt(1 - u))**n + (1 - math.sqrt(1 - u))**n) / 2**n
+    assert y(0) == 1 and y(1) == 2 / 2**n and all(y(i / 100) > y((i + 1) / 100) for i in range(100))
+    curve = lambda a, b: "M" + "L".join(f"{f(w * u)} {f(-h * y(u))}" for u in (a + (b - a) * i / 60 for i in range(61)))
+    c = float(cut); area = curve(0, c) + f"L{f(w * c)} 0L0 0Z"
+    body = [f'<path class="p" d="{area}"/>', line(0, 0, w, 0, "k", 2), line(0, 0, 0, -h, "k", 2),
+            f'<path class="k" d="{curve(0, c)}" stroke-width="6" stroke-linecap="round"/>',
+            f'<path class="r" d="{curve(c, 1)}" stroke-width="5" stroke-dasharray="7 7"/>', dot(w * c, -h * y(c), 7, "b")]
+    save("soft-ring", SKY, -12, -h - 14, w + 24, h + 28, body)
+def percolation():
+    """The ring of six groups with half of its items removed, and one of the two choices without clashes that are left."""
+    n, R, half = 6, 90, 21
+    kept = [{0, 2, 3}, {1}, {0, 3}, {1, 2}, {0, 2}, {0, 1}]
+    ok = lambda c: not any(c[i] > 1 and c[(i + 1) % n] < 2 for i in range(n))
+    left = [c for c in product(range(4), repeat=n) if ok(c) and all(x in k for x, k in zip(c, kept))]
+    assert sum(map(len, kept)) == 12 and len(left) == 2, (sum(map(len, kept)), left)
+    c = left[0]; body = [f'<rect class="p" x="-44" y="{-R - 15}" width="88" height="30" transform="rotate({60 * i})"/>' for i in range(n)]
+    for i in range(n):
+        a = -math.pi / 2 + 2 * math.pi * i / n
+        for k in range(4):
+            t = (k - 1.5) * half; p = R * math.cos(a) - t * math.sin(a), R * math.sin(a) + t * math.cos(a)
+            body.append(dot(*p, 10, "b") if c[i] == k else dot(*p, 7, "a") if k in kept[i] else dot(*p, 3, "m"))
+    save("percolation", SKY, -118, -118, 236, 236, body)
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -444,6 +469,25 @@ def local_limit():
         body.append(num(32 * (k - 1) + 12.5, 15, 15, k, "l"))
     save("local-limit", SEA, -8, -170, 233, 200, body)
 
+def forests():
+    """The exponential cost of being a forest for triangles, against the size as a share of a hypertree."""
+    from math import exp, expm1, log
+    lo, hi = 1.0, 3.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if 1 / mid - 1 / expm1(mid) > 1 / 3 else (lo, mid)
+    lam = lo; x = lam / expm1(lam); I = log(x) + 2 * (1 - x); start = 1 - exp(-lam)
+    def point(t):
+        c = x / ((1 - t) * t); r = c * (1 - t**3 - 3 * (1 - t) * t**2) / 3; A = t + r
+        return A, A * (1 - log(3 * A)) + t * log(t) + (1 - t) * log(1 - t) - t * (2 * log(t) - I) - r * (1 - log(c))
+    curve = [point(start + (1 - start) * i / 80) for i in range(80)] + [(1, 1 - log(3) + I)]
+    assert abs(curve[0][0] - .91794) < 1e-5 and abs(curve[0][1]) < 1e-9 and abs(curve[-1][1] - .07403) < 1e-5
+    assert all(p[0] < q[0] and p[1] < q[1] for p, q in zip(curve, curve[1:]))
+    at = lambda p: f"{f(1080 * (p[0] - .8))} {f(-2000 * p[1])}"
+    body = [line(0, 0, 216, 0, "q", 2), line(0, 0, 0, -160, "q", 2), f'<path class="k" d="M0 0L{"L".join(map(at, curve))}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>',
+            f'<circle fill="#f3d58a" cx="{f(1080 * (curve[0][0] - .8))}" cy="0" r="8"/>']
+    save("forests", SEA, -14, -168, 246, 184, body)
+
 def energy_transversals():
     """Proven bases for the number of independent transversals, divided by d: the earlier estimate and the one with the potential."""
     from math import exp
@@ -536,7 +580,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, energy_transversals, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

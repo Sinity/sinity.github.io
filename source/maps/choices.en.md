@@ -36,7 +36,7 @@ From three groups on, only the ring reaches the bound in the first four cases. T
 - **Merge groups with strong links.** This works if the strong links form no closed circuit. If all links are very weak, chance arguments work. Between the two there is no method.
 - **Count by averages or entropy.** In the ring, one common decision, clockwise or anticlockwise, gives the factor 2. The methods of this kind that we tried do not see it when nothing more is known about the clashes. In that general case they would give at best *d*^{*n*}, and even that is not proved.
 - **Glue copies together.** Let many copies of a pattern share one group. Each further copy then adds only *n* − 1 groups. So a method that aims only at *d*^{*n*} would give 2*d*^{*n*} if it also worked for the glued patterns: the shared group supplies the factor 2. Taking many copies is a standard trick. The difficulty is that an item of the shared group can have *d* clashes in every copy, and our methods for *d*^{*n*} do not allow that.
-- **Allow clashes, but at a price.** If every clash multiplies the weight of a choice by 1 − *u*, the ring is the minimum for *u* up to 1/220. The conjecture is *u* = 1.
+- **Allow clashes, but at a price.** If every clash multiplies the weight of a choice by 1 − *u*, the ring is the minimum for *u* up to 18/25, and in Lean up to 1/220. The conjecture is *u* = 1.
 
 ## What turned out to be false
 

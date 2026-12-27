@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={How many factors make a Cartesian product Hamiltonian?},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cp}{\mathbin{\square}}
+\title{How many factors make a Cartesian product Hamiltonian?}
+\author{Sinity}
+\date{27 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider Cartesian products of finite simple connected graphs, each with between $2$ and $m$ vertices. If every factor is bipartite with parts of different sizes, the product has no Hamilton cycle. Otherwise a Hamilton cycle exists as soon as there are enough factors. We show that the number of factors needed in the worst case is
+\[
+ T(m)=\tfrac12m\log m+(\log2)\,m+o(m).
+\]
+The factors may be irregular. The lower bound comes from one bridge that has to carry the imbalance of a star. For the upper bound we first find a spanning family of long disjoint cycles, using an orientation of a small cube along Gray codes, and then join them with $o(m)$ further factors.
+\end{abstract}
+
+\section{The result}
+All graphs are finite, simple and connected. In a Cartesian product $G_1\cp\cdots\cp G_d$ two tuples are adjacent if they differ in one coordinate, along an edge of that factor. Call a graph \emph{admissible} if it is not bipartite or is bipartite with parts of equal size. Logarithms are natural unless a base is shown.
+
+Suppose no factor is admissible. Then the two parts of the product differ in size by the product of the nonzero differences of the factors, so there is no Hamilton cycle. Let $T(m)$ be the least integer such that every product of $d\ge T(m)$ graphs with between $2$ and $m$ vertices, at least one of them admissible, has a Hamilton cycle.
+
+\begin{theorem}\label{main}
+For $m\ge2^{128}$ let $q=1-2/m$, $a=-\log q$, $n=2^{\lfloor\sqrt{(\log_2m)/8}\rfloor}$. Then
+\[
+ 1+\left\lceil\frac{\log(4m-19)}a\right\rceil\ \le\ T(m)\ \le\ 4+\left\lceil\frac{\log(4m+4)+4/n}a\right\rceil+\left\lceil\frac{8m}n\right\rceil .
+\]
+Consequently $T(m)=\frac12m\log m+(\log2)\,m+O(m/n)$, and $n\to\infty$.
+\end{theorem}
+The consequence follows from $1/a=m/2+O(1)$. The bound $2^{128}$ is chosen for convenience.
+
+\paragraph{Context.} Diskin and Geisler \cite{DG} proved that a product of more than $2\log m$ connected \emph{regular} graphs of order at most $m$ has a matching missing at most one vertex. Geisler \cite{G} proved in December 2026 that such products have a Hamilton cycle if the number of factors is large in terms of $m$, and noted that stars make regularity necessary there. We replace regularity by the weakest possible condition and determine the threshold up to a lower order term. In an earlier working paper \cite{C} we showed that the lower bound in Theorem~\ref{main} is the exact threshold, for $m\ge512$, for a spanning family of disjoint cycles. We do not know whether $T(m)$ equals this number for large $m$. Batagelj and Pisanski \cite{BP} characterized the Hamiltonian products of a tree and a cycle. We use their construction, which is also behind \cite[Lemma~3.1]{G}.
+
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proof was checked by other AI systems and has had no independent human review. It is not formally verified. A literature search on the date above found no earlier determination of $T(m)$. The search was not exhaustive and we make no claim of priority.
+
+\section{Lower bound}
+Let $F$ consist of a star with centre $v$ and $m-4$ leaves, a triangle, and one edge, the \emph{bridge}, from $v$ to the triangle. It has $m$ vertices and is not bipartite. Let $G$ be the product of $F$ with $j$ stars $K_{1,m-1}$. Give the leaves of every star, including the one in $F$, the sign $+1$ and the centres $-1$. Let $W$ be the set of tuples whose first coordinate is in the star of $F$, and give a tuple in $W$ the product of its signs. The signs of adjacent tuples in $W$ differ, and the sum of all signs is $(m-5)(m-2)^j$.
+
+Suppose $G$ has a Hamilton cycle $C$, or just a spanning family of disjoint cycles. Sum over $W$ the sign times the degree in $C$. The result is $2(m-5)(m-2)^j$. Edges of $C$ inside $W$ cancel. The other edges leave $W$ over copies of the bridge. There is one copy at each tuple with first coordinate $v$, used at most once, and $\frac12(m^j-(m-2)^j)$ of these tuples are positive. Hence
+\[
+ 2(m-5)(m-2)^j\le\tfrac12\big(m^j-(m-2)^j\big),\qquad\text{that is,}\qquad(4m-19)\,q^j\le1 .
+\]
+This fails if $j=\lceil\log(4m-19)/a\rceil-1$. So $T(m)$ exceeds $1+j$.
+
+\section{A cube with one-way streets}
+Let $h=\lfloor\sqrt{(\log_2m)/8}\rfloor\ge4$, so $n=2^h\ge16$ and $m\ge2^{8h^2}=n^{8h}$. Let $g(0),\dots,g(n-1)$ be the cyclic reflected Gray code of $\{0,1\}^h$, $g(t)=t\oplus\lfloor t/2\rfloor$. Labelling by $(g(t),g(u))$, we use pairs $(t,u)\in(\mathbb Z/n)^2$ for the vertices of the cube $Q_{2h}$, and write the bits as signs $b_1,\dots,b_{2h}\in\{1,-1\}$. Then $\prod_ib_i=(-1)^{t+u}$, which we call the \emph{parity} of the label. We allow only the arcs
+\[
+ (t,u)\to(t,u+1),\qquad(t,u)\to(t+1,u),\qquad(t,u)\to(t+3,u)\ \text{ if $t$ is even}.
+\]
+They are edges of the cube. In fact the step from $t$ to $t+1$ flips the lowest bit of $g$ when $t$ is even. So of the three flips from $t$ to $t+3$, $t$ even, the first and third cancel.
+
+\begin{lemma}\label{girth}
+Every nonempty closed directed walk along allowed arcs has at least $n/2$ steps.
+\end{lemma}
+\begin{proof}
+If $u$ changes, it advances at least $n$ times. Otherwise $t$ alternates between even and odd, because $1$ and $3$ are odd. So two consecutive steps advance $t$ by at most $4$, and the total advance is a positive multiple of $n$.
+\end{proof}
+All allowed arcs change the parity. Fix $p\in\{1,-1\}$ and regard the labels of parity $p$ as rows and those of parity $-p$ as columns. Each has $n^2/2$ elements. For given nonnegative demands on rows and columns, a \emph{routing} is a nonnegative matrix supported on allowed arcs with these row and column sums. The value of $t$ modulo $2$ divides the rows into two classes, and the columns into two.
+\begin{lemma}\label{route}
+Suppose the demands have equal totals, are constant on classes and at least $\eta>0$. If every demand is changed by at most $\delta$, where $n^2\delta<\eta$, and the totals remain equal, then a routing exists.
+\end{lemma}
+\begin{proof}
+Every row class is mapped bijectively onto each of the two column classes by one of the first two kinds of arcs. So nonnegative class-constant demands of equal totals have a routing: solve the $2\times2$ problem for the class values and spread each entry along the bijection.
+
+Next, $|N(S)|\ge|S|+1$ for every nonempty proper subset $S$ of the rows, where $N(S)$ is the set of columns reached from $S$. Identify the column $(t,u+1)$ with the row $(t,u)$. Then $N(S)\supseteq S$, and equality would imply that $S$ is closed under adding $(1,-1)$, and under adding $(3,-1)$ at even $t$. By the first property $S$ is a union of diagonals $t+u=\mathrm{const}$. By the second it contains with a diagonal also the one with $t+u$ larger by $2$. These are all diagonals of the given parity, so $S$ would contain all rows.
+
+Subtract $\eta$ from all original demands. The rest has a routing, so for every $S$ the demand on $N(S)$ is at least that on $S$. Restoring $\eta$ gives an excess of at least $\eta(|N(S)|-|S|)\ge\eta$ for nonempty proper $S$. The change by at most $\delta$ at each of the $n^2$ labels costs at most $n^2\delta<\eta$. For $S$ empty or full the totals agree. By the max-flow min-cut theorem the changed demands have a routing.
+\end{proof}
+
+\section{One admissible factor in a weighted cube}
+Let $F$ be admissible with at most $m$ vertices.
+\begin{lemma}\label{signed}
+There are real edge weights $z_e$ on $F$ with $\sum_{e\ni x}z_e=1$ and $\sum_{e\ni x}|z_e|\le2m$ at every vertex $x$.
+\end{lemma}
+\begin{proof}
+If $F$ is bipartite with equal parts, pair the vertices of one part with those of the other, and for each pair add weights $1,-1,\dots,1$ along a path joining it. If $F$ is not bipartite, fix an odd cycle. For every vertex $x$ take a shortest path from $x$ to the cycle, of length $l\ge0$, with alternating weights starting with $1$, and add alternating weights $\pm\frac12$ around the cycle such that both edges at the end of the path have weight $\frac12(-1)^l$. In all cases one path contributes $1$ to the sum at $x$ (and at its partner), $0$ at other vertices, and at most $2$ to every sum of absolute values.
+\end{proof}
+In particular the positive weights at $x$, and the absolute values of the negative ones, sum to at most $m+\frac12$. Fix a linear order of $V(F)$. Call an arc of $F\cp Q_{2h}$ \emph{allowed} if it is an allowed arc of the cube with fixed $x\in V(F)$, or if it goes from $(x,b)$ to $(x',b)$ along an edge $xx'$ of $F$ and either $t$ is even and $x<x'$, or $t$ is odd and $x>x'$. This rule does not depend on any weights.
+
+\begin{lemma}\label{box}
+Let $r\ge\frac1a(\log(4m+4)+\frac4n)$ and let $\beta_1,\dots,\beta_{2h}$ be real numbers with $|\beta_i|\le2n^{-4}$ and $|\prod_i\beta_i|\le q^r$. Let $w_b=\prod_i(1+\beta_ib_i)$. There is a nonnegative matrix on $V(F)\times\{1,-1\}^{2h}$, supported on allowed arcs, whose row and column sums at $(x,b)$ are all equal to $w_b$.
+\end{lemma}
+\begin{proof}
+Let $\tau=\prod\beta_i$ and $[y]_+=\max(y,0)$. At a label $b$ of parity $p$, give the allowed direction of the edge $e$ of $F$ the entry $4[p\tau z_e]_+$. Let $O_b$ and $I_b$ be the resulting row and column sums at $(x,b)$ for a fixed $x$. Among the $n^2/2$ labels of parity $p$, half have $t$ even. So
+\[
+ \sum_{\text{parity }p}O_b=\sum_{\text{parity }p}I_b=n^2\sum_{e\ni x}[p\tau z_e]_+,\qquad\sum_{\text{parity }p}w_b=\frac{n^2}2(1+p\tau).
+\]
+Since $[y]_+-[-y]_+=y$ and $\sum_{e\ni x}z_e=1$,
+\[
+ \sum_{\text{parity }p}(w_b-O_b)-\sum_{\text{parity }-p}(w_b-I_b)=n^2p\tau-n^2p\tau=0 .
+\]
+We want a routing by cube arcs, for each $x$ and $p$, with demands $w_b-O_b$ on rows of parity $p$ and $w_b-I_b$ on columns of parity $-p$. The totals agree. If we replace $w_b$ by its average $1+p\tau$ over the labels of its parity $p$, the totals do not change and the demands become constant on classes. As $q^r\le e^{-4/n}/(4m+4)\le n^{-4}$, these demands are at least
+\[
+ 1-|\tau|-4(m+1)|\tau|\ge1-n^{-4}-e^{-4/n}\ge\frac4{n+4}-n^{-4}>\frac2n=:\eta .
+\]
+Going back to $w_b$ changes every demand by at most
+\[
+ \delta=(1+2n^{-4})^{2h}-1+n^{-4}\le(6h+1)n^{-4}<2n^{-3},
+\]
+using $6h+1<2^{h+1}$. So $n^2\delta<\eta$ and Lemma~\ref{route} applies.
+\end{proof}
+
+\section{Long cycles}
+\begin{lemma}\label{long}
+Let $r=\lceil\frac1a(\log(4m+4)+\frac4n)\rceil$, and let $B$ be the product of an admissible graph $F$ and $r$ further graphs, all of order at most $m$. Then $B$ has a spanning family of disjoint cycles, each of length at least $n/2$.
+\end{lemma}
+\begin{proof}
+Replace the $r$ factors by spanning trees, and divide them into $2h$ groups of sizes $r_i\ge r/2h-1$. Let $H_i$ be the product of group $i$, a bipartite graph with fixed signs $b_i=\pm1$ on its vertices.
+
+\emph{Edge weights on $H_i$.} We claim that there are nonnegative edge weights $W$ on $H_i$ with sums $D(y)=\sum_{f\ni y}W_f$ satisfying $|1-D(y)|\le\rho_i:=q^{r_i}$. For one tree take $W=2/m$ on every edge. The degrees lie between $1$ and $m-1$, so $|1-D|\le q$. If $W',W''$ are such weights on two graphs with $1-D'(y')=R'(y')$ and $1-D''(y'')=R''(y'')$ of absolute value at most $1$, then on their product multiply $W'$ over $y''$ by $\frac12(1+R''(y''))$ and $W''$ over $y'$ by $\frac12(1+R'(y'))$. The new weights satisfy
+\[
+ 1-\tfrac12(1-R')(1+R'')-\tfrac12(1-R'')(1+R')=R'R'' .
+\]
+Now $q^r\le1/(4m)$ and $m\ge n^{8h}$ give $\rho_i\le q^{-1}(4m)^{-1/2h}\le2n^{-4}$.
+
+\emph{Boxes.} Divide the unit mass at a vertex $y$ of $H_i$ among its edges $f$ in shares $W_f/D(y)$. At the two ends of an edge $f$ with $W_f>0$ the shares are $c_f(1+\beta_fb_i)$ for some $c_f>0$ and $\beta_f$, where $|\beta_f|=|D(y)-D(y')|/(D(y)+D(y'))\le\rho_i$. Choosing an edge $f_i$ with $W_{f_i}>0$ in every $H_i$ selects a copy of $F\cp Q_{2h}$ in $B$. Take in it the matrix of Lemma~\ref{box} with $\beta_i=\beta_{f_i}$, multiplied by $\prod_ic_{f_i}$. The hypotheses hold as $\prod\rho_i=q^r$. Add these matrices over all choices of $f_1,\dots,f_{2h}$. The row sum at $(x,y_1,\dots,y_{2h})$ is
+\[
+ \prod_i\Big(\sum_{f\ni y_i}W_f/D(y_i)\Big)=1,
+\]
+and likewise the column sum. By Birkhoff's theorem the support contains a permutation $\pi$ of $V(B)$.
+
+\emph{Cycles.} Every step of $\pi$ is an edge of $B$. It projects, by the signs $b_i$, to an allowed arc of the cube or changes only the coordinate in $F$. Whether an arc is allowed depends only on the signs and on the order of $V(F)$, not on the box. Consecutive steps in $F$ keep the label, so they follow the order of $V(F)$ in one direction. Hence no cycle of $\pi$ consists of steps in $F$ only. The other steps of a cycle of $\pi$ form a nonempty closed walk of allowed arcs of the cube. By Lemma~\ref{girth} there are at least $n/2\ge8$ of them.
+\end{proof}
+
+\section{A spanning tree of small degree}
+\begin{lemma}\label{tree}
+Let $s=\lceil8m/n\rceil$. A product of $s$ graphs of order at most $m$ has a spanning tree of maximum degree at most $n/2$. It has at least $m^8$ vertices.
+\end{lemma}
+\begin{proof}
+Replace the factors by spanning trees and let $P$ be the product, with $N$ vertices. As $8\log_2m\le8\sqrt m\le s\le m$, we have $N\ge2^s\ge m^8$. Degrees in $P$ lie between $s$ and $sm$, and those of adjacent vertices differ by less than $m$. Give the edge $xy$ the capacity $1/\max(\deg x,\deg y)$. The capacities at a vertex sum to at most $1$ and at least
+\[
+ \alpha=\frac s{s+m}\ge\frac8{n+8}\ge\frac4n .
+\]
+We claim that the edges leaving any vertex set $S$ with $1\le j=|S|\le N/2$ have total capacity at least $\alpha/2$.
+
+Let $j\le sm^2$. The set $S$ spans at most $j\log_2j$ edges, by induction: if $j>1$, some edge of a factor tree splits $S$ into nonempty parts of sizes $j_1\le j_2$ according to one coordinate. The edges between the parts form a matching, so there are at most $j_1$, and $j_1\log_2(j/j_1)+j_2\log_2(j/j_2)\ge j_1$. All capacities are at most $1/s$. So the capacity leaving $S$ is at least $j(\alpha-\frac2s\log_2j)\ge j\alpha/2$, because $4\log_2(sm^2)\le12\log_2m\le32m/n^2\le s\alpha$.
+
+Let $j>sm^2$. Two independent uniform vertices are separated by $S$ with probability at least $j/N$. Replace the coordinates of one by those of the other one at a time. If they are separated, one of the steps moves along a line (a copy of a factor) that meets both $S$ and its complement. A given step moves along a uniformly random line in its direction, and each such mixed line contains an edge leaving $S$. So $j/N\le\sum_im|\partial_iS|/N$, where $\partial_iS$ is the set of edges in direction $i$ leaving $S$. At least $j/m>sm$ edges leave $S$, each of capacity at least $1/(sm)$. This proves the claim.
+
+Delete a set $U$ of vertices. At most one component of the rest has more than $N/2$ vertices. The capacity leaving any other component is at least $\alpha/2$ and ends in $U$. So there are at most $1+2|U|/\alpha$ components. By a theorem of Win \cite{W}, a connected graph in which deleting any vertex set $U$ leaves at most $(k-2)|U|+2$ components, $k\ge3$, has a spanning tree of maximum degree at most $k$. Take $k=2+\lceil2/\alpha\rceil$. Since $2/\alpha=2+2m/s\le2+n/4$, we get $k\le4+n/4\le n/2$.
+\end{proof}
+
+\section{Joining the cycles}
+If two disjoint cycles contain edges $xy$ and $x'y'$, and $xx'$ and $yy'$ are edges, then replacing $xy,x'y'$ by $xx',yy'$ joins the two cycles into one. We call this a \emph{splice}.
+
+\begin{lemma}[\cite{BP}]\label{bp}
+If $T$ is a tree and $C$ a cycle with $|C|\ge\Delta(T)$, then $C\cp T$ has a Hamilton cycle.
+\end{lemma}
+\begin{proof}
+Colour the edges of $T$ properly with edges of $C$ as colours. Start with all copies of $C$, and for every edge $yy'$ of $T$ splice the copies over $y$ and $y'$ at the edge of $C$ that is its colour. At a fixed $y$ different edges of $C$ are used, and each splice joins two different cycles.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Let $G$ be a product of $d\ge1+r+s+3$ graphs, one of them, $F$, admissible. Let $B$ be the product of $F$ and $r$ others, and $\mathcal C$ the family of cycles from Lemma~\ref{long}. Let $T$ be the spanning tree from Lemma~\ref{tree} in the product of $s$ others. By Lemma~\ref{bp} there is, for every $C\in\mathcal C$, a cycle $C'$ on $V(C)\times V(T)$. Let $R$ be the product of three further factors. If the theorem holds for the product of these $1+r+s+3$ factors, the others can be added one at a time by Lemma~\ref{bp}, applied to spanning trees.
+
+Pick edges $a_0a_1,b_0b_1,c_0c_1$ in the three factors of $R$ and let
+\[
+ u=(a_0,b_0,c_0),\qquad v=(a_1,b_0,c_0),\qquad w=(a_0,b_1,c_0).
+\]
+Then $uv$ and $uw$ are edges and $R-\{u,v\}$ is connected. Indeed in every slice with fixed first coordinate at most the vertex $(b_0,c_0)$ is missing. A vertex with second coordinate different from $b_0$ can move its third coordinate to $c_1$ and then the second to $b_1$. A vertex with third coordinate different from $c_0$ can move the second to $b_1$ and then the third to $c_1$. The vertices $(\cdot,b_1,c_1)$ of the slices form a connected copy of the first factor.
+
+\emph{One cycle over each $C'$, with many edges across $uv$.} Take copies of $C'$ over all vertices of $R$ except $u$ and $v$. Cut $C'$ into consecutive pairs of vertices and, if $|C'|$ is odd, one triple. For each of these paths $J$ take the cycle bounding $J\cp uv$. It contains the edge across $uv$ at every vertex of $J$ except the middle of a triple. Splice it to the copy of $C'$ over $w$ along $uw$, at an edge of $J$. Different $J$ use different edges of $C'$. At least $|C'|/2$ edges of the copy over $w$ remain. Now splice the remaining copies one by one along a spanning tree of $R-\{u,v\}$ rooted at $w$. Its degrees are less than $3m$, and $|C'|\ge m^8$, so an unused edge of $C'$ is available each time. The result is a cycle $C''$ on $V(C)\times V(T)\times V(R)$. It contains the edges between $(x,y,u)$ and $(x,y,v)$ for all $(x,y)\in V(C)\times V(T)$ with at most one exception.
+
+\emph{Joining all of them.} The graph $B$ is connected. Choose a set $L$ of edges of $B$ that becomes a spanning tree when every $C\in\mathcal C$ is contracted. For each $xx'\in L$ in turn choose $y\in V(T)$ such that the edges across $uv$ at $(x,y)$ and at $(x',y)$ are both still present, and splice at them, using the copies of $xx'$ over $(y,u)$ and $(y,v)$. At most two $y$ are excluded by the exceptions and at most $2\Delta(B)$ by earlier splices at $x$ or $x'$. As $\Delta(B)\le(r+1)m\le m^3$ and $|V(T)|\ge m^8$, there is always a choice. Each splice joins two different cycles, since $L$ is a tree. At the end there is a single cycle through all vertices.
+\end{proof}
+
+\paragraph{The remaining gap.} At the exact threshold for spanning families of disjoint cycles the margin $\eta$ in Lemma~\ref{box} is no longer available, so the proof stops short of that number. We do not know whether a finer assignment, or another way to exclude short cycles, would close the gap.
+
+\paragraph{Files.} The source is in the public repository \href{https://github.com/Sinity/hamilton-cycles}{\texttt{Sinity/hamilton-cycles}} on GitHub, directory \texttt{products}. The text is available under CC BY 4.0.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{BP} V. Batagelj and T. Pisanski, Hamiltonian cycles in the Cartesian product of a tree and a cycle, \emph{Discrete Math.} 38 (1982), 311--312.
+\bibitem{DG} S. Diskin and A. Geisler, Perfect matching in product graphs and in their random subgraphs, \href{https://arxiv.org/abs/2404.14020}{arXiv:2404.14020}.
+\bibitem{G} A. Geisler, Cartesian products of high dimension are Hamiltonian, \href{https://arxiv.org/abs/2612.28690}{arXiv:2612.28690}.
+\bibitem{C} Sinity, \href{https://sinity.github.io/math/preprints/covers/thresholds.pdf}{Exact thresholds for cycle covers of Cartesian products}, working paper, 2026.
+\bibitem{W} S. Win, On a connection between the existence of $k$-trees and the toughness of a graph, \emph{Graphs Combin.} 5 (1989), 201--205.
+\end{thebibliography}
+\end{document}

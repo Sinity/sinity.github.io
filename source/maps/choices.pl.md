@@ -36,7 +36,7 @@ W pierwszych czterech przypadkach, od trzech grup wzwyż, tak mało wyborów ma 
 - **Sklejać grupy silnie powiązane.** To działa, jeśli silne powiązania nie tworzą zamkniętego obwodu. Gdy wszystkie powiązania są bardzo słabe, działają argumenty probabilistyczne. Na to, co pomiędzy, nie ma metody.
 - **Liczyć przez średnie albo entropię.** W kręgu czynnik 2 bierze się z jednej wspólnej decyzji: w prawo albo w lewo. Metody tego typu, których próbowaliśmy, nie widzą tego, gdy o konfliktach nie wiadomo nic więcej. W tym ogólnym przypadku dałyby co najwyżej *d*^{*n*}, a i to nie jest udowodnione.
 - **Skleić wiele kopii.** Niech wiele kopii jednego układu ma jedną wspólną grupę. Każda następna kopia dokłada wtedy tylko *n* − 1 grup. Metoda, która ma dać jedynie *d*^{*n*}, dałaby więc 2*d*^{*n*}, gdyby działała także dla sklejonych układów: czynnik 2 bierze się ze wspólnej grupy. Samo użycie wielu kopii to znany chwyt. Kłopot w tym, że element wspólnej grupy może mieć *d* konfliktów w każdej kopii, a na to nasze metody dla *d*^{*n*} nie pozwalają.
-- **Dopuścić konflikty, ale za opłatą.** Jeśli każdy konflikt mnoży wagę wyboru przez 1 − *u*, to minimum daje krąg dla *u* nie większego niż 1/220. Hipoteza to przypadek *u* = 1.
+- **Dopuścić konflikty, ale za opłatą.** Jeśli każdy konflikt mnoży wagę wyboru przez 1 − *u*, to minimum daje krąg dla *u* nie większego niż 18/25, a w Leanie do 1/220. Hipoteza to przypadek *u* = 1.
 
 ## Co okazało się fałszywe
 

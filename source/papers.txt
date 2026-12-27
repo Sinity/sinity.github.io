@@ -25,10 +25,13 @@ local-lemma                independent-transversals paper/local-lemma.pdf
 odd-upper-counts           odd-upper-counts         paper/odd-upper-counts.pdf
 collapse                   hypertrees               hypertrees.pdf
 local-limit                hypertrees               local-limit.pdf
+forests                    hypertrees               forests.pdf
 rates                      determinantal-entropy    rates.pdf
 hard-core-variance         independent-sets         variance.pdf
 fixed-size                 independent-sets           fixed-size/fixed-size.pdf
 energy-transversals        independent-transversals   paper/energy-transversals.pdf
+percolation                independent-transversals   paper/percolation.pdf
+soft-ring                  independent-transversals   paper/soft-ring.pdf
 more-transversals          independent-transversals   paper/more-transversals.pdf
 statistics                 independent-sets           statistics/statistics.pdf
 partial-transversals       independent-transversals   paper/partial-transversals.pdf

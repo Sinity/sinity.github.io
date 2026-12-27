@@ -124,8 +124,8 @@ def make(base,pl):
     if not pl:
         sync_atlas(records,notes)
     working=dict(re.findall('<p id="([^"]+)">(.*?)</p>',getsection('working'),re.S))
-    workinggroups=['words','entropy','choices','codes','codes']
-    assert list(working)==['tangrams','history-paper','weighted-cuts-paper','cycle-covers','hypercube']
+    workinggroups=['words','entropy','choices','codes','codes','codes']
+    assert list(working)==['tangrams','history-paper','weighted-cuts-paper','cycle-covers','hamilton-products','hypercube']
     for (slug,body),k in zip(working.items(),workinggroups):
         pdf,title=links(body)[0]
         records[slug]=(k,body,title,pdf)
@@ -217,10 +217,10 @@ def make(base,pl):
         ('weighted','Weight the vertices|Zmień wagi wierzchołków'),('variance-choices','Count independent sets|Policz zbiory niezależne'),('threshold','Compare cycle covers|Porównaj pokrycia cyklami'),('gain','Compare counting bounds|Porównaj dolne ograniczenia'),('extend','Count extensions|Policz rozszerzenia'),('partition','Skip some rows|Pomiń część wierszy')]
     top+='<div id="experiments">'+det(L(f'All {len(experiments)} experiments',f'Wszystkie eksperymenty ({len(experiments)})'),'<div class="exlist">'+''.join(a('#'+k,f'<i>{i+1:02}</i> {T(title)}') for i,(k,title) in enumerate(experiments))+'</div>')+'</div></section>'
     highlights=[
-        ('partial-transversals','Partial choices|Wybory częściowe','The ring still minimizes total weight through activity 4.54, even when a single row can become nearly empty.|Pierścień nadal minimalizuje łączną wagę do aktywności 4,54, nawet gdy jeden wiersz może być prawie pusty.'),
+        ('soft-ring','Clashes at a price|Konflikty za opłatą','If a clash costs a factor 1 − u, the ring has the least total weight for every u up to 0.72. The conjecture is u = 1.|Gdy konflikt kosztuje czynnik 1 − u, krąg ma najmniejszą łączną wagę dla każdego u do 0,72. Hipoteza to u = 1.'),
         ('hypercube','Touring the cube|Spacer po kostce','The number of Hamilton cycles of the d-dimensional cube is now known up to a bounded shift of its growth rate d/e per vertex.|Liczbę cykli Hamiltona w kostce d-wymiarowej znamy z dokładnością do ograniczonego przesunięcia tempa wzrostu d/e na wierzchołek.'),
         ('energy-transversals','Full choices|Pełne wybory','The general lower bound rises from (d/7.629)ⁿ to (d/6.455)ⁿ. The conjectured 2dⁿ remains open.|Ogólna dolna granica rośnie z (d/7,629)ⁿ do (d/6,455)ⁿ. Hipoteza 2dⁿ pozostaje otwarta.'),
-        ('local-limit','Around a typical edge|Wokół typowej krawędzi','A uniform rational hypertree has an explicit local limit in every fixed dimension. This answers a question of Mészáros.|Jednostajne hiperdrzewo nad ciałem liczb wymiernych ma jawną granicę lokalną w każdym ustalonym wymiarze. To odpowiedź na pytanie Mészárosa.'),
+        ('simplicial-forests','Forests of triangles|Lasy z trójkątów','How many sets of triangles have no cycle, and when does a large core appear in them? Both are now known at every density.|Ile zbiorów trójkątów nie ma cykli i kiedy pojawia się w nich duży rdzeń? Obie odpowiedzi znamy teraz przy każdej gęstości.'),
     ]
     news=''.join(a('#'+k,'<strong>'+T(h)+' ↗</strong><span>'+T(t)+'</span>') for k,h,t in highlights)
     top+='<section id="recent"><div class="subhead"><h2>'+L('New results','Nowe wyniki')+'</h2>'+label(L('27 December 2026','27 grudnia 2026'))+'</div><div class="news">'+news+'</div></section>'

@@ -169,16 +169,28 @@ const catalogue = {
       "context": "Suppose exactly C rows have no conflict in a particular draw. Sampling m rows without replacement succeeds in precisely the fraction shown. Averaging this ratio over draws converts the question to one about the distribution of C."
     },
     {
+      "slug": "soft-ring",
+      "title": "The ring bound for soft conflicts up to strength 18/25",
+      "group": "choices",
+      "claim": "Every clash multiplies the weight of a choice by 1 − u instead of being forbidden. For every u up to 0.72 the total weight of all choices is smallest for the ring, and only for the ring. The earlier paper reached 1/220.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Computation:</b> an exact interval computation is part of the proof. <b>Open:</b> in general, every u above 18/25, the conjecture included.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/d2083af0a4f63e17bbc10cf2fb77618326da77c3/paper/soft-ring.tex",
+      "lean": false,
+      "pdf": "../papers/soft-ring.pdf",
+      "record": "",
+      "context": "This is the total weight of the ring if each group has total weight 2. At u = 0 it is 2ⁿ, since clashes cost nothing. At u = 1 it is 2, one for each direction around the ring. The theorem says that no other system has a smaller total for u up to 0.72."
+    },
+    {
       "slug": "soft",
       "title": "Independent transversals with soft conflicts: the ring bound for weak conflicts",
       "group": "choices",
       "claim": "This paper is about weak clashes only. It does not prove the conjecture that there are always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes. A clash is not forbidden here: every clash multiplies the weight of a choice by 1&nbsp;−&nbsp;<i>u</i>. If <i>u</i> is above 0 and at most 1/220, the total weight of all choices is smallest for the ring, and only for the ring.",
-      "status": "<b>Lean:</b> both theorems. <b>Open:</b> in general, every <i>u</i> above 1/220, the conjecture included.",
+      "status": "<b>Lean:</b> both theorems. <b>Open:</b> in general, every <i>u</i> above 18/25, the conjecture included.",
       "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-soft-conflicts",
       "lean": true,
       "pdf": "../papers/soft-conflicts.pdf",
       "record": "https://hexagonmath.org/2612.06847",
-      "context": "At zero every complete selection contributes one. At one only conflict-free selections contribute. In between, a choice with three clashes contributes the cube of the penalty factor. The ring theorem controls an interval near zero. Continuing it all the way to one would settle the conjecture."
+      "context": "At zero every complete selection contributes one. At one only conflict-free selections contribute. In between, a choice with three clashes contributes the cube of the penalty factor. The Lean theorem covers an interval near zero, and a newer written proof reaches 0.72. Continuing all the way to one would settle the conjecture."
     },
     {
       "slug": "one-half",
@@ -191,6 +203,18 @@ const catalogue = {
       "pdf": "../papers/local-lemma.pdf",
       "record": "https://hexagonmath.org/2612.06371",
       "context": "Condition on one label. Each conflicting label has probability 1/(2d) under uniform choice in its own row. Summing at most d of these terms gives the half-load hypothesis. This application uses a bound for every possible label."
+    },
+    {
+      "slug": "percolation",
+      "title": "When does an independent transversal survive?",
+      "group": "choices",
+      "claim": "Keep each item with the same probability, independently of the others. How likely is it that a choice without clashes is still left? In the ring the chance is 2qⁿ − q²ⁿ, where q is the chance that at least one of d given items is kept. No system does worse if its groups are linked like a forest, if it is built from simple systems by splitting groups, or if nearly all items are kept.",
+      "status": "<b>Lean:</b> parts of the proofs, among them the induction for forests and the counting lemma for families of sets. The step from graphs to these statements and the topological argument are written proofs. <b>Open:</b> general systems at a general probability.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/9fc51331ca99b14484f108041df78605cd9974fa/lean-percolation",
+      "lean": true,
+      "pdf": "../papers/percolation.pdf",
+      "record": "",
+      "context": "A choice without clashes in the ring uses the same half of every group. Such a half survives if at least one of its d items is kept, which has probability q. The two halves use different items, so the two chances are independent, and the formula follows."
     },
     {
       "slug": "energy-transversals",
@@ -263,6 +287,18 @@ const catalogue = {
       "pdf": "../papers/local-limit.pdf",
       "record": "",
       "context": "For triangles d = 2, λ ≈ 2.149 and x ≈ 0.284. A typical edge belongs to L + K triangles, where L is a Poisson variable of mean λ conditioned to be positive, and K is an independent Poisson variable of mean dx. The average is d + 1 = 3, since a hypertree has almost as many triangles as there are edges, and every triangle has three sides."
+    },
+    {
+      "slug": "simplicial-forests",
+      "title": "Uniform simplicial forests beyond the homology threshold",
+      "group": "hypertrees",
+      "claim": "Fill in triangles on n points so that no combination of them has zero boundary. Such a set is a forest, and a largest forest is a hypertree. The paper counts the forests with a given number of triangles up to a factor exp(o(n²)), and it treats every higher dimension in the same way. Up to a density found by Linial and Peled it costs almost nothing to be a forest. Beyond it the cost grows.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the narrow window around the threshold density.",
+      "source": "https://github.com/Sinity/hypertrees/blob/8270e37d86745281e5ead7cf5db2c3e5dbc1d492/forests.tex",
+      "lean": false,
+      "pdf": "../papers/forests.pdf",
+      "record": "",
+      "context": "Take a random set of triangles whose size is the share α of a hypertree. The formula gives the chance that it is a forest, up to a factor exp(o(D)). The cost K is zero up to α ≈ 0.918. At α = 1, the size of a hypertree, it is about 0.074."
     },
     {
       "slug": "rates",
