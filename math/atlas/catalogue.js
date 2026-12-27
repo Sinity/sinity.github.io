@@ -193,6 +193,18 @@ const catalogue = {
       "context": "Condition on one label. Each conflicting label has probability 1/(2d) under uniform choice in its own row. Summing at most d of these terms gives the half-load hypothesis. This application uses a bound for every possible label."
     },
     {
+      "slug": "energy-transversals",
+      "title": "Minimizing agreements between independent transversals",
+      "group": "choices",
+      "claim": "With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/6.455)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row. The previous paper had 7.629 in place of 6.455.",
+      "status": "<b>Written proofs, not in Lean:</b> all new results, including the count. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic. The bound with divisor 9 is verified in Lean.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/2cf2ae01497f9c4539bd60113ee9aacb912c50e3/paper/energy-transversals.tex",
+      "lean": false,
+      "pdf": "../papers/energy-transversals.pdf",
+      "record": "",
+      "context": "Draw a legal choice τ at random and let σ be the legal choice for which V is smallest. This σ agrees with τ as rarely as possible. Every legal change of σ then makes V larger or keeps it equal. That is a strong condition, and it can be used for one, two or three rows at a time."
+    },
+    {
       "slug": "more-transversals",
       "title": "More independent transversals",
       "group": "choices",
@@ -239,6 +251,18 @@ const catalogue = {
       "pdf": "../papers/collapse.pdf",
       "record": "",
       "context": "For fixed dimension d ≥ 2 and sufficiently many vertices, a positive constant c<sub>d</sub> works. Here T counts all labelled rational hypertrees and C counts the collapsible ones. Each hypertree has s top faces. The scale of the exponent is therefore quadratic in n for triangles."
+    },
+    {
+      "slug": "local-limit",
+      "title": "The local limit of uniform rational hypertrees",
+      "group": "hypertrees",
+      "claim": "Choose a rational hypertree uniformly at random and look at the faces around a random face one dimension lower. For every fixed dimension <i>d</i> ≥ 2 the picture converges to an explicit random tree as the number of vertices grows. This answers a question of András Mészáros, who found the limit when each hypertree is weighted by the square of its torsion. The two limits differ already in the number of top faces at the starting face.",
+      "status": "<b>Written proofs, not in Lean:</b> all results. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence.",
+      "source": "https://github.com/Sinity/hypertrees/blob/5ca8713c8e3b2b156c07ce82a6374d6a98686de4/local-limit.tex",
+      "lean": false,
+      "pdf": "../papers/local-limit.pdf",
+      "record": "",
+      "context": "For triangles d = 2, λ ≈ 2.149 and x ≈ 0.284. A typical edge belongs to L + K triangles, where L is a Poisson variable of mean λ conditioned to be positive, and K is an independent Poisson variable of mean dx. The average is d + 1 = 3, since a hypertree has almost as many triangles as there are edges, and every triangle has three sides."
     },
     {
       "slug": "rates",

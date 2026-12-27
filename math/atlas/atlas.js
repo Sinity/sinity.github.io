@@ -20,7 +20,7 @@ const chapters=[
   ['hypertrees','Hypertrees','Can you <em>peel</em> it?',
    'Find an edge that belongs to just one triangle. Remove both together. The red edge marks a possible next move. Which edges become free next?',
    'This little fan peels all the way down. Among large labelled rational hypertrees of fixed dimension at least two, the fraction that can do this is exponentially small in the number of top faces.',
-   ['collapse'],['Start','Peel 1','Peel 2','Peel 3'],peel],
+   papers.filter(p=>p.group==='hypertrees').map(p=>p.slug),['Start','Peel 1','Peel 2','Peel 3'],peel],
   ['entropy','Entropy','Can a shortcut <em>fail?</em>',
    'Four sign pairs give four joint determinants and four products of single-site values. Raise both columns to the same power, then compare their averages.',
    'At order 1.01 the joint average wins by a hair. That reverses a proposed inequality. The entropy rate still exists for every positive order, by a different argument.',

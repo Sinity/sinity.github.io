@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Twenty papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Dwadzieścia prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Twenty-two papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Dwadzieścia dwie prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -127,8 +127,8 @@ Dziesięć rzeczy, które chcielibyśmy wiedzieć
 Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?
 Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?
 
-Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/9)<sup><i>n</i></sup>, checked in Lean.
-Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Tę hipotezę postawili w równoważnej postaci Buys, Kang i Ozeki, a dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/9)<sup><i>n</i></sup>, sprawdzone w Leanie.
+Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/6.455)<sup><i>n</i></sup> with a written proof, and (<i>d</i>/9)<sup><i>n</i></sup> checked in Lean.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Tę hipotezę postawili w równoważnej postaci Buys, Kang i Ozeki, a dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/6,455)<sup><i>n</i></sup> z dowodem na piśmie oraz (<i>d</i>/9)<sup><i>n</i></sup> sprawdzone w Leanie.
 
 How many triangle sides must be repeated?
 Ile boków trójkątów musi się powtarzać?
@@ -783,8 +783,8 @@ Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? One paper.
-Czy można usunąć wszystkie trójkąty, za każdym razem wybierając jedną krawędź? Jedna praca.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Two papers.
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Dwie prace.
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -888,11 +888,11 @@ Eksperyment z entropią
 <b>Working paper · 27 December 2026</b>
 <b>Wersja robocza · 27 grudnia 2026</b>
 
-<a>Counting Hamilton cycles in the hypercube</a> · <a>TeX</a>
-<a>Liczba cykli Hamiltona w hipersześcianie</a> · <a>TeX</a>
+<a>Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a>TeX</a> · <a>Source 2cb6a32</a>
+<a>Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a>TeX</a> · <a>Źródło 2cb6a32</a>
 
-This three-page draft gives a proposed answer to problem P12 on cyclic Gray codes. AI systems developed and checked the argument. It has no human review or Lean proof.
-Ten trzystronicowy szkic przedstawia proponowane rozwiązanie problemu P12 o cyklicznych kodach Graya. Systemy AI opracowały i sprawdziły rozumowanie. Dowód czeka na weryfikację przez człowieka i formalizację w Leanie.
+How many ways are there to visit all words of d bits by flipping one bit at a time and return to the start? Written as a power with one factor per word, the factor lies between (d − 0.2105)/e and d/e + O(d<sup>−1/10</sup>) for all large d. This answers problem P12 of Mütze’s survey, which had asked for the leading multiplier. The proof is written and has no Lean or human review. The constant uses a short exact computation.
+Na ile sposobów można odwiedzić wszystkie słowa złożone z d bitów, zmieniając po jednym bicie, i wrócić na początek? Jeśli zapisać tę liczbę jako potęgę z jednym czynnikiem na słowo, czynnik leży między (d − 0,2105)/e a d/e + O(d<sup>−1/10</sup>) dla wszystkich dużych d. To odpowiedź na problem P12 z przeglądu Mützego, który pytał o główny mnożnik. Dowód jest na piśmie, bez formalizacji w Leanie i bez recenzji człowieka. Stała korzysta z krótkiego dokładnego rachunku.
 
 Palomar records for <a>one square of each size</a>, <a>the small squares</a>, <a>additions to version 7 on odd tiles</a> and <a>the earlier large-list paper</a>. Registry versions and paper versions are numbered separately.
 Wpisy w rejestrze Palomar dotyczą <a>kwadratów każdego rozmiaru</a>, <a>małych kwadratów</a>, <a>uzupełnień do wersji 7 o nieparzystych płytkach</a> i <a>wcześniejszej pracy o dużych listach</a>. Wersje wpisów i prac mają osobną numerację.
@@ -1112,3 +1112,45 @@ Source 22abdfe
 
 Lean e94ef9e
 Lean e94ef9e
+
+@The local limit of uniform rational hypertrees
+Lokalna granica jednostajnych hiperdrzew nad ciałem liczb wymiernych
+
+Choose a rational hypertree uniformly at random and look at the faces around a random face one dimension lower. For every fixed dimension <i>d</i> ≥ 2 the picture converges to an explicit random tree as the number of vertices grows. This answers a question of András Mészáros, who found the limit when each hypertree is weighted by the square of its torsion. The two limits differ already in the number of top faces at the starting face.
+Wybierz jednostajnie losowe hiperdrzewo nad ciałem liczb wymiernych i obejrzyj otoczenie losowej ściany o wymiar niższej niż ściany najwyższe. Dla każdego ustalonego wymiaru <i>d</i> ≥ 2 obraz ten zbiega do jawnie opisanego losowego drzewa, gdy przybywa wierzchołków. To odpowiedź na pytanie Andrása Mészárosa, który znalazł granicę dla hiperdrzew ważonych kwadratem rzędu torsji. Obie granice różnią się już liczbą najwyższych ścian przy ścianie początkowej.
+
+<b>Written proofs, not in Lean:</b> all results. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie wyniki. Oszacowania prawdopodobieństwa błędu są wykładnicze względem liczby ścian przy ustalonym promieniu. Dowód nie podaje tempa zbieżności.
+
+For triangles: the share of edges in exactly 1, 2, 3, … triangles. Gold is the uniform choice, white the torsion-weighted one. An edge lies in just one triangle with probability 16.1% against 13.5%.
+Dla trójkątów: odsetek krawędzi należących do dokładnie 1, 2, 3, … trójkątów. Złote słupki to wybór jednostajny, białe to wybór ważony torsją. Krawędź należy do jednego trójkąta z prawdopodobieństwem 16,1% wobec 13,5%.
+
+Paired bars for one to seven triangles at an edge. Both series peak at two or three; the gold bars are higher at one triangle and from five on.
+Pary słupków dla od jednego do siedmiu trójkątów przy krawędzi. Obie serie mają szczyt przy dwóch lub trzech; złote są wyższe przy jednym trójkącie i od pięciu wzwyż.
+
+Source 5ca8713
+Źródło 5ca8713
+
+Mészáros
+Mészáros
+
+@Minimizing agreements between independent transversals
+Najmniejsza zgodność między transwersalami niezależnymi
+
+With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/6.455)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row. The previous paper had 7.629 in place of 6.455.
+Dla n wierszy po 2d wierzchołków i co najwyżej d sąsiadów każdego wierzchołka w innych wierszach każda składowa grafu rekonfiguracji zawiera co najmniej (d/6,455)ⁿ poprawnych wyborów. W tym grafie wybory sąsiadują, gdy różnią się w jednym wierszu. Poprzednia praca miała 7,629 zamiast 6,455.
+
+For a given degree the base is larger: above 5.29 for d = 10 and above 218.8 for d = 1000. At load one half independent variables avoid all conflicts with probability at least 12.91⁻ⁿ. Another question is how rarely two independent samples can be made to agree, and whether the ring is the hardest case. The paper confirms this for systems made from pairs of rows by splitting rows.
+Dla konkretnego stopnia podstawa jest większa: ponad 5,29 dla d = 10 i ponad 218,8 dla d = 1000. Przy obciążeniu jedna druga niezależne zmienne unikają wszystkich konfliktów z prawdopodobieństwem co najmniej 12,91⁻ⁿ. Inne pytanie brzmi: jak rzadko mogą się zgadzać dwie niezależne próbki i czy pierścień jest najtrudniejszym przypadkiem. Praca potwierdza to dla układów powstających z par wierszy przez dzielenie wierszy.
+
+<b>Written proofs, not in Lean:</b> all new results, including the count. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic. The bound with divisor 9 is verified in Lean.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie nowe wyniki, w tym liczba wyborów. <b>Obliczenia:</b> kroki liczbowe i przykład z pięcioma wierszami używają dokładnej arytmetyki. Oszacowanie z dzielnikiem 9 jest sprawdzone w Leanie.
+
+The proven base divided by d, for d = 10, 50, 100 and 1000. Dark bars show the previous paper, red bars the new one. The conjecture asks for a base of at least d.
+Udowodniona podstawa podzielona przez d, dla d = 10, 50, 100 i 1000. Ciemne słupki to poprzednia praca, czerwone to nowa. Według hipotezy podstawa wynosi co najmniej d.
+
+Four pairs of bars, falling from about one half at d = 10 to about one fifth at d = 1000. The red bar is higher in every pair.
+Cztery pary słupków, malejące od około jednej drugiej przy d = 10 do około jednej piątej przy d = 1000. Czerwony słupek jest wyższy w każdej parze.
+
+Source 2cf2ae0
+Źródło 2cf2ae0

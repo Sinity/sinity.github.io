@@ -164,6 +164,16 @@ Przy ustalonym wymiarze d ≥ 2 i dostatecznie wielu wierzchołkach istnieje dod
 The count gives equal weight to every labelled hypertree. A sum weighted by the square of the torsion answers a different question. The proof compares an unrestricted count with the extra constraint visible partway through a successful collapse order.
 Każde etykietowane hiperdrzewo ma tę samą wagę. Suma ważona kwadratem rzędu torsji odpowiada na inne pytanie. Dowód porównuje zliczanie bez ograniczeń z dodatkowym warunkiem widocznym w trakcie udanej redukcji.
 
+local-limit
+Two kinds of triangle at an edge
+Dwa rodzaje trójkątów przy krawędzi
+1/λ − 1/(e<sup>λ</sup> − 1) = 1/(d + 1) &nbsp; · &nbsp; x = 1 − λ/(d + 1)
+1/λ − 1/(e<sup>λ</sup> − 1) = 1/(d + 1) &nbsp; · &nbsp; x = 1 − λ/(d + 1)
+For triangles d = 2, λ ≈ 2.149 and x ≈ 0.284. A typical edge belongs to L + K triangles, where L is a Poisson variable of mean λ conditioned to be positive, and K is an independent Poisson variable of mean dx. The average is d + 1 = 3, since a hypertree has almost as many triangles as there are edges, and every triangle has three sides.
+Dla trójkątów d = 2, λ ≈ 2,149 i x ≈ 0,284. Typowa krawędź należy do L + K trójkątów. L ma rozkład Poissona o średniej λ pod warunkiem, że jest dodatnie, a K jest niezależne i ma rozkład Poissona o średniej dx. Średnia wynosi d + 1 = 3, bo hiperdrzewo ma prawie tyle trójkątów, ile jest krawędzi, a każdy trójkąt ma trzy boki.
+A direct study of the random hypertree is hard, because linear independence is a global condition. The proof builds many hypertrees whose surroundings can be computed. A concentration inequality for bases of a matroid then shows that a family this large must contain typical examples.
+Bezpośrednie badanie losowego hiperdrzewa jest trudne, bo niezależność liniowa jest warunkiem globalnym. Dowód buduje wiele hiperdrzew, których otoczenia da się obliczyć. Nierówność koncentracji dla baz matroidu pokazuje, że tak duża rodzina musi zawierać typowe przykłady.
+
 rates
 A derivative at one
 Pochodna w jedynce
@@ -225,12 +235,12 @@ Dla m ≥ 512 w pracy podano widoczny próg dla pokryć prostych. Dopuszczenie c
 hypercube
 From one cycle to the count
 Od jednego cyklu do zliczania
-H(d)<sup>1/2ᵈ</sup> = d/e + O(log d)
-H(d)<sup>1/2ᵈ</sup> = d/e + O(log d)
-The draft proposes the leading multiplier one for Mütze’s problem P12. Taking a root of order 2ᵈ expresses the count per vertex. A single explicit Gray code shows existence but says little about this scale.
-W pracy zaproponowano mnożnik jeden w problemie P12 Mützego. Pierwiastek stopnia 2ᵈ wyraża liczbę cykli w przeliczeniu na wierzchołek. Pojedynczy kod Graya pokazuje istnienie, ale niewiele mówi o tej skali.
-The argument starts with many cycle covers in separate layers. It needs enough ways to join their components, and a way to control how many starting choices give the same final cycle. This is a written proposal without Lean verification.
-Punktem wyjścia jest wiele pokryć cyklami w osobnych warstwach. Potrzeba dostatecznie wielu sposobów łączenia składowych i kontroli liczby wyborów początkowych prowadzących do tego samego cyklu. To propozycja pisemna bez weryfikacji w Leanie.
+(d − 0.2105)/e ≤ H(d)<sup>1/2ᵈ</sup> ≤ d/e + O(d<sup>−1/10</sup>)
+(d − 0,2105)/e ≤ H(d)<sup>1/2ᵈ</sup> ≤ d/e + O(d<sup>−1/10</sup>)
+The leading multiplier in Mütze’s problem P12 is one. It was known to lie between 1/4 and 1. Taking a root of order 2ᵈ expresses the count per vertex. A single explicit Gray code shows existence but says little about this scale.
+Główny mnożnik w problemie P12 Mützego wynosi jeden. Wcześniej było wiadomo, że leży między 1/4 a 1. Pierwiastek stopnia 2ᵈ wyraża liczbę cykli w przeliczeniu na wierzchołek. Pojedynczy kod Graya pokazuje istnienie, ale niewiele mówi o tej skali.
+The argument starts with many cycle covers in separate layers. It needs enough ways to join their components, and a way to control how many starting choices give the same final cycle. An error of one part in d per vertex already moves the constant, so perfect matchings have to be counted to that precision first.
+Punktem wyjścia jest wiele pokryć cyklami w osobnych warstwach. Potrzeba dostatecznie wielu sposobów łączenia składowych i kontroli liczby wyborów początkowych prowadzących do tego samego cyklu. Błąd rzędu 1/d na wierzchołek zmienia już stałą, więc najpierw trzeba z taką dokładnością policzyć skojarzenia doskonałe.
 
 fixed-size
 Double-count an extension
@@ -241,6 +251,16 @@ Let a and b count independent sets in the original graph and the comparison grap
 Niech a i b zliczają zbiory niezależne w grafie wyjściowym i porównawczym. Zbiór rozmiaru k + 1 można otrzymać na dokładnie k + 1 sposobów, zależnie od tego, który wierzchołek dodano jako ostatni. Średnia liczba rozszerzeń wynosi więc (k + 1)a<sub>k+1</sub>/a<sub>k</sub>. Mnożenie na krzyż zachowuje sens twierdzenia nawet przy zerowym mianowniku.
 For a small illustration, both graphs in the drawing have nine independent pairs. The cycle has two independent triples and the pair of triangles has none. Averaging over the nine pairs gives 2/3 against zero. This calculation is direct and needs no large-order assumption.
 Dla przykładu oba grafy na rysunku mają po dziewięć niezależnych par. Cykl ma dwie niezależne trójki, a para trójkątów żadnej. Średnie dla dziewięciu par to 2/3 i zero. Ten bezpośredni rachunek nie wymaga założenia o dużej liczbie wierzchołków.
+
+energy-transversals
+A target that is hard to hit
+Cel, w który trudno trafić
+V(σ) = E (1 + dt)<sup>a(σ,τ)</sup> &nbsp; · &nbsp; a = number of agreements
+V(σ) = E (1 + dt)<sup>a(σ,τ)</sup> &nbsp; · &nbsp; a = liczba zgodności
+Draw a legal choice τ at random and let σ be the legal choice for which V is smallest. This σ agrees with τ as rarely as possible. Every legal change of σ then makes V larger or keeps it equal. That is a strong condition, and it can be used for one, two or three rows at a time.
+Wylosuj poprawny wybór τ i niech σ będzie poprawnym wyborem o najmniejszej wartości V. Taki σ zgadza się z τ możliwie rzadko. Każda poprawna zmiana σ zwiększa V albo go nie zmienia. To mocny warunek, który można wykorzystać dla jednego, dwóch lub trzech wierszy naraz.
+As t grows, V is dominated by the event that τ equals σ. Its probability is one divided by the number of legal choices. So an upper bound for the smallest V at large t gives a lower bound for the count.
+Gdy t rośnie, o wartości V decyduje zdarzenie, że τ jest równe σ. Jego prawdopodobieństwo to jeden przez liczbę poprawnych wyborów. Górne oszacowanie najmniejszego V przy dużym t daje więc dolne oszacowanie liczby wyborów.
 
 more-transversals
 A gain in the exponential base

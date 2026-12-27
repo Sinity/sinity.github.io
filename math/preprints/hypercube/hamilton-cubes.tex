@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Counting Hamilton cycles in the hypercube up to a bounded additive term},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathbb T}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\pmt}{pm}
+\allowdisplaybreaks
+\title{Counting Hamilton cycles in the hypercube\\ up to a bounded additive term}
+\author{Sinity}
+\date{27 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H(d)$ be the number of Hamilton cycles in the $d$-dimensional hypercube, that is, of cyclic binary Gray codes up to rotation and reversal. We prove that for all large $d$
+\[
+ \frac{d-0.2105}{e}\ \le\ H(d)^{1/2^d}\ \le\ \frac de+O(d^{-1/10}).
+\]
+Consequently a proportion at least $\exp(-0.2105\cdot2^d/d)$ of all $2$-factors of the cube are Hamilton cycles. The upper bound comes from a precise estimate for perfect matchings, $\pmt(Q_d)^{2/2^d}=(d+\tfrac12)/e+O(d^{-1/10})$. For the lower bound we join two arbitrary $2$-factors of $Q_{d-1}$ reversibly into one Hamilton cycle. This alone gives $(d-1)/e-o(1)$. Most of the remaining loss is recovered by switching many common edges into the last direction and bounding how many ways a switch can be undone. All proofs are written proofs. Only the constant $0.2105$ uses a computation, in exact rational arithmetic.
+\end{abstract}
+
+\section{Introduction}
+Let $Q_d$ be the graph on $\{0,1\}^d$ in which words differing in one coordinate are adjacent. All vertices and coordinates are labelled. Let $H(d)$ be the number of Hamilton cycles of $Q_d$, counted as edge sets. Logarithms are natural.
+
+\begin{theorem}\label{main}
+There is $d_0$ such that for all $d\ge d_0$
+\[
+ \frac{d-0.2105}{e}\le H(d)^{1/2^d}\le\frac de+O(d^{-1/10}).
+\]
+\end{theorem}
+
+M\"utze's survey \cite[\S3.11, P12]{M} records $H(d)^{1/2^d}=(\lambda+o(1))\,d/e$ with $\lambda\in[\frac14,1]$ as the known range, the lower end due to Knuth, and asks to narrow it. Theorem~\ref{main} gives $\lambda=1$ and determines the root up to a bounded additive error. An earlier working paper of ours had $\lambda=1$ with error $O(\log d)$. Perezhogin and Potapov \cite{PP} proved in 2001 that the number of $2$-factors is $\exp(2^d(\log d-1+o(1)))$, and gave a lower bound for $H(d)$ with half of that exponent. Feder and Subi obtained $\log H(d)\sim2^d\log d$ (see \cite{M}). We do not know whether $H(d)^{1/2^d}-d/e$ converges.
+
+Let $U(d)$ be the number of $2$-factors (spanning $2$-regular subgraphs) of $Q_d$ and $\pmt(G)$ the number of perfect matchings of a graph $G$.
+
+\begin{corollary}\label{cor}
+As $d\to\infty$, $\pmt(Q_d)^{2/2^d}=\dfrac{d+1/2}{e}+O(d^{-1/10})$ and $U(d)^{1/2^d}=\dfrac de+O(d^{-1/10})$. For large $d$,
+\[H(d)\ge\exp(-0.2105\cdot2^d/d)\,U(d).\]
+\end{corollary}
+
+\paragraph{Method.} Write $p=d-1$, $n=2^p$, $K=n/p$. An error of order $K$ in $\log H(d)$ moves the root by a constant, so everything is done with errors $o(K)$. The dimension cost of passing from two copies of $Q_p$ to $Q_d$ is $2n\log(d/p)=2K+o(K)$. Section~2 counts perfect matchings to the needed precision. Section~3 bounds the number of $2$-factors with too many cycles, too many prescribed edges, or too many parallel edges. Section~4 joins two $2$-factors of $Q_p$ into a Hamilton cycle of $Q_d$ injectively. Section~5 replaces shared pairs of horizontal edges by pairs of vertical ones. Different choices can give the same result, and Section~6 bounds this multiplicity by comparing with a random graph of prescribed degrees.
+
+\paragraph{How this was made.} AI systems developed the arguments, the program and the text under the author's direction. The proof was checked by other AI systems and has had no independent human review. It is not formally verified. A literature search on the date above found no earlier proof of Theorem~\ref{main}. The search was not exhaustive and we make no claim of priority.
+
+\section{Perfect matchings}
+\begin{proposition}\label{pm}
+Let $G$ be a $D$-regular subgraph, on $2m>0$ vertices, of a hypercube of dimension at most $4D$. Then uniformly in $G$ as $D\to\infty$
+\[
+ \frac{\log\pmt(G)}m=\log D-1+\frac1{2D}+O(D^{-11/10}).
+\]
+\end{proposition}
+The lower bound is Schrijver's theorem \cite{S}, $\pmt(G)\ge\big((D-1)^{D-1}/D^{D-2}\big)^m$, valid for every $D$-regular bipartite graph. The rest of this section proves the upper bound. We use that two vertices of a hypercube have at most two common neighbours.
+
+For $z>0$ let $Z_G(z)=\sum_M z^{|M|}$ over all matchings $M$ of $G$, let $\Prob_z$ be the law on matchings with weights proportional to $z^{|M|}$, and $\rho=\rho(z)$ the expected fraction of unmatched vertices. Put $w=Dz$. Since $\mathrm d\log Z_G/\mathrm d\log z=m(1-\rho)$ and $\pmt(G)z^m\le Z_G(z)$, for every $z_0>0$
+\begin{equation}\label{int}
+ \frac{\log\pmt(G)}m\le\int_0^{z_0}(1-\rho(z))\frac{\mathrm dz}z-\log z_0 .
+\end{equation}
+
+\paragraph{Comparison with the regular tree.} Let $x\in(0,1)$ solve $1=x+(D-1)zx^2$ and let $y=1/(1+Dzx)$. Then $y<x$. For a path $\gamma=v_0\cdots v_j$ in $G$ let~$R_\gamma$ be the probability that $v_j$ is unmatched under $\Prob_z$ on $G-\{v_0,\dots,v_{j-1}\}$. Splitting by the partner of $v_j$,
+\[R_\gamma=\frac{Z_{G-\gamma}(z)}{Z_{G-\{v_0,\dots,v_{j-1}\}}(z)}=\Big(1+z\sum_{u}R_{\gamma u}\Big)^{-1},\]
+where $u$ runs over the neighbours of $v_j$ not on $\gamma$. Let $a_\gamma$ be the number of neighbours of $v_j$ among $v_0,\dots,v_{j-2}$. Subtracting the equations of $x$ and $y$,
+\begin{align*}
+ R_\gamma-x&=zxR_\gamma\Big(a_\gamma x-\sum_u(R_{\gamma u}-x)\Big)\quad(j\ge1),&
+ R_{v_0}-y&=-zyR_{v_0}\sum_u(R_{v_0u}-x).
+\end{align*}
+Iterating until paths are exhausted gives an exact expansion of $R_{v_0}-y$ in which a path of length $j\ge1$ contributes $(-1)^jy(zx)^{j+1}a_\gamma\prod_{i=0}^{j}R_{v_0\cdots v_i}$. The product telescopes to $Z_{G-\gamma}/Z_G$. If $j=2i+1$ this equals $z^{-(i+1)}$ times the probability that the edges number $1,3,\dots,2i+1$ of $\gamma$ all belong to the matching. Discarding the positive terms,
+\begin{equation}\label{neg}
+ R_{v_0}\ge y-y\sum_{i\ge1}(zx^2)^{i+1}\sum_{\gamma:\,|\gamma|=2i+1}a_\gamma\,\Prob_z(\text{edges }1,3,\dots,2i+1\text{ of }\gamma\text{ are matched}).
+\end{equation}
+Fix a matching $M$. Let $P$ be its symmetric $0/1$ matrix (zero at unmatched vertices), $B$ the adjacency matrix of the edges of $G\setminus M$ joining matched vertices, and $C=PB/(D-1)$. Consider a path in \eqref{neg} with all odd edges in $M$. A neighbour $v_l$ of the endpoint counted by $a_\gamma$ has $l$ even by parity, say $l=2(i+1-r)$ with $2\le r\le i+1$. The part from $v_l$ to the end, closed by the edge back to $v_l$, alternates between $M$ and $G\setminus M$ and is counted by a diagonal entry of $(PB)^r$. The first $l$ steps, read backwards from $v_l$, alternate a step of $G\setminus M$, at most $D-1$ choices, and a forced one. Writing $s=(D-1)zx^2=1-x$ and
+$T_r=\E_z\tr(C^r)/(2m)$, averaging \eqref{neg} over $v_0$ and summing over $i$ gives
+\begin{equation}\label{rho}
+ \rho\ge y-\frac y{1-s}\sum_{r\ge2}s^rT_r\ \ge\ y-\sum_{r=2}^5s^rT_r-\frac{s^6}x\sup_{r\ge6}T_r .
+\end{equation}
+The second step uses $y<x=1-s<1$.
+
+\paragraph{Long walks.} The matrix $C$ is a contraction. By Weyl's inequality the eigenvalues $\lambda_i$ of $C$ satisfy, for $k\ge1$,
+\[\sum|\lambda_i|^{2k}\le\tr\big((C^{\mathsf T}C)^k\big)=\frac{\tr(B^{2k})}{(D-1)^{2k}}\le\frac{2m(2k-1)!!(4D)^k}{(D-1)^{2k}},\]
+because $P^2$ is the identity on matched vertices, and closed walks of length $2k$ in a cube use every coordinate an even number of times. With $k=1,2,3$ and Cauchy--Schwarz, $T_r=O(D^{-3/2})$ for $r=3,4,5$ and $T_r=O(D^{-3})$ for all $r\ge6$.
+
+\paragraph{Squares.} $\tr((PB)^2)$ is four times the number of $4$-cycles of $G$ with two opposite edges in $M$ and the others outside. We claim $T_2=O(D^{-9/8})$ whenever $0<w\le D^3$. Two given disjoint edges are both matched with probability at most $z^2$ (delete their endpoints), and $G$ has $O(mD^2)$ $4$-cycles, so $T_2=O(w^2/D^2)$. This suffices for $w\le D^{1/4}$. For larger $w$ we use entropy, extending Radhakrishnan's proof \cite{R} of Br\'egman's theorem.
+
+Let $M$ have law $\Prob_z$ and let $U$ be its set of unmatched vertices. Given $U$, the matching is uniform on the perfect matchings of $G-U$. Reveal the partners of the matched vertices $i$ on the left side in a uniformly random order. Let $r_i$ be the degree of $i$ into the matched right vertices, $K_i$ the number of those neighbours still available when $i$ is reached, and $D_i\ge0$ the relative entropy of the conditional law of its partner with respect to the uniform law on the $K_i$ available ones. Given the whole matching, $K_i$ is uniform on $\{1,\dots,r_i\}$. Hence the entropy of $M$ is
+\[
+ h(M)=h(U)+\E\sum_i\Big(\frac{\log r_i!}{r_i}-D_i\Big),\qquad \log Z_G=h(M)+\E|M|\log z .
+\]
+Here $\log(r!)/r$ increases in $r$ and $\log(D!)/D=\log D-1+O(\log D/D)$. Also $h(U)\le2m\,\mathsf h(\rho)$ with $\mathsf h$ the binary entropy, and $\log Z_G\ge\log(\pmt(G)z^m)\ge m(\log w-1)$. Therefore
+\[
+ \frac1m\E\sum_iD_i+\rho\le O\Big(\frac{\log D}D\Big)+2\mathsf h(\rho)+\rho(2-\log w)\le O\Big(\frac{\log D}D\Big)+2\log\Big(1+\frac e{\sqrt w}\Big).
+\]
+When $i$ is reached and $j$ is an available neighbour, let $f(j)$ be $1/D$ times the number of earlier pairs $(i',j')$ with $i'\sim j$ and $j'\sim i$. Clearly $0\le f\le1$. Moreover $\sum_jf(j)\le1$, since each of at most $D$ earlier partners $j'\sim i$ determines $i'$, and $i,i'$ have at most one common neighbour besides $j'$. By the Gibbs variational inequality, the conditional expectation of $f$ at the partner of $i$ is at most
+\begin{equation}\label{gibbs}
+ D_i+\log\Big(\frac1{K_i}\sum_je^{f(j)}\Big)\le D_i+\frac{e-1}{K_i}.
+\end{equation}
+If $r_i\ge D/2$ then $\E(1/K_i)=O(\log D/D)$. At most twice as many matched left vertices as there are unmatched right vertices have $r_i<D/2$, by counting edges into the unmatched ones, and for them we use $f\le1$. The number of $4$-cycles in question is $D$ times the sum of $f$ at the partners. Altogether
+$T_2=O\big(D^{-1}(w^{-1/2}+D^{-1}\log D)\big)$, which is $O(D^{-9/8})$ for $w\ge D^{1/4}$.
+
+\paragraph{Integration.} Choose $z_0$ so that $x=x_0=D^{-5/4}$. Then $w_0=Dz_0\sim D^{5/2}$. As $s\le w$, and $1/x=O(1+\sqrt w)$, \eqref{rho} gives
+\[
+ \int_0^{z_0}(y-\rho)\frac{\mathrm dz}z=O(D^{-9/8}\log D)+O(D^{-3}\sqrt{w_0})=O(D^{-11/10}).
+\]
+(For $w\le1$ the factors $s^r\le w^2$ make the integral converge.) From $z=(1-x)/((D-1)x^2)$ we get $\mathrm dz/z=-\frac{2-x}{x(1-x)}\mathrm dx$ and $x-y=x(1-x)/(D-x)$. So
+\begin{align*}
+ &\int_0^{z_0}(1-y)\frac{\mathrm dz}z-\log z_0\\&\qquad=\int_{x_0}^1\Big(\frac{2-x}x+\frac{2-x}{D-x}\Big)\mathrm dx+\log(D-1)+2\log x_0-\log(1-x_0)\\
+ &\qquad=\log(D-1)-1+\frac3{2D}+O(x_0+D^{-2})=\log D-1+\frac1{2D}+O(D^{-11/10}).
+\end{align*}
+With \eqref{int} this proves Proposition~\ref{pm}. It gives the first statement of Corollary~\ref{cor}. \qed
+
+\section{Two-factors and directed covers}
+A \emph{directed cover} of a subgraph $G$ of a cube is a permutation of $V(G)$ mapping each vertex to a neighbour, without $2$-cycles. Sorting its arcs by the parity of the tail gives a bijection with ordered pairs $(D,E)$ of disjoint perfect matchings. Forgetting directions maps a cover onto a $2$-factor, and a $2$-factor with $c$ cycles comes from exactly $2^c$ covers. Write $N=2^q$ and
+\[
+ V_q=(q/e)^N .
+\]
+By Proposition~\ref{pm} in degrees $q$ and $q-1$, uniformly in the first matching, the number of directed covers of $Q_q$ is $V_q\exp(O(N/q^{11/10}))$. Indeed the terms $\frac1{2q}$ and $\frac1{2(q-1)}$ cancel $\log(q-1)-\log q$ to first order. By Schrijver's bound it is at least $V_q\exp(-O(N/q^2))$. The upper bounds in Theorem~\ref{main} and Corollary~\ref{cor} follow.
+
+We need the same upper bound for remainders.
+\begin{lemma}\label{rem}
+Let $W\subset V(Q_q)$, $|W|=v$, and let $G$ be a $D$-regular spanning subgraph of $Q_q$ with $D\in\{q,q-1\}$. Then
+$\pmt(G-W)\le\exp\big(\frac{N-v}2(\log D-1+\frac1{2D})+O(N/D^{11/10})\big)$. The number of directed covers of $Q_q-W$ is at most $(q/e)^{N-v}\exp(O(N/q^{11/10}))$.
+\end{lemma}
+\begin{proof}
+On $(V(Q_q)\setminus W)\times\{0,1\}^q$ keep a copy of $G-W$ in each layer, and join $(u,t)$ to $(u,t+e_i)$ whenever the edge of $G$ at $u$ in direction $i$ leads into $W$. The rule does not depend on $t$, so this is a $D$-regular subgraph of $Q_{2q}$, and $2q\le4D$. It has at least $\pmt(G-W)^{N}$ perfect matchings. Apply Proposition~\ref{pm} and take the $N$-th root. For covers, apply the same argument to the regular graph just built for $G=Q_q$ and then to the complement in it of a first perfect matching.
+\end{proof}
+
+\begin{lemma}\label{few}
+Fix $A>0$ and let $b=\lceil N/(q\log^Aq)\rceil$. For large $q$, all but at most $V_q\exp(-\frac12b\log q)$ directed covers of $Q_q$ have at most $3b$ cycles.
+\end{lemma}
+\begin{proof}
+Fewer than $b$ cycles are longer than $q\log^Aq$. We bound the covers with at least $b$ cycles of length at most $q/128$, and those with at least $b$ cycles of intermediate length.
+
+\emph{Short cycles.} Choose $b$ short cycles in such a cover. Record the set of their lexicographically least vertices and, in this order, the directed walks. A closed walk of even length $\ell$ from a given vertex pairs up equal steps, so there are at most $(\ell-1)!!\,q^{\ell/2}\le(\ell q)^{\ell/2}$ of them. By Lemma~\ref{rem} the rest of the cover has at most $(q/e)^{N-v}\exp(O(N/q^{11/10}))$ possibilities if $v$ vertices are used. So the number of covers divided by $V_q$ is at most
+\[
+ e^{O(N/q^{11/10})}\binom Nb\Big(\sum_{\ell}\Big(\frac{e^2\ell}q\Big)^{\ell/2}\Big)^b,\qquad \ell=4,6,\dots\le q/128 .
+\]
+Consecutive terms have ratio at most $e^3(\ell+2)/q<\frac14$, so the sum is $O(q^{-2})$. The logarithm is at most $O(N/q^{11/10})+b\,(\log q+A\log\log q-2\log q+O(1))\le-\frac23b\log q$ for large $q$.
+
+\emph{Intermediate cycles.} Let $q/128<\ell\le L=q\log^Aq$. The simple random walk on $Q_q$ returns at time $\ell$ with probability $2^{-q}\sum_j\binom qj(1-2j/q)^\ell\le2^{-\ell}+2e^{-q/8}\le e^{-c_0q}$ for a constant $c_0>0$, splitting at $|j-q/2|\le q/4$. So there are at most $q^\ell e^{-c_0q}$ closed walks from a vertex. Let $t=\lceil b/\log^{A+2}q\rceil$. From $b$ intermediate cycles we can choose $t$ whose union $W$ spans $o(tq^2)$ edges. Indeed a set of $\ell$ vertices of a cube spans at most $\frac12\ell\log_2\ell$ edges, which gives $O(tL\log q)$ within cycles. There are at most $bLq$ edges between the $b$ cycles, and a uniformly random choice retains each with probability at most $(t/b)^2$, on average $O(t^2Lq/b)=O(tq^2/\log^2q)$.
+
+Let $v=|W|$. For $u\notin W$ let $r_u$ be its number of neighbours outside $W$, so $\sum_u(q-r_u)=qv-2e(W)$. By Br\'egman's theorem \cite{B}, applied to each parity of tails, there are at most $\prod_u(r_u!)^{1/r_u}$ ways to complete the cover (zero if some $r_u=0$). For $1\le r\le q$,
+\[
+ \frac{\log r!}r\le\log q-1-\frac{q-r}q+O\Big(\frac{\log q}q\Big).
+\]
+For $r\ge q/8$ this is Stirling's formula and $\log(r/q)\le r/q-1$. For $r<q/8$ already $\log r<\log q-2$. Hence there are at most $(q/e)^{N-v}\exp(-v+2e(W)/q+O(N\log q/q))$ completions. The factor $e^{-v}$ cancels $e^{v}$ in $q^v(e/q)^v$. Recording the $t$ least vertices, lengths and walks, the number of covers divided by $V_q$ is at most
+\[
+ \binom Nt\big(Le^{-c_0q}\big)^t\exp\big(o(tq)+O(N\log q/q)\big)=\exp(-(c_0-o(1))tq),
+\]
+since $tq$ has order $N/\log^{2A+2}q$, and $\log\binom Nt=O(t\log q)$. This is far smaller than $\exp(-b\log q)$.
+\end{proof}
+
+\begin{lemma}\label{presc}
+There is a constant $C_0$ such that any set of $j$ pairwise disjoint edges of $Q_q$ is contained in at most $V_q\exp(O(N/q^{11/10}))(C_0/q)^j$ different $2$-factors.
+\end{lemma}
+\begin{proof}
+Write a $2$-factor as the union of two disjoint perfect matchings $D,E$, and split the prescribed edges into $u$ in $D$ and $j-u$ in $E$, in at most $2^j$ ways. Count $D$ by Lemma~\ref{rem} with $G=Q_q$ after deleting the $2u$ endpoints, then $E$ by Lemma~\ref{rem} with $G=Q_q\setminus D$ after deleting $2(j-u)$ endpoints. Each prescribed edge saves $\log q-1+O(1/q)$.
+\end{proof}
+
+Call two disjoint edges of $Q_q$ \emph{opposite} if they are opposite edges of a $4$-cycle.
+\begin{lemma}\label{opp}
+At least three quarters of the directed covers of $Q_q$ have $O(N\log q)$ opposite pairs of edges.
+\end{lemma}
+\begin{proof}
+Let $(D,E)$ be a uniformly random cover. Brégman's theorem bounds the number of choices of $D$, and of $E$ given $D$, by $\exp(\frac N2(\log q-1+O(\log q/q)))$. The total is at least $\exp(N(\log q-1)-O(N/q^2))$. So the entropies of $D$, of $E$ given $D$, and by symmetry of $E$ and of $D$ given $E$, are all within $O(N\log q/q)$ of the largest possible. Reveal $D$ in random order as in Section~2, now with no unmatched vertices, so that $r_i=q$. The identity for the entropy gives $\E\sum_iD_i=O(N\log q/q)$, and \eqref{gibbs} shows that $D$ contains on average $q\cdot O(N\log q/q)$ opposite pairs. The same holds for $E$. For pairs with one edge from each, reveal $E$ given $D$ and let $f(j)$ be $1/q$ times the number of pairs $(i',j')$ of $D$ with $i'\ne i$, $i'\sim j$, $j'\sim i$. Again $0\le f\le1$ and $\sum_jf(j)\le1$, so \eqref{gibbs} applies. Use Markov's inequality.
+\end{proof}
+
+\section{Joining two layers}
+From now on $p=d-1$, $n=2^p$, $K=n/p$.
+\begin{lemma}\label{family}
+For large $p$ there are a set $S\subset V(Q_p)$ with a Hamilton cycle $C_S$ in $Q_p[S]$, $|S|\le K/\log^2p$, a set $R$ of edges meeting $S$, and a family $\F$ of $2$-factors of $Q_p$ with $\log|\F|\ge n(\log p-1)-o(K)$, such that for every $F\in\F$: every cycle of $F$ meets $S$, the edges of $F$ meeting $S$ are exactly $R$, and $F$ has $O(n\log p)$ opposite pairs.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{few} with $A=5$, and Lemma~\ref{opp}. At least half of the covers have at most $3b$ cycles, $b=\lceil K/\log^5p\rceil$, and $O(n\log p)$ opposite pairs. They give at least $\frac12V_pe^{-O(n/p^2)}2^{-3b}$ different $2$-factors.
+
+For each of these choose one vertex in every cycle. Put $r=\lceil3\log_2p\rceil$, $j=\lceil\log_2(r+2)\rceil$ and write $Q_p=Q_{p-r-j}\times Q_r\times Q_j$. Take a Hamilton path of $Q_{p-r-j}\times\{0\}$. For the projection $(y,x)$ to the first two factors of each chosen vertex add a shortest path from $(y,x)$ to $(y,0)$ in $\{y\}\times Q_r$. The union is connected with maximum degree at most $r+2$ and $O(n/p^3+br)$ vertices. Let $T$ be a spanning tree of it and $S=V(T)\times V(Q_j)$. Let $C$ be a Hamilton cycle of $Q_j$. As $|C|\ge\Delta(T)$, the product $T\times C$ has a Hamilton cycle \cite{BP}: colour the edges of $T$ properly by edges of $C$, and for each edge $uv$ of $T$ with colour $xy$ replace the copies of $xy$ over $u$ and $v$ by $\{(u,x),(v,x)\}$ and $\{(u,y),(v,y)\}$. Each replacement joins two different cycles. Fix one such cycle $C_S$ for each $S$. We have $|S|=O(\log p\,(n/p^3+b\log p))=O(K/\log^3p)$.
+
+The number of sets of this size is $\exp(O(|S|\log p))$, and there are at most $p^{2|S|}$ possibilities for the edges at $S$. So some pair $(S,R)$ occurs for a proportion $e^{-o(K)}$ of the $2$-factors.
+\end{proof}
+Fix $S,R,\F$. Let $S'$ be the set of vertices outside $S$ incident with an edge of $R$. Then $|S'|\le2|S|$. A vertex $x$ of $Q_p$ has copies $x_0,x_1$ in $Q_d=Q_p\times\{0,1\}$. The edge $x_0x_1$ is called a \emph{rung}. Other edges are \emph{horizontal}.
+
+\begin{lemma}\label{join}
+For $F_0,F_1\in\F$ there is a Hamilton cycle $J(F_0,F_1)$ of $Q_d$ whose horizontal edges in layer $i$ with no end in $S$ are exactly those of $F_i$, and all of whose rungs are at vertices of $S\cup S'$.
+\end{lemma}
+\begin{proof}
+Remove $S$ from $F_0$ and $F_1$. As all cycles met $S$, only paths remain, some of them single vertices. The numbers of edges of $R$ at a vertex $x\notin S$ are the same in both layers. So $x$ is an end of a nontrivial path in both layers if it has one edge in $R$, a single vertex in both if it has two, and an inner vertex in both if none. Add the rungs at all vertices of the first kind. This produces disjoint cycles through both layers. Each contains the rungs of at least two vertices, the ends of one path. Call these cycles, and the pairs $\{x_0,x_1\}$ of single vertices, the \emph{units}.
+
+If $C_S=s_1s_2\cdots s_{2k}$, take $s_is_{i+1}$ in layer $i\bmod2$ together with all rungs on $S$. This is a cycle on $S\times\{0,1\}$.
+
+Each unit has at least two edges of $R$ at the vertices of its rungs or at its single vertex, different units have different edges, and each $s\in S$ is in at most two edges of $R$. Any $k$ units therefore have edges to at least $k$ vertices of $S$. By Hall's theorem we can choose for each unit an edge $xs\in R$ with all the $s$ distinct. For a cycle unit remove the rungs at $x$ and $s$ and insert $x_0s_0$, $x_1s_1$. For a single vertex replace the rung at $s$ by the path $s_0x_0x_1s_1$. Every step merges one unit into the cycle containing $S\times\{0,1\}$, and later steps use other rungs. The result is a Hamilton cycle with the stated properties.
+\end{proof}
+In particular $J(F_0,F_1)$ and $(S,R)$ determine $F_0$ and $F_1$. Hence $H(d)\ge|\F|^2$, and $H(d)^{1/2^d}\ge(d-1)/e-o(1)$.
+
+\section{Switching}
+Let $F_0,F_1\in\F$ and let $M$ be a matching contained in $F_0\cap F_1$ with no vertex in $S\cup S'$. In $J(F_0,F_1)$ replace for each $xy\in M$ the edges $x_0y_0,x_1y_1$ by the rungs at $x$ and $y$. The replacements are disjoint and give a $2$-factor $J(F_0,F_1,M)$ of $Q_d$, which need not be connected.
+
+Fix $c>0$ and $k=\lfloor cK\rfloor$. Let $\pmt[M]$ be the number of perfect matchings of the subgraph of $Q_p$ induced by the $2k$ vertices of $M$.
+\begin{lemma}\label{switch}
+Suppose that for a constant $P$ every $F\in\F$ contains at least $\frac{n^k}{k!}e^{-o(K)}$ matchings $M$ of size $k$ that avoid $S\cup S'$ and have $\pmt[M]\le e^{Pk}$. Then
+\[
+ \log H(d)\ge2^d(\log d-1)-\Big(2-c\big(1+\log\tfrac2c-P\big)\Big)K-o(K).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Counting outputs.} Let $\mathcal M$ be the set of $k$-matchings of $Q_p$ with $\pmt[M]\le e^{Pk}$ and $\alpha_M$ the number of $F\in\F$ containing $M\in\mathcal M$ with $M$ avoiding $S\cup S'$. The rungs of $G=J(F_0,F_1,M)$ outside $S\cup S'$ are exactly those at the vertices of $M$. So $G$ determines the vertex set of $M$, leaving at most $\pmt[M]$ candidates for $M$, and $G$ with $M$ determines $J(F_0,F_1)$ outside $S$ and thus $F_0,F_1$. By Cauchy--Schwarz the number of different outputs $G$ is at least
+\[
+ \sum_{M\in\mathcal M}\frac{\alpha_M^2}{\pmt[M]}\ge\frac{\big(\sum_M\alpha_M\big)^2}{\sum_M\pmt[M]}\ge\frac{\big(|\F|\,\frac{n^k}{k!}e^{-o(K)}\big)^2}{\frac{(np/2)^k}{k!}\,e^{Pk}} ,
+\]
+as $Q_p$ has $np/2$ edges. Since $n^2/(np/2)=2K$ and $\log k!=k\log(cK)-k+o(K)$, the logarithm is at least $2n(\log p-1)+k(1+\log\frac2c-P)-o(K)$. Finally $2n\log(d/p)=2K+o(K)$. So there are at least $\exp(2^d(\log d-1)-O(K))$ outputs, with the constant as stated.
+
+\emph{Exceptional outputs.} We discard two kinds of outputs, each fewer than $V_de^{-C_1K}$ for any fixed $C_1$ if $d$ is large. First, by Lemma~\ref{few} with $q=d$ and $A=\frac12$, the $2$-factors with more than $\kappa=O(K/\sqrt{\log d})$ cycles. Second, call an edge $xy$ of $Q_p$ \emph{shared} by $G$ if $x_0y_0,x_1y_1\in G$. The shared edges form a graph of maximum degree at most $2$ in a bipartite graph. If there are at least $2a$ of them, $a=\lceil C_2K\rceil$, they include a matching of size $a$, which prescribes $2a$ disjoint edges of $G$. By Lemma~\ref{presc} at most
+\[
+ V_de^{o(K)}\binom{np/2}a\Big(\frac{C_0}d\Big)^{2a}\le V_de^{o(K)}\Big(\frac{e\,np\,C_0^2}{2C_2K\,d^2}\Big)^a\le V_de^{o(K)}\Big(\frac{eC_0^2}{2C_2}\Big)^{a}
+\]
+$2$-factors have so many. Take $C_2$ large.
+
+\emph{Restoring connectivity.} For each remaining output $G$ fix one representation $G=J(F_0,F_1,M)$. Join two cycles of $G$ by a link for each $xy\in M$ such that one contains the rung at $x$ and the other the rung at $y$. The graph of links is connected. Otherwise the vertices of $Q_d$ split into two nonempty parts, each a union of cycles of $G$, with no link between them, and every edge of $J(F_0,F_1)$, being an edge of $G$ or one of $x_iy_i$ with $xy\in M$, stays within a part, although $J(F_0,F_1)$ is connected. Choose a spanning tree of links and undo the switches at its edges one after another. Each time two rungs in different cycles are replaced by $x_0y_0,x_1y_1$, which merges the two cycles. The switches are disjoint, so the other rungs remain. The result is a Hamilton cycle $G'$ of $Q_d$.
+
+Given $G'$, the output $G$ is determined by the set of switches undone. This is a set of fewer than $\kappa=o(K)$ shared edges of $G'$, and $G'$ has at most $2a+\kappa=O(K)$ shared edges. So each $G'$ arises from at most $e^{o(K)}$ outputs $G$.
+\end{proof}
+If $c\le\frac12$, the results of the next section show that one may take any $P>0$. With $c=\frac12$ this gives $H(d)^{1/2^d}\ge(d-0.404)/e$. To do better we must admit densities at which the vertices of $M$ have exponentially many matchings.
+
+\section{How many ways to undo a switch}
+Every edge $f$ of $Q_p$ has an even end $l_f$ and an odd end $r_f$. On any set $\Phi$ of edges define a digraph $\Gamma(\Phi)$ with vertex set $\Phi$ and an arc $f\to g$ when $f\ne g$ and $l_f\sim r_g$ in $Q_p$. If $M$ is a matching, a perfect matching on its vertices is the same as a permutation $\sigma$ of $M$ such that for all $f$ either $\sigma(f)=f$ or $f\to\sigma(f)$. So $\pmt[M]$ counts sets of disjoint directed cycles in $\Gamma(M)$.
+
+For $\lambda>0$ let $\T_\lambda$ be the random rooted oriented tree in which the root has independent Poisson($\lambda$) numbers of out-neighbours and in-neighbours, and every other vertex has, in addition to its parent, independent Poisson($\lambda$) numbers of each.
+
+\subsection{Typical matchings look like a Poisson tree}
+\begin{lemma}\label{local}
+Let $F\in\F$, $k=\lfloor cK\rfloor$, and choose $f_1,\dots,f_k\in F$ successively, each uniform among the edges of $F$ that avoid $S\cup S'$ and all previous choices. Put $M=\{f_1,\dots,f_k\}$. Each $k$-matching arises with probability at most $\frac{k!}{n^k}e^{o(K)}$. For every $h$, as $p\to\infty$, the distribution of the $h$-ball of a uniform vertex of $\Gamma(M)$ converges in probability to that of $\T_{2c}$, uniformly in $F$. The average squared size of these balls is bounded in probability.
+\end{lemma}
+\begin{proof}
+There are at least $n-O(|S|+k)=n(1-o(1))$ choices at each step, more precisely $n(1-O(1/p))$, which gives the first claim. Give the edges of $F$ independent uniform priorities in $[0,1]$. We may choose $M$ greedily in order of priority. Let $\Phi$ be the set of edges with priority at most $\varrho=(c+p^{-1/4})/p$. Then $|\Phi|=cK+Kp^{-1/4}+O(K^{2/3})$ with probability $1-o(1)$. In expectation only $O(K/p)$ edges of $\Phi$ meet $S\cup S'$ or another edge of $\Phi$. So with probability $1-o(1)$ we have $M\subset\Phi$ and $|\Phi\setminus M|=o(K)$.
+
+In $\Gamma(F)$ every vertex has $2p-1$ out-neighbours and $2p-1$ in-neighbours, because every vertex of $Q_p$ is in two edges of $F$. Let $\tau$ be an oriented tree with $v$ vertices. There are $n(2p+O_v(1))^{v-1}$ injective arc-preserving maps $\tau\to\Gamma(F)$, so the expected number with image in $\Phi$ is
+\[n\varrho\,(2p\varrho)^{v-1}(1+o(1))=(1+o(1))\,cK(2c)^{v-1}.\]
+Its variance is $O_v(K)$, because two maps whose images meet span a connected set of $u\le2v-1$ vertices, there are $O(np^{u-1})$ such pairs, and each lies in $\Phi$ with probability $\varrho^u$. By Chebyshev's inequality the number of maps is $(1+o(1))cK(2c)^{v-1}$ with probability $1-o(1)$. By the same count, for any $h$ the sum over $f\in\Phi$ of the squared number of paths of length at most $h$ from $f$ is $O_h(K)$ in expectation. So any $o(K)$ vertices of $\Phi$ are within distance $h$ of only $o(K)$ vertices in total, and the maps sending a fixed vertex of $\tau$ to them number $o(K)$, by the Cauchy--Schwarz inequality.
+
+\emph{Short cycles.} Let $A$ be the adjacency matrix of $\Gamma(F)$ and $H=A+A^{\mathsf T}$, with row sums $4p-2$. We claim
+\begin{equation}\label{trace}
+ \tr|H|^s=O_s(np^{s-2})\ (s\ge4),\qquad\tr|H|^3=O(np^{3/2}).
+\end{equation}
+The entry $(AA^{\mathsf T})_{fg}$ counts $h$ with $r_h$ adjacent to $l_f$ and $l_g$. It is at most $4$ if $l_f\ne l_g$ and at most $2p$ otherwise, which happens for two $g$ per $f$. Its row sums are at most $4p^2$. So $\tr(AA^{\mathsf T})^2=O(np^2)$, likewise $\tr(A^{\mathsf T}A)^2=O(np^2)$, and $\|A^2\|_{\mathrm{HS}}^2=\tr(A^{\mathsf T}A\,AA^{\mathsf T})=O(np^2)$ by Cauchy--Schwarz. Expanding $H^2$ gives $\tr H^4=\|H^2\|_{\mathrm{HS}}^2=O(np^2)$. The remaining bounds follow from $\|H\|\le4p$ and from $\tr|H|^3\le(\tr H^2\,\tr H^4)^{1/2}$.
+
+An undirected cycle of length $s\ge3$ in $\Gamma(\Phi)$ together with a path of length $h$ from it to a vertex occurs in expectation at most $\varrho^{s+h}(4p)^h\tr|H|^s=o(K)$ times. For pairs $f\to g\to f$ we use the definition of $\F$: two disjoint such edges are opposite, two meeting ones number $O(n)$, so there are $O(n\log p)$ pairs, contributing $O(\varrho^{2+h}(4p)^hn\log p)=o(K)$. So all but $o(K)$ vertices of $\Phi$ have a tree as their $h$-ball.
+
+\emph{Conclusion.} For a rooted tree $T$ and a finite rooted tree $t$ of height at most $h$, the indicator that the $h$-ball of $T$ is isomorphic to $t$ equals $\sum(-1)^{|t''\setminus t'|}$ over the pairs $t'\subset t''$ of subtrees of the $h$-ball of $T$ containing the root such that $t'\cong t$ and every vertex of $t''\setminus t'$ is a neighbour of $t'$. By the Bonferroni inequalities the partial sums over $|t''\setminus t'|\le j$ are alternately upper and lower bounds. Each is a finite combination of numbers of root-preserving injective maps of trees. By the above, the averages of these numbers over $\Phi$ (or $M$, which differs in $o(K)$ vertices) converge in probability to $(2c)^{v-1}$, exceptional vertices contributing $o(1)$. For $\T_{2c}$ the expected number is also $(2c)^{v-1}$, by the factorial moments of the Poisson law. The expected number of pairs with $|t''\setminus t'|=j$ in $\T_{2c}$ is at most $C_t(4c|t|)^j/j!$, which tends to $0$ as $j\to\infty$. So the frequencies converge as claimed.
+\end{proof}
+
+By the first claim of the lemma, any property that $M$ has with probability $1-o(1)$, uniformly in $F$, holds for at least $\frac{n^k}{k!}e^{-o(K)}$ matchings in every $F\in\F$, as Lemma~\ref{switch} requires. If $2c\le1$, almost all vertices of $\T_{2c}$ lie on no long directed path, all but $o(K)$ of the vertices of $\Gamma(M)$ are on no directed cycle, and the others contribute at most $\prod_f(1+\deg f)=e^{o(K)}$ choices, by the bound on average squared ball sizes and Jensen's inequality. This justifies the remark after Lemma~\ref{switch}. Let now $\lambda=2c>1$.
+
+\subsection{The core}
+Fix $h$ and let $M_h\subset M$ be the set of vertices of $\Gamma(M)$ from which there is a directed walk of length $h$ and to which there is one, repetitions being allowed. Every directed cycle lies in $M_h$, so $\pmt[M]=\pmt[M_h]$ exactly.
+
+Let $\mu>0$ and $s$ be given by $s=1-e^{-\mu}$, $\mu=\lambda s$. A vertex of $\T_\lambda$ has an infinite directed path leading away through its out-children with probability $s$, the largest root of $s=1-e^{-\lambda s}$, and independently for in-children. Letting $p\to\infty$ and then $h\to\infty$, we find $|M_h|/k\to s^2$, and the local limit of $\Gamma(M_h)$ is $\T_\lambda$ conditioned on its root having infinite paths in both directions, restricted to the vertices with the same property. Its root has independent numbers of out- and in-neighbours $D,E$, each with the law of a Poisson($\mu$) variable conditioned to be positive. Note
+\[
+ \E D=\mu/(1-e^{-\mu})=\lambda .
+\]
+Consider an out-child $g$ of the root. The root supplies the infinite path into $g$. So the further in-neighbours of $g$ are Poisson($\mu$) in number, without conditioning, and its out-neighbours have the law of $D$, independently. The same holds, with directions exchanged, for in-children and recursively.
+
+\emph{Random digraph with given degrees.} Take $r$ vertices with out- and in-degrees $a_i,b_i\ge1$, $\sum a_i=\sum b_i=L$, such that the empirical law of $(a_i,b_i)$ converges to that of $(D,E)$, $L/r\to\lambda$ and $\max(a_i,b_i)\le\log r$. For example use every pair $(i,j)$ with $i,j\le\log r$ for $\lfloor r\,\Prob(D=i)\Prob(E=j)\rfloor$ vertices and $(1,1)$ for the others. Pair the $L$ out-stubs with the $L$ in-stubs by a uniform bijection. The local limit of this configuration model $\Gamma^*_r$ is as follows \cite{BLS}. The root has degrees $(D,E)$. A vertex reached by an arc has in-degree with the size-biased law, that is, $1$ plus a Poisson($\mu$) variable, and an independent out-degree with law $D$. Hence it is the same tree as above.
+
+\subsection{Comparison at positive temperature}
+For a digraph $\Gamma$ on $r$ vertices, loops and multiple arcs allowed, let $\hat\Gamma$ be the bipartite graph with two vertices $l_i,r_i$ for each $i$, an edge $l_ir_i$ for each $i$ and an edge $l_ir_j$ for each arc $i\to j$. So $\pmt[M_h]=\pmt(\hat\Gamma(M_h))$. For $0<\delta<1$ let
+\[
+ W_\delta(\Gamma)=\sum_J\delta^{\,r-|J|}\ge\pmt(\hat\Gamma),\qquad J\text{ over the matchings of }\hat\Gamma .
+\]
+\begin{lemma}\label{transfer}
+For fixed $\delta$, $\frac1{|M_h|}\log W_\delta(\Gamma(M_h))$ and $\frac1r\log W_\delta(\Gamma^*_r)$ have the same constant limit in probability, as first $p\to\infty$, then $h\to\infty$, and as $r\to\infty$.
+\end{lemma}
+\begin{proof}
+This is an instance of the continuity of the monomer--dimer free energy under local convergence \cite{HL,BLS}. Here is a direct argument. We have $W_\delta=\delta^rZ_{\hat\Gamma}(1/\delta)$ with $Z$ as in Section~2. Deleting an edge lowers $\log Z(t)$ by at most $\log(1+t)$. For both models the average of the degrees exceeding $a$ tends to zero as $a\to\infty$, uniformly in probability, by the bounded average squares in Lemma~\ref{local} and by $L/r\to\lambda=\E D$. So we may delete all edges at vertices of degree more than $a$, at a cost of $o_a(1)$ per vertex. In a graph of maximum degree at most $a$ the probability $q_v(G)$ that $v$ is unmatched satisfies $q_v(G)=(1+t\sum_{u\sim v}q_u(G-v))^{-1}$. As a function of the $\log q_u$, the logarithm of the right side has absolute partial derivatives with sum at most $ta/(1+ta)<1$, and all $q_u$ lie in $[1/(1+ta),1]$. So $q_v$ is determined by the ball of radius $R$ around $v$ up to an error that tends to $0$ uniformly as $R\to\infty$. Finally $\log Z(t)=\frac12\int_0^t\sum_v(1-q_v(t'))\,\mathrm dt'/t'$ with $(1-q_v(t'))/t'\le a$.
+\end{proof}
+
+\subsection{The first moment in the model with given degrees}
+A matching $J$ of $\hat\Gamma^*_r$ consists of $j$ arcs, chosen by $j$ out-stubs, at most one at each vertex, and $j$ in-stubs, at most one at each vertex, that are paired with each other, and of some of the edges $l_ir_i$ at vertices where neither stub was chosen. Given the $j$ out-stubs and $j$ in-stubs, they are paired with each other with probability
+\[
+ \binom Lj^{-1}=(L+1)\int_0^1y^j(1-y)^{L-j}\,\mathrm dy .
+\]
+Give weight $\sqrt{y/(1-y)}$ to every chosen stub and weight $\sqrt\delta$ to every unmatched vertex. A vertex $i$ with neither stub chosen contributes $1+\delta$, with one stub $\sqrt\delta\,(a_i+b_i)\sqrt{y/(1-y)}$, with both $a_ib_iy/(1-y)$. Dropping the condition that the numbers of chosen out- and in-stubs agree, we get
+\[
+ \E W_\delta(\Gamma^*_r)\le(L+1)\int_0^1(1-y)^{L-r}\prod_{i=1}^r\Big((1+\delta)(1-y)+\sqrt{\delta y(1-y)}\,(a_i+b_i)+a_ib_iy\Big)\mathrm dy .
+\]
+For $\delta=0$ each factor is at least $1$ because $a_ib_i\ge1$. So replacing $\delta$ by $0$ changes the logarithm of the product by at most $\sum_i(\delta+\sqrt\delta(a_i+b_i))=O(\sqrt\delta\,r)$. Let
+\[
+ \Psi(y)=(\lambda-1)\log(1-y)+\E\log\big(1+y(DE-1)\big),\qquad 0\le y<1 .
+\]
+The averages of $\log(1+y(a_ib_i-1))\le\log a_i+\log b_i$ converge uniformly in $y$, and since $L/r\to\lambda>1$ values of $y$ near $1$ are irrelevant to the maximum. By Markov's inequality, with probability $1-o(1)$,
+\[
+ \tfrac1r\log W_\delta(\Gamma^*_r)\le\max_{0\le y<1}\Psi(y)+O(\sqrt\delta)+o(1).
+\]
+With Lemma~\ref{transfer} and $|M_h|/k\to s^2$, choosing $\delta$ small, then $h$ and then $p$ large, we obtain:
+\begin{proposition}\label{mult}
+Let $c>\frac12$, $\lambda=2c$, and $s,\mu,D,E,\Psi$ as above. For every $\varepsilon>0$, with probability $1-o(1)$ the random matching $M$ of Lemma~\ref{local} has $\pmt[M]\le e^{(P+\varepsilon)k}$, where $P=s^2\max_{0\le y<1}\Psi(y)$.
+\end{proposition}
+
+\section{The constant}
+By Lemma~\ref{switch} and Proposition~\ref{mult}, for every $\varepsilon>0$ and large $d$,
+\[
+ \frac{\log H(d)}{2^d}\ge\log d-1-\frac{\ell+\varepsilon}d,\qquad \ell=1-\frac\lambda4\Big(1+\log\frac4\lambda-P\Big).
+\]
+Take $\mu=\frac95$, so $s=1-e^{-9/5}$ and $\lambda=\mu/s=2.15646\ldots$. Since $\Psi''\le-(\lambda-1)$, for any $y_0$
+\[
+ \max\Psi\le\Psi(y_0)+\frac{\Psi'(y_0)^2}{2(\lambda-1)} .
+\]
+With $y_0=0.244433$ the accompanying program \texttt{constant.py} proves, in rational arithmetic with explicit bounds for the series,
+\[
+ P<0.153388243,\qquad\ell<0.210499377<0.2105 .
+\]
+Therefore $H(d)^{1/2^d}\ge\frac de\exp(-(\ell+\varepsilon)/d)\ge(d-0.2105)/e$ for large $d$ if $\varepsilon$ is small. This proves Theorem~\ref{main}. For Corollary~\ref{cor} recall $\log U(d)\le2^d(\log d-1)+o(2^d/d)$. \qed
+
+\paragraph{Limits of the method.} The choice $\mu=\frac95$ is close to optimal here. A non-rigorous evaluation of the limit in Lemma~\ref{transfer} by population dynamics suggests that the exact typical value of $\frac1k\log\pmt[M]$ would improve $0.2105$ only to about $0.208$. Closing the gap needs a new idea, for instance switches that do not require the new rungs to be perfectly matched by shared edges.
+
+\paragraph{Files.} The source of this paper and the program \texttt{constant.py} are in the public repository \href{https://github.com/Sinity/hamilton-cycles}{\texttt{Sinity/hamilton-cycles}} on GitHub, directory \texttt{cube}. The text is available under CC BY 4.0, the program under Apache 2.0.
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{BP} V. Batagelj and T. Pisanski, Hamiltonian cycles in the Cartesian product of a tree and a cycle, \emph{Discrete Math.} 38 (1982), 311--312.
+\bibitem{BLS} C. Bordenave, M. Lelarge and J. Salez, \href{https://arxiv.org/abs/1102.0712}{Matchings on infinite graphs}, \emph{Probab. Theory Related Fields} 157 (2013), 183--208.
+\bibitem{B} L. M. Br\`egman, Some properties of nonnegative matrices and their permanents, \emph{Soviet Math. Dokl.} 14 (1973), 945--949.
+\bibitem{HL} O. J. Heilmann and E. H. Lieb, Theory of monomer--dimer systems, \emph{Comm. Math. Phys.} 25 (1972), 190--232.
+\bibitem{M} T. M\"utze, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/ds26}{Combinatorial Gray codes---an updated survey}, \emph{Electron. J. Combin.} DS26.
+\bibitem{PP} A. L. Perezhogin and V. N. Potapov, On the number of Hamiltonian cycles in a Boolean cube (2001), English version \href{https://arxiv.org/abs/2610.11941}{arXiv:2610.11941}.
+\bibitem{R} J. Radhakrishnan, An entropy proof of Bregman's theorem, \emph{J. Combin. Theory Ser. A} 77 (1997), 161--164.
+\bibitem{S} A. Schrijver, Counting $1$-factors in regular bipartite graphs, \emph{J. Combin. Theory Ser. B} 72 (1998), 122--135.
+\end{thebibliography}
+\end{document}

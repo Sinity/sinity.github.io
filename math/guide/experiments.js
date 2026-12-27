@@ -332,8 +332,8 @@ if(typeof document!=='undefined')(()=>{
   function showGain(){
     const n=+get('nrows').value,d=+get('deg').value,scale=Math.log10(2)+n*Math.log10(d);
     gain.querySelector('[for="nrows"] span').textContent=n;gain.querySelector('[for="deg"] span').textContent=d;
-    gain.querySelector('.bars').innerHTML=bar('(d/10)ⁿ',n*Math.log10(d/10),scale)+bar('(d/9)ⁿ · Lean',n*Math.log10(d/9),scale)+bar('(d/'+fmt(7.629)+')ⁿ',n*Math.log10(d/7.629),scale,true)+bar('2dⁿ · '+t('conjecture','hipoteza'),scale,scale);
-    gain.querySelector('output').textContent=t('New bound ÷ Lean bound ≈ ','Nowa granica ÷ granica z Leana ≈ ')+fmt((9/7.629)**n,2)+' ×';
+    gain.querySelector('.bars').innerHTML=bar('(d/9)ⁿ · Lean',n*Math.log10(d/9),scale)+bar('(d/'+fmt(7.629)+')ⁿ',n*Math.log10(d/7.629),scale)+bar('(d/'+fmt(6.455)+')ⁿ',n*Math.log10(d/6.455),scale,true)+bar('2dⁿ · '+t('conjecture','hipoteza'),scale,scale);
+    gain.querySelector('output').textContent=t('New bound ÷ Lean bound ≈ ','Nowa granica ÷ granica z Leana ≈ ')+fmt((9/6.455)**n,2)+' ×';
   }
   get('nrows').oninput=get('deg').oninput=showGain;showGain();
 })();

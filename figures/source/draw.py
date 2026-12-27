@@ -423,6 +423,49 @@ def collapse():
     body.extend(dot(x, y, 7, "b") for x, y in outer + [(0, 10)])
     save("collapse", SEA, -116, -116, 232, 210, body)
 
+def local_limit():
+    """Triangles at an edge of a random two-dimensional hypertree: uniform measure and torsion-weighted measure."""
+    from math import exp, factorial
+    lo, hi = 1.0, 3.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if 1 / mid - 1 / (exp(mid) - 1) > 1 / 3 else (lo, mid)
+    lam = lo; x = 1 - lam / 3; mu = 2 * x
+    uniform = lambda k: exp(-mu) / (exp(lam) - 1) * ((lam + mu)**k - mu**k) / factorial(k)
+    weighted = lambda k: exp(-2) * 2**(k - 1) / factorial(k - 1)
+    for law in (uniform, weighted):
+        assert abs(sum(law(k) for k in range(1, 60)) - 1) < 1e-12 and abs(sum(k * law(k) for k in range(1, 60)) - 3) < 1e-9
+    assert abs(uniform(1) - .16084) < 1e-5 and all((uniform(k) > weighted(k)) == (k == 1 or k >= 5) for k in range(1, 8))
+    body = []
+    for k in range(1, 8):
+        for j, law in enumerate((uniform, weighted)):
+            height = 560 * law(k)
+            body.append(f'<rect class="{"cb"[j]}" x="{f(32 * (k - 1) + 13 * j)}" y="{f(-height)}" width="12" height="{f(height)}"/>')
+        body.append(num(32 * (k - 1) + 12.5, 15, 15, k, "l"))
+    save("local-limit", SEA, -8, -170, 233, 200, body)
+
+def energy_transversals():
+    """Proven bases for the number of independent transversals, divided by d: the earlier estimate and the one with the potential."""
+    from math import exp
+    def share(d, new, cells=20000, top=60):
+        total, h = 0, top / cells
+        for i in range(cells):
+            theta = exp((i + .5) * h); t = (theta - 1) / d
+            best = max((k + 1) * (d - 1) / (c * theta + (k + 2) * d - k - 1) for k, c in enumerate((1, 3, 6, 37 / 3)))
+            if new:
+                s = 1 / 2 if t <= 2 / 7 else 1 / 3 if t <= 1 else 1 / (1 + 2 * t)
+                best = max(best, ((2 / (2 + t) + (1 + s) / (1 + t)) / (3 + s) * theta - 1) / (theta - 1))
+            total += best * h
+        return exp(total) / d
+    body = []
+    for i, (d, low) in enumerate([(10, 5.292), (50, 19.42), (100, 34.14), (1000, 218.85)]):
+        old, new = share(d, False), share(d, True)
+        assert old < new and low / d <= new < (low + .02) / d + 1e-4
+        for j, v in enumerate((old, new)):
+            body.append(f'<rect class="{"ab"[j]}" x="{f(56 * i + 22 * j)}" y="{f(-280 * v)}" width="20" height="{f(280 * v)}"/>')
+        body.append(num(56 * i + 21, 17, 16, d, "l"))
+    save("energy-transversals", SKY, -8, -178, 226, 208, body)
+
 def variance():
     """The five independent sets on P3, all of equal weight."""
     sizes = [sum(b) for b in product((0, 1), repeat=3) if not b[1] or not (b[0] or b[2])]
@@ -493,7 +536,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, energy_transversals, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)
