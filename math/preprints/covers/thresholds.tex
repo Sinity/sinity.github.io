@@ -1,0 +1,379 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\field{COMBINATORICS}
+\shorttitle{Cycle covers of Cartesian products}
+\paperdate{27 December 2026}
+\version{Working paper}
+\footlinks{Working paper}
+\hypersetup{pdftitle={Exact thresholds for cycle covers of Cartesian products}}
+\newcommand{\cp}{\mathbin{\square}}
+
+\newcommand{\oo}{\operatorname{odd}}
+\begin{document}
+\papertitle[26]{Exact thresholds for cycle covers\\of Cartesian products}{Research directed by Sinity. AI systems developed the proofs and wrote the paper.\\No human mathematical review.}
+
+\lead{Abstract.} How many factors force a spanning collection of cycles in a Cartesian product? For connected graphs of bounded order, we determine the exact dimension once the bipartition obstruction is excluded, for all sufficiently large order bounds. Allowing a cycle to traverse one edge twice changes the answer by a term linear in the order bound. Two different attachments of a triangle to a star give the sharp examples.
+
+\parttitle{1}{Two meanings of a cycle cover}
+Let $G=G_1\cp\cdots\cp G_d$ be a product of finite simple connected graphs of orders between $2$ and $m$. Vertices are tuples. Adjacent tuples differ in just one coordinate, along an edge of that factor. A \emph{permutation cover} sends each vertex to a neighbor by a permutation. Its cycles may include \emph{digons}, which traverse one edge in both directions. Excluding digons gives, on forgetting directions, a \emph{simple $2$-factor}, a spanning union of vertex-disjoint cycles of length at least three. Conversely one may orient each such cycle.
+
+Call a factor \emph{admissible} if it is nonbipartite or bipartite with equal sides. If none is admissible, assign signs to the two sides in each factor and multiply the signs on tuples. Adjacent signs differ, yet the total sign is a product of nonzero imbalances. A cover would map the positive vertices bijectively onto the negative ones.
+
+\thmbox{EXACT THRESHOLDS}{Let $C(m)$ and $T_2(m)$ be the least positive integers $d_0$ such that for every $d\ge d_0$, every such product with an admissible factor has a permutation cover and, respectively, a simple $2$-factor. For $m\ge5$ put $q=1-2/m$ and $a=-\log q$. Then
+\[
+\begin{aligned}
+ C(m)&=1+\left\lceil\frac{\log(2m-7)}{a}\right\rceil &&(m\ge5),\\
+ T_2(m)&=1+\left\lceil\frac{\log(4m-19)}{a}\right\rceil &&(m\ge512).
+\end{aligned}
+\]
+Also $C(2)=C(3)=C(4)=1$. All unmarked logarithms are natural.}
+
+Thus $T_2(m)-C(m)=\tfrac12 m\log 2+O(1)$, since $a=2/m+O(m^{-2})$ and the ratio of the two logarithm arguments is $2+O(1/m)$.
+
+\lead{Context.} Permutation covers are graph derangements \cite{1}. For connected regular factors of bounded order, Diskin and Geisler \cite{2} guarantee a matching missing at most one vertex in high dimension, and Geisler \cite{3} obtains a Hamilton cycle. We allow irregular factors and several cycles.
+
+\lead{Proof idea.} Each extra coordinate multiplies a degree error bound by $q$. Signed weights on one admissible factor then correct the error. For simple cycles we also need unit capacities and control of cuts.
+
+\newpage
+\parttitle{2}{Two obstructions from the same wing}
+Take one admissible factor $F$ as in Figure~1 and $r\ge0$ further factors $K_{1,m-1}$. In $F$ call the indicated center $v$ and its pendant leaves the \emph{wing}. On the wing and on each further star, give leaves sign $+1$ and centers sign $-1$. Write
+\[
+ M=m^r,\qquad D=(m-2)^r.
+\]
+Of the $M$ copies of $v$, exactly $(M-D)/2$ are positive, since the total sign of the star tuples is $D$. All edges internal to the product of the wing with the stars join opposite signs.
+
+\fig{1}{
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line width=.9pt]
+\foreach \x/\k/\lab in {0/5/{Permutation cover},6.9/4/{Simple $2$-factor}}{
+\begin{scope}[xshift=\x cm]
+\fill[sea,rounded corners=8pt] (-2,-1.03) rectangle (.46,1.03);
+\foreach \j in {1,...,\k}{
+\pgfmathsetmacro{\yy}{1.6*(\j-1)/(\k-1)-.8}
+\draw[jade] (0,0)--(-1.6,\yy);
+\fill[jade] (-1.6,\yy) circle (2.65pt);}
+\fill[jade] (0,0) circle (3pt);
+\node[above=3pt] at (0,0) {$v$};
+\node[font=\sffamily\small\bfseries,ink] at (.3,-1.36) {\lab};
+\ifnum\k=5
+\draw[clay,dashed] (0,0)--(1.65,.8) (0,0)--(1.65,-.8);
+\draw[ink] (1.65,.8)--(1.65,-.8);
+\foreach \y in {-.8,.8}{\fill[ink] (1.65,\y) circle (2.65pt);}
+\else
+\draw[clay,dashed] (0,0)--(1,0);
+\draw[ink] (1,0)--(2.2,.8)--(2.2,-.8)--cycle;
+\foreach \a/\b in {1/0,2.2/.8,2.2/-.8}{\fill[ink] (\a,\b) circle (2.65pt);}
+\fi
+\end{scope}}
+\end{tikzpicture}
+}{The two choices of $F$ at $m=8$. Shading marks the wing. Dashed edges are its only exits. Moving the triangle off the center sacrifices one leaf and leaves just one exit.}
+
+Count two edge ends at each vertex, with multiplicity for a digon. Inside the wing product internal ends cancel in the signed sum, so exits at positive copies of $v$ must supply at least twice the signed size of that product.
+
+\lead{Digons allowed.} Attach $m-3$ leaves to a triangle vertex $v$. Each positive copy can supply at most two ends. Hence $2(m-4)D\le M-D$, or $(2m-7)q^r\le1$.
+
+\lead{Digons forbidden.} Join the center $v$ of a star with $m-4$ leaves by one bridge to a disjoint triangle. Each positive copy can supply at most one end. Thus $2(m-5)D\le(M-D)/2$, or $(4m-19)q^r\le1$.
+
+These inequalities give both lower bounds since $d=1+r$. For the upper bounds we may always keep exactly the indicated number of further factors and replicate the answer over any extra coordinates. This also settles $m\le4$ for covers. A balanced spanning tree is then an edge or a four-vertex path. A nonbipartite factor contains a triangle, possibly with one more vertex attached. Use the triangle alone or pair the extra vertex with a neighbor and pair the two remaining vertices.
+
+\parttitle{3}{Signed weights on the admissible factor}
+Fix $m\ge5$ and an admissible factor $F$ of order $n\le m$. We construct half-integral weights $z_e$ on its edges such that, at each vertex $i$,
+\begin{equation}
+ \sum_{e\ni i}z_e=1,\qquad \sum_{e\ni i}|z_e|\le K:=2m-7.
+ \label{eq:seed}
+\end{equation}
+For $m\ge512$ we also need $|z_e|\le m-5$. We use the tree and odd unicyclic supports familiar from $1$-sum flows \cite{4}, and bound the absolute sum locally. Unused edges have weight zero.
+
+\lead{Balanced case.} On a spanning tree weight each edge by the alternating sum on either side of its deletion, positive at the endpoint. Balance gives agreement. At $i$ the branches have total sign $-1$ with $i$ positive, so their weights sum to one. Their absolute sum is at most $n-1\le K$ (use even $n$ at $m=5$), and each is at most $n/2$ by taking the smaller part.
+
+\newpage
+\lead{Nonbipartite case.} Grow a spanning subgraph from an odd cycle by attaching one new vertex at a time. On each child edge use the alternating sign sum of the subtree starting positive at the child. At any vertex let $t$ count strict descendants and $b$ sum the child weights. Their absolute sum is at most $t$. If $t>0$, at least one sign is positive, so $2-t\le b\le t$. Off the cycle the parent weight is $1-b$, of magnitude one at a leaf and otherwise at most $t-1$. Thus the cost is one or at most $2t-1$, with $t\le n-4$.
+
+On the cycle prescribe consecutive edge sums $1-b_i$ at the roots. Going around once sends the initial value to an integer minus itself, giving a unique half-integral solution. At a root with parameters $b,t$, the incident cycle weights $y,w$ satisfy
+\[
+ y+w=1-b,\qquad |y-w|\le n-3-t.
+\]
+Indeed, alternately summing the other roots' equations cancels the constants and leaves only their child sums, up to signs. Thus $2\max(|y|,|w|)=|y+w|+|y-w|\le n-2$. Since $|y|+|w|=\max(|y+w|,|y-w|)$, the total cost is at most $\max(1,n-3)$ for $t=0$ and $\max(2t-1,n-3)$ otherwise. This proves \eqref{eq:seed} since $t\le n-3$.
+
+\parttitle{4}{Multiplying residuals and removing signs}
+For nonnegative edge masses define the \emph{residual} at a vertex as one minus its incident sum. For two graphs with residuals $u,v$ in $[-1,1]$, multiply masses in the first direction by $(1+v)/2$ at the other coordinate and those in the second by $(1+u)/2$. The new residual is $uv$, since
+\[
+ (1-u)(1+v)/2+(1-v)(1+u)/2=1-uv.
+\]
+On a product $H$ of $r$ further factors write $W$ for the resulting masses and $R$ for their residual. Suppose $|R|\le\lambda\le1/K$. Set
+\[
+ h_e=\frac{\lambda|z_e|-\lambda^2z_e}{1-\lambda^2},\qquad
+ h_i=\sum_{e\ni i}h_e\le\frac{\lambda K-\lambda^2}{1-\lambda^2}\le1.
+\]
+On $F\cp H$ give a copy of $e$ over $p\in H$ mass $h_e+R(p)(z_e-h_e)$ and each $H$-edge over $i$ mass $(1-h_i)W$. The incident sums add to $h_i+R(1-h_i)+(1-h_i)(1-R)=1$. For $z_e\ne0$, writing $\sigma=\operatorname{sgn}z_e$, the first mass is
+\begin{equation}
+ |z_e|\frac{\lambda+\sigma R(p)}{1+\sigma\lambda}\ge0 .
+ \label{eq:repair}
+\end{equation}
+It vanishes identically for $z_e=0$.
+
+\lead{Completing the cover proof.} Put $2/m$ on each edge of each further factor. Degrees lie between $1$ and $m-1$, so $|R|\le q^r\le1/K$ at the stated dimension. Take $\lambda=q^r$. Between two copies of the vertex set place each edge in both directions with its repaired mass. Every row and column sums to one, so any set of rows has at least as many neighboring columns. Hall's lemma supplies the permutation.
+
+\lead{Hall's lemma.} In a bipartite graph with this neighbor condition, a maximum matching covers the left side. Otherwise start at an uncovered left vertex and follow unmatched edges to the right and matched edges back. Reaching an uncovered right vertex would allow augmentation by reversing a shortest such path. Thus each reached right vertex is paired to a reached left vertex other than the start. All neighbors of reached left vertices are reached, a contradiction.\pmark
+
+\newpage
+\parttitle{5}{Respecting unit edge capacities}
+For the rest of the proof fix $m\ge512$, $B=4m-19$ and $r=\lceil(\log B)/a\rceil$. Then
+\[
+ 3m<\tfrac12(m-2)\log B\le r\le 1+\tfrac12m\log B\le m^2,
+ \qquad q^r\le1/B<q^{r-1},
+\]
+using $2/m\le a\le2/(m-2)$. Replace each of the $r$ further factors by a spanning tree and let $H$ denote their product, of order $M$. A fiber will mean $\{i\}\times V(H)$.
+
+\lead{Positive masses in the fibers.} Start each tree edge at $2/m$, adding $m^{-3}$ if its tree has order below $m$. In a smaller tree the extreme possible degrees $1,m-2$ give absolute residual at most $q-m^{-3}$. Combine trees sequentially as in \S\ref{sec:4} and average over all orders. The residual $R$ is unchanged by averaging, being the product of the original residuals. Every edge of $H$ satisfies
+\[
+ \frac1{2mr}\le W_e\le c:=2/m+m^{-3}.
+\]
+All multipliers lie in $[0,1]$. With probability $1/r$ the edge's tree comes last and its multiplier is at least $(1-q^{r-1})/2>1/4$, since $q^{r-1}\le1/(Bq)$.
+
+Set $\lambda=q^r$ if all orders equal $m$, and $\lambda=q^{r-1}(q-1/(2m^3))$ otherwise. Thus $|R|\le\lambda\le1/B$. Double the repaired masses to get $x$ of incident sum two. Since $h_i\le K/(B-1)<0.52$, each fiber edge satisfies
+\begin{equation}
+ 0.48/(mr)\le x_e=2(1-h_i)W_e\le2c<1/2.
+ \label{eq:fiber}
+\end{equation}
+For a nonzero weight $z_e$ on $F$, each copy has by \eqref{eq:repair} weight
+\begin{equation}
+ x=\frac{2|z_e|(\lambda+\sigma R)}{1+\sigma\lambda}
+ \le u:=\frac{4|z_e|\lambda}{1+\sigma\lambda}
+ \le\frac{(B-1)\lambda}{1-\lambda}\le1,
+ \label{eq:u}
+\end{equation}
+where $4|z_e|\le4(m-5)=B-1$. We work on the support graph $P$ of positive weights.
+
+\parttitle{6}{Margins of cuts}
+Why keep the tiny positive weights in \eqref{eq:fiber}? A cut can separate whole fibers or split them. In the first case we can sum over all copies of an edge of $F$. In the second, even a small lower bound on each fiber edge helps if the boundary is large.
+
+Write $f(x)=\min(x,1-x)$. The \emph{margin} of a cut is the sum of $f(x)$ over its edges. We show that every cut of $P$ has margin at least one, except possibly an empty cut or the set of all edges incident to one vertex.
+
+\lead{Copies of one edge.} Fix $z_e\ne0$. All $M$ copies together contribute at least one, counting zero weights as zero. Indeed, if some tree is smaller, then
+\[
+ \lambda-|R|\ge q^{r-1}/(2m^3)>1/(2Bm^3),\qquad
+ 1-u\ge\frac{1-B\lambda}{1-\lambda}\ge\frac1{2m^3}.
+\]
+The last step uses $Bq^r\le1$. Since $|z_e|\ge1/2$, \eqref{eq:u} gives $f(x)\ge1/(4Bm^3)$, and $M\ge2^r>4Bm^3$ by $r>3m$.
+
+\newpage
+If all tree orders equal $m$, their mean degree is $2-2/m$, so their mean residual is $q^2$. Uniform coordinates are independent. Hence $\overline R=\lambda^2$ and $\overline x=u(1+\sigma\lambda)/2$. Concavity gives $f(x)\ge(x/u)\min(u,1-u)$ on $[0,u]$. Keeping both terms, including when $u<1/2$, yields
+\[
+ \begin{aligned}
+ M\overline{f(x)}
+ &\ge\tfrac12 m^r\min(4|z_e|\lambda,\,1+\sigma\lambda-4|z_e|\lambda)\\
+ &\ge\tfrac12\min\bigl(2(m-2)^r,\,m^r-B(m-2)^r\bigr)\ge1.
+ \end{aligned}
+\]
+The difference is nonnegative, and even since $B$ is odd. Equality to zero would make $(m/(m-2))^r$ an integer, impossible since the reduced denominator exceeds one.
+
+\lead{A split fiber.} Let $S$ be its smaller side of size $s>0$. It spans at most $s\log_2 s$ edges. To see this, for $s>1$ split along a tree edge in a coordinate where two tuples differ. For parts of sizes $b\le d$ the crossing edges form a matching of size at most $b$. Induct from $s=1$, using $b\log_2(s/b)+d\log_2(s/d)\ge b$.
+
+For $s\le10rm^3$, sum the fiber degrees over $S$ and subtract twice the internal weight. By \eqref{eq:fiber}, the crossing edges in this fiber contribute at least
+\[
+ 2(1-h_i)s(1-\lambda-2c\log_2 s)>s/2.
+\]
+Indeed $\log_2 s\le6\log_2 m$ by $r\le m^2$, and $12c\log_2 m<0.423$ at $512$ and decreases thereafter. Also $\lambda\le1/2029$.
+
+For larger $s$ the fiber boundary has size at least $s/m$. Take two independent uniform tuples of $H$ and change the first into the second one coordinate at a time. Membership in $S$ differs at the endpoints with probability $2(s/M)(1-s/M)\ge s/M$. A membership change in direction $j$ requires a line (all other coordinates fixed) meeting both sides. Each such line contains a boundary edge by connectivity. The line at that step is uniform among at least $M/m$ lines. A union bound gives the claim, so the margin is at least $0.48s/(m^2r)>1$.
+
+\lead{Assembling the cut.} Two split fibers suffice, as does one with $s\ge2$. A cut made of whole fibers is empty or crosses every copy of a edge of $F$ with nonzero weight. In the remaining case move the single exceptional vertex to make all fibers whole. If this new cut is nonempty, undoing the move loses at most one copy in one chosen crossing family, of margin at most $1/2$, and gains more than $1/2$ inside the split fiber. Otherwise the original cut consists of all edges at that vertex.
+
+\lead{From margins to a factor.} For disjoint $S,T\subseteq V(P)$ let $A$ range over the components of $P-S-T$. Write $e(A,T)$ and $x(A,T)$ for the number and weight of edges between sets, $E(S)$ for edges inside $S$, and $x(L)$ for the weight of an edge set $L$. The Belck--Tutte criterion \cite[Theorem 1.4]{5}, proved in the needed direction below, asks for
+\begin{equation}
+ 2|S|+\sum_{v\in T}(\deg_{P-S}v-2)\ge \#\{A:e(A,T)\text{ is odd}\}.
+ \label{eq:criterion}
+\end{equation}
+Using incident sum two, the left side expands to
+\[
+ 2x(E(S))+2(|E(T)|-x(E(T)))+\sum_A\bigl(x(A,S)+e(A,T)-x(A,T)\bigr).
+\]
+Each component term dominates its cut margin. For a cut consisting of all edges at one vertex, put $k=e(A,T)$. Its summand is $2+k-2x(A,T)\ge|2-k|$, at least one for odd $k$. Empty cuts have $k=0$. This proves \eqref{eq:criterion} and the second threshold.\pmark
+
+\newpage
+\setlength{\parskip}{3pt}\parttitle{7}{Proof of the factor criterion}
+\lead{Tutte's matching theorem.} Let $\oo(J)$ count odd-order components. If $\oo(J-X)\le|X|$ for every $X$, then $J$ has a perfect matching. Induct on the order, following Anderson (see West \cite{6}). Assume $J$ nonempty. Its order is even by $X=\varnothing$, so every singleton gives equality by parity. Choose a maximal equality set $X$.
+
+Every component of $J-X$ is odd, since deleting one vertex in an even component would preserve equality. For any such odd component $A$ and $v\in A$, $A-v$ meets the induction hypothesis. Otherwise deleting some $Y$ there leaves at least $|Y|+2$ odd components by parity. With the other $|X|-1$ this contradicts maximality or the bound at $X\cup Y\cup\{v\}$.
+
+Each $U\subseteq X$ touches at least $|U|$ components, since untouched ones remain odd components after deleting $X\setminus U$. Hall's lemma pairs $X$ to distinct components, exhausting them. Use a joining edge for each pair and match the remainders by induction.
+
+\lead{Reduction to matching \cite{7}.} Make two clones per vertex of $P$ and a port per incidence $(v,e)$. Join each port to both clones of $v$ and to the opposite port of $e$. In a perfect matching the ports of $e$ match each other or both match clones. The original edges in the latter case form a $2$-factor.
+
+In this graph $J$ choose a smallest $X$ maximizing $\oo(J-X)-|X|$. Each deleted vertex touches at least three surviving components. Otherwise restoring it loses at most one odd component, contradicting minimality. Hence clones are deleted in pairs (a surviving twin connects all remaining ports). Where both are deleted (set $S$), all ports survive. Else either all ports are deleted (set $T$) or all survive, since a surviving port connects the clones and each port has only one other neighbor.
+
+Isolated clones at $T$ and isolated ports at $S$ give $2|T|+e(S,T)$ odd components. Edges within $S$ leave isolated pairs. Each component $A$ of $P-S-T$ gives one component with two clones per vertex, paired ports on internal edges and edges to $S$, and one port per edge to $T$. Its parity is therefore that of $e(A,T)$. Since $|X|=2|S|+\sum_{v\in T}\deg_P v$, \eqref{eq:criterion} gives $\oo(J-X)-|X|\le0$. Tutte's theorem applies.\pmark
+
+\setlength{\parskip}{1.8pt}\renewcommand{\baselinestretch}{1.0}\normalsize
+\references
+\bibentry{1}{P. L. Clark. \href{https://arxiv.org/abs/1306.6436}{Graph derangements}. 2013, Thm. 9 and Rem. 3.8.}
+\bibentry{2}{S. Diskin and A. Geisler. \href{https://arxiv.org/abs/2404.14020v4}{Perfect matching in product graphs and in their random subgraphs}. 2026, Thm. 1.}
+\bibentry{3}{A. Geisler. \href{https://arxiv.org/abs/2612.28690v1}{Cartesian products of high dimension are Hamiltonian}. 2026, Thm. 1.2.}
+\bibentry{4}{S. Akbari, S. Friedland, K. Markstr\"om and S. Zare. \href{https://arxiv.org/abs/1503.07131}{On 1-sum flows in undirected graphs}. 2015.}
+\bibentry{5}{A. V. Kostochka, A. Raspaud, B. Toft, D. B. West and D. Zirlin. \href{https://www.dwest.web.illinois.edu/pubs/evenfac.pdf}{Cut-edges and regular factors in regular graphs of odd degree}. 2019, Thm. 1.4.}
+\bibentry{6}{D. B. West. \href{https://www.cse.iitd.ac.in/~naveen/courses/CSL851/galledm.pdf}{A short proof of the Berge--Tutte Formula and the Gallai--Edmonds Structure Theorem}.}
+\bibentry{7}{W. T. Tutte. \href{https://doi.org/10.4153/CJM-1954-033-3}{A short proof of the factor theorem for finite graphs}. \emph{Canad. J. Math.} 6 (1954), 347--352.}
+\provenance{Sinity directed the research. AI systems developed, reviewed and wrote the proofs. No formal verification or human mathematical review.}
+\end{document}

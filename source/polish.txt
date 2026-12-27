@@ -905,3 +905,18 @@ The <a>weighted switches proof</a> rules out two proposed hypotheses. The genera
 
 aiXiv (earlier title)
 aiXiv (wcześniejszy tytuł)
+
+<a>Exact thresholds for cycle covers of Cartesian products</a> · <a>TeX</a>
+<a>Dokładne progi dla pokryć cyklami w iloczynach kartezjańskich</a> · <a>TeX</a>
+
+How many factors force disjoint cycles to cover every vertex? This draft treats two definitions of a cycle cover. The proofs have no Lean or human review.
+Ile czynników wystarczy, by rozłączne cykle pokryły wszystkie wierzchołki? W pracy rozważamy dwie definicje pokrycia cyklami. Dowody czekają na weryfikację przez człowieka i formalizację w Leanie.
+
+<b>Supplement · 27 December 2026</b>
+<b>Uzupełnienie · 27 grudnia 2026</b>
+
+<a>The second deletion inequality on forests</a> · <a>Lean</a>
+<a>Druga nierówność dla lasów po usunięciu wiersza</a> · <a>Lean</a>
+
+The proof in Lean covers weighted forests with any number of rows. The general inequality remains open.
+Dowód w Leanie obejmuje lasy z wagami i dowolną liczbą wierszy. Ogólny przypadek nierówności pozostaje otwarty.
