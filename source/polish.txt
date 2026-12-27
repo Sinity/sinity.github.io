@@ -948,8 +948,8 @@ W Leanie sprawdzono oszacowanie dla pięciu wierszy i opis wszystkich przypadkó
 <a>The deletion inequality on five and six rows</a> · <a>TeX</a>
 <a>Nierówność po usunięciu wiersza w układach pięciu i sześciu wierszy</a> · <a>TeX</a>
 
-The paper proves the second inequality and classifies equality for five and six weighted rows. The six-row argument is a written proof.
-Praca zawiera dowód drugiej nierówności i klasyfikację przypadków równości dla pięciu i sześciu wierszy z wagami. Dowód dla sześciu wierszy jest pisemny.
+The paper proves the second inequality and classifies equality for five and six weighted rows.
+Praca zawiera dowód drugiej nierówności i klasyfikację przypadków równości dla pięciu i sześciu wierszy z wagami.
 
 @A degree-sequence lower bound for hard-core variance
 Dolne ograniczenie wariancji w modelu twardego rdzenia w zależności od ciągu stopni
@@ -1010,3 +1010,9 @@ Kod w Leanie f72c083
 
 Davies, Sandhu and Tan
 Davies, Sandhu i Tan
+
+<a>The second deletion inequality on six weighted rows</a> · <a>Lean</a>
+<a>Druga nierówność po usunięciu wiersza w układzie sześciu wierszy z wagami</a> · <a>Lean</a>
+
+Lean verifies that each deletion count is positive and the sum of their reciprocals is at most one. The equality classification has a written proof.
+W Leanie sprawdzono, że po usunięciu dowolnego wiersza liczba ważona jest dodatnia, a suma odwrotności tych liczb nie przekracza jedności. Klasyfikację przypadków równości udowodniono w tekście pracy.
