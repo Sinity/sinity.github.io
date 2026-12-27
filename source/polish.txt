@@ -938,3 +938,9 @@ O ile poprawia się prognoza po każdym dodatkowym odczycie? Zależy to od struk
 
 A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open.
 W najmniejszym kontrprzykładzie do hipotezy ważonej każdy przekrój musi zawierać wiele konfliktów. W dowodzie pozostaje otwarty jeden przypadek graniczny.
+
+<a>The second deletion inequality on five weighted rows</a> · <a>Lean</a>
+<a>Druga nierówność po usunięciu wiersza w układzie pięciu wierszy z wagami</a> · <a>Lean</a>
+
+Lean verifies the bound and characterizes equality for five rows.
+W Leanie sprawdzono oszacowanie dla pięciu wierszy i opis wszystkich przypadków równości.
