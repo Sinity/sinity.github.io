@@ -71,6 +71,7 @@ def translate(page):
     html = re.sub(r"(/figures/preview(?:-math)?)\.png", r"\1-pl.png", html)
     html = re.sub(r'((?:src|href)=")((?:\.\./)?(?:figures|fonts|style))', r"\1../\2", html)
     html = html.replace('href="papers/', 'href="../../math/papers/')                 # the same files for both languages
+    html = html.replace('href="/math/entropy/"', 'href="/math/entropy/?lang=pl"')
     head, body = html.split("</head>")
     head = re.sub(r"(<title>)(.*?)(</title>)", lambda m: m[1] + look(m[2]) + m[3], head)
     head = re.sub(r'((?:description|og:title|image:alt)" content=")([^"]*)', lambda m: m[1] + typeset(look(m[2])), head)

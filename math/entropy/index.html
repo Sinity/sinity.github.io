@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two sites, one correction · Sinity</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17213a;--paper:#f9f7ef;--green:#d2f579;--violet:#baa5ff;--line:#c7c7bf}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+html:lang(en) [lang=pl],html:lang(pl) [lang=en]{display:none}
+main,header,footer{width:min(1120px,90%);margin:auto}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:21px 0;border-bottom:1px solid var(--ink)}
+small,button,summary,header,output,footer{font:600 13px/1.5 ui-monospace,monospace}
+small,header{letter-spacing:.08em;text-transform:uppercase}
+button{color:inherit;background:none;border:1px solid;border-radius:30px;padding:10px 16px;cursor:pointer}
+button:hover{outline:1px solid}button[aria-pressed=true]{background:var(--green);color:var(--ink);border-color:var(--green)}
+:focus-visible{outline:3px solid #ec7245;outline-offset:3px}
+h1,h2,.math,.lead{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+h1{font-size:clamp(48px,6.6vw,92px);line-height:1;letter-spacing:-.055em;margin:0}
+.intro,section,.lab{display:grid;grid-template-columns:1.13fr 1fr;gap:5%;align-items:center;padding:46px 0}
+.lead{font-size:clamp(21px,2vw,29px);line-height:1.3;margin:0}
+.lab{background:var(--ink);color:var(--paper);border-radius:18px;padding:30px;gap:4%}
+svg{display:block;width:100%;font:15px monospace}
+nav{justify-content:flex-start;gap:8px;margin:12px 0 22px}
+nav button{font-size:19px;line-height:1.1;min-width:49px}
+input{width:100%;accent-color:var(--green);height:32px;margin:0}
+output{color:var(--green);font-size:17px}
+.lab p{font-size:15px;margin:9px 0}
+.lab .math{font-size:clamp(23px,2.4vw,34px);color:var(--green);margin:0}
+.lab small{color:var(--violet)}
+.rule{border-top:1px solid #626a81;padding-top:16px;margin-top:12px}
+section{align-items:start;border-top:1px solid var(--line);margin-top:32px}
+h2{font-size:clamp(32px,3.8vw,52px);line-height:1.06;letter-spacing:-.035em;margin:12px 0 18px}
+p{margin:0 0 16px}a{color:inherit;text-underline-offset:4px}
+.math{font-size:clamp(20px,2vw,27px);line-height:1.5;font-variant-numeric:lining-nums}
+section>div{min-width:0}aside{min-width:0;align-self:center}
+details{border-block-end:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;color:#58459a;padding:6px 0}
+pre{overflow:auto;background:var(--ink);color:var(--paper);padding:18px;border-radius:8px;font:14px/1.65 monospace}
+table{width:100%;border-collapse:collapse;font:14px/1.6 monospace;text-align:right}
+th,td{padding:10px 3px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}tr.selected{background:#e5ddff}td:last-child{background:#e5efcc}
+footer{overflow-wrap:anywhere;border-top:1px solid;padding:25px 0 48px}
+@media(max-width:900px){.intro,section,.lab{grid-template-columns:100%;gap:20px;padding:26px 0}main,header,footer{max-width:640px}.lab{padding:18px}svg{max-width:500px;margin:auto}section{margin-top:20px}}
+@media(max-width:500px){body{font-size:16px}.lab{padding:14px}small,header{font-size:11px}nav button{padding:10px}table{font-size:clamp(10px,3vw,14px)}.row{gap:4px}output{font-size:14px}header{padding:14px 0}h1{font-size:12vw}}
+</style>
+<header><span>◩ &nbsp; Sinity / <a lang="en" href="../">Mathematics</a><a lang="pl" href="/pl/math/">Matematyka</a></span><button id="language" lang="und">Polski</button></header>
+<main>
+<div class="intro">
+<h1><span lang="en">Two sites,<br>one correction</span><span lang="pl">Dwa miejsca,<br>jedna poprawka</span></h1>
+<p class="lead"><span lang="en">A tiny change in four areas reverses a proposed inequality for Rényi sums. Follow the signs from a square to a proof in Lean.</span><span lang="pl">Drobna zmiana czterech pól odwraca proponowaną nierówność dla sum Rényiego. Prześledź znaki od kwadratu po dowód w Leanie.</span></p>
+</div>
+<div class="lab">
+<svg viewBox="0 0 460 366" role="img" aria-labelledby="desc">
+<title id="desc"></title>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#394361"/></pattern>
+<pattern id="hatch" width=".07" height=".07" viewBox="0 0 9 9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" stroke="#baa5ff" stroke-opacity=".6" stroke-width="1.3"/></pattern></defs>
+<rect width="460" height="315" fill="url(#grid)"/>
+<g transform="translate(102 271) scale(180 -180)" stroke-width=".012">
+<path d="M-.35 0H1.85 M0 -.18V1.46" stroke="#8089a1" stroke-width=".006"/>
+<rect id="base" stroke="#f9f7ef" fill="none" stroke-dasharray=".03 .025"/>
+<polygon id="area" fill="url(#hatch)" stroke="#baa5ff"/>
+<path id="vectors" stroke="#d2f579" fill="none"/>
+<g fill="#d2f579"><circle r=".026"/><circle id="u" r=".026"/><circle id="v" r=".026"/></g>
+</g>
+<g fill="#fff"><text x="78" y="292">0</text><text x="277" y="292">1</text><text x="78" y="96">1</text>
+<text x="12" y="349" id="column1"/><text x="240" y="349" id="column2"/></g>
+</svg>
+<div>
+<small><span lang="en">Choose the row signs</span><span lang="pl">Wybierz znaki wierszy</span> · (s, t)</small>
+<nav aria-label="(s, t)"><button aria-label="+1, +1" aria-pressed="true">+ +</button><button aria-label="+1, −1" aria-pressed="false">+ −</button><button aria-label="−1, +1" aria-pressed="false">− +</button><button aria-label="−1, −1" aria-pressed="false">− −</button></nav>
+<label class="row" for="k"><span lang="en">Coupling</span><span lang="pl">Sprzężenie</span><output id="coupling"></output></label>
+<input id="k" type="range" min="0" max="12" value="10">
+<div class="row"><small id="status"></small><button id="reset"><span lang="en">Reset</span><span lang="pl">Przywróć</span></button></div>
+<div class="rule" aria-live="polite">
+<p class="math" id="value"></p>
+<p id="effect"></p>
+<p><span lang="en">Dashed rectangle → striped parallelogram. The green sides are the matrix columns.</span><span lang="pl">Przerywany prostokąt → kreskowany równoległobok. Zielone boki to kolumny macierzy.</span></p>
+</div></div></div>
+<section><div><small>01 / <span lang="en">Geometry</span><span lang="pl">Geometria</span></small>
+<h2><span lang="en">Where the tilt comes from</span><span lang="pl">Skąd to nachylenie?</span></h2>
+<p lang="en">Start with a wave on the unit circle, parametrized by turns. The constant term gives the diagonal. Splitting the cosine into two opposite frequencies gives half its amplitude to each off-diagonal entry.</p>
+<p lang="pl">Zacznijmy od fali na okręgu, gdzie pełny obrót ma długość 1. Wyraz stały trafia na przekątną. Rozkład cosinusa na dwie przeciwne częstotliwości daje po połowie amplitudy obu wyrazom poza przekątną.</p>
+<div class="math">h(x) = ¼ + ⅕ cos(2πx)<br>1/20 ≤ h(x) ≤ 9/20</div></div>
+<aside>
+<p lang="en">Multiply the two rows by s and t, then add the identity. With c = 1/10 the columns are u = (1 + s/4, tc) and v = (sc, 1 + t/4). Their determinant is the area above.</p>
+<p lang="pl">Pomnóż wiersze przez s i t, a następnie dodaj macierz jednostkową. Dla c = 1/10 kolumny to u = (1 + s/4, tc) i v = (sc, 1 + t/4). Ich wyznacznik to pole na rysunku.</p>
+<p class="math">D = (1 + s/4)(1 + t/4) − stc²</p>
+<details><summary>Lean · Pair.lean · L37–44</summary><pre tabindex="0">def h (t : Torus) : ℝ := 1/4 + (AddCircle.fourier 1 t).re / 5
+
+lemma range_h (t : Torus) : 1/20 ≤ h t ∧ h t ≤ 9/20 := by
+  have u := Complex.abs_re_le_norm (AddCircle.fourier 1 t)
+  rw [AddCircle.fourier_apply, Circle.norm_coe, abs_le] at u
+  unfold h
+  rw [AddCircle.fourier_apply]
+  constructor &lt;;&gt; linarith</pre><a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean#L37-L44">GitHub ↗</a></details> <details><summary>Lean · Pair.lean · L46–63</summary><pre tabindex="0">def coeff (f : Torus → ℝ) := AddCircle.fourierCoeff (fun t =&gt; (f t : ℂ))
+
+lemma modes (n : ℤ) : coeff h n =
+    (1/4 : ℂ) * Pi.single (M := fun _ : ℤ =&gt; ℂ) (0 : ℤ) (1 : ℂ) n +
+    1/10 * Pi.single (M := fun _ : ℤ =&gt; ℂ) (1 : ℤ) (1 : ℂ) n +
+    1/10 * Pi.single (M := fun _ : ℤ =&gt; ℂ) (-1 : ℤ) (1 : ℂ) n := by
+  let m (c : ℂ) (k : ℤ) := fun t : Torus =&gt; c * AddCircle.fourier k t
+  have im (c k) : Integrable (m c k) AddCircle.haarAddCircle :=
+    ((continuous_const (y := c)).mul (AddCircle.fourier k).continuous).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  have hm : (fun t =&gt; (h t : ℂ)) = m (1/4) 0 + m (1/10) 1 + m (1/10) (-1) := by
+    funext t
+    simp only [Pi.add_apply, m, AddCircle.fourier_zero, AddCircle.fourier_neg, h]
+    apply Complex.ext &lt;;&gt; simp [-AddCircle.fourier_apply]
+    ring
+  unfold coeff
+  rw [hm, AddCircle.fourierCoeff_add ((im _ _).add (im _ _)) (im _ _), AddCircle.fourierCoeff_add (im _ _) (im _ _)]
+  simp only [Pi.add_apply, m, AddCircle.fourierCoeff_const_mul, AddCircle.fourierCoeff_fourier]</pre><a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean#L46-L63">GitHub ↗</a></details> <details><summary>Lean · Pair.lean · L67–88</summary><pre tabindex="0">lemma cosine (x : ℝ) : h (x : Torus) = 1/4 + Real.cos (2 * Real.pi * x) / 5 := by
+  rw [h, AddCircle.fourier_coe_apply, Complex.exp_re]
+  simp
+
+lemma data_h : coeff h 0 = 1/4 ∧ coeff h (-1) = 1/10 ∧ coeff h 1 = 1/10 := by
+  norm_num [modes, Pi.single_apply]
+
+def oneDet (f : Torus → ℝ) (s : ℝ) : ℂ :=
+  det ((1 : Matrix (Fin 1) (Fin 1) ℂ) + diagonal ![(s : ℂ)] * !![coeff f 0])
+
+def twoDet (f : Torus → ℝ) (s t : ℝ) : ℂ :=
+  det ((1 : Matrix (Fin 2) (Fin 2) ℂ) + diagonal ![(s : ℂ), (t : ℂ)] *
+    !![coeff f 0, coeff f (-1); coeff f 1, coeff f 0])
+
+lemma single (s : ℝ) : oneDet h s = ((1 + s/4 : ℝ) : ℂ) := by
+  simp [oneDet, diagonal_mul, data_h.1]
+  ring
+
+lemma pair (s t : ℝ) : twoDet h s t =
+    (((1+s/4)*(1+t/4)-s*t/100 : ℝ) : ℂ) := by
+  simp [twoDet, det_fin_two, diagonal_mul, data_h.1, data_h.2.1, data_h.2.2]
+  ring</pre><a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean#L67-L88">GitHub ↗</a></details> <details><summary>Lean · Pair.lean · L90–101</summary><pre tabindex="0">/-- All six inputs to real exponentiation are strictly positive real determinants. -/
+theorem positive :
+    (∀ s : ℝ, s = 1 ∨ s = -1 → ∃ x : ℝ, 0 &lt; x ∧ oneDet h s = ↑x) ∧
+    (∀ s t : ℝ, (s = 1 ∨ s = -1) → (t = 1 ∨ t = -1) →
+      ∃ x : ℝ, 0 &lt; x ∧ twoDet h s t = ↑x) := by
+  constructor
+  · intro s hs
+    refine ⟨_, ?_, single s⟩
+    rcases hs with rfl | rfl &lt;;&gt; norm_num
+  · intro s t hs ht
+    refine ⟨_, ?_, pair s t⟩
+    rcases hs with rfl | rfl &lt;;&gt; rcases ht with rfl | rfl &lt;;&gt; norm_num</pre><a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean#L90-L101">GitHub ↗</a></details>
+</aside></section>
+<section><div><small>02 / <span lang="en">The comparison</span><span lang="pl">Porównanie</span></small>
+<h2><span lang="en">Two losses, two gains</span><span lang="pl">Dwie straty, dwa zyski</span></h2>
+<p lang="en">Set c back to 1/10. Each matching pair loses 1/100. Each mixed pair gains it. At power 1 the changes cancel. At power 101/100, the two middle gains outweigh the losses at the extremes.</p>
+<p lang="pl">Wróćmy do c = 1/10. Zgodne znaki dają stratę 1/100, różne dają taki sam zysk. Przy wykładniku 1 zmiany się znoszą. Przy 101/100 zyski dwóch środkowych składników przewyższają straty skrajnych.</p>
+<p lang="en">Write P for the dashed area. Averaging P<sup>q</sup> over all four signs gives the square of the one-site mean because the two factors separate. Averaging D<sup>q</sup> gives the two-site sum.</p>
+<p lang="pl">Niech P oznacza pole prostokąta. Średnia P<sup>q</sup> dla czterech par znaków to kwadrat średniej dla jednego miejsca, bo czynniki można rozdzielić. Średnia D<sup>q</sup> daje sumę dla dwóch miejsc.</p>
+<details><summary>Lean · Pair.lean · L103–119</summary><pre tabindex="0">def sigma1 (f : Torus → ℝ) (r : ℝ) :=
+  ((oneDet f 1).re ^ r + (oneDet f (-1)).re ^ r) / 2
+
+def sigma2 (f : Torus → ℝ) (r : ℝ) :=
+  ((twoDet f 1 1).re ^ r + (twoDet f 1 (-1)).re ^ r +
+   (twoDet f (-1) 1).re ^ r + (twoDet f (-1) (-1)).re ^ r) / 4
+
+lemma independent : sigma1 h q * sigma1 h q =
+    ((25/16 : ℝ)^q + 2*(15/16 : ℝ)^q + (9/16 : ℝ)^q)/4 := by
+  norm_num [sigma1, single]
+  have prod (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) : (x*y)^q = x^q * y^q := Real.mul_rpow hx hy
+  rw [show (25/16 : ℝ) = 5/4 * (5/4) by norm_num,
+      show (15/16 : ℝ) = 5/4 * (3/4) by norm_num,
+      show (9/16 : ℝ) = 3/4 * (3/4) by norm_num,
+      prod (5/4) (5/4) (by norm_num) (by norm_num), prod (5/4) (3/4) (by norm_num) (by norm_num),
+      prod (3/4) (3/4) (by norm_num) (by norm_num)]
+  ring</pre><a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean#L103-L119">GitHub ↗</a></details></div><aside>
+<p class="math">q = 101/100<br>P<sup>q</sup> &lt; U / 10⁸ &nbsp; · &nbsp; D<sup>q</sup> &gt; L / 10⁸</p>
+<table><thead><tr><th>s,t</th><th>P</th><th>U</th><th>D</th><th>L</th></tr></thead><tbody><tr><th>++</th><td>25/16</td><td>156948882</td><td>621/400</td><td>155934396</td></tr><tr><th>+−, −+</th><td>15/16</td><td>93689515</td><td>379/400</td><td>94698916</td></tr><tr><th>−−</th><td>9/16</td><td>55927287</td><td>221/400</td><td>54923171</td></tr></tbody></table>
+<p lang="en">The violet row follows your signs at c = 1/10. Count the middle row twice. The sum of the lower numerators beats the sum of the upper ones by exactly 200.</p>
+<p lang="pl">Fioletowy wiersz odpowiada wybranym znakom dla c = 1/10. Środkowy wiersz liczymy dwa razy. Suma liczników dolnych oszacowań przewyższa sumę liczników górnych dokładnie o 200.</p>
+<p lang="en">How can integers settle a fractional power? Both sides are positive. Raise them to the hundredth power, then clear denominators. For the first striped area this gives</p>
+<p lang="pl">Jak porównać potęgi ułamkowe za pomocą liczb całkowitych? Obie strony są dodatnie. Podnieś je do setnej potęgi i usuń mianowniki. Dla pierwszego kreskowanego pola otrzymasz</p>
+<p>155934396<sup>100</sup> · 400<sup>101</sup> &lt; 621<sup>101</sup> · (10⁸)<sup>100</sup>.</p>
+<details><summary>Lean · Pair.lean · L14–24</summary><pre tabindex="0">def q : ℝ := 101 / 100
+
+lemma clearOrder {x : ℝ} (hx : 0 ≤ x) : (x ^ q) ^ (100 : ℕ) = x ^ (101 : ℕ) := by
+  rw [← Real.rpow_mul_natCast hx, show q * ↑(100 : ℕ) = ↑(101 : ℕ) by norm_num [q],
+    Real.rpow_natCast]
+
+lemma lower {x y : ℝ} (hx : 0 ≤ x) (h : y ^ 100 &lt; x ^ 101) : y &lt; x ^ q :=
+  lt_of_pow_lt_pow_left₀ 100 (Real.rpow_nonneg hx _) (by rwa [clearOrder hx])
+
+lemma upper {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x ^ 101 &lt; y ^ 100) : x ^ q &lt; y :=
+  lt_of_pow_lt_pow_left₀ 100 hy (by rwa [clearOrder hx])</pre><a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean#L14-L24">GitHub ↗</a></details> <details><summary>Lean · Pair.lean · L26–35</summary><pre tabindex="0">theorem certificate :
+    (25/16 : ℝ)^q + 2*(15/16 : ℝ)^q + (9/16 : ℝ)^q + 1/1000000 &lt;
+    (621/400 : ℝ)^q + 2*(379/400 : ℝ)^q + (221/400 : ℝ)^q := by
+  have a : (155934396/100000000 : ℝ) &lt; (621/400 : ℝ)^q := lower (by norm_num) (by norm_num)
+  have b : (94698916/100000000 : ℝ) &lt; (379/400 : ℝ)^q := lower (by norm_num) (by norm_num)
+  have c : (54923171/100000000 : ℝ) &lt; (221/400 : ℝ)^q := lower (by norm_num) (by norm_num)
+  have d : (25/16 : ℝ)^q &lt; 156948882/100000000 := upper (by norm_num) (by norm_num) (by norm_num)
+  have e : (15/16 : ℝ)^q &lt; 93689515/100000000 := upper (by norm_num) (by norm_num) (by norm_num)
+  have f : (9/16 : ℝ)^q &lt; 55927287/100000000 := upper (by norm_num) (by norm_num) (by norm_num)
+  linarith only [a,b,c,d,e,f]</pre><a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean#L26-L35">GitHub ↗</a></details></aside></section>
+<section><div><small>03 / FLQ.counterexample</small>
+<h2><span lang="en">The inequality flips</span><span lang="pl">Nierówność zmienia zwrot</span></h2>
+<p class="math">Σ₁(h, q)² + 1/4 000 000 &lt; Σ₂(h, q)</p>
+<p lang="en">Divide the certified difference by four. The gap exceeds 200/(4 · 10⁸), twice the margin stated in Lean. Even the split 1 + 1 breaks the proposed upper bound Σ₂ ≤ Σ₁².</p>
+<p lang="pl">Dzielimy oszacowanie różnicy przez cztery. Luka przekracza 200/(4 · 10⁸), czyli dwukrotność marginesu z dowodu w Leanie. Już podział 1 + 1 obala proponowane ograniczenie Σ₂ ≤ Σ₁².</p></div>
+<aside><p lang="en">Lean verifies this example at q = 101/100 and c = 1/10. Other slider positions illustrate the determinant only. The entropy rate theorem in the paper lies outside this file.</p>
+<p lang="pl">Lean sprawdza ten przykład dla q = 101/100 i c = 1/10. Pozostałe pozycje suwaka ilustrują jedynie wyznacznik. Twierdzenie z artykułu o tempie entropii wykracza poza ten plik.</p>
+<details><summary>Lean · Pair.lean · L121–130</summary><pre tabindex="0">theorem counterexample :
+    Continuous h ∧ (∀ t, 0 ≤ h t ∧ h t ≤ 1) ∧
+    (∀ x : ℝ, h (x : Torus) = 1/4 + Real.cos (2 * Real.pi * x) / 5) ∧
+    q = 101/100 ∧ 1 &lt; q ∧ sigma1 h q * sigma1 h q + 1/4000000 &lt; sigma2 h q := by
+  refine ⟨continuous_const.add (((AddCircle.fourier 1).continuous.re).div_const _),
+    fun t =&gt; ?_, cosine, rfl, by norm_num [q], ?_⟩
+  · constructor &lt;;&gt; linarith [range_h t]
+  · rw [independent]
+    norm_num [sigma2, pair]
+    linarith only [certificate]</pre><a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean#L121-L130">GitHub ↗</a></details>
+</aside></section></main>
+<footer><p><a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/Pair.lean">Pair.lean ↗</a> · <a href="https://github.com/Sinity/determinantal-entropy/blob/9c3bbd8e422dd87d4ffb4aa70d53f97e98aea0fc/rates.pdf"><span lang="en">Paper</span><span lang="pl">Artykuł</span> ↗</a> · Lean + Mathlib 4.37.1</p>
+<p lang="en">Research directed by Sinity. Proofs, exposition and code by AI systems. Reported axioms for the theorem are propext, Classical.choice and Quot.sound.</p>
+<p lang="pl">Badania pod kierunkiem Sinity. Dowody, tekst i kod opracowały systemy AI. Zgłoszone aksjomaty twierdzenia to propext, Classical.choice i Quot.sound.</p>
+SHA-256 · b268cb2561c61385a07532cca402dcd5b00c7d3f9655246f9c381861c8f370f7</footer>
+<script>
+const el=id=>document.getElementById(id), buttons=[...document.querySelectorAll('nav button')];
+let pl=new URLSearchParams(location.search).get('lang')==='pl', choice=0;
+const tr=(a,b)=>pl?b:a;
+function fraction(n,d){
+ let a=Math.abs(n),b=d;
+ while(b)[a,b]=[b,a%b];
+ return (n<0?'−':'')+Math.abs(n)/a+(a===d?'':'/'+d/a);
+}
+function draw(){
+ const s=choice<2?1:-1,t=choice%2?-1:1,k=Number(el('k').value);
+ const x=100+25*s,y=100+25*t,r=s*k,z=t*k;
+ const u=[x/100,z/100],v=[r/100,y/100];
+ el('base').setAttribute('width',u[0]);el('base').setAttribute('height',v[1]);
+ el('area').setAttribute('points','0,0 '+u+' '+[(x+r)/100,(y+z)/100]+' '+v);
+ el('vectors').setAttribute('d','M'+u+'L0,0 '+v);
+ for(const [id,p] of [['u',u],['v',v]]){
+  el(id).setAttribute('cx',p[0]);el(id).setAttribute('cy',p[1]);
+ }
+ el('column1').textContent='u = ('+fraction(x,100)+', '+fraction(z,100)+')';
+ el('column2').textContent='v = ('+fraction(r,100)+', '+fraction(y,100)+')';
+ el('coupling').textContent='c = '+fraction(k,100);
+ el('k').setAttribute('aria-valuetext',el('coupling').textContent);
+ el('status').textContent=k===10?tr('Theorem setting','Dane twierdzenia'):tr('Exploration','Eksperyment');
+ el('value').textContent=fraction(x*y,10000)+(s===t?' − ':' + ')+fraction(k*k,10000)+' = '+fraction(x*y-r*z,10000);
+ el('effect').textContent=!k?tr('At zero the areas coincide.','Przy zerze pola są równe.'):s===t?tr('Equal signs shrink the area.','Zgodne znaki zmniejszają pole.'):tr('Opposite signs enlarge the area.','Przeciwne znaki zwiększają pole.');
+ el('desc').textContent=tr('Area','Pole')+' '+el('value').textContent+' '+el('column1').textContent+' '+el('column2').textContent;
+ document.querySelectorAll("tbody tr").forEach((row,i)=>row.classList.toggle("selected",i===[0,1,1,2][choice]));
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===choice));
+ document.documentElement.lang=pl?'pl':'en';
+ el('language').textContent=tr('Polski','English');
+ document.title=tr('Two sites, one correction','Dwa miejsca, jedna poprawka')+' · Sinity';
+}
+buttons.forEach((b,i)=>b.onclick=()=>{choice=i;draw()});
+el('language').onclick=()=>{pl=!pl;draw()};
+el('reset').onclick=()=>{choice=0;el('k').value=10;draw()};
+el('k').oninput=draw;
+draw();
+</script></html>
