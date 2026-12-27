@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Twenty-five papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Dwadzieścia pięć prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Thirty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Trzydzieści cztery prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -777,14 +777,14 @@ Przeczytaj trzeci wiersz od końca. Iloczyn 8 jednakowych liczb daje 43. Każda 
 ↑ Six questions
 ↑ Sześć pytań
 
-Each member must be a subset of an odd number of members, including itself. How many families qualify? One paper.
-Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, wliczając siebie. Ile rodzin spełnia ten warunek? Jedna praca.
+Each member must be a subset of an odd number of members, including itself. How many families qualify? Two papers.
+Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, wliczając siebie. Ile rodzin spełnia ten warunek? Dwie prace.
 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Three papers.
-Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Trzy prace.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Four papers.
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Cztery prace.
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -822,8 +822,8 @@ Source 4ab5366
 Rényi entropy
 Entropia Rényiego
 
-How much uncertainty does each new observation add? One paper.
-O ile rośnie niepewność z każdą kolejną obserwacją? Jedna praca.
+How much uncertainty does each new observation add? Six papers.
+O ile rośnie niepewność z każdą kolejną obserwacją? Sześć prac.
 
 Can a limit survive a failed inequality?
 Czy granica istnieje mimo fałszywej nierówności?
@@ -1143,8 +1143,8 @@ Dla n wierszy po 2d wierzchołków i co najwyżej d sąsiadów każdego wierzcho
 For a given degree the base is larger: above 5.29 for d = 10 and above 218.8 for d = 1000. At load one half independent variables avoid all conflicts with probability at least 12.91⁻ⁿ. Another question is how rarely two independent samples can be made to agree, and whether the ring is the hardest case. The paper confirms this for systems made from pairs of rows by splitting rows.
 Dla konkretnego stopnia podstawa jest większa: ponad 5,29 dla d = 10 i ponad 218,8 dla d = 1000. Przy obciążeniu jedna druga niezależne zmienne unikają wszystkich konfliktów z prawdopodobieństwem co najmniej 12,91⁻ⁿ. Inne pytanie brzmi: jak rzadko mogą się zgadzać dwie niezależne próbki i czy pierścień jest najtrudniejszym przypadkiem. Praca potwierdza to dla układów powstających z par wierszy przez dzielenie wierszy.
 
-<b>Written proofs, not in Lean:</b> all new results, including the count. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic. The bound with divisor 9 is verified in Lean.
-<b>Dowody na piśmie, nie w Leanie:</b> wszystkie nowe wyniki, w tym liczba wyborów. <b>Obliczenia:</b> kroki liczbowe i przykład z pięcioma wierszami używają dokładnej arytmetyki. Oszacowanie z dzielnikiem 9 jest sprawdzone w Leanie.
+<b>Lean:</b> Theorem 2, the main inequality behind the count, and parts of a supplement on two independent samples. The older bound with divisor 9 is in Lean too. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.
+<b>Lean:</b> twierdzenie 2, czyli główna nierówność używana przy zliczaniu, i części dodatku o dwóch niezależnych próbkach. W Leanie jest też starsze ograniczenie z dzielnikiem 9. <b>Dowody na piśmie, nie w Leanie:</b> ograniczenie z dzielnikiem 6,455 i pozostałe nowe wyniki. <b>Obliczenia:</b> kroki numeryczne i przykład z pięcioma wierszami korzystają z dokładnej arytmetyki.
 
 The proven base divided by d, for d = 10, 50, 100 and 1000. Dark bars show the previous paper, red bars the new one. The conjecture asks for a base of at least d.
 Udowodniona podstawa podzielona przez d, dla d = 10, 50, 100 i 1000. Ciemne słupki to poprzednia praca, czerwone to nowa. Według hipotezy podstawa wynosi co najmniej d.
@@ -1223,3 +1223,192 @@ Krzywa, która biegnie płasko wzdłuż osi, mija żółtą kropkę i zakrzywia 
 
 Source 8270e37
 Źródło 8270e37
+
+@Uniform cubical trees and the probability of collapse
+Jednostajne drzewa kostkowe i prawdopodobieństwo zapadania
+
+Take the squares of a cube in n dimensions. A square tree keeps all edges and as many squares as possible, so that no combination of the squares has zero boundary. The paper counts these trees up to a factor exp(o(D)), where D is the number of edges, and describes what surrounds a typical edge. It does the same for faces of every fixed dimension.
+Weź kwadraty kostki w n wymiarach. Drzewo kwadratowe zachowuje wszystkie krawędzie i możliwie wiele kwadratów, tak by żadna kombinacja kwadratów nie miała zerowego brzegu. Praca podaje liczbę takich drzew z dokładnością do czynnika exp(o(D)), gdzie D to liczba krawędzi, i opisuje otoczenie typowej krawędzi. To samo robi dla ścian każdego ustalonego wymiaru.
+
+Can you fold up a random tree by removing squares at free edges? The chance tends to zero. For faces of dimension three or more it is exponentially small. For squares it falls more slowly than that.
+Czy losowe drzewo można złożyć, usuwając kwadraty przy wolnych krawędziach? Szansa dąży do zera. Dla ścian wymiaru trzy i wyższego jest wykładniczo mała. Dla kwadratów maleje wolniej.
+
+<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> how fast the chance falls for squares.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> jak szybko maleje ta szansa dla kwadratów.
+
+Five of the six faces of a cube, seen through the open side. They form a tree. The sixth face would close the surface.
+Pięć z sześciu ścian sześcianu, widzianych przez otwartą stronę. Tworzą drzewo. Szósta ściana zamknęłaby powierzchnię.
+
+A square inside a larger square, with the corners joined.
+Kwadrat w większym kwadracie, z połączonymi rogami.
+
+Source bca2dbf
+Źródło bca2dbf
+
+@Common words along determinantal processes with unequal sampling
+Wspólne słowa w procesach wyznacznikowych przy nierównym próbkowaniu
+
+Several readers read a random pattern of zeros and ones, and each may choose a starting point from a list. How long is the longest word that all of them can read? For lists whose sizes are powers of n, its length divided by log n converges in probability to an explicit constant. This holds for every stationary determinantal process on the line whose bits are not all equal.
+Kilku czytelników odczytuje losowy wzór z zer i jedynek, a każdy może wybrać punkt startu ze swojej listy. Jak długie jest najdłuższe słowo, które wszyscy mogą odczytać? Gdy długości list są potęgami n, długość słowa podzielona przez log n zbiega według prawdopodobieństwa do jawnej stałej. Tak jest dla każdego stacjonarnego procesu wyznacznikowego na prostej, którego bity nie są wszystkie równe.
+
+The lists may have different sizes, and the readers may share one pattern or use independent copies. No mixing is assumed. A word shorter than the constant allows, by a fixed factor, has a chance below exp(−n<sup>δ</sup>) for some δ &gt; 0.
+Listy mogą mieć różne długości, a czytelnicy mogą korzystać z jednego wzoru albo z niezależnych kopii. Nie zakładamy mieszania. Szansa na słowo krótsze od przewidywanego o ustalony czynnik jest mniejsza niż exp(−n<sup>δ</sup>) dla pewnego δ &gt; 0.
+
+<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> a general criterion for almost sure convergence.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> ogólne kryterium zbieżności prawie na pewno.
+
+Two words of 14 bits. The pale bands mark the longest block they share. It has eight letters.
+Dwa słowa po 14 bitów. Jasne pasy oznaczają najdłuższy wspólny blok. Ma osiem liter.
+
+Two rows of filled and empty dots. A band in each row marks the same pattern of eight dots.
+Dwa rzędy pełnych i pustych kropek. Pas w każdym rzędzie oznacza ten sam układ ośmiu kropek.
+
+Source ade1868
+Źródło ade1868
+
+@Entropy extremes of determinantal processes with a prescribed value distribution
+Skrajne entropie procesów wyznacznikowych o zadanym rozkładzie wartości
+
+A function on the circle with values between 0 and 1 defines a stationary determinantal process. Rearrange its values. How large can the entropy get? Lyons and Steif asked this. The supremum is the entropy of independent bits of the same density, and only constant functions attain it. Functions come arbitrarily close exactly if their largest nonzero Fourier coefficient tends to 0.
+Funkcja na okręgu o wartościach od 0 do 1 wyznacza stacjonarny proces wyznacznikowy. Poprzestawiaj jej wartości. Jak duża może być entropia? Pytali o to Lyons i Steif. Kresem górnym jest entropia niezależnych bitów o tej samej gęstości i osiągają go tylko funkcje stałe. Funkcje zbliżają się do niego dowolnie blisko dokładnie wtedy, gdy ich największy niezerowy współczynnik Fouriera dąży do 0.
+
+For the smallest entropy the paper treats small deviations from a constant. There the minimum is attained exactly by an interval, possibly wrapped several times around the circle. The results hold in every dimension.
+W pytaniu o najmniejszą entropię praca zajmuje się małymi odchyleniami od stałej. Minimum daje tam dokładnie przedział, być może nawinięty kilka razy na okrąg. Wyniki obowiązują w każdym wymiarze.
+
+<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the smallest entropy among functions with values 0 and 1.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> najmniejsza entropia wśród funkcji o wartościach 0 i 1.
+
+Two sets that each cover half of a circle. For small deviations from a constant the single arc gives the least entropy. Scattered sets with small Fourier coefficients come close to independent bits.
+Dwa zbiory, z których każdy pokrywa połowę okręgu. Przy małych odchyleniach od stałej jeden łuk daje najmniejszą entropię. Rozproszone zbiory o małych współczynnikach Fouriera zbliżają się do niezależnych bitów.
+
+Two rings. In the first a single red arc covers one half. In the second many short red arcs cover one half.
+Dwa pierścienie. W pierwszym połowę zajmuje jeden czerwony łuk. W drugim połowę zajmuje wiele krótkich czerwonych łuków.
+
+@The discrete sine process maximizes entropy among processes with the same count variances
+Wariancje liczebności, entropia i proces sinusowy
+
+Count the ones in a window of j bits and let Vⱼ be the variance of this count. The entropy of every stationary sequence of bits is at most an explicit sum of these variances with positive weights. Equality holds for the discrete sine process.
+Policz jedynki w oknie z j bitów i niech Vⱼ będzie wariancją tej liczby. Entropia każdego stacjonarnego ciągu bitów jest najwyżej równa jawnej sumie tych wariancji z dodatnimi wagami. Równość zachodzi dla dyskretnego procesu sinusowego.
+
+So the sine process has the largest entropy among all stationary sequences of the same density whose counts fluctuate no more than its own. A sequence that almost reaches the bound must be close to the sine process. The paper also gives the entropy of the sine process as a series. At density one half it is about 0.5442, against 0.6931 for independent bits.
+Proces sinusowy ma więc największą entropię wśród stacjonarnych ciągów o tej samej gęstości, których liczebności nie wahają się bardziej niż jego własne. Ciąg, który prawie osiąga to ograniczenie, musi być bliski procesowi sinusowemu. Praca podaje też entropię procesu sinusowego jako szereg. Przy gęstości jedna druga wynosi ona około 0,5442, a dla niezależnych bitów 0,6931.
+
+<b>Written proof, not in Lean:</b> the whole result.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik.
+
+Variance of the number of ones in a window of 1 to 24 bits, at density one half. Dark dots show independent bits, red dots the sine process.
+Wariancja liczby jedynek w oknie od 1 do 24 bitów przy gęstości jedna druga. Ciemne kropki to niezależne bity, a czerwone proces sinusowy.
+
+Dark dots rise along a straight line. Red dots stay close to the bottom and rise very slowly.
+Ciemne kropki wznoszą się po linii prostej. Czerwone zostają nisko i rosną bardzo powoli.
+
+@Random exponentials at critical density and the words of a determinantal process
+Losowe funkcje wykładnicze przy gęstości krytycznej
+
+Keep each whole number with probability t, independently of the others, and use the kept numbers as frequencies. Can sums of these pure waves approximate every square-integrable function on a given part E of the circle? Almost surely yes if t is at least the share of the circle that E covers, and almost surely no otherwise. The case of equality is included.
+Zachowaj każdą liczbę całkowitą z prawdopodobieństwem t, niezależnie od pozostałych, i użyj zachowanych liczb jako częstości. Czy sumy takich fal przybliżą każdą funkcję całkowalną z kwadratem na danej części E okręgu? Prawie na pewno tak, jeśli t jest co najmniej równe udziałowi E w okręgu, a w przeciwnym razie prawie na pewno nie. Przypadek równości jest objęty wynikiem.
+
+E can be any measurable set, also in higher dimensions, but it has to be fixed before the numbers are drawn. The paper applies this to determinantal processes. It counts the words whose probability is at least exponentially small, and finds the limit of the Rényi entropy rates as the order goes to 0.
+E może być dowolnym zbiorem mierzalnym, także w wyższych wymiarach, ale trzeba go ustalić przed losowaniem liczb. Praca stosuje ten wynik do procesów wyznacznikowych. Zlicza słowa o prawdopodobieństwie co najmniej wykładniczo małym i wyznacza granicę tempa entropii Rényiego, gdy rząd dąży do 0.
+
+Left, a set E that covers exactly half of a square torus. Right, 144 lattice points, of which a fair coin kept 72.
+Po lewej zbiór E, który pokrywa dokładnie połowę kwadratowego torusa. Po prawej 144 punkty kraty, z których rzuty monetą zachowały 72.
+
+A square half filled below a wave, next to a grid of dots in which half of the dots are large.
+Kwadrat wypełniony do połowy poniżej fali, a obok siatka kropek, z których połowa jest duża.
+
+@The price of a short memory for one-dependent bits
+Cena krótkiej pamięci dla bitów jednozależnych
+
+In a one-dependent sequence the past and the future become independent as soon as one bit between them is left out. Predict the next bit from the last w bits instead of the whole past. How much do you lose in the worst case? If every bit is a function of two neighbours in an independent sequence, the largest loss is about 0.3459 / w bits for large w.
+W ciągu jednozależnym przeszłość i przyszłość stają się niezależne, gdy pominiemy jeden bit między nimi. Przewiduj następny bit na podstawie ostatnich w bitów zamiast całej przeszłości. Ile tracisz w najgorszym przypadku? Jeśli każdy bit jest funkcją dwóch sąsiadów w ciągu niezależnym, największa strata wynosi dla dużych w około 0,3459 / w bita.
+
+The worst case is a product of neighbouring signs with a small bias of order 1 / √w. For all other stationary one-dependent sequences the paper proves an upper bound of about 0.7923 / w bits.
+Najgorszy przypadek to iloczyny sąsiednich znaków z małym odchyleniem rzędu 1 / √w. Dla wszystkich innych stacjonarnych ciągów jednozależnych praca dowodzi ograniczenia około 0,7923 / w bita.
+
+<b>Written proof, not in Lean:</b> all bounds. <b>Computation:</b> the numerical constant. <b>Open:</b> the best constant for all stationary one-dependent sequences.
+<b>Dowód na piśmie, nie w Leanie:</b> wszystkie oszacowania. <b>Obliczenia:</b> stała liczbowa. <b>Otwarte:</b> najlepsza stała dla wszystkich stacjonarnych ciągów jednozależnych.
+
+The worst case. The upper row shows signs, red for plus and blue for minus. Each bit below compares two neighbours and is filled if they agree.
+Najgorszy przypadek. Górny rząd pokazuje znaki, czerwone plusy i niebieskie minusy. Każdy bit poniżej porównuje dwóch sąsiadów i jest pełny, gdy są zgodni.
+
+Seven coloured dots in a row, joined to six smaller dots below. Four of these are filled and two are empty.
+Siedem kolorowych kropek w rzędzie, połączonych z sześcioma mniejszymi poniżej. Cztery z nich są pełne, a dwie puste.
+
+@The number of perfect matchings in hypergraphs of large minimum degree
+Liczba skojarzeń doskonałych w hipergrafach o dużym stopniu minimalnym
+
+You have a list of allowed blocks of k points. A perfect matching splits all n points into allowed blocks. Suppose any d points can be completed to an allowed block in at least a share p of all possible ways, where d is less than k/2 and p is at least 1 − 1/⌈k/d⌉. Then the least possible number of perfect matchings is, up to a factor (1 + o(1))ⁿ, the number you expect when every block is allowed with probability p.
+Masz listę dozwolonych bloków po k punktów. Skojarzenie doskonałe dzieli wszystkie n punktów na dozwolone bloki. Załóżmy, że każde d punktów można uzupełnić do dozwolonego bloku na co najmniej ułamek p wszystkich sposobów, gdzie d jest mniejsze niż k/2, a p wynosi co najmniej 1 − 1/⌈k/d⌉. Wtedy najmniejsza możliwa liczba skojarzeń doskonałych jest, z dokładnością do czynnika (1 + o(1))ⁿ, taka jak oczekiwana liczba, gdy każdy blok jest dozwolony z prawdopodobieństwem p.
+
+For blocks of three points and d = 1 the condition is p ≥ 2/3. If d divides k and p lies strictly above the cutoff, the bound is due to Gvozdić. New here are all other d, the cutoff itself and a larger count when the list as a whole is denser.
+Dla bloków po trzy punkty i d = 1 warunek brzmi p ≥ 2/3. Jeśli d dzieli k, a p leży ściśle powyżej progu, oszacowanie pochodzi od Gvozdicia. Nowe są pozostałe d, sam próg i większa liczba skojarzeń, gdy cała lista jest gęstsza.
+
+<b>Written proof, not in Lean:</b> the whole result, which builds on cited theorems. <b>Open:</b> densities below the cutoff.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik, oparty na cytowanych twierdzeniach. <b>Otwarte:</b> gęstości poniżej progu.
+
+Twelve points split into four blocks of three. Every point lies in exactly one block.
+Dwanaście punktów podzielonych na cztery bloki po trzy. Każdy punkt należy do dokładnie jednego bloku.
+
+Twelve dots in three rows. Four triangles join them in groups of three.
+Dwanaście kropek w trzech rzędach. Cztery trójkąty łączą je po trzy.
+
+Source d034311
+Źródło d034311
+
+@Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model
+Grafy, których wielomiany homomorfizmów są lorentzowskie w każdym modelu antyferromagnetycznym
+
+Colour the vertices of a graph and give each pair of colours on an edge a weight. Adding up all colourings gives a polynomial. Lee, Oh and Seo conjectured that among connected graphs only the complete ones make it Lorentzian for every antiferromagnetic choice of weights. We prove this for every connected graph, unless it is regular and has two adjacent vertices with the same other neighbours.
+Pokoloruj wierzchołki grafu i przypisz wagę każdej parze kolorów na krawędzi. Suma po wszystkich kolorowaniach daje wielomian. Lee, Oh i Seo przypuszczali, że wśród grafów spójnych tylko pełne dają wielomian lorentzowski przy każdym antyferromagnetycznym wyborze wag. Dowodzimy tego dla każdego grafu spójnego, chyba że jest regularny i ma dwa sąsiednie wierzchołki o tych samych pozostałych sąsiadach.
+
+An exact computation also settles all of these remaining graphs with at most twelve vertices. There are 2270 of them. A further condition compares two patterns on four vertices. A graph with the property contains at least a third as many triangles with a separate vertex as induced paths.
+Dokładne obliczenie rozstrzyga też wszystkie takie grafy o najwyżej dwunastu wierzchołkach. Jest ich 2270. Kolejny warunek porównuje dwa układy czterech wierzchołków. Graf o tej własności zawiera co najmniej jedną trzecią tylu trójkątów z osobnym wierzchołkiem, ile ścieżek indukowanych.
+
+<b>Lean:</b> the theorem for all connected graphs. <b>Written proofs, not in Lean:</b> the further conditions. <b>Computation:</b> the remaining graphs with at most twelve vertices. The list for eleven and twelve comes from the program geng. <b>Open:</b> regular graphs with such a pair and at least thirteen vertices.
+<b>Lean:</b> twierdzenie o wszystkich grafach spójnych. <b>Dowody na piśmie, nie w Leanie:</b> dalsze warunki. <b>Obliczenia:</b> pozostałe grafy o najwyżej dwunastu wierzchołkach. Lista dla jedenastu i dwunastu pochodzi z programu geng. <b>Otwarte:</b> grafy regularne z taką parą i co najmniej trzynastoma wierzchołkami.
+
+The five-cycle with every vertex doubled. It is regular and the bright edges join vertices with the same other neighbours, so it is one of the graphs left to the computation.
+Cykl o pięciu wierzchołkach, z których każdy podwojono. Graf jest regularny, a jasne krawędzie łączą wierzchołki o tych samych pozostałych sąsiadach, więc rozstrzyga go dopiero obliczenie.
+
+Ten dots in five pairs around a circle. Each pair is joined to both neighbouring pairs.
+Dziesięć kropek w pięciu parach na okręgu. Każda para jest połączona z obiema sąsiednimi parami.
+
+Source e93dfdb
+Źródło e93dfdb
+
+@Partial independent transversals of a fixed size
+Częściowe transwersale niezależne ustalonej wielkości
+
+Choose one item in each of k groups and leave the other groups empty. Take all systems of n groups with 2d items in which every item has at most d clashes. The ring allows the fewest such choices without clashes, for every k from 3 to about 0.407 n. For k = 6 this holds for every n.
+Wybierz po jednym elemencie z k grup, a pozostałe grupy zostaw puste. Weź wszystkie układy n grup po 2d elementów, w których każdy element ma najwyżej d konfliktów. Krąg dopuszcza najmniej takich wyborów bez konfliktów, dla każdego k od 3 do około 0,407 n. Dla k = 6 jest tak przy każdym n.
+
+Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.
+Do 0,407 n minimum osiągają tylko kręgi, kilka kręgów obok siebie oraz pary grup z pełnymi konfliktami, o ile każda część ma więcej niż k/2 grup. Dowód pokazuje też, o ile większa jest liczba wyborów w układzie, który się od nich różni.
+
+<b>Written proof, not in Lean:</b> all results. <b>Computation:</b> exact certificates are part of the proof. <b>Open:</b> k close to n, and with it the conjecture on full choices.
+<b>Dowód na piśmie, nie w Leanie:</b> wszystkie wyniki. <b>Obliczenia:</b> częścią dowodu są dokładne certyfikaty. <b>Otwarte:</b> k bliskie n, a z nim hipoteza o pełnych wyborach.
+
+A ring of 30 groups with d = 1. Each bar shows how many choices use exactly k groups, for k from 1 to 30, on a logarithmic scale. For the red bars the ring is proved to be the minimum.
+Krąg 30 grup z d = 1. Każdy słupek pokazuje, ile wyborów używa dokładnie k grup, dla k od 1 do 30, w skali logarytmicznej. Dla czerwonych słupków udowodniono, że krąg daje minimum.
+
+Thirty bars that rise and fall like a hill. The first fourteen are red.
+Trzydzieści słupków, które rosną i maleją jak wzgórze. Pierwszych czternaście jest czerwonych.
+
+Source 92b1da5
+Źródło 92b1da5
+
+<a>Predicting the next step of a random Hamilton cycle</a> · <a>TeX</a> · <a>Lean</a> · <a>Source 5b0e820</a>
+<a>Predicting the next step of a random Hamilton cycle</a> · <a>TeX</a> · <a>Lean</a> · <a>Źródło 5b0e820</a>
+
+Follow a random Hamilton cycle and guess each next vertex. On graphs with many Hamilton cycles it is almost optimal to choose uniformly among the neighbours not yet visited. On the d-dimensional cube the logarithmic loss per step is log d − 1, with an average error O(√(log d / d)). So knowing the visited vertices is worth one nat per step, and the rest of the past is worth almost nothing. Lean verifies the central inequality and the general bound for the loss. The step to the cube is a written proof without human review.
+Idź wzdłuż losowego cyklu Hamiltona i zgaduj każdy następny wierzchołek. W grafach o wielu cyklach Hamiltona prawie optymalny jest równomierny wybór spośród jeszcze nieodwiedzonych sąsiadów. Na kostce d-wymiarowej logarytmiczna strata na krok wynosi log d − 1, ze średnim błędem O(√(log d / d)). Znajomość odwiedzonych wierzchołków jest więc warta jeden nat na krok, a reszta przeszłości prawie nic. Lean potwierdza główną nierówność i ogólne oszacowanie straty. Przejście do kostki to dowód na piśmie, bez recenzji człowieka.
+
+<a>Predicting a random Hamilton cycle of the hypercube takes linear memory</a> · <a>TeX</a> · <a>Source 587253e</a>
+<a>Predicting a random Hamilton cycle of the hypercube takes linear memory</a> · <a>TeX</a> · <a>Źródło 587253e</a>
+
+A random Hamilton cycle runs through all N = 2<sup>d</sup> vertices of a cube. Remembering every visited vertex saves one nat per step when you guess the next one. With b = o(N) bits of memory you save almost nothing, even if you know the current vertex and the time. The saving is O(1 / log(N / b)) except on a set of cycles of probability at most 2 exp(−N / d). It follows that a random generator with so little memory, which cannot read its own output, does not come close to a uniform random cycle. The proof is written and has no Lean or human review.
+Losowy cykl Hamiltona przechodzi przez wszystkie N = 2<sup>d</sup> wierzchołków kostki. Pamiętanie każdego odwiedzonego wierzchołka oszczędza jeden nat na krok przy zgadywaniu następnego. Mając b = o(N) bitów pamięci, nie oszczędzisz prawie nic, nawet jeśli znasz bieżący wierzchołek i czas. Oszczędność wynosi O(1 / log(N / b)) poza zbiorem cykli o prawdopodobieństwie najwyżej 2 exp(−N / d). Wynika stąd, że generator losowy o tak małej pamięci, który nie może czytać swojego wyjścia, nie zbliży się do jednostajnego losowego cyklu. Dowód jest na piśmie, bez Leana i bez recenzji człowieka.
+
+Supplement with Lean
+Dodatek z Leanem

@@ -325,6 +325,82 @@ def percolation():
             t = (k - 1.5) * half; p = R * math.cos(a) - t * math.sin(a), R * math.sin(a) + t * math.cos(a)
             body.append(dot(*p, 10, "b") if c[i] == k else dot(*p, 7, "a") if k in kept[i] else dot(*p, 3, "m"))
     save("percolation", SKY, -118, -118, 236, 236, body)
+def cubes():
+    """Five of the six faces of a cube, a square tree in dimension three, seen through the missing face."""
+    R, r = 104, 50; o = [(-R, -R), (R, -R), (R, R), (-R, R)]; i = [(-r, -r), (r, -r), (r, r), (-r, r)]
+    side = [f'<path class="{"ap"[k % 2]} s" d="M' + "L".join(f"{x} {y}" for x, y in (o[k], o[(k + 1) % 4], i[(k + 1) % 4], i[k])) + 'Z" stroke-width="5" stroke-linejoin="round"/>' for k in range(4)]
+    save("cubes", SEA, -118, -118, 236, 236, side + [f'<rect class="c s" x="{-r}" y="{-r}" width="{2 * r}" height="{2 * r}" stroke-width="5"/>'])
+def common_words():
+    """Two words and the longest block that occurs in both."""
+    u, v = "01101001110010", "11100111000101"; n = len(u)
+    m, i, j = max((m, i, j) for m in range(1, n + 1) for i in range(n - m + 1) for j in range(n - m + 1) if u[i:i + m] == v[j:j + m]); assert m == 8
+    X = lambda k: (k - (n - 1) / 2) * 16; body = []
+    body.append(f'<path class="p" d="M{f(X(i) - 8)} -32L{f(X(i + m - 1) + 8)} -32L{f(X(j + m - 1) + 8)} 32L{f(X(j) - 8)} 32Z" opacity=".5"/>')
+    for w, a, y in ((u, i, -46), (v, j, 46)):
+        body.append(f'<rect class="p" x="{f(X(a) - 8)}" y="{y - 14}" width="{16 * m}" height="28" rx="6"/>')
+        body += [dot(X(k), y, 5.6, "a") if x == "1" else dot(X(k), y, 4.8, "n", 1.8) for k, x in enumerate(w)]
+    save("common-words", SKY, -118, -118, 236, 236, body)
+def entropy_extremes():
+    """Two sets that cover half of the circle: one arc, and 32 of 64 cells with small Fourier coefficients."""
+    n, R = 64, 43; turn = [complex(math.cos(2 * math.pi * k / n), math.sin(2 * math.pi * k / n)) for k in range(n)]
+    size = lambda A: max(abs(sum(turn[j * k % n] for k in A)) for j in range(1, n // 2 + 1))
+    arc = list(range(n // 2)); scattered = min((sorted(random.Random(i).sample(range(n), n // 2)) for i in range(400)), key=size)
+    assert len(scattered) == n // 2 and size(arc) > 20 > 3 * size(scattered) / 1.5, (size(arc), size(scattered))
+    body = []
+    for cx, A in ((-57, arc), (57, scattered)):
+        body.append(f'<circle fill="none" stroke="#c9e0ea" cx="{cx}" cy="0" r="{R}" stroke-width="20"/>')
+        for k in A:
+            if k - 1 in A: continue
+            e = k
+            while e + 1 in A: e += 1
+            a, b = (2 * math.pi * x / n - math.pi / 2 for x in (k, e + 1))
+            body.append(f'<path class="r" d="M{f(cx + R * math.cos(a))} {f(R * math.sin(a))}A{R} {R} 0 {int(e + 1 - k > n // 2)} 1 {f(cx + R * math.cos(b))} {f(R * math.sin(b))}" stroke-width="20"/>')
+    save("entropy-extremes", SKY, -118, -118, 236, 236, body)
+def sine_variance():
+    """Variance of the number of ones among j bits at density 1/2, for independent bits and for the sine process."""
+    n, V = 24, [0, .25]; K2 = [0] + [(math.sin(math.pi * j / 2) / (math.pi * j))**2 for j in range(1, n + 1)]
+    for j in range(1, n): V.append(2 * V[j] - V[j - 1] - 2 * K2[j])
+    assert len(V) == n + 1 and all(0 < V[j] <= j / 4 for j in range(1, n + 1)) and V[n] < .7
+    X = lambda j: 9 * j; body = [line(0, 0, 224, 0, "k", 2), line(0, 0, 0, -178, "k", 2)]
+    body += [dot(X(j), -7 * j, 3.6, "a") for j in range(1, n + 1)] + [dot(X(j), -28 * V[j], 3.6, "b") for j in range(1, n + 1)]
+    save("sine-variance", SKY, -10, -208, 244, 244, body)
+def random_sampling():
+    """A set that covers half of the square torus, and 144 lattice points of which fair coins kept 72."""
+    w = 102; y = lambda x: 26 * math.sin(2 * math.pi * x) + 9 * math.cos(6 * math.pi * x)
+    assert abs(sum(y(k / 600) for k in range(600))) < 1e-9 and max(abs(y(k / 600)) for k in range(600)) < w / 2
+    wave = "L".join(f"{f(-112 + w * k / 60)} {f(y(k / 60))}" for k in range(61)); body = [f'<rect class="p" x="-112" y="{-w // 2}" width="{w}" height="{w}"/>', f'<path class="c" d="M-112 {w // 2}L{wave}L{w - 112} {w // 2}Z"/>']
+    coins = lambda r: [r.random() < .5 for _ in range(144)]; kept = next(c for c in (coins(random.Random(i)) for i in range(200)) if sum(c) == 72)
+    body += [dot(10 + 8.5 * (k % 12) + 4.25, -51 + 8.5 * (k // 12) + 4.25, 3.4 if x else 1.3, "a" if x else "m") for k, x in enumerate(kept)]
+    save("random-sampling", SKY, -118, -118, 236, 236, body)
+def short_memory():
+    """Signs, and below them the bits that say whether two neighbouring signs agree."""
+    s = [1, 1, -1, 1, 1, 1, 1]; bits = [a == b for a, b in zip(s, s[1:])]; assert (sum(bits), len(bits)) == (4, 6)
+    X = lambda k: (k - 3) * 32; body = []
+    for k in range(6): body += [line(X(k), -36, X(k + .5), 40, "q", 2), line(X(k + 1), -36, X(k + .5), 40, "q", 2)]
+    body += [dot(X(k), -36, 13, "b" if x > 0 else "c") for k, x in enumerate(s)]
+    body += [dot(X(k + .5), 40, 9, "a") if x else f'<circle fill="#c9e0ea" stroke="{INK}" cx="{f(X(k + .5))}" cy="40" r="8" stroke-width="2.4"/>' for k, x in enumerate(bits)]
+    save("short-memory", SKY, -118, -118, 236, 236, body)
+def dense_matchings():
+    """Twelve points split into four blocks of three."""
+    blocks = [((0, 0), (1, 0), (0, 1)), ((2, 0), (3, 0), (3, 1)), ((1, 1), (0, 2), (1, 2)), ((2, 1), (2, 2), (3, 2))]
+    assert sorted(p for b in blocks for p in b) == sorted(product(range(4), range(3)))
+    at = lambda p: ((p[0] - 1.5) * 62, (p[1] - 1) * 62)
+    body = [f'<path fill="{OXBLOOD[c]}" stroke="{OXBLOOD[c]}" d="M' + "L".join(f"{f(x)} {f(y)}" for x, y in map(at, b)) + 'Z" stroke-width="30" stroke-linejoin="round"/>' for b, c in zip(blocks, "apca")]
+    save("dense-matchings", OXBLOOD, -118, -118, 236, 236, body + [f'<circle fill="{INK}" cx="{f(x)}" cy="{f(y)}" r="7"/>' for b in blocks for x, y in map(at, b)])
+def lorentzian_colourings():
+    """The five-cycle with every vertex replaced by two adjacent vertices with the same other neighbours."""
+    V = list(product(range(5), range(2))); E = [(u, v) for u, v in combinations(V, 2) if (u[0] - v[0]) % 5 in (0, 1, 4)]
+    N = {v: {b if a == v else a for a, b in E if v in (a, b)} for v in V}
+    assert len(E) == 25 and all(len(x) == 5 for x in N.values()) and all(N[i, 0] - {(i, 1)} == N[i, 1] - {(i, 0)} for i in range(5))
+    at = lambda v: (92 * math.sin(math.radians(72 * v[0] - 13 + 26 * v[1])), 6 - 92 * math.cos(math.radians(72 * v[0] - 13 + 26 * v[1])))
+    body = [line(*at(u), *at(v), "q", 2) for u, v in E if u[0] != v[0]] + [line(*at(u), *at(v), "k", 6) for u, v in E if u[0] == v[0]]
+    save("lorentzian-colourings", SEA, -118, -118, 236, 236, body + [dot(*at(v), 10, "c") for v in V])
+def partial_counts():
+    """Choices from exactly k groups in the ring of 30 groups with d = 1, on a logarithmic scale; red where the ring is proved to be the minimum."""
+    n = 30; R = [2 * n * math.comb(2 * n - k, k) // (2 * n - k) for k in range(n + 1)]; assert R[:3] == [1, 2 * n, n * (2 * n - 3)] and R[n] == 2
+    proved = [k for k in range(1, n + 1) if 130 * k <= 53 * n + 260]; assert proved == list(range(1, 15))
+    body = [f'<rect class="{"b" if k in proved else "p"}" x="{f(7.2 * (k - 1))}" y="{f(-7 * math.log(R[k]))}" width="5.4" height="{f(7 * math.log(R[k]))}"/>' for k in range(1, n + 1)]
+    save("partial-counts", SKY, -10, -210, 234, 234, body + [line(-2, 0, 216, 0, "k", 2)])
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -580,7 +656,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

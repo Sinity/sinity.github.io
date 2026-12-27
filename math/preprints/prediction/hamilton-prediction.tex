@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Predicting the next step of a random Hamilton cycle},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\title{Predicting the next step of a random Hamilton cycle}
+\author{Sinity}
+\date{27 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Follow a uniformly random Hamilton cycle of a graph step by step and guess each next vertex. The simplest rule that uses the past chooses uniformly among the neighbours not yet visited. We show that on graphs with many Hamilton cycles this rule is essentially optimal, and that its average logarithmic loss is concentrated. On the $d$-dimensional hypercube the loss per step is $\log d-1$ up to an error of mean $O(\sqrt{(\log d)/d})$. So knowing the visited vertices is worth one nat per step, and all other knowledge of the past is worth almost nothing. The number of neighbours of a vertex that are still unvisited when the cycle reaches it, divided by the degree, is asymptotically uniform on $[0,1]$. The proofs rest on an inequality for arbitrary scores of these numbers which holds for every finite graph. The inequality and the bound for the loss are verified in Lean.
+\end{abstract}
+
+\section{Results}
+Let $G$ be a finite simple graph with $N$ vertices and degrees $d_y\ge1$, and fix a vertex $o$. A \emph{path} below is a Hamilton path of $G$ starting at $o$, given as an ordering of the vertices. A directed Hamilton cycle, started at $o$ and without its closing step, is a path in this sense. For a path $\pi$ and a vertex $y$ let the \emph{rank} $r_y=r_y(\pi)$ be the number of neighbours of $y$ that come after $y$. So $r_o=d_o$, the last vertex has rank $0$ and all others have positive rank. For $y\ne o$ we have $r_y<d_y$, since the predecessor of $y$ is a neighbour that comes earlier. Logarithms are natural.
+
+\begin{theorem}\label{main}
+Let $\mathcal T$ be any set of paths, and let $0\le a_{yj}\le1$ for $y\ne o$, $0\le j<d_y$. Then
+\[
+ \sum_{\pi\in\mathcal T}\ \prod_{y\ne o}a_{y,r_y(\pi)}\ \le\ \prod_{y\ne o}\frac1e\Big(\sum_{j<d_y}a_{yj}+1+\log(1+2d_y)\Big).
+\]
+\end{theorem}
+For $a=1$ this bounds the number of paths, similarly to Br\`egman's theorem. In general it says that the ranks have at most the exponential moments they would have if they were independent and uniform on $\{0,\dots,d_y-1\}$ and there were $\prod d_y/e$ paths, up to a small error for each vertex.
+
+Choosing uniformly among the unvisited neighbours produces the path $\pi$ with probability $\prod_y(r_y\vee1)^{-1}$, where $x\vee1=\max(x,1)$. Its loss per vertex on $\pi$ is therefore
+\[
+ L(\pi)=\frac1N\sum_y\log(r_y\vee1).
+\]
+Let $\pi$ be uniform in a nonempty set $\mathcal T$ of paths, and put
+\begin{align*}
+ h&=\frac{\log|\mathcal T|}N,&D&=\frac1N\sum_y\log d_y,\\
+ R&=\frac1N\sum_{y\ne o}\frac{2+\log(1+2d_y)}{d_y},&\epsilon&=\max\Big(0,\ \frac1N\sum_{y\ne o}(\log d_y-1)-h\Big).
+\end{align*}
+Any method of predicting the next vertex from the past has mean loss at least $h$ per vertex, because its probabilities of the paths sum to at most $1$. In particular $\E L\ge h$.
+
+\begin{theorem}\label{loss}
+\[
+ \E\,|L-(D-1)|\ \le\ 2\sqrt{2\Big(\epsilon+2R+\frac{\log2}N\Big)}+\frac2N+(D-1-h).
+\]
+\end{theorem}
+
+The next theorem concerns the ranks themselves. Let $F(t)$ be the proportion of vertices $y$ with $r_y\le t\,d_y$.
+\begin{theorem}\label{ranks}
+\[
+ \E\sup_{0\le t\le1}|F(t)-t|\ \le\ \sqrt{2\Big(\epsilon+3R+\frac{\log(2N^2)}N\Big)}+\frac1N\sum_y\frac1{d_y}+\frac1N .
+\]
+If $G$ is $d$-regular, the total variation distance between the empirical distribution of $(r_y)_{y\ne o}$ and the uniform distribution on $\{0,\dots,d-1\}$ has mean at most $\sqrt{2(\epsilon+3R+(d+1)(\log2)/N)}+1/N$.
+\end{theorem}
+
+If most degrees are large, everything is small as soon as $h\ge D-1-o(1)$. This is a condition on the number of paths only.
+
+\begin{corollary}\label{cube}
+Let $\pi$ be a uniformly random directed Hamilton cycle of the $d$-dimensional hypercube, started at a fixed vertex. As $d\to\infty$,
+\[
+ \E|L-(\log d-1)|=O\big(\sqrt{(\log d)/d}\big),\qquad \E L-h=O\big(\sqrt{(\log d)/d}\big),
+\]
+and the distances in Theorem~\ref{ranks} have mean $O(\sqrt{(\log d)/d})$.
+\end{corollary}
+\begin{proof}
+Here $N=2^d$, and $\mathcal T$ has $2H$ elements if the cube has $H$ undirected Hamilton cycles. By \cite{C}, $H\ge((d-0.2105)/e)^N$ for large $d$. So $h\ge\log d-1-O(1/d)$, hence $\epsilon$ and $D-1-h$ are $O(1/d)$, while $R=O((\log d)/d)$.
+\end{proof}
+
+\paragraph{Other graphs.} The condition $h=\log d-1+o(1)$ is known for $d$-regular graphs on $N$ vertices in several ranges. Cuckler and Kahn \cite{CK} proved it for $d\ge N/2$, and Krivelevich \cite{K} for pseudorandom graphs. The theorems then apply without change. On a complete graph every rank from $0$ to $N-1$ occurs exactly once.
+
+A single Hamilton cycle can behave differently. Let $x_t$ be the reflected Gray code, that is, $x_t=t\oplus\lfloor t/2\rfloor$ for $0\le t<2^d$. Bit $i$ of $t$ is the parity of the bits of $x_t$ in positions $i$ and higher. So flipping bit $i$ of $x_t$ flips the bits $0,\dots,i$ of $t$, and leads to a later time exactly if bit $i$ of $t$ is $0$. The rank of $x_t$ is thus the number of zeros in $t$, and the ranks follow a binomial distribution centred at $d/2$. The simple rule then saves only about $\log2$ instead of $1$.
+
+\paragraph{Related work.} Counting by revealing a permutation in a suitable order is the idea of the entropy proofs of Br\`egman's theorem by Schrijver \cite{S} and Radhakrishnan \cite{R}. There the numbers of available choices are uniform because the order is random. Here the order is the one of the path itself. Weighting the next vertex by its number of onward moves is Warnsdorff's old rule for knight's tours. Cancela and Mordecki \cite{CM} use a randomized form of it for estimating their number. We use weights of this kind that are adapted to the given scores.
+
+\paragraph{How this was made.} AI systems developed the arguments, the formal proofs and the text under the author's direction. There has been no independent human review. Theorems~\ref{main} and~\ref{loss} are verified in Lean, see Section~\ref{lean}. Theorem~\ref{ranks} and Corollary~\ref{cube} have written proofs only, and the corollary uses the written proof in \cite{C}. A literature search on the date above found no earlier version of these results. The search was not exhaustive and we make no claim of priority.
+
+\section{Proof of Theorem~\ref{main}}
+For fixed $y$ define
+\[
+ b_0=1,\qquad w_j=a_{yj}/b_j,\qquad b_{j+1}=b_j(1+w_j+w_j^2)\qquad(0\le j<d_y),
+\]
+and write $b_{yj},w_{yj}$ when $y$ varies. Since $0\le w_j\le1$, we have $e^{w_j}\le1+w_j+w_j^2$, so
+\begin{equation}\label{b}
+ b_{yj}\,e^{w_{yj}}\le b_{y,j+1}.
+\end{equation}
+Also $b_j\le1+2j$, and by \eqref{b} $\sum_{j<d}w_j\le\log b_d\le\log(1+2d)$. Hence
+\begin{equation}\label{B}
+ b_{d}=1+\sum_{j<d}(a_{yj}+a_{yj}w_j)\le\sum_{j<d}a_{yj}+1+\log(1+2d),\qquad d=d_y .
+\end{equation}
+
+Let $U$ be a set of vertices and $x\notin U$. Think of $U$ as the unvisited vertices when the path is at $x$. For $y\in U$ let $k_U(y)$ be the number of neighbours of $y$ in $U$. Let $S(x,U)$ be the sum, over all paths that start at $x$ and then visit every vertex of $U$ once, of $\prod_{y\in U}a_{y,r_y}$, where $r_y$ is the number of neighbours of $y$ after $y$. We claim that
+\begin{equation}\label{claim}
+ S(x,U)\le\prod_{y\in U}\frac1e\,b_{y,\,k_U(y)+[x\sim y]},
+\end{equation}
+where $[x\sim y]$ is $1$ if $x$ and $y$ are adjacent and $0$ otherwise. For $x=o$ and $U=V\setminus\{o\}$ the index is $d_y$, and \eqref{B} gives Theorem~\ref{main}.
+
+We use induction on $|U|$. Both sides are $1$ if $U$ is empty. Otherwise the path moves to a neighbour $y\in U$ of $x$. The rank of $y$ will be $k_U(y)$, and
+\[
+ S(x,U)=\sum_{y\in U,\,y\sim x}a_{y,k_U(y)}\,S(y,U\setminus\{y\}).
+\]
+For $z\in U\setminus\{y\}$ we have $k_{U\setminus\{y\}}(z)+[y\sim z]=k_U(z)$. Therefore, by induction and with $a=wb$,
+\[
+ S(x,U)\le\sum_{y\in U,\,y\sim x}a_{y,k_U(y)}\prod_{z\in U\setminus\{y\}}\frac{b_{z,k_U(z)}}e
+ =e\Big(\sum_{y\in U,\,y\sim x}w_{y,k_U(y)}\Big)\prod_{z\in U}\frac{b_{z,k_U(z)}}e .
+\]
+As $e\,s\le e^{s}$ for all real $s$, the right side is at most
+\[
+ \prod_{y\in U,\,y\sim x}e^{w_{y,k_U(y)}}\prod_{z\in U}\frac{b_{z,k_U(z)}}e .
+\]
+By \eqref{b} this is at most the right side of \eqref{claim}.\qed
+
+\section{Proof of Theorem~\ref{loss}}
+Put $X=\frac1N\sum_{y\ne o}\big(1+\log\frac{r_y\vee1}{d_y}\big)$. Since $r_o=d_o$,
+\[
+ L-(D-1)=X+\frac1N .
+\]
+Let $0\le\lambda\le1$ and take $a_{yj}=((j\vee1)/d_y)^\lambda$. By Bernoulli's inequality $(1+\lambda)j^\lambda\le(j+1)^{1+\lambda}-j^{1+\lambda}$ for $j\ge1$, so $\sum_{j<d}a_{yj}\le\frac d{1+\lambda}+1$ with $d=d_y$. Hence the factor of $y$ in Theorem~\ref{main} is at most
+\[
+ \frac de\cdot\frac1{1+\lambda}\Big(1+\frac{2(2+\log(1+2d))}{d}\Big)\le\exp\Big(\log d-1-\log(1+\lambda)+\frac{2(2+\log(1+2d))}{d}\Big).
+\]
+Divide the inequality of Theorem~\ref{main} by $|\mathcal T|=e^{Nh}$, multiply it by $e^{\lambda(N-1)}$ and use $0\le\lambda-\log(1+\lambda)\le\lambda^2/2$. This gives
+\begin{equation}\label{mgf}
+ \E\,e^{\lambda NX}\le e^{N(\delta+\lambda^2/2)},\qquad\delta=\epsilon+2R .
+\end{equation}
+By Jensen's inequality, $e^{\lambda N\E X_+}\le\E e^{\lambda NX_+}\le1+\E e^{\lambda NX}\le2e^{N(\delta+\lambda^2/2)}$. With $\eta=\delta+(\log2)/N$ we get $\E X_+\le\eta/\lambda+\lambda/2$, which is $\sqrt{2\eta}$ for $\lambda=\sqrt{2\eta}$. If $\sqrt{2\eta}>1$ use $X\le1$ instead. So in all cases $\E X_+\le\sqrt{2\eta}$.
+
+Now let $Y=L-(D-1)$. Then $\E Y_+\le\sqrt{2\eta}+1/N$, and $\E Y\ge h-(D-1)$. The theorem follows from $\E|Y|=2\,\E Y_+-\E Y$.\qed
+
+\section{Proof of Theorem~\ref{ranks}}
+Let $0\le f_y(j)\le1$ for $y\ne o$, $0\le j<d_y$, let $\bar f_y$ be the mean of $f_y$ over $j$, and
+\[
+ X_f=\frac1N\sum_{y\ne o}\big(f_y(r_y)-\bar f_y\big).
+\]
+For $0\le\lambda\le1$ take $a_{yj}=e^{\lambda(f_y(j)-1)}$. The mean $m_y$ of $a_{yj}$ over $j$ is at least $e^{-1}$, and $\log m_y\le\lambda\bar f_y-\lambda+\lambda^2/2$, because the second derivative in $\lambda$ of the logarithm of $\frac1{d_y}\sum_je^{\lambda f_y(j)}$ is a variance of numbers in $[0,1]$. So the logarithm of the factor of $y$ in Theorem~\ref{main} is at most
+\[
+ \log d_y-1+\log m_y+\frac{e(1+\log(1+2d_y))}{d_y},
+\]
+and as before $\E e^{\lambda NX_f}\le e^{N(\delta'+\lambda^2/2)}$ with $\delta'=\epsilon+3R$. The same holds for $1-f$, that is, for $-X_f$. Consider $m$ choices of $f$, and let $Z$ be the maximum of $|X_f|$ over them. Then $e^{\lambda N\E Z}\le2m\,e^{N(\delta'+\lambda^2/2)}$, and choosing $\lambda$ as before,
+\[
+ \E Z\le\sqrt{2(\delta'+\log(2m)/N)} .
+\]
+For the first statement use the functions $f_y(j)=[j\le td_y]$. As $t$ varies there are at most $1+\sum_{y\ne o}d_y\le N^2$ different choices. Their means $\bar f_y$ differ from $t$ by at most $1/d_y$, and the vertex $o$ contributes at most $1/N$. For the second statement use $f_y(j)=[j\in A]$ for all $2^d$ sets $A\subset\{0,\dots,d-1\}$. Dividing by $N-1$ instead of $N$ changes a mean of numbers in $[-1,1]$ by at most $1/N$.\qed
+
+\section{What is verified in Lean}\label{lean}
+The files \texttt{TourRank.lean} and \texttt{TourLoss.lean} compile with Lean 4.37.1 and Mathlib. A path is a list without repetitions that contains every vertex, starts at $o$ and has adjacent consecutive entries.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Statement&Lean name\\\midrule
+Theorem~\ref{main}&\texttt{TourRank.sum\_prod\_rank\_le}\\
+inequality \eqref{claim}, for any $b$ with \eqref{b}&\texttt{TourRank.weight\_sum\_le}\\
+simple rule: $\sum_\pi\prod_y(r_y\vee1)^{-1}\le1$&\texttt{TourRank.sum\_uniform\_le\_one}\\
+Mathlib's Hamilton cycles give paths in the sense above&\texttt{TourRank.isPathFrom\_order}\\
+inequality \eqref{mgf}&\texttt{TourRank.mgf}\\
+Theorem~\ref{loss}&\texttt{TourRank.avg\_abs\_loss\_le}\\
+Theorem~\ref{ranks}, Corollary~\ref{cube}&written proof only\\\bottomrule
+\end{tabular}
+\end{center}
+The formal proofs use only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{Files.} The source and the Lean files are in the public repository \href{https://github.com/Sinity/hamilton-cycles}{\texttt{Sinity/hamilton-cycles}} on GitHub, directory \texttt{prediction}. The text is available under CC BY 4.0, the Lean files under Apache 2.0.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{CM} H. Cancela and E. Mordecki, \href{https://www.cmat.edu.uy/~mordecki/articles/warnsdorff.pdf}{Counting knight's tours through the randomized Warnsdorff rule}.
+\bibitem{CK} B. Cuckler and J. Kahn, Hamiltonian cycles in Dirac graphs, \emph{Combinatorica} 29 (2009), 299--326.
+\bibitem{K} M. Krivelevich, On the number of Hamilton cycles in pseudo-random graphs, \emph{Electron. J. Combin.} 19 (2012), P25.
+\bibitem{R} J. Radhakrishnan, An entropy proof of Bregman's theorem, \emph{J. Combin. Theory Ser. A} 77 (1997), 161--164.
+\bibitem{S} A. Schrijver, A short proof of Minc's conjecture, \emph{J. Combin. Theory Ser. A} 25 (1978), 80--83.
+\bibitem{C} Sinity, \href{https://github.com/Sinity/hamilton-cycles/blob/main/cube/hamilton-cubes.pdf}{Counting Hamilton cycles in the hypercube up to a bounded additive term}, preprint, 2026.
+\end{thebibliography}
+\end{document}

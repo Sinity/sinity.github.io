@@ -35,3 +35,12 @@ soft-ring                  independent-transversals   paper/soft-ring.pdf
 more-transversals          independent-transversals   paper/more-transversals.pdf
 statistics                 independent-sets           statistics/statistics.pdf
 partial-transversals       independent-transversals   paper/partial-transversals.pdf
+cubes                      hypertrees                cubes.pdf
+common-words               determinantal-entropy     common-words.pdf
+entropy-extremes           determinantal-entropy     entropy-extremes.pdf
+sine-variance              determinantal-entropy     sine-variance.pdf
+random-sampling            determinantal-entropy     random-sampling.pdf
+short-memory               determinantal-entropy     short-memory.pdf
+dense-matchings            dense-matchings           dense-matchings.pdf
+lorentzian-colourings      lorentzian-colourings     lorentzian-colourings.pdf
+partial-counts             independent-transversals  paper/partial-counts.pdf

@@ -103,8 +103,8 @@ def make(base,pl):
       ('choices','Transversals|Transwersale','ring'),
       ('families','Families of sets|Rodziny zbiorów','family'),
       ('hypertrees','Hypertrees|Hiperdrzewa','peel'),
-      ('entropy','Rényi entropy|Entropia Rényiego','moments'),
-      ('independent-sets','Independent sets|Zbiory niezależne','weighted'),
+      ('entropy','Entropy|Entropia','moments'),
+      ('independent-sets','Independent sets & colourings|Zbiory niezależne i kolorowania','weighted'),
       ('codes','Cycles & Gray codes|Cykle i kody Graya','walk')]
     ids=[k for k,_,_ in groups]
     navnames={k:escape(T(title)) for k,title,_ in groups}
@@ -124,8 +124,8 @@ def make(base,pl):
     if not pl:
         sync_atlas(records,notes)
     working=dict(re.findall('<p id="([^"]+)">(.*?)</p>',getsection('working'),re.S))
-    workinggroups=['words','entropy','choices','codes','codes','codes']
-    assert list(working)==['tangrams','history-paper','weighted-cuts-paper','cycle-covers','hamilton-products','hypercube']
+    workinggroups=['words','entropy','choices','codes','codes','codes','codes','codes']
+    assert list(working)==['tangrams','history-paper','weighted-cuts-paper','cycle-covers','hamilton-products','hypercube','hamilton-prediction','hamilton-memory']
     for (slug,body),k in zip(working.items(),workinggroups):
         pdf,title=links(body)[0]
         records[slug]=(k,body,title,pdf)
@@ -217,13 +217,13 @@ def make(base,pl):
         ('weighted','Weight the vertices|Zmień wagi wierzchołków'),('variance-choices','Count independent sets|Policz zbiory niezależne'),('threshold','Compare cycle covers|Porównaj pokrycia cyklami'),('gain','Compare counting bounds|Porównaj dolne ograniczenia'),('extend','Count extensions|Policz rozszerzenia'),('partition','Skip some rows|Pomiń część wierszy')]
     top+='<div id="experiments">'+det(L(f'All {len(experiments)} experiments',f'Wszystkie eksperymenty ({len(experiments)})'),'<div class="exlist">'+''.join(a('#'+k,f'<i>{i+1:02}</i> {T(title)}') for i,(k,title) in enumerate(experiments))+'</div>')+'</div></section>'
     highlights=[
-        ('soft-ring','Clashes at a price|Konflikty za opłatą','If a clash costs a factor 1 − u, the ring has the least total weight for every u up to 0.72. The conjecture is u = 1.|Gdy konflikt kosztuje czynnik 1 − u, krąg ma najmniejszą łączną wagę dla każdego u do 0,72. Hipoteza to u = 1.'),
-        ('hypercube','Touring the cube|Spacer po kostce','The number of Hamilton cycles of the d-dimensional cube is now known up to a bounded shift of its growth rate d/e per vertex.|Liczbę cykli Hamiltona w kostce d-wymiarowej znamy z dokładnością do ograniczonego przesunięcia tempa wzrostu d/e na wierzchołek.'),
-        ('energy-transversals','Full choices|Pełne wybory','The general lower bound rises from (d/7.629)ⁿ to (d/6.455)ⁿ. The conjectured 2dⁿ remains open.|Ogólna dolna granica rośnie z (d/7,629)ⁿ do (d/6,455)ⁿ. Hipoteza 2dⁿ pozostaje otwarta.'),
-        ('simplicial-forests','Forests of triangles|Lasy z trójkątów','How many sets of triangles have no cycle, and when does a large core appear in them? Both are now known at every density.|Ile zbiorów trójkątów nie ma cykli i kiedy pojawia się w nich duży rdzeń? Obie odpowiedzi znamy teraz przy każdej gęstości.'),
+        ('energy-transversals','Full choices|Pełne wybory','The general lower bound is now (d/6.455)ⁿ, and Lean verifies the main inequality behind it. The conjectured 2dⁿ remains open.|Ogólna dolna granica wynosi teraz (d/6,455)ⁿ, a Lean potwierdza jej główną nierówność. Hipoteza 2dⁿ pozostaje otwarta.'),
+        ('hamilton-memory','Memory for a tour|Pamięć o trasie','To predict a random tour of the cube you need memory in proportion to its size. With less, the past helps almost nothing.|Do przewidywania losowej trasy po kostce potrzeba pamięci proporcjonalnej do jej rozmiaru. Przy mniejszej przeszłość prawie nie pomaga.'),
+        ('random-sampling','Random waves|Losowe fale','Waves with random frequencies of density t approximate every function on a set exactly if the set covers at most the share t.|Fale o losowych częstościach gęstości t przybliżają każdą funkcję na zbiorze dokładnie wtedy, gdy zajmuje on najwyżej ułamek t.'),
+        ('lorentzian-colourings','Graph colourings|Kolorowania grafów','A conjecture of Lee, Oh and Seo holds for all connected graphs except possibly regular ones with adjacent twins and at least 13 vertices.|Hipoteza Lee, Oha i Seo zachodzi dla wszystkich grafów spójnych, być może poza regularnymi z sąsiednimi bliźniakami i co najmniej 13 wierzchołkami.'),
     ]
     news=''.join(a('#'+k,'<strong>'+T(h)+' ↗</strong><span>'+T(t)+'</span>') for k,h,t in highlights)
-    top+='<section id="recent"><div class="subhead"><h2>'+L('New results','Nowe wyniki')+'</h2>'+label(L('27 December 2026','27 grudnia 2026'))+'</div><div class="news">'+news+'</div></section>'
+    top+='<section id="recent"><div class="subhead"><h2>'+L('New results','Nowe wyniki')+'</h2>'+label(L('28 December 2026','28 grudnia 2026'))+'</div><div class="news">'+news+'</div></section>'
     alltitle=L('Paper index','Spis prac')
     searchtext=L('Search titles, results and proof notes','Szukaj w tytułach, wynikach i opisach dowodów')
     filters=f'''<div class="filter jscontrol">

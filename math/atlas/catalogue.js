@@ -221,9 +221,9 @@ const catalogue = {
       "title": "Minimizing agreements between independent transversals",
       "group": "choices",
       "claim": "With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/6.455)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row. The previous paper had 7.629 in place of 6.455.",
-      "status": "<b>Written proofs, not in Lean:</b> all new results, including the count. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic. The bound with divisor 9 is verified in Lean.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/2cf2ae01497f9c4539bd60113ee9aacb912c50e3/paper/energy-transversals.tex",
-      "lean": false,
+      "status": "<b>Lean:</b> Theorem 2, the main inequality behind the count, and parts of a supplement on two independent samples. The older bound with divisor 9 is in Lean too. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/1093ba3bdfada1801ff3e2c33c0070f79feb28c9/CheckTilt.lean",
+      "lean": true,
       "pdf": "../papers/energy-transversals.pdf",
       "record": "",
       "context": "Draw a legal choice τ at random and let σ be the legal choice for which V is smallest. This σ agrees with τ as rarely as possible. Every legal change of σ then makes V larger or keeps it equal. That is a strong condition, and it can be used for one, two or three rows at a time."
@@ -253,6 +253,18 @@ const catalogue = {
       "context": "Take the three rows in the diagram, with d = 1. There is one empty choice and there are six singletons. Each pair of rows allows three of the four possible pairs. Filling all three rows forces the same direction around the ring, leaving just two choices."
     },
     {
+      "slug": "partial-counts",
+      "title": "Partial independent transversals of a fixed size",
+      "group": "choices",
+      "claim": "Choose one item in each of k groups and leave the other groups empty. Take all systems of n groups with 2d items in which every item has at most d clashes. The ring allows the fewest such choices without clashes, for every k from 3 to about 0.407 n. For k = 6 this holds for every n.",
+      "status": "<b>Written proof, not in Lean:</b> all results. <b>Computation:</b> exact certificates are part of the proof. <b>Open:</b> k close to n, and with it the conjecture on full choices.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/92b1da5d2afb43d230f39db26673902c7590f08b/paper/partial-counts.tex",
+      "lean": false,
+      "pdf": "../papers/partial-counts.pdf",
+      "record": "",
+      "context": "Going around the ring you meet 2n halves of d items. Two neighbouring halves belong to the same group or clash, so you cannot use both. The formula counts the ways to pick k halves with no two next to each other. For n = 3, k = 3 and d = 1 it gives 2."
+    },
+    {
       "slug": "odd-counts",
       "title": "Counting set families with odd upper counts",
       "group": "families",
@@ -263,6 +275,18 @@ const catalogue = {
       "pdf": "../papers/odd-upper-counts.pdf",
       "record": "https://hexagonmath.org/2612.05298",
       "context": "Each of the 2ⁿ subsets can be present or absent. Without the rule there are two choices per subset. With the oddness rule the effective number of choices tends to one and a half. This is a geometric average. It does not assert that the decisions are independent."
+    },
+    {
+      "slug": "dense-matchings",
+      "title": "The number of perfect matchings in hypergraphs of large minimum degree",
+      "group": "families",
+      "claim": "You have a list of allowed blocks of k points. A perfect matching splits all n points into allowed blocks. Suppose any d points can be completed to an allowed block in at least a share p of all possible ways, where d is less than k/2 and p is at least 1 − 1/⌈k/d⌉. Then the least possible number of perfect matchings is, up to a factor (1 + o(1))ⁿ, the number you expect when every block is allowed with probability p.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result, which builds on cited theorems. <b>Open:</b> densities below the cutoff.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/d034311f51eff7c8da13fd7ce8b3119ea58bc2c5/dense-matchings.tex",
+      "lean": false,
+      "pdf": "../papers/dense-matchings.pdf",
+      "record": "",
+      "context": "Nine points can be split into three blocks of three in 280 ways. If each block is allowed with probability 2/3, the expected number of allowed splittings is 280 · (2/3)³, about 83. The theorem says that for many points no list with the degree condition falls far below this expectation, measured per point."
     },
     {
       "slug": "collapse",
@@ -301,6 +325,18 @@ const catalogue = {
       "context": "Take a random set of triangles whose size is the share α of a hypertree. The formula gives the chance that it is a forest, up to a factor exp(o(D)). The cost K is zero up to α ≈ 0.918. At α = 1, the size of a hypertree, it is about 0.074."
     },
     {
+      "slug": "cubes",
+      "title": "Uniform cubical trees and the probability of collapse",
+      "group": "hypertrees",
+      "claim": "Take the squares of a cube in n dimensions. A square tree keeps all edges and as many squares as possible, so that no combination of the squares has zero boundary. The paper counts these trees up to a factor exp(o(D)), where D is the number of edges, and describes what surrounds a typical edge. It does the same for faces of every fixed dimension.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> how fast the chance falls for squares.",
+      "source": "https://github.com/Sinity/hypertrees/blob/bca2dbf557ed9b697cbbb2e6e85be1dedf797b2d/cubes.tex",
+      "lean": false,
+      "pdf": "../papers/cubes.pdf",
+      "record": "",
+      "context": "This is the case of squares, with positive constants a and b. Both exponents grow without bound, but more slowly than D, the number of edges. In higher dimensions the exponent is proportional to D."
+    },
+    {
       "slug": "rates",
       "title": "Rényi entropy rates of stationary determinantal processes",
       "group": "entropy",
@@ -311,6 +347,66 @@ const catalogue = {
       "pdf": "../papers/rates.pdf",
       "record": "",
       "context": "After dividing the determinant columns by four, each becomes a probability distribution. The second is the product of the marginals of the first. Differentiating the difference of the powered sums at one brings down a logarithm. What remains is mutual information."
+    },
+    {
+      "slug": "common-words",
+      "title": "Common words along determinantal processes with unequal sampling",
+      "group": "entropy",
+      "claim": "Several readers read a random pattern of zeros and ones, and each may choose a starting point from a list. How long is the longest word that all of them can read? For lists whose sizes are powers of n, its length divided by log n converges in probability to an explicit constant. This holds for every stationary determinantal process on the line whose bits are not all equal.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> a general criterion for almost sure convergence.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/common-words.tex",
+      "lean": false,
+      "pdf": "../papers/common-words.pdf",
+      "record": "",
+      "context": "A(q) measures how fast the sum of the q-th powers of all word probabilities decays with the length. B(q) adds up the exponents of the q shortest lists and is linear between whole numbers."
+    },
+    {
+      "slug": "entropy-extremes",
+      "title": "Entropy extremes of determinantal processes with a prescribed value distribution",
+      "group": "entropy",
+      "claim": "A function on the circle with values between 0 and 1 defines a stationary determinantal process. Rearrange its values. How large can the entropy get? Lyons and Steif asked this. The supremum is the entropy of independent bits of the same density, and only constant functions attain it. Functions come arbitrarily close exactly if their largest nonzero Fourier coefficient tends to 0.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the smallest entropy among functions with values 0 and 1.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/entropy-extremes.tex",
+      "lean": false,
+      "pdf": "../papers/entropy-extremes.pdf",
+      "record": "",
+      "context": "The covariance of two bits at distance j is minus the squared size of the j-th Fourier coefficient. Moving the values of the function around changes these numbers but keeps the density p. If all of them are small, the process is hard to tell from independent bits."
+    },
+    {
+      "slug": "sine-variance",
+      "title": "The discrete sine process maximizes entropy among processes with the same count variances",
+      "group": "entropy",
+      "claim": "Count the ones in a window of j bits and let Vⱼ be the variance of this count. The entropy of every stationary sequence of bits is at most an explicit sum of these variances with positive weights. Equality holds for the discrete sine process.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/sine-variance.tex",
+      "lean": false,
+      "pdf": "../papers/sine-variance.pdf",
+      "record": "",
+      "context": "For independent bits Vⱼ grows in proportion to j and the sum is infinite, so the bound says nothing. It bites when the counts are much steadier. In the sine process Vⱼ grows only like the logarithm of j."
+    },
+    {
+      "slug": "random-sampling",
+      "title": "Random exponentials at critical density and the words of a determinantal process",
+      "group": "entropy",
+      "claim": "Keep each whole number with probability t, independently of the others, and use the kept numbers as frequencies. Can sums of these pure waves approximate every square-integrable function on a given part E of the circle? Almost surely yes if t is at least the share of the circle that E covers, and almost surely no otherwise. The case of equality is included.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/random-sampling.tex",
+      "lean": false,
+      "pdf": "../papers/random-sampling.pdf",
+      "record": "",
+      "context": "Averages show that the space left over on one side minus the space left over on the other equals t − |E|. At equality both could still be positive. The proof has to rule this out."
+    },
+    {
+      "slug": "short-memory",
+      "title": "The price of a short memory for one-dependent bits",
+      "group": "entropy",
+      "claim": "In a one-dependent sequence the past and the future become independent as soon as one bit between them is left out. Predict the next bit from the last w bits instead of the whole past. How much do you lose in the worst case? If every bit is a function of two neighbours in an independent sequence, the largest loss is about 0.3459 / w bits for large w.",
+      "status": "<b>Written proof, not in Lean:</b> all bounds. <b>Computation:</b> the numerical constant. <b>Open:</b> the best constant for all stationary one-dependent sequences.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/short-memory.tex",
+      "lean": false,
+      "pdf": "../papers/short-memory.pdf",
+      "record": "",
+      "context": "The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product."
     },
     {
       "slug": "variance",
@@ -347,6 +443,18 @@ const catalogue = {
       "pdf": "../papers/statistics.pdf",
       "record": "",
       "context": "Here x(N[v]) sums the activities of v and its neighbours. Give all three vertices of a path activity one. Each of the five sets in the figure then has probability 1/5. Their sizes are 0, 1, 1, 1, 2. Count the vertices they cover instead, including neighbours, and the list becomes 0, 2, 3, 2, 3."
+    },
+    {
+      "slug": "lorentzian-colourings",
+      "title": "Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model",
+      "group": "independent-sets",
+      "claim": "Colour the vertices of a graph and give each pair of colours on an edge a weight. Adding up all colourings gives a polynomial. Lee, Oh and Seo conjectured that among connected graphs only the complete ones make it Lorentzian for every antiferromagnetic choice of weights. We prove this for every connected graph, unless it is regular and has two adjacent vertices with the same other neighbours.",
+      "status": "<b>Lean:</b> the theorem for all connected graphs. <b>Written proofs, not in Lean:</b> the further conditions. <b>Computation:</b> the remaining graphs with at most twelve vertices. The list for eleven and twelve comes from the program geng. <b>Open:</b> regular graphs with such a pair and at least thirteen vertices.",
+      "source": "https://github.com/Sinity/lorentzian-colourings/blob/e93dfdb2d78e4d847fc08f196003d818bcd8e194/Lorentzian.lean",
+      "lean": true,
+      "pdf": "../papers/lorentzian-colourings.pdf",
+      "record": "",
+      "context": "The sum runs over all colourings f, the first product over the edges and the second over the vertices. The weights H are antiferromagnetic if their matrix has at most one positive eigenvalue. Lorentzian polynomials satisfy the same condition for their second derivatives, at every stage of differentiation."
     }
   ],
   "tiles": [

@@ -1,0 +1,306 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Predicting a random Hamilton cycle of the hypercube takes linear memory},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\bil}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\title{Predicting a random Hamilton cycle\\of the hypercube takes linear memory}
+\author{Sinity}
+\date{27 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Follow a uniformly random Hamilton cycle of the $d$-dimensional hypercube, which has $N=2^d$ vertices. A predictor that remembers all visited vertices saves one nat per step, asymptotically, compared with guessing uniformly among the $d$ directions. We show that a predictor with $b=o(N)$ bits of memory saves only $o(1)$ nats per step, even if it knows the current vertex and the time. More precisely, the saving is $O(1/\log(N/b))$ except on a set of cycles of probability $2e^{-N/d}$. As a consequence, a random generator with $o(N)$ bits of memory that cannot reread its output produces a distribution whose overlap with the uniform distribution on Hamilton cycles is at most $e^{-cN\log(N/b)/d}$. The proof compares short descriptions of a cycle with the known number of cycles.
+\end{abstract}
+
+\section{Results}
+Let $Q_d$ be the graph on $\{0,1\}^d$ in which vertices are adjacent if they differ in one coordinate, and $N=2^d$. A \emph{tour} is a directed Hamilton cycle of $Q_d$ started at $0$, written as $x_0=0,x_1,\dots,x_{N-1}$ with closing step to $x_N=x_0$. Let $T_d$ be the number of tours. All logarithms without an index are natural. We use the lower bound
+\begin{equation}\label{count}
+ \frac1N\log T_d\ \ge\ D-\frac{C_0}d,\qquad D=\log d-1,
+\end{equation}
+which follows from \cite{C}. All probabilities $\P$ for tours refer to the uniform distribution.
+
+A \emph{predictor with $b$ bits} is a machine with $2^b$ states. At time $i$ it knows its state, the time $i$ and the current vertex $x_i$. It names a probability distribution for the next direction, then sees the step and passes to a new state, which may depend on all of these data. Its \emph{gain} on a tour is
+\[
+ \log d-\frac1N\sum_{i<N}\log\frac1{p_i},
+\]
+where $p_i$ is the probability it gave to the actual step. Uniform guessing has gain $0$. With $N$ bits one can store the set of visited vertices, and choosing uniformly among the unvisited neighbours has gain $1-o(1)$ on average \cite{Pr}. No method with any memory has gain more than $1+O(1/d)$ on average, by \eqref{count}.
+
+\begin{theorem}\label{memory}
+There is a constant $C$ such that for all $d\ge2$, $0\le b<N/2$ and $F\ge1$ the following holds. Let $F$ predictors with $b$ bits be given, and let $G$ be the largest gain among them, where the initial state may be chosen after seeing the tour. Then
+\[
+ G\ \le\ C\Big(\frac1{\log(N/(b+1))}+\frac{\log F}N\Big)\qquad\text{with probability at least }1-2e^{-N/d}.
+\]
+\end{theorem}
+So for a gain bounded away from $0$ one needs a number of bits proportional to $N$, even for a predictor that is chosen after seeing the tour from a list of $e^{o(N)}$ predictors. The probability of a fixed gain is much smaller still.
+\begin{theorem}\label{tail}
+There are constants $K,c>0$ such that for every $\varepsilon\in(0,1)$ and $d\ge d_0(\varepsilon)$, every predictor with $b\le e^{-K/\varepsilon}N$ bits satisfies
+\[
+ \P(G\ge\varepsilon)\le2\exp\Big(-\frac{c\,\varepsilon N\log(N/(b+1))}d\Big).
+\]
+\end{theorem}
+A \emph{generator with $b$ bits} writes a sequence of $N$ directions. In each step it uses its state, the time, the current vertex and fresh random bits to choose the next direction and the next state. It cannot read what it has written.
+\begin{corollary}\label{generator}
+Let $\mu$ be the distribution of the output of a generator with $b\le b_0N$ bits, and $\nu$ the uniform distribution on tours. Then for large $d$
+\[
+ 1-\|\mu-\nu\|_{\mathrm{TV}}\ \le\ 3\exp\Big(-\frac{c_0N\log(N/(b+1))}d\Big),
+\]
+where $b_0,c_0>0$ are constants.
+\end{corollary}
+Here a generator that fails has positive mass outside the set of tours. The statement would be wrong for the distribution conditioned on success, since independent uniform directions, conditioned on being a tour, are uniform on tours.
+
+Theorem~\ref{memory} follows from a statement for predictors that receive messages. Fix a power of two $h$ with $d^2\le h<2d^2$. Let $M\ge2$ be a power of two with $M\le N/h$ and divide the times $0,\dots,N-1$ into $M$ intervals of equal length. We call the sets of vertices visited in these intervals \emph{blocks}. A \emph{rule with $b$-bit messages} gives, for each interval and each $b$-bit message, a prediction of every step in the interval from the message, the time, the first vertex of the block and the steps made since then.
+\begin{theorem}\label{message}
+Let $F$ rules with $b$-bit messages be given, and let $G$ be the largest gain when, after seeing the tour, one rule is chosen for the tour and one message for each interval. For $0<u\le1$ and $d\ge d_0$
+\[
+ G\ \le\ C\Big(\frac{1+du}{\log M}+\frac{Mb+\log F}N\Big)\qquad\text{with probability at least }1-2e^{-Nu}.
+\]
+\end{theorem}
+
+\paragraph{Derivation of the other results.} A predictor with $b$ bits is a rule with $b$-bit messages. The message is the state at the beginning of the interval. Put $\Lambda=\log(N/(b+1))$ and $R=N/\max(h,b+1)$, and let $M$ be the largest power of two with $M\le\sqrt R$. If $R\ge4$, then $M\ge2$, $M\le N/h$, and $\log M$ and $\Lambda$ have the same order for large $d$ (if $b+1<h$, both have order $d$). Also $Mb/N\le R^{-1/2}=O(1/\Lambda)$. Theorem~\ref{memory} follows with $u=1/d$. If $R<4$ and $d$ is large, then $\Lambda=O(1)$, and it suffices that $G\le2+O(1/d)+(\log F)/N$ except with probability $e^{-N/d}$. This is shown after Lemma~\ref{code}. For bounded $d$ use $G\le\log d$.
+
+For Theorem~\ref{tail} choose $u=c'\varepsilon\Lambda/d$ with a small constant $c'\le1$. Then $u\le1$, and the bound of Theorem~\ref{message} is $O(1/\Lambda+c'\varepsilon)$, which is less than $\varepsilon$ if $\Lambda\ge K/\varepsilon$ and $K$ is large.
+
+For Corollary~\ref{generator} divide the times into $M$ intervals with $M$ as above. For each interval and state the generator defines a probability distribution on the sequences of steps in the interval, given the first vertex. The conditional probabilities of single steps form a rule with $b$-bit messages. The state at the beginning of an interval is random given the output before it, but the fresh random bits are independent of that output. So the probability $\mu(w)$ of a tour $w$ is at most the product over the intervals of the largest probability of the steps of $w$ among all states, that is, $\mu(w)\le e^{-N(\log d-G(w))}$. The bound of Theorem~\ref{tail} was derived for such rules. With $\varepsilon=\frac12$ and $T_d\le e^{N(D+o(1))}$ (Br\`egman's theorem, see \cite{C}) we get
+\[
+ \sum_w\min\big(\mu(w),T_d^{-1}\big)\le\P(G\ge\tfrac12)+T_de^{-N(\log d-1/2)}\le2e^{-cN\Lambda/(2d)}+e^{-N/2+o(N)} .
+\]
+Since $\Lambda\le d$, the last term is smaller than the first one if $c$ is small.\qed
+
+\paragraph{Idea of the proof.} There are about $(d/e)^N$ tours. So a description of tours that uses fewer than $N(\log d-1)$ nats can only work for few of them. A tour can be described by cutting it into pieces and revealing the pieces in random order. The saving of one nat per vertex comes from the vertices that were revealed earlier. If a rule has a gain, we use it in half of the blocks and get a shorter description. This works if few edges of the cube run inside blocks, because revealing a whole block at once is wasteful for such edges. That blocks have few inner edges is proved by another description. It reveals signs attached to the pieces and predicts that the tour stays near vertices with its own sign. The logarithmic Sobolev inequality then limits the number of inner edges. The precision needed for blocks of size close to $N$ is $O(1/d)$, and most of the work goes into achieving it.
+
+\paragraph{Related work.} Menuhin and Naor study the prediction of permutations, where the score is the number of correct guesses. In \cite{MN1} the guesser has bounded memory, and for a shuffled deck of $n$ cards $O(\log^2n)$ bits are nearly optimal, in contrast to Theorem~\ref{memory}. In \cite{MN} the dealer, who generates the permutation, has bounded memory and the guesser does not. Counting by revealing a permutation in random order goes back to the proofs of Br\`egman's theorem by Schrijver and Radhakrishnan \cite{R}.
+
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proofs were checked by other AI systems and have had no independent human review. They are written proofs and are not formally verified, and they use the written proof in \cite{C} for \eqref{count}. A literature search on the date above found no earlier version of these results. The search was not exhaustive and we make no claim of priority.
+
+\section{Descriptions of tours}
+A \emph{code} assigns to each tour $w$ a length $L(w)\in[0,\infty]$, measured in nats per vertex, with $\sum_we^{-NL(w)}\le1$.
+\begin{lemma}\label{code}
+For a code $L$ and $u>0$ we have $L\ge D-C_0/d-u$ with probability at least $1-e^{-Nu}$.
+\end{lemma}
+\begin{proof}
+At most $e^{N(D-C_0/d-u)}\le T_de^{-Nu}$ tours are shorter.
+\end{proof}
+All our codes arise as follows. A \emph{header} from a finite set is sent, with fixed probabilities. Then the steps of the tour are revealed in some order, each with a probability that depends only on what is known already, on the header, and on auxiliary random variables that are independent of the tour. The length is the sum of the logarithms of the inverse probabilities, divided by $N$. For fixed auxiliary variables the sum of the probabilities of all tours and headers is at most $1$, so we get a code if each tour uses any one header. The header is chosen without looking at the auxiliary variables. By convexity of the exponential function, the mean of the length over the auxiliary variables is a code, and so is a convex combination of codes. In this way we may choose the best header for each tour. For example, send the number of the best predictor and its initial state, and then the steps with the probabilities given by the predictor. This code has length $\log d-G+(\log F+b\log2)/N$. By Lemma~\ref{code} with $u=1/d$ and since $b\le N$, we get $G\le1+\log2+O(1/d)+(\log F)/N$ except with probability $e^{-N/d}$, which was used above.
+
+Throughout, $x^+$ is the successor of $x$ in the tour, and the \emph{row} of $x$ is the step from $x$ to $x^+$. Divide the times into intervals of length $h$ and call the corresponding sets of vertices \emph{pieces}. Let $B(x)$ be the piece of $x$. Sending the first vertices of all pieces costs $O(d/h)=O(1/d)$ per vertex, which we include in the header of every code. The \emph{first} and \emph{last} rows of a piece are those of its first and last vertex. Bars denote means over all vertices, and $\E_{x\sim y}$ is the mean over the $Nd$ ordered pairs of adjacent vertices.
+
+\section{Close returns}
+We need that a tour rarely returns to the neighbourhood of a recently visited vertex. Two vertices in the same piece are a \emph{marked pair} if they are adjacent but not consecutive in the tour, or if their distance is at most $3$ and their times differ by at least $16$. Let $\delta$ be the proportion of vertices that belong to a marked pair.
+\begin{lemma}\label{return}
+There is a code with $L_{\mathrm{ret}}\le D-\frac\delta8+O\big(\frac{\log d}d\big)$.
+\end{lemma}
+\begin{proof}
+\emph{A better guess.} For a sequence of $h$ steps from a given vertex let $J$ be the number of times $j<h$ at which the vertex belongs to a marked pair with an earlier vertex. We claim that $\E e^J=e^{O(1+h/d)}$ if the steps are independent and uniform. Let $j\ge16$ and condition on the walk up to time $j-16$. If the vertex at time $j$ is adjacent to a vertex at a time $i$ with $j-16<i<j-1$, then some direction was used twice in the last $16$ steps, which has probability $O(1/d)$. The vertices at distance at most $3$ from the walk up to time $j-16$ number $O(hd^3)$. The probability of being at a given vertex after $16$ steps is at most the probability of returning after $16$ steps, by the Cauchy--Schwarz inequality, and this is at most $15!!/d^8$ since the directions must be paired. So the conditional probability of a mark at time $j$ is $O(1/d+hd^3/d^8)=O(1/d)$. For the times in a fixed residue class modulo $16$ this bounds the mean of the product of $e^{16}$ over the marks by $(1+O(1/d))^{h/16}$, apart from the first $16$ times. H\"older's inequality for the $16$ classes proves the claim.
+
+Let $q$ be the distribution of $h$ steps whose density with respect to the uniform one is proportional to $e^J$. It predicts each step from the first vertex and the previous steps. On a tour it has the gain $g=\frac1N\sum J-O(1/d)$, where the sum is over the pieces.
+
+\emph{The code.} Give the pieces independent uniform priorities in $[0,1]$. First reveal the pieces with priority $t\ge\frac12$ in decreasing order, following the path. Suppose a row $x$ has priority $t$, and let $a_i$ be the prediction of $q$ for the direction $i$. Choose among the neighbours that have not been the target of a revealed step, with probabilities proportional to $\sqrt{a_i/d}$. Let $k'_x$ be the number of neighbours of $x$ that are targets of rows in $B(x)$. Each other neighbour is still available with probability $t$. So by the Cauchy--Schwarz inequality the sum $Z$ of the weights satisfies
+\[
+ \E[\log Z\mid t]\le\log\E[Z\mid t]\le\tfrac12\log\big(t^2+(1-t^2)k'_x/d\big)\le\log t+O(k'_x/d).
+\]
+The length of the row is $\log Z+\frac12(\log\frac1{a}+\log d)$ with $a$ the prediction for the actual step.
+
+After that the vertices whose rows are not yet revealed are known. Give them new independent uniform priorities $v\in[0,1]$, reveal their targets in decreasing order, and choose uniformly among the available neighbours. Given that $x$ remains and its priority is $v$, the actual target is available, another target of $B(x)$ with probability $v$, and a target of another piece with probability $v/2$. So the mean length is at most
+\[
+ \int_0^1\log\big(1+v\,\tfrac{d+k'_x}2\big)dv\le\log\tfrac d2-1+O\Big(\frac{k'_x+\log d}d\Big).
+\]
+Each row belongs to the first kind with probability $\frac12$. As $\int_{1/2}^1\log t\,dt=\frac12\log2-\frac12$, the constants add up to
+\[
+ \tfrac12\log2-\tfrac12+\tfrac12\log d-\tfrac g4+\tfrac12\big(\log\tfrac d2-1\big)=D-\tfrac g4 .
+\]
+A set of $m$ vertices contains at most $m\log_2m$ ordered pairs of adjacent vertices. The targets of the rows of a piece are its vertices except one, and one other vertex. So $\overline{k'}\le\log_2h+d/h=O(\log d)$. The length is therefore $D-g/4+O((\log d)/d)$.
+
+\emph{Both directions.} The map $x'_j=x_{N-1-j}\oplus x_{N-1}$ sends tours to tours bijectively and pieces to translates of pieces. Use the code above also for the image, and take the mean of the two lengths. A vertex of a marked pair is counted in $J$ for the tour or for its image, so the sum of the two gains is at least $\delta-O(1/d)$.
+\end{proof}
+
+For a vertex $x$ and a piece $B$ let $n_{xB}$ be the number of neighbours of $x$ in $B$, and
+\[
+ k_x=n_{x,B(x)}=2-I_x+a_x,\qquad A_x=\sum_Bn_{xB}(n_{xB}-1),
+\]
+where $I_x$ is $1$ for the first and last vertex of a piece and $0$ otherwise, and $a_x$ counts the neighbours in $B(x)$ that are not consecutive to $x$.
+\begin{lemma}\label{incidence}
+$\displaystyle\bar a=O(\delta\log d)$ and $\displaystyle\bar A+\E_{x\sim y}\sum_Bn_{xB}n_{yB}=O(1+\delta d\log d)$.
+\end{lemma}
+\begin{proof}
+A set of $m$ vertices contains at most $m(\log_2m)d^{r-1}$ ordered pairs at distance $r\in\{1,2,3\}$. This follows by induction if one splits the set by a coordinate that is not constant into parts of sizes $m_0\ge m_1$. There are at most $2m_1d^{r-1}$ ordered pairs between the parts, and $m\log_2m\ge m_0\log_2m_0+m_1\log_2m_1+2m_1$. Apply this to the marked vertices of each piece. Pairs counted by $a_x$ are marked, which gives the first claim. A pair at distance $2$ or $3$ in a piece is marked or has time difference below $16$. So there are $O(N+N\delta d\log d)$ ordered pairs at distance $2$ in the same piece and $O(N+N\delta d^2\log d)$ at distance $3$. Every pair at distance $2$ has two common neighbours, which gives the bound for $\bar A$. The last sum is $\frac1{Nd}$ times the number of walks with three steps whose ends are in the same piece. The ends have distance $1$, with $3d-2$ walks for each of the $O(N(1+\bar a))$ pairs, or distance $3$ with $6$ walks for each pair.
+\end{proof}
+
+\section{Revealing the last half precisely}
+Let $P$ be the adjacency matrix of $Q_d$ divided by $d$. It is symmetric with eigenvalues in $[-1,1]$. On functions use $\bil fg=\frac1N\sum_xf(x)g(x)$ and the corresponding norm.
+
+Let $\cC$ be a partition of the times into equal intervals of a length divisible by $h$. We call the corresponding sets of vertices \emph{groups}. Let $\kappa$ be the proportion of ordered pairs $x\sim y$ that lie in the same group but in different pieces. Let $A_\cC=\sum_{C\in\cC}\|P\one_C\|^2$, unless the groups are the pieces, in which case we put $A_\cC=0$ in this section. (Then also $\kappa=0$.)
+
+Choose each group independently with probability $\frac12$ to be \emph{late}. Suppose that the rows of all groups that are not late have been revealed. We now reveal the late groups. Give their pieces independent uniform priorities in $[0,\frac12]$ and reveal the pieces in decreasing order. So a given row is late and has a priority in $[t,t+dt]$ with probability $dt$, for $0\le t\le\frac12$. The uniform choice among all neighbours of $x$ that are not yet visited would have length close to $\log(dt)$, and the following lemma reaches this value with an error $O(1/d)$.
+\begin{lemma}\label{late}
+The late rows can be revealed with mean length per vertex, summed over late rows and divided by $N$, at most
+\[
+ \int_0^{1/2}\log(dt)\,dt+O(E+\kappa+A_\cC),\qquad E=\frac{1+\delta\log^2d}d .
+\]
+\end{lemma}
+\begin{proof}
+Let a piece with priority $t$ be the next one. Let $U$ be the union of all pieces that are not yet revealed, including this one, and keep $U$ fixed while the piece is revealed. For the last row of a piece use the uniform distribution on all $d$ neighbours. All other rows of the piece have their target in $U$. Put $s=dt$. Given the current piece with priority $t$, any other piece is contained in $U$ with probability $2t$ if it is in the same group, and $t$ otherwise. We compare the mean length of a row with $\log s$. For last rows the difference is $\log\frac1t$, which contributes $O(1/h)$.
+
+\emph{Small $t$.} For $t<1/d$ choose uniformly among the neighbours in $U$. Their mean number is at most $k_x+2dt\le k_x+2$, so the mean length is at most $k_x+1$. As $-\int_0^{1/d}\log(dt)\,dt=\frac1d$, these $t$ contribute $O((1+\bar k)/d)=O(E)$ to the difference.
+
+\emph{Other $t$.} Let $\frac1d\le t\le\frac12$, so $s\ge1$. For all vertices $z$ let
+\[
+ m_z=|\Gamma(z)\cap U|-s-2(1-t),\qquad w_z=e^{-m_z/s}\le e^3,
+\]
+where $\Gamma(z)$ is the set of neighbours. In the row of $x$ choose among the neighbours $y\in U$, except the predecessor of $x$ if it is in the same piece, with probabilities proportional to $w_y$. Let $Z_x$ be the sum of these $w_y$. The length is $\log Z_x+m_{x^+}/s$. From $\log\zeta\le\zeta-1$ for $\zeta=w_xZ_x/s$,
+\begin{equation}\label{tangent}
+ \log Z_x+\frac{m_{x^+}}s-\log s\ \le\ -1+\frac{m_x+m_{x^+}}s+\frac{w_xZ_x}s .
+\end{equation}
+
+\emph{Linear terms.} Let $z$ be in the current piece and let $c_z$ be the number of its neighbours in the same group. The mean of $|\Gamma(z)\cap U|$ is $k_z+2t(c_z-k_z)+t(d-c_z)$, so
+\[
+ \E m_z=(1-t)(k_z-2)+t(c_z-k_z)\le a_z+t(c_z-k_z).
+\]
+Every vertex occurs at most twice in \eqref{tangent}. Since the mean of $c_z-k_z$ is $\kappa d$, the linear terms contribute at most $2\bar a/s+2\kappa$ on average over the rows.
+
+\emph{The last term.} It is nonnegative, so for an upper bound we may include last rows. Its mean over the rows is
+\begin{equation}\label{quad}
+ \frac1N\sum_x\ \sum_{y}\frac{\P(y\in U)}s\,W_{xy},\qquad W_{xy}=\E[w_xw_y\mid y\in U],
+\end{equation}
+where $y$ runs over the neighbours of $x$ except its predecessor in the same piece, and all probabilities are conditional on the piece of $x$ having priority $t$. Let $r_B=n_{xB}+n_{yB}$, so $\sum_Br_B=2d$, and $\rho_{xy}=r_{B(x)}+r_{B(y)}$, or $\rho_{xy}=r_{B(x)}$ if $B(x)=B(y)$. Sums over $B$ marked with a prime omit $B(x)$ and $B(y)$. We claim that
+\begin{equation}\label{log}
+ \log W_{xy}\le-\frac{(1-t)(\rho_{xy}-4)}s+\frac t{2s^2}{\sum_B}'r_B^2+j_{xy},\qquad j_{xy}=\sum_{C\in\cC}\big(P\one_C(x)+P\one_C(y)\big)^2,
+\end{equation}
+where $j_{xy}$ can be omitted if the groups are the pieces. First suppose that the pieces other than $B(x),B(y)$ are in $U$ independently with probability $t$. Since $\log(1+t(e^{-r}-1))\le t(-r+r^2/2)$ for $r\ge0$,
+\[
+ \log W_{xy}\le\frac{2s+4(1-t)-\rho_{xy}}s-\frac ts(2d-\rho_{xy})+\frac t{2s^2}{\sum_B}'r_B^2,
+\]
+and this is \eqref{log} without $j_{xy}$. In general, the other pieces in the groups of $x$ and $y$ are in $U$ independently with probability $2t$. As $w_xw_y$ decreases when pieces are added to $U$, we may replace $2t$ by $t$. The other groups are independent of each other. A group $C$ contributes the factor $\frac12\big(1+\prod_{B\subset C}(1-\alpha_B)\big)$ with $\alpha_B=2t(1-e^{-r_B/s})$. With $\alpha=\sum_{B\subset C}\alpha_B$ its logarithm is at most
+\[
+ \tfrac12(e^{-\alpha}-1)\le-\frac\alpha2+\frac{\alpha^2}4\le t\sum_{B\subset C}\Big(-\frac{r_B}s+\frac{r_B^2}{2s^2}\Big)+\big(P\one_C(x)+P\one_C(y)\big)^2,
+\]
+because $\alpha\le\frac{2t}s\sum_{B\subset C}r_B=2(P\one_C(x)+P\one_C(y))$. This proves \eqref{log}.
+
+We also use: if $0\le W\le e^6$ and $\log W\le-\alpha+\beta$ with $\alpha,\beta\ge0$, then
+\begin{equation}\label{cap}
+ W\le1-\alpha+\tfrac12\alpha^2+e^6\beta,
+\end{equation}
+since $W(1-\beta)\le We^{-\beta}\le e^{-\alpha}$.
+
+\emph{Different pieces.} Let $B(y)\ne B(x)$. Each of the vertices $x$ and $y$ has a neighbour in the piece of the other, so $\rho_{xy}\ge(2-I_x)+(2-I_y)+2$. Moreover $\frac t{2s^2}\sum'r_B^2\le\frac1s+\frac{R_{xy}}{2ds}$ with $R_{xy}=\sum_Br_B(r_B-1)$, because $\frac t{s^2}=\frac1{ds}$. So
+\[
+ \log W_{xy}\le-\frac{2(1-t)}s+\frac1s+\frac{I_x+I_y}s+\frac{R_{xy}}{2ds}+j_{xy}
+ =-\frac1s+\frac2d+\frac{I_x+I_y}s+\frac{R_{xy}}{2ds}+j_{xy},
+\]
+and \eqref{cap} with $\alpha=\frac1s$ applies. The factor $\P(y\in U)/s$ is $\frac1d$, or $\frac2d$ if $x$ and $y$ are in the same group. The mean of $R_{xy}$ over adjacent pairs is $O(1+\delta d\log d)$ by Lemma~\ref{incidence}, and that of $j_{xy}$ is at most $4A_\cC$. As $1-\frac1s\ge0$, these pairs contribute to \eqref{quad} at most
+\[
+ 1-\frac1s+O\Big(\frac1{s^2}+\frac1d+\frac{1}{hs}+\frac{\delta\log d}s+A_\cC+\kappa\Big).
+\]
+
+\emph{The successor.} Let $y=x^+$ be in the same piece. Then $\P(y\in U)=1$ and $\rho_{xy}=k_x+k_y\ge4-I_x-I_y$. From $r_B^2\le2n_{xB}^2+2n_{yB}^2$ we get $\sum r_B^2\le4d+2A_x+2A_y$. So \eqref{log} and \eqref{cap} with $\alpha=0$ give $W_{xy}\le1+O(\frac1s+\frac{A_x+A_y}{ds}+j_{xy})$. The mean of $j_{x,x^+}$ is at most $4A_\cC$. So the successors contribute at most
+\[
+ \frac1s+O\Big(\frac{1+\bar A/d}{s^2}+A_\cC\Big).
+\]
+\emph{Other pairs in the same piece} contribute at most $e^6\bar a/s$.
+
+The terms $-\frac1s$ and $+\frac1s$ cancel. The term $-1$ in \eqref{tangent} is missing only for last rows, which costs $1/h$. Altogether, for $t\ge1/d$ the mean difference of the lengths is
+\[
+ O\Big(\frac{1+\delta\log d}{s^2}+\frac{\delta\log d}s+\frac1{hs}+\frac1d+\kappa+A_\cC\Big),
+\]
+by Lemma~\ref{incidence}. Now $\int_{1/d}^{1/2}\frac{dt}{s^2}\le\frac1d$ and $\int_{1/d}^{1/2}\frac{dt}s\le\frac{\log d}d$.
+\end{proof}
+
+\section{Blocks have few inner edges}
+For functions $g$ let $\cL=I-P$ and $\cE(g)=\bil g{\cL g}=\frac12\E_{x\sim y}(g(x)-g(y))^2$.
+\begin{lemma}\label{energy}
+Except on a set of tours of probability $e^{-Nu}$, every function $f$ that is constant $\pm1$ on each piece satisfies
+\[
+ \cE(Pf)\le C\Big(\frac1d+u\Big),\qquad\bil f{Pf}\le\|Pf\|^2+C\Big(\frac1d+u\Big).
+\]
+\end{lemma}
+\begin{proof}
+The header contains the signs of the pieces in chronological order, which costs $O(1/h)$ per vertex, and a number $j\in\{1,2\}$. Give the pieces independent uniform priorities in $[0,1]$ and reveal them in decreasing order. Pieces with $t<\frac12$ are revealed as in Lemma~\ref{late}, where the groups are the pieces. For pieces with $t\ge\frac12$ let $U$ be as in the proof of that lemma, and use the uniform distribution for last rows.
+
+For $t>\frac34$ choose uniformly among the neighbours in $U$. Their mean number is at most $dt+k_x$, so the difference to $\log(dt)$ is $O(k_x/d)$. For $\frac12\le t\le\frac34$ let
+\[
+ \widehat\phi=\frac{P^j(f\one_{U^c})}{1-t} .
+\]
+This function is known when the piece is revealed, and $|\widehat\phi|\le4$. Choose the neighbour $y\in U$ of $x$ with probability proportional to $\exp(\gamma f(x)(\widehat\phi(y)-\widehat\phi(x)))$, where $0<\gamma\le1$ is a constant. Let $Z$ be the sum of these weights. Along the piece $f(x)$ and $\widehat\phi$ do not change, so the exponents of the actual steps add up to at most $8\gamma$ in absolute value, which is $O(1/h)$ per row. Further $\log Z\le\log(dt)-1+Z/(dt)$. A neighbour in a different piece is in $U$ with probability $t$. Those in the same piece are always in $U$ and add $O(k_x/d)$. So the mean of $Z/(dt)$ over the rows is at most
+\begin{equation}\label{exp}
+ \E_{x\sim y}\,\E\big[\exp\big(\gamma f(x)(\widehat\phi(y)-\widehat\phi(x))\big)\mid B(x),B(y)\subset U\big]+O(\bar k/d).
+\end{equation}
+
+Let $\phi=P^jf=\sum_Bf_BP^j\one_B$, where $f_B$ is the sign of $B$. Under the condition in \eqref{exp}, the pieces other than $B(x),B(y)$ are in $U^c$ independently with probability $1-t$. So for $z\in\{x,y\}$ the mean of $\widehat\phi(z)$ differs from $\phi(z)$ by at most $P^j\one_{B(x)}(z)+P^j\one_{B(y)}(z)$, and $\E(\widehat\phi(z)-\phi(z))^2=O(\sum_B(P^j\one_B(z))^2)$. Put $\kappa_i=\sum_B\bil{\one_B}{P^i\one_B}$. The mean over $x\sim y$ of the first bound is $\kappa_j+\kappa_{j+1}$, and of the second one $O(\kappa_{2j})$. We have $\kappa_1=\bar k/d$, $\kappa_2=\frac{d+\bar A}{d^2}$ and $\kappa_i\le\kappa_2$ for $i>2$, since the eigenvalues of $P$ are in $[-1,1]$. All of these are $O(E)$ by Lemma~\ref{incidence}. With $e^g\le1+g+O(g^2)$ for $|g|\le8$, \eqref{exp} is at most
+\[
+ 1-\gamma\bil f{\cL\phi}+O\big(\gamma^2\cE(\phi)\big)+O(E).
+\]
+Since $\int_0^1\log(dt)\,dt=D$, we have found a code of length
+\[
+ L_j\le D-\frac\gamma4\bil f{\cL P^jf}+C\gamma^2\cE(P^jf)+C\,\frac{1+\delta\log^2d}d .
+\]
+Mix it with the code of Lemma~\ref{return}, which gets the weight $\lambda=K(\log^2d)/d$. If $K$ is a large constant, then $\lambda\delta/8$ outweighs the term with $\delta$. The error $\lambda\,O((\log d)/d)$ is $O(1/d)$. As $\lambda\le\frac12$ for large $d$, Lemma~\ref{code} yields, except with probability $e^{-Nu}$, for all $f$ and both $j$
+\[
+ \bil f{\cL P^jf}\le C'\gamma\,\cE(P^jf)+C_\gamma\Big(\frac1d+u\Big).
+\]
+Fix $\gamma$ with $C'\gamma\le\frac12$. For $j=2$ the left side is $\cE(Pf)$, and $\cE(P^2f)\le\cE(Pf)$. This gives the first claim. For $j=1$ the left side is $\bil f{Pf}-\|Pf\|^2$, and the second claim follows from the first.
+\end{proof}
+
+\begin{lemma}\label{blocks}
+Let $2\le M\le N/h$ be a power of two, let $\cC$ be the partition into the $M$ blocks, $\rho=\sum_{C\in\cC}\bil{\one_C}{P\one_C}$ the proportion of ordered adjacent pairs inside blocks, and $A_\cC=\sum_{C\in\cC}\|P\one_C\|^2$. Except on the set in Lemma~\ref{energy},
+\[
+ \rho+A_\cC\le C\,\frac{1+du}{\log M} .
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{energy} to $f=\sum_C\sigma_C\one_C$ with independent uniform signs $\sigma_C$ and take means. This gives
+\begin{equation}\label{S}
+ S:=\sum_C\cE(P\one_C)\le C\Big(\frac1d+u\Big),\qquad\rho\le A_\cC+C\Big(\frac1d+u\Big).
+\end{equation}
+For $g=P\one_C\ge0$ the mean is $1/M$. Let $\alpha=\|g\|^2$ and $\Ent(g^2)=\E g^2\log(g^2/\alpha)$ for a uniform random vertex. By Jensen's inequality for the density $g^2/\alpha$, $\E\frac{g^2}\alpha\log\frac1g\le\log\frac{\E g}\alpha=\log\frac1{M\alpha}$. Hence $\Ent(g^2)\ge\alpha\log(\alpha M^2)$. On the other hand
+\[
+ \Ent(g^2)\le2d\,\cE(g).
+\]
+This is the logarithmic Sobolev inequality of the cube, up to a constant factor. It follows from the subadditivity of entropy over the coordinates and the bound $\Ent(g^2)\le(p-q)^2$ for a function $g$ with two equally likely values $p,q\ge0$, which holds since $\log\zeta\le\zeta-1$ gives $\Ent(g^2)\le\frac{(p^2-q^2)^2}{2(p^2+q^2)}$. Sum over the $M$ blocks. By convexity of $\alpha\log\alpha$,
+\[
+ 2dS\ge\sum_C\alpha_C\log(\alpha_CM^2)\ge A_\cC\log(A_\cC M)\ge A_\cC\log M-\tfrac1e .
+\]
+So $A_\cC\le(2dS+1)/\log M$. Insert \eqref{S} and use $\log M\le d$.
+\end{proof}
+
+\section{Proof of Theorem \ref{message}}
+The header contains the number of the best rule and the best messages, which costs $(\log F+Mb\log2)/N$. Give the $M$ blocks independent uniform priorities in $[0,1]$. Reveal first those with priority $t\ge\frac12$ in decreasing order. Let $U$ be the set of vertices not in revealed blocks, fixed during each block. For the last row of a block use the uniform distribution. In every other row $x$ choose among the neighbours in $U$ with probabilities proportional to $\sqrt{a_i/d}$, where $a_i$ is the prediction of the rule for the direction $i$. It is known, because the first vertex of the block and the message are known. As in the proof of Lemma~\ref{return}, if $c_x$ is the number of neighbours of $x$ in its block, the sum $Z$ of the weights satisfies $\E[\log Z\mid t]\le\log t+O(c_x/d)$. So the mean length of the row is at most
+\[
+ \log(dt)+\tfrac12\Big(\log\frac1a-\log d\Big)+O(c_x/d),
+\]
+where $a$ is the prediction for the actual step. The mean of $c_x/d$ is $\rho$. In a last row the length is $\log d$ instead. This costs at most $\log d$ for each block, hence $O((\log d)/h)$ per vertex. As a row has $t\ge\frac12$ with probability $\frac12$, these rows contribute at most
+\[
+ \int_{1/2}^1\log(dt)\,dt-\frac G4+O\Big(\rho+\frac1d\Big).
+\]
+Each block is late with probability $\frac12$, independently. Reveal the late blocks by Lemma~\ref{late}, where the groups are the blocks. Here $\kappa\le\rho$. The total length is
+\[
+ L\le D-\frac G4+O\Big(\frac{1+\delta\log^2d}d+\rho+A_\cC\Big)+\frac{\log F+Mb\log2}N .
+\]
+We may assume $G\ge0$. Mix with the code of Lemma~\ref{return} as in the proof of Lemma~\ref{energy}. This removes the term with $\delta$ and leaves at least $G/8$. By Lemma~\ref{code}, except with probability $e^{-Nu}$,
+\[
+ \frac G8\le C\Big(\frac1d+u+\rho+A_\cC\Big)+\frac{\log F+Mb}N .
+\]
+Outside the exceptional set of Lemma~\ref{energy}, Lemma~\ref{blocks} bounds $\rho+A_\cC$. Finally $\frac1d+u\le\frac{1+du}{\log M}$ because $\log M\le d$.\qed
+
+\paragraph{Files.} The source is on GitHub in \href{https://github.com/Sinity/hamilton-cycles}{\texttt{Sinity/hamilton-cycles}}, directory \texttt{memory}. The text is available under CC BY 4.0.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{MN1} B. Menuhin and M. Naor, Keep that card in mind: card guessing with limited memory, \href{https://arxiv.org/abs/2107.03885}{arXiv:2107.03885}.
+\bibitem{MN} B. Menuhin and M. Naor, Shuffling cards when you are of very little brain: low memory generation of permutations, \href{https://arxiv.org/abs/2505.01287}{arXiv:2505.01287}.
+\bibitem{R} J. Radhakrishnan, An entropy proof of Bregman's theorem, \emph{J. Combin. Theory Ser. A} 77 (1997), 161--164.
+\bibitem{C} Sinity, \href{https://github.com/Sinity/hamilton-cycles/blob/main/cube/hamilton-cubes.pdf}{Counting Hamilton cycles in the hypercube up to a bounded additive term}, preprint, 2026.
+\bibitem{Pr} Sinity, \href{https://github.com/Sinity/hamilton-cycles/blob/main/prediction/hamilton-prediction.pdf}{Predicting the next step of a random Hamilton cycle}, preprint, 2026.
+\end{thebibliography}
+\end{document}

@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Twenty-five papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Thirty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -71,6 +71,8 @@
     <p id="cycle-covers"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/covers/thresholds.pdf">Exact thresholds for cycle covers of Cartesian products</a> · <a href="/math/preprints/covers/thresholds.tex">TeX</a><br>How many factors force disjoint cycles to cover every vertex? This draft treats two definitions of a cycle cover. The proofs have no Lean or human review.</p>
     <p id="hamilton-products"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/products/hamilton-products.pdf">How many factors make a Cartesian product Hamiltonian?</a> · <a href="/math/preprints/products/hamilton-products.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/48c51f1b706a97e0918c4b3ff9ea1463ed7fdc2f/products">Source 48c51f1</a><br>Combine connected graphs with 2 to m vertices each into a Cartesian product. If every factor is bipartite with parts of different sizes, no Hamilton cycle exists. Otherwise one exists as soon as there are enough factors. In the worst case the number needed is ½ m log m + (log 2) m + o(m), with natural logarithms. The exact number is open. The proof is written and has no Lean or human review.</p>
     <p id="hypercube"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/hypercube/hamilton-cubes.pdf">Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a href="/math/preprints/hypercube/hamilton-cubes.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/2cb6a3297085bdd0dead50356924561c16a6d178/cube">Source 2cb6a32</a><br>How many ways are there to visit all words of d bits by flipping one bit at a time and return to the start? Written as a power with one factor per word, the factor lies between (d − 0.2105)/e and d/e + O(d<sup>−1/10</sup>) for all large d. This answers problem P12 of Mütze’s survey, which had asked for the leading multiplier. The proof is written and has no Lean or human review. The constant uses a short exact computation.</p>
+    <p id="hamilton-prediction"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/prediction/hamilton-prediction.pdf">Predicting the next step of a random Hamilton cycle</a> · <a href="/math/preprints/prediction/hamilton-prediction.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/blob/5b0e820234696c00cc9c1c359193d452badc089a/prediction/TourRank.lean">Lean</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/5b0e820234696c00cc9c1c359193d452badc089a/prediction">Source 5b0e820</a><br>Follow a random Hamilton cycle and guess each next vertex. On graphs with many Hamilton cycles it is almost optimal to choose uniformly among the neighbours not yet visited. On the d-dimensional cube the logarithmic loss per step is log d − 1, with an average error O(√(log d / d)). So knowing the visited vertices is worth one nat per step, and the rest of the past is worth almost nothing. Lean verifies the central inequality and the general bound for the loss. The step to the cube is a written proof without human review.</p>
+    <p id="hamilton-memory"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/memory/hamilton-memory.pdf">Predicting a random Hamilton cycle of the hypercube takes linear memory</a> · <a href="/math/preprints/memory/hamilton-memory.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/587253ed411352007c8f784b75560577bbed76a1/memory">Source 587253e</a><br>A random Hamilton cycle runs through all N = 2<sup>d</sup> vertices of a cube. Remembering every visited vertex saves one nat per step when you guess the next one. With b = o(N) bits of memory you save almost nothing, even if you know the current vertex and the time. The saving is O(1 / log(N / b)) except on a set of cycles of probability at most 2 exp(−N / d). It follows that a random generator with so little memory, which cannot read its own output, does not come close to a uniform random cycle. The proof is written and has no Lean or human review.</p>
     </div>
   </section>
   <section id="guide"><h2>Six questions</h2><div class="routes">
@@ -163,14 +165,23 @@
       <li><a href="#energy-transversals"><span class="plate sky"><img src="../figures/energy-transversals.svg" alt=""></span><span>Minimizing agreements between independent transversals</span></a><span class="pdf"><a href="papers/energy-transversals.pdf" aria-label="PDF: Minimizing agreements between independent transversals">PDF</a></span></li>
       <li><a href="#more-transversals"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>More independent transversals</span></a><span class="pdf"><a href="papers/more-transversals.pdf" aria-label="PDF: More independent transversals">PDF</a></span></li>
       <li><a href="#partial-transversals"><span class="plate sea"><img src="../figures/partial-ring.svg" alt=""></span><span>Partial independent transversals and the ring</span></a><span class="pdf"><a href="papers/partial-transversals.pdf" aria-label="PDF: Partial independent transversals and the ring">PDF</a></span></li>
+      <li><a href="#partial-counts"><span class="plate sky"><img src="../figures/partial-counts.svg" alt=""></span><span>Partial independent transversals of a fixed size</span></a><span class="pdf"><a href="papers/partial-counts.pdf" aria-label="PDF: Partial independent transversals of a fixed size">PDF</a></span></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting set families with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-counts.pdf" aria-label="PDF: Counting set families with odd upper counts">PDF</a></span></li>
+      <li><a href="#dense-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>The number of perfect matchings in hypergraphs of large minimum degree</span></a><span class="pdf"><a href="papers/dense-matchings.pdf" aria-label="PDF: The number of perfect matchings in hypergraphs of large minimum degree">PDF</a></span></li>
       <li><a href="#collapse"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Counting labelled rational hypertrees and the exponential cost of collapsibility</span></a><span class="pdf"><a href="papers/collapse.pdf" aria-label="PDF: Counting labelled rational hypertrees and the exponential cost of collapsibility">PDF</a></span></li>
       <li><a href="#local-limit"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>The local limit of uniform rational hypertrees</span></a><span class="pdf"><a href="papers/local-limit.pdf" aria-label="PDF: The local limit of uniform rational hypertrees">PDF</a></span></li>
       <li><a href="#simplicial-forests"><span class="plate sea"><img src="../figures/forests.svg" alt=""></span><span>Uniform simplicial forests beyond the homology threshold</span></a><span class="pdf"><a href="papers/forests.pdf" aria-label="PDF: Uniform simplicial forests beyond the homology threshold">PDF</a></span></li>
+      <li><a href="#cubes"><span class="plate sea"><img src="../figures/cubes.svg" alt=""></span><span>Uniform cubical trees and the probability of collapse</span></a><span class="pdf"><a href="papers/cubes.pdf" aria-label="PDF: Uniform cubical trees and the probability of collapse">PDF</a></span></li>
       <li><a href="#rates"><span class="plate sky"><img src="../figures/rates.svg" alt=""></span><span>Rényi entropy rates of stationary determinantal processes</span></a><span class="pdf"><a href="papers/rates.pdf" aria-label="PDF: Rényi entropy rates of stationary determinantal processes">PDF</a></span></li>
+      <li><a href="#common-words"><span class="plate sky"><img src="../figures/common-words.svg" alt=""></span><span>Common words along determinantal processes with unequal sampling</span></a><span class="pdf"><a href="papers/common-words.pdf" aria-label="PDF: Common words along determinantal processes with unequal sampling">PDF</a></span></li>
+      <li><a href="#entropy-extremes"><span class="plate sky"><img src="../figures/entropy-extremes.svg" alt=""></span><span>Entropy extremes of determinantal processes with a prescribed value distribution</span></a><span class="pdf"><a href="papers/entropy-extremes.pdf" aria-label="PDF: Entropy extremes of determinantal processes with a prescribed value distribution">PDF</a></span></li>
+      <li><a href="#sine-variance"><span class="plate sky"><img src="../figures/sine-variance.svg" alt=""></span><span>The discrete sine process maximizes entropy among processes with the same count variances</span></a><span class="pdf"><a href="papers/sine-variance.pdf" aria-label="PDF: The discrete sine process maximizes entropy among processes with the same count variances">PDF</a></span></li>
+      <li><a href="#random-sampling"><span class="plate sky"><img src="../figures/random-sampling.svg" alt=""></span><span>Random exponentials at critical density and the words of a determinantal process</span></a><span class="pdf"><a href="papers/random-sampling.pdf" aria-label="PDF: Random exponentials at critical density and the words of a determinantal process">PDF</a></span></li>
+      <li><a href="#short-memory"><span class="plate sky"><img src="../figures/short-memory.svg" alt=""></span><span>The price of a short memory for one-dependent bits</span></a><span class="pdf"><a href="papers/short-memory.pdf" aria-label="PDF: The price of a short memory for one-dependent bits">PDF</a></span></li>
       <li><a href="#variance"><span class="plate sea"><img src="../figures/variance.svg" alt=""></span><span>A degree-sequence lower bound for hard-core variance</span></a><span class="pdf"><a href="papers/hard-core-variance.pdf" aria-label="PDF: A degree-sequence lower bound for hard-core variance">PDF</a></span></li>
       <li><a href="#fixed-size"><span class="plate sea"><img src="../figures/fixed-size.svg" alt=""></span><span>Extending independent sets of a fixed size in graphs of maximum degree eight</span></a><span class="pdf"><a href="papers/fixed-size.pdf" aria-label="PDF: Extending independent sets of a fixed size in graphs of maximum degree eight">PDF</a></span></li>
       <li><a href="#statistics"><span class="plate sea"><img src="../figures/coverage.svg" alt=""></span><span>Variance bounds for statistics of a random independent set</span></a><span class="pdf"><a href="papers/statistics.pdf" aria-label="PDF: Variance bounds for statistics of a random independent set">PDF</a></span></li>
+      <li><a href="#lorentzian-colourings"><span class="plate sea"><img src="../figures/lorentzian-colourings.svg" alt=""></span><span>Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model</span></a><span class="pdf"><a href="papers/lorentzian-colourings.pdf" aria-label="PDF: Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model">PDF</a></span></li>
     </ul>
   </section>
 
@@ -569,9 +580,11 @@
         <h3>Minimizing agreements between independent transversals</h3>
         <p class="claim">With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/6.455)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row. The previous paper had 7.629 in place of 6.455.</p>
         <p class="more">For a given degree the base is larger: above 5.29 for d = 10 and above 218.8 for d = 1000. At load one half independent variables avoid all conflicts with probability at least 12.91⁻ⁿ. Another question is how rarely two independent samples can be made to agree, and whether the ring is the hardest case. The paper confirms this for systems made from pairs of rows by splitting rows.</p>
-        <p class="status"><b>Written proofs, not in Lean:</b> all new results, including the count. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic. The bound with divisor 9 is verified in Lean.</p>
+        <p class="status"><b>Lean:</b> Theorem 2, the main inequality behind the count, and parts of a supplement on two independent samples. The older bound with divisor 9 is in Lean too. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.</p>
         <p class="links">
           <a href="papers/energy-transversals.pdf" aria-label="Paper (PDF): Minimizing agreements between independent transversals">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/1093ba3bdfada1801ff3e2c33c0070f79feb28c9/CheckTilt.lean" aria-label="Lean code: Minimizing agreements between independent transversals">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/a56c65468d916a8bc092efad6e597bb3b3f42e8b/lean-energy" aria-label="Supplement with Lean: Minimizing agreements between independent transversals">Supplement with Lean</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/2cf2ae01497f9c4539bd60113ee9aacb912c50e3/paper/energy-transversals.tex" aria-label="Source 2cf2ae0: Minimizing agreements between independent transversals">Source 2cf2ae0</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/2cf2ae01497f9c4539bd60113ee9aacb912c50e3/computations/energy-transversals" aria-label="Exact checks: Minimizing agreements between independent transversals">Exact checks</a>
         </p>
@@ -602,6 +615,20 @@
           <a href="papers/partial-transversals.pdf">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/22abdfe8c82eab55edeb95f4c7c1cb6780142f11/computations/partial-transversals">Source 22abdfe</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/22abdfe8c82eab55edeb95f4c7c1cb6780142f11/lean-two-inequalities/CheckActivity.lean">Lean 22abdfe</a>
+        </p>
+      </div>
+    </article>
+    <article id="partial-counts">
+      <figure><div class="plate sky"><img src="../figures/partial-counts.svg" alt="Thirty bars that rise and fall like a hill. The first fourteen are red."></div><figcaption>A ring of 30 groups with d = 1. Each bar shows how many choices use exactly k groups, for k from 1 to 30, on a logarithmic scale. For the red bars the ring is proved to be the minimum.</figcaption></figure>
+      <div>
+        <h3>Partial independent transversals of a fixed size</h3>
+        <p class="claim">Choose one item in each of k groups and leave the other groups empty. Take all systems of n groups with 2d items in which every item has at most d clashes. The ring allows the fewest such choices without clashes, for every k from 3 to about 0.407 n. For k = 6 this holds for every n.</p>
+        <p class="more">Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> all results. <b>Computation:</b> exact certificates are part of the proof. <b>Open:</b> k close to n, and with it the conjecture on full choices.</p>
+        <p class="links">
+          <a href="papers/partial-counts.pdf" aria-label="Paper (PDF): Partial independent transversals of a fixed size">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/92b1da5d2afb43d230f39db26673902c7590f08b/paper/partial-counts.tex" aria-label="Source 92b1da5: Partial independent transversals of a fixed size">Source 92b1da5</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/92b1da5d2afb43d230f39db26673902c7590f08b/computations/partial-counts" aria-label="Exact checks: Partial independent transversals of a fixed size">Exact checks</a>
         </p>
       </div>
     </article>
@@ -637,6 +664,20 @@
         </p>
         <p id="frontier">What remains? The limit gives the leading term of the logarithm. How large is the error after subtracting it?</p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="dense-matchings">
+      <figure><div class="plate oxblood"><img src="../figures/dense-matchings.svg" alt="Twelve dots in three rows. Four triangles join them in groups of three."></div><figcaption>Twelve points split into four blocks of three. Every point lies in exactly one block.</figcaption></figure>
+      <div>
+        <h3>The number of perfect matchings in hypergraphs of large minimum degree</h3>
+        <p class="claim">You have a list of allowed blocks of k points. A perfect matching splits all n points into allowed blocks. Suppose any d points can be completed to an allowed block in at least a share p of all possible ways, where d is less than k/2 and p is at least 1 − 1/⌈k/d⌉. Then the least possible number of perfect matchings is, up to a factor (1 + o(1))ⁿ, the number you expect when every block is allowed with probability p.</p>
+        <p class="more">For blocks of three points and d = 1 the condition is p ≥ 2/3. If d divides k and p lies strictly above the cutoff, the bound is due to Gvozdić. New here are all other d, the cutoff itself and a larger count when the list as a whole is denser.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result, which builds on cited theorems. <b>Open:</b> densities below the cutoff.</p>
+        <p class="links">
+          <a href="papers/dense-matchings.pdf" aria-label="Paper (PDF): The number of perfect matchings in hypergraphs of large minimum degree">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/d034311f51eff7c8da13fd7ce8b3119ea58bc2c5/dense-matchings.tex" aria-label="Source d034311: The number of perfect matchings in hypergraphs of large minimum degree">Source d034311</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/d034311f51eff7c8da13fd7ce8b3119ea58bc2c5/check.py" aria-label="Exact checks: The number of perfect matchings in hypergraphs of large minimum degree">Exact checks</a>
+        </p>
       </div>
     </article>
   </section>
@@ -686,6 +727,20 @@
         </p>
       </div>
     </article>
+    <article id="cubes">
+      <figure><div class="plate sea"><img src="../figures/cubes.svg" alt="A square inside a larger square, with the corners joined."></div><figcaption>Five of the six faces of a cube, seen through the open side. They form a tree. The sixth face would close the surface.</figcaption></figure>
+      <div>
+        <h3>Uniform cubical trees and the probability of collapse</h3>
+        <p class="claim">Take the squares of a cube in n dimensions. A square tree keeps all edges and as many squares as possible, so that no combination of the squares has zero boundary. The paper counts these trees up to a factor exp(o(D)), where D is the number of edges, and describes what surrounds a typical edge. It does the same for faces of every fixed dimension.</p>
+        <p class="more">Can you fold up a random tree by removing squares at free edges? The chance tends to zero. For faces of dimension three or more it is exponentially small. For squares it falls more slowly than that.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> how fast the chance falls for squares.</p>
+        <p class="links">
+          <a href="papers/cubes.pdf" aria-label="Paper (PDF): Uniform cubical trees and the probability of collapse">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/bca2dbf557ed9b697cbbb2e6e85be1dedf797b2d/cubes.tex" aria-label="Source bca2dbf: Uniform cubical trees and the probability of collapse">Source bca2dbf</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/bca2dbf557ed9b697cbbb2e6e85be1dedf797b2d/computations/cubes" aria-label="Exact checks: Uniform cubical trees and the probability of collapse">Exact checks</a>
+        </p>
+      </div>
+    </article>
   </section>
 
   <section class="subject" id="entropy">
@@ -715,6 +770,72 @@
           <a href="https://doi.org/10.1016/j.spa.2022.05.009">Fan, Liao and Qiu</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="common-words">
+      <figure><div class="plate sky"><img src="../figures/common-words.svg" alt="Two rows of filled and empty dots. A band in each row marks the same pattern of eight dots."></div><figcaption>Two words of 14 bits. The pale bands mark the longest block they share. It has eight letters.</figcaption></figure>
+      <div>
+        <h3>Common words along determinantal processes with unequal sampling</h3>
+        <p class="claim">Several readers read a random pattern of zeros and ones, and each may choose a starting point from a list. How long is the longest word that all of them can read? For lists whose sizes are powers of n, its length divided by log n converges in probability to an explicit constant. This holds for every stationary determinantal process on the line whose bits are not all equal.</p>
+        <p class="more">The lists may have different sizes, and the readers may share one pattern or use independent copies. No mixing is assumed. A word shorter than the constant allows, by a fixed factor, has a chance below exp(−n<sup>δ</sup>) for some δ &gt; 0.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> a general criterion for almost sure convergence.</p>
+        <p class="links">
+          <a href="papers/common-words.pdf" aria-label="Paper (PDF): Common words along determinantal processes with unequal sampling">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/common-words.tex" aria-label="Source ade1868: Common words along determinantal processes with unequal sampling">Source ade1868</a>
+        </p>
+      </div>
+    </article>
+    <article id="entropy-extremes">
+      <figure><div class="plate sky"><img src="../figures/entropy-extremes.svg" alt="Two rings. In the first a single red arc covers one half. In the second many short red arcs cover one half."></div><figcaption>Two sets that each cover half of a circle. For small deviations from a constant the single arc gives the least entropy. Scattered sets with small Fourier coefficients come close to independent bits.</figcaption></figure>
+      <div>
+        <h3>Entropy extremes of determinantal processes with a prescribed value distribution</h3>
+        <p class="claim">A function on the circle with values between 0 and 1 defines a stationary determinantal process. Rearrange its values. How large can the entropy get? Lyons and Steif asked this. The supremum is the entropy of independent bits of the same density, and only constant functions attain it. Functions come arbitrarily close exactly if their largest nonzero Fourier coefficient tends to 0.</p>
+        <p class="more">For the smallest entropy the paper treats small deviations from a constant. There the minimum is attained exactly by an interval, possibly wrapped several times around the circle. The results hold in every dimension.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the smallest entropy among functions with values 0 and 1.</p>
+        <p class="links">
+          <a href="papers/entropy-extremes.pdf" aria-label="Paper (PDF): Entropy extremes of determinantal processes with a prescribed value distribution">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/entropy-extremes.tex" aria-label="Source ade1868: Entropy extremes of determinantal processes with a prescribed value distribution">Source ade1868</a>
+        </p>
+      </div>
+    </article>
+    <article id="sine-variance">
+      <figure><div class="plate sky"><img src="../figures/sine-variance.svg" alt="Dark dots rise along a straight line. Red dots stay close to the bottom and rise very slowly."></div><figcaption>Variance of the number of ones in a window of 1 to 24 bits, at density one half. Dark dots show independent bits, red dots the sine process.</figcaption></figure>
+      <div>
+        <h3>The discrete sine process maximizes entropy among processes with the same count variances</h3>
+        <p class="claim">Count the ones in a window of j bits and let Vⱼ be the variance of this count. The entropy of every stationary sequence of bits is at most an explicit sum of these variances with positive weights. Equality holds for the discrete sine process.</p>
+        <p class="more">So the sine process has the largest entropy among all stationary sequences of the same density whose counts fluctuate no more than its own. A sequence that almost reaches the bound must be close to the sine process. The paper also gives the entropy of the sine process as a series. At density one half it is about 0.5442, against 0.6931 for independent bits.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result.</p>
+        <p class="links">
+          <a href="papers/sine-variance.pdf" aria-label="Paper (PDF): The discrete sine process maximizes entropy among processes with the same count variances">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/sine-variance.tex" aria-label="Source ade1868: The discrete sine process maximizes entropy among processes with the same count variances">Source ade1868</a>
+        </p>
+      </div>
+    </article>
+    <article id="random-sampling">
+      <figure><div class="plate sky"><img src="../figures/random-sampling.svg" alt="A square half filled below a wave, next to a grid of dots in which half of the dots are large."></div><figcaption>Left, a set E that covers exactly half of a square torus. Right, 144 lattice points, of which a fair coin kept 72.</figcaption></figure>
+      <div>
+        <h3>Random exponentials at critical density and the words of a determinantal process</h3>
+        <p class="claim">Keep each whole number with probability t, independently of the others, and use the kept numbers as frequencies. Can sums of these pure waves approximate every square-integrable function on a given part E of the circle? Almost surely yes if t is at least the share of the circle that E covers, and almost surely no otherwise. The case of equality is included.</p>
+        <p class="more">E can be any measurable set, also in higher dimensions, but it has to be fixed before the numbers are drawn. The paper applies this to determinantal processes. It counts the words whose probability is at least exponentially small, and finds the limit of the Rényi entropy rates as the order goes to 0.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result.</p>
+        <p class="links">
+          <a href="papers/random-sampling.pdf" aria-label="Paper (PDF): Random exponentials at critical density and the words of a determinantal process">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/random-sampling.tex" aria-label="Source ade1868: Random exponentials at critical density and the words of a determinantal process">Source ade1868</a>
+        </p>
+      </div>
+    </article>
+    <article id="short-memory">
+      <figure><div class="plate sky"><img src="../figures/short-memory.svg" alt="Seven coloured dots in a row, joined to six smaller dots below. Four of these are filled and two are empty."></div><figcaption>The worst case. The upper row shows signs, red for plus and blue for minus. Each bit below compares two neighbours and is filled if they agree.</figcaption></figure>
+      <div>
+        <h3>The price of a short memory for one-dependent bits</h3>
+        <p class="claim">In a one-dependent sequence the past and the future become independent as soon as one bit between them is left out. Predict the next bit from the last w bits instead of the whole past. How much do you lose in the worst case? If every bit is a function of two neighbours in an independent sequence, the largest loss is about 0.3459 / w bits for large w.</p>
+        <p class="more">The worst case is a product of neighbouring signs with a small bias of order 1 / √w. For all other stationary one-dependent sequences the paper proves an upper bound of about 0.7923 / w bits.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> all bounds. <b>Computation:</b> the numerical constant. <b>Open:</b> the best constant for all stationary one-dependent sequences.</p>
+        <p class="links">
+          <a href="papers/short-memory.pdf" aria-label="Paper (PDF): The price of a short memory for one-dependent bits">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/short-memory.tex" aria-label="Source ade1868: The price of a short memory for one-dependent bits">Source ade1868</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/enclose.py" aria-label="Exact checks: The price of a short memory for one-dependent bits">Exact checks</a>
+        </p>
       </div>
     </article>
   </section>
@@ -779,6 +900,21 @@
           <a href="papers/statistics.pdf">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-sets/tree/031d167674eba1d6d618bc34a96a60753b82e218/statistics">Source 031d167</a>
           <a href="https://github.com/Sinity/independent-sets/blob/031d167674eba1d6d618bc34a96a60753b82e218/statistics/Statistics/Theorems.lean">Lean 031d167</a>
+        </p>
+      </div>
+    </article>
+    <article id="lorentzian-colourings">
+      <figure><div class="plate sea"><img src="../figures/lorentzian-colourings.svg" alt="Ten dots in five pairs around a circle. Each pair is joined to both neighbouring pairs."></div><figcaption>The five-cycle with every vertex doubled. It is regular and the bright edges join vertices with the same other neighbours, so it is one of the graphs left to the computation.</figcaption></figure>
+      <div>
+        <h3>Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model</h3>
+        <p class="claim">Colour the vertices of a graph and give each pair of colours on an edge a weight. Adding up all colourings gives a polynomial. Lee, Oh and Seo conjectured that among connected graphs only the complete ones make it Lorentzian for every antiferromagnetic choice of weights. We prove this for every connected graph, unless it is regular and has two adjacent vertices with the same other neighbours.</p>
+        <p class="more">An exact computation also settles all of these remaining graphs with at most twelve vertices. There are 2270 of them. A further condition compares two patterns on four vertices. A graph with the property contains at least a third as many triangles with a separate vertex as induced paths.</p>
+        <p class="status"><b>Lean:</b> the theorem for all connected graphs. <b>Written proofs, not in Lean:</b> the further conditions. <b>Computation:</b> the remaining graphs with at most twelve vertices. The list for eleven and twelve comes from the program geng. <b>Open:</b> regular graphs with such a pair and at least thirteen vertices.</p>
+        <p class="links">
+          <a href="papers/lorentzian-colourings.pdf" aria-label="Paper (PDF): Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/lorentzian-colourings/blob/e93dfdb2d78e4d847fc08f196003d818bcd8e194/lorentzian-colourings.tex" aria-label="Source e93dfdb: Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model">Source e93dfdb</a>
+          <a href="https://github.com/Sinity/lorentzian-colourings/blob/e93dfdb2d78e4d847fc08f196003d818bcd8e194/Lorentzian.lean" aria-label="Lean code: Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model">Lean code</a>
+          <a href="https://github.com/Sinity/lorentzian-colourings/blob/e93dfdb2d78e4d847fc08f196003d818bcd8e194/verify12.py" aria-label="Exact checks: Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model">Exact checks</a>
         </p>
       </div>
     </article>

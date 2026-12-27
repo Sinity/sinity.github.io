@@ -331,3 +331,113 @@ Take the three rows in the diagram, with d = 1. There is one empty choice and th
 Weź trzy wiersze z rysunku, gdzie d = 1. Jest jeden wybór pusty i sześć jednoelementowych. Każda para wierszy dopuszcza trzy z czterech możliwych par. Wypełnienie wszystkich trzech wierszy wymusza ten sam kierunek wokół pierścienia, więc zostają tylko dwa wybory.
 At t = 1 this gives 18 choices. A large value of t puts more weight on larger choices. To isolate the count with no skipped rows, one would need control of the leading coefficient. A comparison on a bounded interval alone cannot do that.
 Przy t = 1 otrzymujemy 18 wyborów. Duże t mocniej premiuje większe wybory. Aby wyodrębnić liczbę wyborów bez pominiętych wierszy, trzeba kontrolować współczynnik wiodący. Samo porównanie na ograniczonym przedziale do tego nie wystarcza.
+
+cubes
+Folding needs a tree without torsion
+Drzewo z torsją się nie złoży
+exp(−a D (log n)<sup>3/2</sup> / √n) &nbsp;≤&nbsp; Pr(collapse) &nbsp;≤&nbsp; exp(−b D / n¹⁶)
+exp(−a D (log n)<sup>3/2</sup> / √n) &nbsp;≤&nbsp; Pr(złożenie) &nbsp;≤&nbsp; exp(−b D / n¹⁶)
+This is the case of squares, with positive constants a and b. Both exponents grow without bound, but more slowly than D, the number of edges. In higher dimensions the exponent is proportional to D.
+To przypadek kwadratów, ze stałymi dodatnimi a i b. Oba wykładniki rosną bez ograniczeń, ale wolniej niż liczba krawędzi D. W wyższych wymiarach wykładnik jest proporcjonalny do D.
+A tree that folds up completely has no torsion in its homology. A random square tree has 2-torsion of rank at least c · 2ⁿ / n¹⁵ with high probability. For most square trees this alone rules out folding.
+Drzewo, które da się złożyć do końca, nie ma torsji w homologii. Losowe drzewo kwadratowe ma z dużym prawdopodobieństwem 2-torsję rangi co najmniej c · 2ⁿ / n¹⁵. Dla większości drzew kwadratowych już to wyklucza złożenie.
+
+common-words
+The longest list may not matter
+Najdłuższa lista może nie mieć znaczenia
+C = min B(q) / A(q) &nbsp; · &nbsp; 1 &lt; q ≤ k
+C = min B(q) / A(q) &nbsp; · &nbsp; 1 &lt; q ≤ k
+A(q) measures how fast the sum of the q-th powers of all word probabilities decays with the length. B(q) adds up the exponents of the q shortest lists and is linear between whole numbers.
+A(q) mierzy, jak szybko suma q-tych potęg prawdopodobieństw słów maleje z ich długością. B(q) to suma wykładników q najkrótszych list, a między liczbami całkowitymi jest liniowa.
+With lists of equal size the simple count of coincidences is at q = k. If one list is much longer than another, a value of q strictly between whole numbers can win. The long list then finds almost any word, and the short one decides.
+Zwykłe zliczanie zgodności odpowiada q = k. Jeśli jedna lista jest dużo dłuższa od drugiej, minimum może wypaść dla q ściśle między liczbami całkowitymi. Długa lista zawiera wtedy prawie każde słowo, a decyduje krótka.
+
+entropy-extremes
+Scatter the values and the bits forget each other
+Rozprosz wartości, a bity o sobie zapomną
+sup h = −p log p − (1 − p) log(1 − p)
+sup h = −p log p − (1 − p) log(1 − p)
+The covariance of two bits at distance j is minus the squared size of the j-th Fourier coefficient. Moving the values of the function around changes these numbers but keeps the density p. If all of them are small, the process is hard to tell from independent bits.
+Kowariancja dwóch bitów w odległości j to minus kwadrat modułu j-tego współczynnika Fouriera. Przestawianie wartości funkcji zmienia te liczby, ale zachowuje gęstość p. Gdy wszystkie są małe, proces trudno odróżnić od niezależnych bitów.
+A single arc does the opposite. Among all sets of the same length it has the largest first coefficient. This is why it gives the minimum close to a constant. Whether an interval is also best among sets themselves is not known.
+Jeden łuk działa odwrotnie. Wśród zbiorów o tej samej długości ma największy pierwszy współczynnik. Dlatego blisko stałej daje minimum. Nie wiadomo, czy przedział jest też najlepszy wśród samych zbiorów.
+
+sine-variance
+Quiet counts leave little room
+Spokojne liczebności zostawiają mało miejsca
+h(X) ≤ V₁ log π + Σ Vⱼ log(j² / (j² − 1)) &nbsp; · &nbsp; j ≥ 2
+h(X) ≤ V₁ log π + Σ Vⱼ log(j² / (j² − 1)) &nbsp; · &nbsp; j ≥ 2
+For independent bits Vⱼ grows in proportion to j and the sum is infinite, so the bound says nothing. It bites when the counts are much steadier. In the sine process Vⱼ grows only like the logarithm of j.
+Dla niezależnych bitów Vⱼ rośnie proporcjonalnie do j, suma jest nieskończona i ograniczenie nic nie mówi. Działa, gdy liczebności są znacznie stabilniejsze. W procesie sinusowym Vⱼ rośnie tylko jak logarytm z j.
+The proof compares the sequence with a process on a cycle of N sites. There the probability of a set is a product over its pairs of points, so its logarithm only needs the pair statistics of the sequence. The gap in the inequality is the relative entropy per site.
+Dowód porównuje ciąg z procesem na cyklu o N miejscach. Prawdopodobieństwo zbioru jest tam iloczynem po parach jego punktów, więc do logarytmu wystarczą statystyki par. Różnica stron nierówności to entropia względna na jedno miejsce.
+
+random-sampling
+Exactly enough is enough
+Dokładnie tyle, ile trzeba, wystarczy
+waves are complete on E &nbsp; ⇔ &nbsp; t ≥ |E|
+fale są zupełne na E &nbsp; ⇔ &nbsp; t ≥ |E|
+Averages show that the space left over on one side minus the space left over on the other equals t − |E|. At equality both could still be positive. The proof has to rule this out.
+Uśrednianie pokazuje, że różnica między resztą po jednej i po drugiej stronie wynosi t − |E|. Przy równości obie mogłyby być nadal dodatnie. Dowód musi to wykluczyć.
+Suppose both are positive. Changing finitely many coin flips does not matter for such events, so one draw has a leftover of each kind, and the two overlap in finitely many points. A small shift of frequencies removes all overlaps but one. The two must then be orthogonal and yet have a nonzero product.
+Załóżmy, że obie są dodatnie. Zmiana skończenie wielu rzutów monetą nie ma tu znaczenia, więc przy jednym losowaniu występują reszty obu rodzajów, a wspólnych punktów mają skończenie wiele. Małe przesunięcie częstości usuwa wszystkie wspólne punkty oprócz jednego. Obie reszty musiałyby być ortogonalne, a zarazem mieć niezerowy iloczyn.
+
+short-memory
+Two candidates for the hidden signs
+Dwóch kandydatów na ukryte znaki
+largest loss = (C + O(w<sup>−1/2</sup>)) / (w + 2) &nbsp; · &nbsp; C = 0.34589…
+największa strata = (C + O(w<sup>−1/2</sup>)) / (w + 2) &nbsp; · &nbsp; C = 0,34589…
+The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product.
+Ostatnie w iloczynów wyznacza ukryte znaki z dokładnością do odwrócenia wszystkich naraz. Jeśli plusy są częstsze niż minusy, większość podpowiada, która z dwóch wersji jest właściwa. To mówi coś o następnym iloczynie.
+With no bias there is nothing to learn, and a large bias shows in a few signs. The loss is largest in between, when w signs are just about enough to notice the bias. That happens at order 1 / √w.
+Bez odchylenia nie ma się czego dowiedzieć, a duże odchylenie widać po kilku znakach. Strata jest największa pośrodku, gdy w znaków ledwie wystarcza, by zauważyć odchylenie. Dzieje się tak dla rzędu 1 / √w.
+
+dense-matchings
+As few as chance would give
+Tak mało, jak daje przypadek
+least number = (p + o(1))<sup>n/k</sup> · number with all blocks allowed
+najmniejsza liczba = (p + o(1))<sup>n/k</sup> · liczba przy wszystkich blokach
+Nine points can be split into three blocks of three in 280 ways. If each block is allowed with probability 2/3, the expected number of allowed splittings is 280 · (2/3)³, about 83. The theorem says that for many points no list with the degree condition falls far below this expectation, measured per point.
+Dziewięć punktów można podzielić na trzy bloki po trzy na 280 sposobów. Jeśli każdy blok jest dozwolony z prawdopodobieństwem 2/3, oczekiwana liczba dozwolonych podziałów to 280 · (2/3)³, czyli około 83. Według twierdzenia przy wielu punktach żadna lista spełniająca warunek nie schodzi dużo poniżej tej wartości w przeliczeniu na punkt.
+A theorem of Kwan, Safavi and Wang turns the count into a question about one random block. It has to be allowed, treat all points alike and be as unpredictable as possible. The proof builds such a block from several random lists of points that are linked with each other.
+Twierdzenie Kwana, Safaviego i Wanga zamienia zliczanie w pytanie o jeden losowy blok. Ma być dozwolony, traktować wszystkie punkty jednakowo i być możliwie nieprzewidywalny. Dowód buduje taki blok z kilku powiązanych ze sobą losowych list punktów.
+
+lorentzian-colourings
+One positive direction
+Jeden kierunek dodatni
+h(x) = Σ<sub>f</sub> Π<sub>uv</sub> H(f(u), f(v)) · Π<sub>v</sub> x<sub>f(v)</sub>
+h(x) = Σ<sub>f</sub> Π<sub>uv</sub> H(f(u), f(v)) · Π<sub>v</sub> x<sub>f(v)</sub>
+The sum runs over all colourings f, the first product over the edges and the second over the vertices. The weights H are antiferromagnetic if their matrix has at most one positive eigenvalue. Lorentzian polynomials satisfy the same condition for their second derivatives, at every stage of differentiation.
+Suma obejmuje wszystkie kolorowania f, pierwszy iloczyn krawędzie, a drugi wierzchołki. Wagi H są antyferromagnetyczne, jeśli ich macierz ma najwyżej jedną dodatnią wartość własną. Wielomiany lorentzowskie spełniają ten sam warunek dla drugich pochodnych na każdym etapie różniczkowania.
+The proof chooses the weights as products of vectors in a space with one time direction. Moving two of the vectors apart tests one edge at a time. If the ends of an edge have different numbers of neighbours, the test fails.
+W dowodzie wagi są iloczynami wektorów w przestrzeni z jednym kierunkiem czasowym. Rozsuwanie dwóch wektorów sprawdza po jednej krawędzi. Jeśli końce krawędzi mają różną liczbę sąsiadów, warunek się załamuje.
+
+partial-counts
+A formula for the ring
+Wzór dla kręgu
+R(n, k) = 2n / (2n − k) · C(2n − k, k) · dᵏ
+R(n, k) = 2n / (2n − k) · C(2n − k, k) · dᵏ
+Going around the ring you meet 2n halves of d items. Two neighbouring halves belong to the same group or clash, so you cannot use both. The formula counts the ways to pick k halves with no two next to each other. For n = 3, k = 3 and d = 1 it gives 2.
+Idąc wokół kręgu, mijasz 2n połówek po d elementów. Dwie sąsiednie połówki należą do tej samej grupy albo są w konflikcie, więc nie można użyć obu. Wzór zlicza sposoby wyboru k połówek tak, by żadne dwie nie leżały obok siebie. Dla n = 3, k = 3 i d = 1 daje 2.
+All systems have the same number of choices from one group and the ring has the fewest from two. For larger k the proof writes the count as an integral over a circle and compares the two integrands. This works as long as k is not too large compared with n.
+Wszystkie układy mają tyle samo wyborów z jednej grupy, a krąg ma najmniej wyborów z dwóch. Dla większych k dowód zapisuje liczbę wyborów jako całkę po okręgu i porównuje funkcje podcałkowe. Działa to, dopóki k nie jest zbyt duże w stosunku do n.
+
+hamilton-prediction
+How many neighbours are still free?
+Ilu sąsiadów jest jeszcze wolnych?
+loss per step = log d − 1 + small error
+strata na krok = log d − 1 + mały błąd
+When the tour reaches a vertex, count the neighbours it has not visited yet and divide by the degree. For a random tour of a large cube this share is spread almost evenly between 0 and 1. The average of the logarithm of such a number is −1, which explains the one nat.
+Gdy trasa dociera do wierzchołka, policz jego nieodwiedzonych jeszcze sąsiadów i podziel przez stopień. Dla losowej trasy na dużej kostce ten udział rozkłada się niemal równomiernie między 0 a 1. Średni logarytm takiej liczby to −1, stąd jeden nat.
+The central inequality holds for every finite graph and any scores of these counts. It limits how unusual the counts can be on many tours at once. If the graph has enough tours, almost all of them must look typical.
+Główna nierówność obowiązuje dla każdego grafu skończonego i dowolnych ocen tych liczebności. Ogranicza to, jak nietypowe mogą być one na wielu trasach naraz. Jeśli graf ma dość tras, prawie wszystkie muszą wyglądać typowo.
+
+hamilton-memory
+A good guess would shorten the description
+Dobre zgadywanie skróciłoby opis
+saving per step ≤ C / log(N / (b + 1))
+oszczędność na krok ≤ C / log(N / (b + 1))
+The number of Hamilton cycles is known up to a bounded shift of its growth rate. So most cycles cannot be described in much less space than the logarithm of that number. Any rule that guesses well would give a shorter description.
+Liczbę cykli Hamiltona znamy z dokładnością do ograniczonego przesunięcia tempa wzrostu. Większości cykli nie da się więc opisać dużo krócej, niż wynosi logarytm tej liczby. Każda reguła, która dobrze zgaduje, dałaby krótszy opis.
+The proof cuts the cycle into blocks and reveals them in random order. Vertices that were revealed earlier already save the one nat, and the rule would have to save more on top. For this to work, few edges of the cube may run inside a block. That needs a separate argument about random signs on the blocks.
+Dowód tnie cykl na bloki i odsłania je w losowej kolejności. Wierzchołki odsłonięte wcześniej już dają oszczędność jednego nata, a reguła musiałaby oszczędzić jeszcze więcej. Wymaga to, by niewiele krawędzi kostki leżało wewnątrz bloków. Potrzebny jest do tego osobny argument z losowymi znakami na blokach.
