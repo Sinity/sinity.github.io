@@ -1,0 +1,535 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{105A58}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink,pdftitle={The deletion inequality on five and six rows}]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pagestyle{myheadings}
+\markboth{}{\small\sffamily\color{ink}INDEPENDENT TRANSVERSALS\qquad / \qquad DELETION COUNTS}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\newcommand{\topic}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\begin{document}
+{\small\sffamily\color{ink}ADDENDUM TO \emph{TWO INEQUALITIES} V2 \hfill 27 DECEMBER 2026}\par
+\bigskip
+{\LARGE\bfseries The deletion inequality on five and six rows}\par
+\medskip
+A system consists of $n$ finite rows of labels. Labels have nonnegative real
+masses totalling 2 in each row. Conflicts are symmetric and run between
+different rows. The neighbours of each label have total mass at most 1.
+For a set $U$ of rows, $Z(U)$ sums the product of the chosen masses over
+all conflict-free choices of one label per row in $U$. Write $-r$ for all
+rows except $r$ and $Z_r=Z(-r)$. Delete zero-mass labels throughout.
+
+\topic{Theorem}
+For $n=5$ or $6$, the second inequality of Question~1 in [1] holds,
+with no additional restriction on the mass of conflicts between two rows.
+\[
+ \boxed{\quad Z_r>0\quad\text{for every }r,\qquad h=\sum_r\frac1{Z_r}\le1.\quad}
+\]
+Equality in $h\le1$ occurs precisely in the following systems. Components
+in a sum have no conflicts between them. Counts are listed up to permutation.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Rows & Components & Deletion counts\\\midrule
+5 & Five-ring & $5,5,5,5,5$\\
+ & Three-ring and a pair & $4,4,6,6,6$\\
+ & Four-ring and a free row & $2,8,8,8,8$\\\midrule
+6 & Six-ring or two three-rings & $6,6,6,6,6,6$\\
+ & Four-ring and a pair & $4,4,8,8,8,8$\\
+ & Five-ring and a free row & $2,10,10,10,10,10$\\\bottomrule
+\end{tabular}
+\end{center}
+In a \emph{ring}, each row of a cycle splits into two parts of mass 1,
+one facing each neighbour. Conflicts are exactly the complete links between
+facing parts. A \emph{pair} allows any feasible conflicts of product mass 2
+between its rows. A \emph{free row} has no conflicts. A pair has count
+$4-2=2$. Code the two parts of a ring by left and right. A right followed
+by a left is forbidden, so only two constant words survive around the cycle.
+After deleting one row of a ring of length $k$, the path admits $k$ monotone
+words. Counts multiply over components, proving sufficiency in the table.
+
+\topic{Why combine deletions?}
+A conflict can extend into another row at either end. Deleting a row can
+erase this extension only once. On five rows we exploit this fact with
+weights proportional to reciprocal counts. On six rows a second correction
+can be negative. We group it across four or five deletions, then combine
+the resulting sums with individual lower bounds. The first inequality of
+[1] and the general counting conjecture are outside the claim.
+
+\medskip
+{\small\emph{Directed by Sinity.} AI systems developed the deletion arguments,
+checked them and prepared this text. No human mathematical review.
+Verification details and credits appear at the end.}
+\newpage
+\section{Two graph estimates}
+For one choice of labels take its simple graph of conflicts. Count subgraphs
+without requiring them to be induced. Let $b$ count edges, $m$ disjoint edge
+pairs, $w$ incident edge pairs (wedges), $l$ unoriented simple paths of
+three edges, $j$ wedges with the two unused vertices joined, and $s$ three-edge
+stars. We use BeiningWu's estimates [2,3]. Put $P=1-b+m+(w-l)/2$. Then
+\[
+ 1_{b=0}\ge\begin{cases}
+ P &\text{on four vertices},\\
+ P+(w-4j-2s)/6 &\text{on five vertices}.
+ \end{cases}
+\]
+On four vertices $w=\binom b2-m$ and $l=(b-2)m$, by marking the two
+end edges. Thus $4P$ equals
+\[
+(b-1)(b-4)+2(3-b)m.
+\]
+For $b\le3$ substitute directly. For $b\ge4$ use $m\ge b-3$ by pairing opposite edges of $K_4$. \textbf{Equality holds exactly for a matching}, including the empty matching.
+
+On five vertices extend a marked disjoint pair by a third edge. It makes a path, or a wedge and a disjoint edge, the latter in two ways. Thus $(b-2)m=l+2j$. Using $w=\binom b2-m$, six times the right side on five vertices becomes
+\[
+R=2(b-3)(b-1-m)-2s-l.
+\]
+This gives 6 for $b=0$ and at most zero for $1\le b\le3$ (use $m\le1$ at two edges). Take $b\ge4$.
+
+\par\noindent$\bullet$\enspace With a universal vertex put $k=b-4$. Each of the $k$ other edges misses two spokes. Thus $m\ge2k$, $s\ge4$ and $(b-3)(b-1-m)\le(k+1)(3-k)\le4$.
+\par\noindent$\bullet$\enspace With an isolated vertex the four others have degrees 1 through 3. So $s=w-2b+4$, $l=(b-2)m$ and $m\ge b-3$. Hence $R=b^2-3b-2+(10-3b)m\le-2(b-4)^2$.
+\par\noindent$\bullet$\enspace Otherwise all degrees are 1 through 3. Now $w=2b-5+s$ and $s\le\lfloor(2b-5)/2\rfloor=b-3$ by summing degrees minus one. Thus $R=(b-4)(2s-(b-3)^2)-l\le0$.
+
+For the last inequality use $2s\le2(b-3)\le(b-3)^2$ for $b\ge5$.
+The degree identities follow by summing $\binom d2=d-1+\binom d3$
+over nonisolated vertices of degree $d\le3$.
+
+\topic{Notation for both proofs}
+All integrals are finite sums with the given masses, without normalization.
+Write $\int_i$ for integration on row $i$ and $e_{ij}$ for the product
+mass of conflicts on the unordered link $ij$, with $e_{ii}=0$.
+Write $E_S=\sum_{ij\subset S} e_{ij}$ over unordered pairs, $d_i(S)=\sum_{j\in S}e_{ij}$ with $e_{ii}=0$, and $M_S$ for the sum of products of two disjoint link masses, each matching counted once. Then
+\[
+2M_S=E_S^2+\sum_{ij\subset S}e_{ij}^2-\sum_{i\in S}d_i(S)^2.
+\]
+Write $\int_{ij}$ for integration over conflicting labels $x,y$ of $i,j$ with product mass. Let $r_k(x)$ be the mass in row $k$ conflicting with $x$. For this link put $A_S=\sum_{k\in S\setminus\{i,j\}}r_k(x)$ and $B_S=\sum_{k\in S\setminus\{i,j\}}r_k(y)$. Both are at most one.
+
+Suppress the row set for full-system quantities. Put
+\[
+ x_i=2-d_i,\quad \delta=n-E,\quad X=\sum_i x_i^2,\quad w_i=\sum_j e_{ij}x_j .
+\]
+The neighbour bound gives $d_i\le2$, so $x_i\ge0$,
+$\sum_i x_i=2\delta$ and $\sum_i w_i=4\delta-X$.
+A saturated row ($x_i=0$) has every label seeing mass 1.
+\newpage
+\section{Five rows}
+We will show that if $p$ is a probability vector on the five rows with $p_i+p_j\le1/2$ for all distinct $i,j$, then
+\[
+\sum_r p_r Z_r\ \ge\ 5+\delta^2/9,\qquad
+\delta=5-\sum_{i<j} e_{ij},
+\tag{1}
+\]
+where $e_{ij}$ is the product mass of conflicts on the link $ij$. We will use the weights proportional to $1/Z_r$ only in the case where they meet the pair restriction.
+
+\topic{A four-row estimate}
+
+On four rows,
+\[
+Z(S)\ \ge\ \underbrace{16-4E_S+M_S}_{\mu_S}+
+\frac12\sum_{ij\subset S}\int_{ij}(A_S+B_S-A_SB_S).\tag{2}
+\]
+
+Indeed, integrate the four-vertex estimate. An edge leaves two free rows,
+a disjoint pair none. For $w$ the unused row contributes 2 and marking either edge counts each incident pair twice, so its integral is $\sum\int_{ij}(A_S+B_S)$. For $l$ mark the middle edge. Its ends must extend into \emph{distinct} other rows, so its integral is at most $\sum\int_{ij}A_SB_S$.
+
+Put $s_S(x)=1-\sum_{k\in S}r_k(x)$ and $L_{ij}(S)=\int_{ij}(s_S(x)+s_S(y))$. For any $S$ containing the link,
+\[
+\int_{ij}(A_S+B_S-A_SB_S)\ge c_{ij}-L_{ij}(S),\qquad c_{ij}=e_{ij}-e_{ij}^2.\tag{3}
+\]
+Indeed $(1-A_S)(1-B_S)=(r_j(x)+s_S(x))(r_i(y)+s_S(y))\le r_j(x)r_i(y)+s_S(x)+s_S(y)$. Dropping the conflict restriction in the integral of $r_j(x)r_i(y)$ gives $e_{ij}^2$. With $x_i(S)=2-d_i(S)$,
+\[
+\sum_{ij\subset S} L_{ij}(S)
+=\sum_{i\in S}\int_i s_S(1-s_S)
+\le\sum_{i\in S}(x_i(S)-x_i(S)^2/2).\tag{4}
+\]
+Here $\int_i$ is over the labels of row $i$ and Cauchy uses its mass 2.
+
+Thus (2) gives both $Z(S)\ge16-4E_S$ and, by (3), (4) and the formula for $M_S$,
+\[
+Z(S)\ge16-\tfrac92 E_S+\tfrac12 E_S^2-\tfrac14\sum_{i\in S} d_i(S)^2.
+\]
+If $E_S=3+t$, $0\le t\le1$, then $\sum x_i(S)=2-2t$ and $\sum d_i(S)^2\le12+4t^2$ by $\sum x_i(S)^2\le(2-2t)^2$. Hence
+\[
+Z(S)\ge4-3t/2-t^2/2\ge4-2t.\tag{5}
+\]
+In particular all five deletions have positive count.
+
+\topic{One link across three deletions}
+
+Suppress $S$ on quantities for the full five rows and write $-r$ for deletion. Fix $ij$. Let $a\le b\le c$ be the three weights $p_r$ outside $i,j$ and put $q=a+b$. The key comparison is
+\[
+\sum_{r\notin\{i,j\}}p_r (A_{-r}+B_{-r}-A_{-r}B_{-r})
+\ge q(A+B-AB).\tag{6}
+\]
+\newpage
+For fixed $x,y$, draw a row $K$ with probabilities $r_k(x)$ on the three outside rows and put the leftover probability on a blank. Independently draw $J$ the same way using $y$. The left side weights the event that at least one nonblank draw survives deletion of $r$. Whenever either draw is nonblank, at least two of the three deletions preserve a nonblank draw. Their weights sum to at least $q$. These are auxiliary independent draws even when $K=J$.
+
+Let $u=p_i+p_j$. The pair restrictions give $q\le1/2$, $u\le1/2$, and $u\ge c$ since $(a+c)+(b+c)\le1$. By (3) and (6), the weighted contribution of link $ij$ from the correction in (2), \textbf{plus} $(u-1/2)c_{ij}$, is at least $-L_{ij}/4$. For $c_{ij}\ge0$, its coefficient after (6) is $u-1/2+q/2=(u-c)/2\ge0$. For $c_{ij}<0$ both original terms are nonnegative.
+
+Expanding the first part of (2) gives
+\[
+\mu_{-r}=5+\tfrac92\delta-(4+\delta)x_r+x_r^2+
+(\delta^2-X)/2-w_r+
+\sum_{ij}(1_{r\in\{i,j\}}-1/2)c_{ij}.\tag{7}
+\]
+Use $E_{-r}=3-\delta+x_r$, $d_i(-r)=2-x_i-e_{ir}$ for $i\ne r$, and $e^2=e-(e-e^2)$ in $2M_{-r}$.
+
+Now $\sum x_i=2\delta$, $\sum w_i=4\delta-X$ and each $p_i\le1/3$ by summing its four pair restrictions. Put $\alpha=\sum p_i x_i\le2\delta/3$. Average (7), paying at most $(2\delta-X/2)/4$ for the links by (4) and (6). Use $\sum p_i w_i\le(4\delta-X)/3$ and $\sum p_i x_i^2\ge\alpha^2$. Thus
+\[
+\sum p_r Z_r-5\ge \tfrac83\delta-(4+\delta)\alpha+\alpha^2+
+\delta^2/2-X/24\ \ge\ \delta^2/9.
+\]
+The quadratic decreases through $2\delta/3$ since $0\le\delta\le5$. Substitute this endpoint and $X\le4\delta^2$. This proves (1).
+
+\topic{Recover the reciprocals}
+
+Suppose $h\ge1$. If all $x_r\le\delta$, every deletion has $E_{-r}\le3$ and $Z_r\ge4$. Otherwise a unique row, say 0, has $x_0=\delta+t$ with $0<t\le1$, since $E_{-0}=3+t\le4$. All other $x_i\le\delta-t$, so $Z_i\ge4+4t$, while $Z_0\ge4-2t$ by (5).
+
+\par\noindent$\bullet$\enspace For $1/2\le t\le1$, $h\le1/(4-2t)+1/(1+t)\le1$ by $(2t-1)(1-t)\ge0$.
+\par\noindent$\bullet$\enspace Otherwise every pair of reciprocals sums to at most $1/2$. For the exceptional row use $1/(4-2t)+1/(4+4t)\le1/2$ for $0\le t\le1/2$. Thus $p_i=1/(hZ_i)$ satisfies (1), giving $5/h\ge5+\delta^2/9$. This proves the five-row bound.
+
+
+\topic{Equality on five rows}
+In the large-$t$ case equality in (5) forces $t=1$, hence $2\ge x_0=\delta+1\ge2$. The four rows are saturated internally and the remaining row is free. The four counts after deleting one of those four rows must be 8, so each internal triple has count 4 and link sum 2. Equality in the union bound forbids any two simultaneous conflicts on a triple. Thus no positive label has partners in two rows.
+
+
+In the other case (1) forces $\delta=0$. Every weight $1/(hZ_r)$ is
+positive, so equality must hold in (2) on every deletion. By the strict
+four-vertex estimate every choice there gives a matching. A label with
+partners in two rows would survive together with those partners in some
+deletion, a contradiction.
+
+In either case, on the saturated rows the labels facing a given link
+have total mass equal to its link mass, on each side. Every positive link
+therefore has mass at least 1. Each row either has one link of mass 2
+(an isolated pair) or two unit links, necessarily complete between facing
+halves. Thus the remaining components are cycles. With a free row, two
+pairs would give $Z_0=4$ instead of 2. This leaves exactly the five-row
+entries in the table.
+
+\newpage
+\section{Six rows}
+Keep the notation of Section~1 with $\delta=6-E$. Write $z_+=\max(z,0)$ and set
+\[
+c_{ij}=e_{ij}(1-e_{ij}),\quad \tau_{ij}=(e_{ij}-1)_+,\quad
+H=\sum_{i<j} e_{ij}\tau_{ij}.
+\]
+A heavy link has $\tau_{ij}>0$. All integrals use the given masses.
+For a label $v$ let $r_j(v)$ be its neighbour mass in row $j$,
+$s_U(v)=1-\sum_{j\in U}r_j(v)$. On a conflict $v\sim v'$ in rows $i,j$
+let $A_U,B_U$ be the two neighbour masses into $U\setminus\{i,j\}$.
+Write $\int_{ij}$ for integration over such conflicts and set
+\[
+F_{ij}(U)=\int_{ij}(A_U+B_U-A_UB_U),\qquad
+L_{ij}(U)=\int_{ij}(s_U(v)+s_U(v')).
+\]
+Then
+\[
+F_{ij}(U)\ge\max(0,c_{ij}-L_{ij}(U)),\qquad
+\sum_{ij\subset U}L_{ij}(U)\le\sum_{i\in U}(x_i(U)-x_i(U)^2/2). \tag{S1}
+\]
+Indeed $(1-A_U)(1-B_U)\le r_j(v)r_i(v')+s_U(v)+s_U(v')$.
+Integrating the product over all label pairs gives $e_{ij}^2$.
+The sum of $L$ integrates $s_U(1-s_U)$ on each row, so use Cauchy.
+
+For distinct rows let $W_{i;jk}=\int_i r_jr_k$ and
+$T_{i;jkl}=\int_i r_jr_kr_l$, with the leaves unordered. On five rows $U$,
+\[
+\begin{aligned}
+Z(U)&\ge \mu_U+\sum_{ij\subset U}F_{ij}(U)+\tfrac23 D_U,\\
+\mu_U&=32-8E_U+2M_U,\\
+D_U&=\sum_{i;jk\text{ in }U}(1-e_{lm})W_{i;jk}
+      -\sum_{i;jkl\text{ in }U} T_{i;jkl}.
+\end{aligned}\tag{S2}
+\]
+Here $l,m$ in the first sum are the two unused rows.
+ Integrate the five-vertex estimate in Section~1.
+Marking either edge of a wedge integrates $w/2$ to $\sum\int_{ij}(A_U+B_U)$.
+Marking the middle edge integrates $l/2$ to at most $\sum\int_{ij}A_UB_U$
+by allowing the two extensions into the same row. The integrals of $w,j,s$
+in the last bracket have factors $4,e_{lm},2$ on the respective wedge or
+star masses. This proves (S2).
+
+\textbf{A single deletion.} Replace $1-e$ by $(1-e)_+$ in $D_U$. For each star
+the prices of its three wedges now sum to at least 1 by the degree bound
+on the unused row. Each wedge can pay all incident stars at its price
+since the sum of their extra neighbour masses is at most 1. Undoing the
+replacement costs at most $\tau_{lm}$ in $\tfrac23 D_U$ for each heavy
+link, since each of the three complementary wedges has mass at most $1/2$
+by $r_jr_k\le1/4$. On heavy links $F\ge0$ improves $c-L$ by at least
+$e\tau$. Therefore (S1), (S2) and
+$2M_U=E_U^2+\sum_{ij\subset U} e_{ij}^2-\sum_{i\in U}d_i(U)^2$ give
+\[
+\begin{aligned}
+Z(U)&\ge32-9E_U+E_U^2-\tfrac12\sum_{i\in U}d_i(U)^2
+                  +\sum_{ij\subset U}\tau_{ij}^2,\\
+Z_r&\ge6+5y_r+y_r^2-\tfrac12\sum_{i\ne r}(x_i+e_{ir})^2
+                  +\sum_{ij\subset-r}\tau_{ij}^2,\qquad y_r=\delta-x_r .
+\end{aligned}\tag{S3}
+\]
+
+Here $E_{-r}=4-y_r$ and $x_i(-r)=x_i+e_{ir}$.
+
+\topic{Add four or five deletions before paying for the stars}
+
+Take a set $J$ of $k=4$ or $5$ deletion indices. Put $p_i=1_{i\in J}$,
+$u_{ij}=p_i+p_j$, $\beta=\sum_{i\in J}x_i$ and $B=\sum_{i\in J}x_i^2$.
+We claim
+\[
+\begin{aligned}
+\sum_{r\in J} Z_r\ \ge\ &
+6k+(7k-14)\delta-(6+2\delta)\beta+2B+k\delta^2
+ +(7/2-k)X+2\sum_{i\notin J}w_i\\
+&+\sum_{ij:\ e_{ij}\le1}(u_{ij}-1)c_{ij}+1_{k=5}H .
+\end{aligned}\tag{S4}
+\]
+First expand $2M_{-r}$ as above, using $e^2=e-c$. With $z=E-d_r$ and $I_{ij}=1_{r\in ij}$, the shared expansion behind (7) and this calculation is
+\[
+ 2M_{-r}=z^2-(4n-8\delta+X)+d_r^2+2d_r+E-2w_r
+ +\sum_{ij}(2I_{ij}-1)c_{ij}.
+\]
+Indeed $\sum_{i\ne r}d_ie_{ir}=2d_r-w_r$. Thus
+\[
+\mu_{-r}=6+7\delta-(6+2\delta)x_r+2x_r^2+\delta^2-X-2w_r
+             +\sum_{ij}(2\cdot1_{r\in ij}-1)c_{ij}.
+\]
+The signed coefficient after summation is $2u_{ij}-k$. On a light link,
+draw independently at each end an outside row with probabilities $r_l$
+and put any missing mass on a blank. The integrand of $F$ is the probability
+of at least one nonblank draw. If it occurs, at most one outside deletion
+can lose all nonblank draws. Hence the selected deletions retain at least
+$(k-u_{ij}-1)F_{ij}$ in total, using the full-system $F_{ij}$. By (S1)
+the net contribution is at least $(u_{ij}-1)c_{ij}-3L_{ij}$, since
+$k-u_{ij}-1\le3$. On a heavy link use $F\ge0$, leaving
+$(k-2u_{ij}) e_{ij}\tau_{ij}$.
+
+It remains to show that after adding $\tfrac23\sum_{r\in J}D_{-r}$ the
+heavy terms still supply at least $1_{k=5}H$. Use prices
+$\lambda_{ab}=1-e_{ab}$, except that a negative price with $u_{ab}=0$
+is replaced by zero. This last case requires $k=4$ and costs at most
+$4\tau_{ab}$ as in (S3), covered by $4e_{ab}\tau_{ab}$.
+
+For each wedge with unused triple $a,b,c$ in the six rows its combined
+price is
+\[
+K_{abc}=p_a\lambda_{bc}+p_b\lambda_{ac}+p_c\lambda_{ab}\ge0 .
+\]
+Indeed if $\lambda_{ab}=-\tau_{ab}<0$, the other two prices are at
+least $\tau_{ab}$ by the degree caps, and $p_a+p_b\ge1\ge p_c$.
+As before, the wedge can pay its price to every star extending it.
+A star with leaves $j,k,l$ and unused pair $a,b$ costs $u=u_{ab}$
+and receives at least
+\[
+\sum_{f\in\{j,k,l\}} K_{abf}
+ \ \ge\ u(1+e_{ab})+(p_j+p_k+p_l)\lambda_{ab}.
+\]
+This uses $\sum_f e_{bf}\le2-e_{ab}$ and similarly at $a$.
+Only $u=1$ on a heavy link can be short, by at most
+$3\tau_{ab}-e_{ab}\le\tau_{ab}$ when positive. For fixed $a,b$ the four
+possible stars have total mass at most $8/27$ by the arithmetic-geometric
+mean inequality on the three neighbour masses. Thus the loss including
+the factor $2/3$ is at most $\tau_{ab}$, covered even after reserving
+$1_{k=5}e_{ab}\tau_{ab}$ from $(k-2)e_{ab}\tau_{ab}$. This establishes the
+claim on heavy terms. Now $\sum w_i=4\delta-X$ and (S1) give (S4).
+
+For $k=5$ all light terms in (S4) are nonnegative. Use $B\ge\beta^2/5$
+and the fact that $-(6+2\delta)\beta+2\beta^2/5$ decreases up to
+$\beta=2\delta$. Thus
+\[
+\sum_{r\in J} Z_r\ge30+9\delta+\tfrac{13}5\delta^2-\tfrac32X+H .\tag{S5}
+\]
+In particular for probabilities $q_i\le1/5$, taking weights $1-5q_i$
+on the five-sets omitting $i$ and using $X\le4\delta$ gives
+\[
+\sum_i q_i Z_i\ge6+\tfrac35\delta+\tfrac{13}{25}\delta^2+H/5 .
+\]
+Normalized reciprocals need not obey this cap, as the example with a pair shows.
+
+
+\newpage
+\topic{Individual bounds with unequal deficits}
+
+Let $t=\max(0,\max_i x_i-\delta)$. If $t>0$ only one row, called 0, can
+have $x_0=\delta+t$. Then $t\le1$ since $E_{-0}=4+t\le5$,
+$\sum_{i\ne0}x_i=\delta-t$ and $y_i\ge t$ for $i\ne0$.
+When $t=0$ call any row 0. Define
+\[
+\rho_{ij}=(e_{ij}-1+x_i+x_j-\delta)_+,\qquad
+m_r=\max_{i\ne r}\rho_{ir}.
+\]
+The positive $\rho$ form a matching. Indeed the expressions inside the
+positive parts on $ij,ik$ sum to at most $x_i+x_j+x_k-2\delta\le0$.
+Also $\rho_{ij}\le1$ by $e_{ij}+x_i\le2$ and the same bound at $j$,
+using $\min(x_i,x_j)\le\delta$.
+
+In (S3) the five numbers $x_i+e_{ir}$ have sum $2(1+y_r)$ and maximum
+at most $1+y_r+m_r$. Since $m_r$ is the positive part of the maximum minus $1+y_r$, the sum gives $m_r\le1+y_r$. Thus concentrating the sum on
+$1+y_r+m_r,1+y_r-m_r$ bounds their sum of squares by
+$2(1+y_r)^2+2m_r^2$. Therefore
+\[
+Z_r\ge5+3y_r-m_r^2+\sum_{ij\subset-r}\tau_{ij}^2. \tag{S6}
+\]
+In particular $Z_0\ge4-t-t^2$ if $t>0$ since $m_0\le1-t$.
+For $0\le y_r\le1$, $m_r\le1-y_r$ by the cap 2 on each number.
+Thus $Z_r\ge4+5y_r-y_r^2$. For $y_r\ge1$ we have $m_r=0$ and $Z_r\ge8$.
+This proves positivity.
+
+Among links avoiding $r$, at most one has $\rho>\tau$. Indeed any such
+link has $x_i+x_j>\delta$, and the positive $\rho$ form a matching.
+Its increase in square is at most $2(x_i+x_j-\delta)\le2y_r$, and it
+cannot exist for $y_r<0$. Replacing $\tau$ by $\rho$ in (S6) thus leaves
+a linear term at least $t$ except at row 0, where $-3t$ suffices.
+
+Let $a\ge b$ be the two largest $\rho$ values, including zeros, choose a
+link attaining $a$, and put $A=a^2-b^2$. On its two ends the surviving
+squares less $m_r^2$ contribute at least $-A$, and on the other four rows
+at least $A$. Thus the six individual lower bounds are
+\[
+(5+t-A,\ 5+t-A,\ 5+t+A,\ 5+t+A,\ 5+t+A,\ 5+t+A)
+\quad\text{with }4t\text{ subtracted at row 0}. \tag{S7}
+\]
+If 0 is an end of the chosen link then $A\le(1-t)^2$.
+
+
+\topic{Turning sums into reciprocals}
+Suppose $n$ numbers have positive lower bounds $L_i$, and any $n-1$
+sum to at least $D\ge(n-1)\max_i L_i$. Their reciprocal sum is at most
+\[
+\max_{S\subseteq\{1,\ldots,n\},\,|S|\le n-2}
+\left(\sum_{i\in S}\frac1{L_i}+
+\frac{(n-|S|)(n-1-|S|)}{D-\sum_{i\in S}L_i}\right). \tag{S8}
+\]
+Cap entries at $D$ to obtain a maximum. The smallest sum excluding
+one entry must be tight, since otherwise an entry above its bound could
+decrease. Let $M$ be the maximum entry and $s$ its multiplicity.
+If $M\le\max L_i$, all entries equal $D/(n-1)$. Otherwise $s\ge2$,
+since a unique maximum could decrease. If a smaller entry exceeds its
+bound, vary it by $\pm\epsilon$ and all maxima by $\mp\epsilon/(s-1)$.
+Both directions preserve the minimum sum for small steps, contradicting
+strict convexity of the reciprocal sum. Thus the smaller entries are at
+their bounds on some set $S$, and
+$M=(D-\sum_{i\in S}L_i)/(n-1-|S|)$. This proves (S8), including the
+all-equal case $S=\varnothing$. Each expression is convex in affine
+inputs and strictly decreases with $D$.
+
+\newpage
+\textbf{Small excess, $0\le t\le1/2$.} We can take
+\[
+D=30+2A+5t\qquad (n=6)
+\]
+in (S8). To prove this from (S5), note $H\ge 2A-4(1-t)\delta$.
+Indeed $e\tau\ge2\tau^2$. If the largest $\rho$ exceeds the corresponding
+$\tau$, the increase in square is at most $2(1-t)\delta$. Indeed the link
+must contain 0 when $t>0$, so $a\le1-t$, and the increase before squaring
+is at most $x_i+x_j-\delta\le\delta$. For $\delta\le1$ use $X\le4\delta^2$ in
+(S5). After subtracting $30+2A$ this leaves at least
+$(5+4t)\delta-17\delta^2/5$. On $[t,1]$ its minimum is at an endpoint,
+where the values are $5t+3t^2/5$ and $8/5+4t$. For $\delta\ge1$ use
+$X\le4\delta$ to obtain at least $30+3\delta+13\delta^2/5>D$.
+The bound is strict for $\delta>0$.
+
+Use (S7) for $L$. If row 0 is on the chosen link, use
+
+$0\le A\le1-3t/2$ since $(1-t)^2\le1-3t/2$ here. Otherwise take
+$0\le A\le1$. In each region the bounds are affine in $(t,A)$ in
+their original positions. At the vertices $D\ge5\max L_i$, hence
+throughout. Here are all distinct vertex data, permuted for display.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$t$ & $A$ & Lower bounds & $D$ & Maximum in (S8)\\\midrule
+0 & 0 & $5,5,5,5,5,5$ & 30 & 1\\
+0 & 1 & $4,4,6,6,6,6$ & 32 & 1\\
+$1/2$ & 0 & $(7,11,11,11,11,11)/2$ & $65/2$ & $1908/1925$\\
+$1/2$ & $1/4$ & $(13,21,23,23,23,23)/4$ & 33 & $6278/6279$\\
+$1/2$ & 1 & $(9,9,9,13,13,13)/2$ & $69/2$ & $1084/1131$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the last column take all subsets of sizes 0 through 4
+(57 per vertex), substituting their bound sums and reciprocal sums in
+(S8). For example the fourth row attains its maximum with the four smallest
+bounds, giving $4/13+4/21+8/23+2/13=6278/6279$.
+By convexity $h\le1$, with strict inequality if $\delta>0$.
+
+\textbf{Large excess, $1/2\le t\le1$.} Apply (S4) with $J$ omitting 0 and
+one other index $j$. The only possibly negative light term is on $0j$,
+at worst $-e_{0j}$, covered by $2w_j\ge2x_0 e_{0j}$.
+Use $\beta\le\delta-t$ and $X\le(\delta+t)^2+(\delta-t)^2$. This gives
+\[
+\sum_{r\in J} Z_r\ge24+8\delta+6t+\delta^2+2\delta t-t^2
+  \ge24+14t+2t^2\ge22+18t .
+\]
+By (S6) and its consequences $Z_0\ge4-2t$ and each other $Z_r\ge4+4t$.
+Use (S8) on the latter five, with all $L_i=4+4t$ and $D=22+18t$, and
+add $1/(4-2t)$. At $t=1/2$ the four results are
+$91/93,49/50,56/57,77/78$. At $t=1$ all four equal 1.
+Convexity proves the claim and excludes equality except at 1.
+
+\newpage
+\topic{Equality on six rows}
+
+Suppose $h=1$. Only $\delta=0$ or $t=1$ remains. In either case the minimum sum in (S8) must be tight, since increasing $D$ strictly lowers every candidate.
+
+At $\delta=0$, (S5) and the strict decrease in (S8) require
+$H=2A$ and some five deletion counts to sum to $30+2A$.
+Since $\rho=\tau$ and $e\tau\ge2\tau^2$ with strict inequality for
+$0<\tau<1$, either there are no heavy links or there is just one of mass 2.
+
+\par\noindent$\bullet$\enspace With no heavy link, (S4) at a tight five-set forces every internal link
+  there to have mass 0 or 1. Row sums 2 force the same on the remaining
+  links. The row graph is a six-cycle or two triangles. Each $\mu_{-r}=6$
+  and each $D_{-r}\ge0$, so $h=1$ forces every $F_{ij}(-r)$ to vanish.
+  A positive label with partners in two rows would give a positive $F$
+  on a deletion retaining the three rows. Thus each label faces a single
+  row. Since the rows are saturated each positive label sees mass one,
+  forcing complete conflicts between unit halves.
+\par\noindent$\bullet$\enspace A pair of mass 2 is isolated. Deleting either end gives at least 4
+  by (S6). Each other deletion gives twice the count on a triple of the
+  remaining four rows. Such a triple has link sum 2 by saturation, so
+  its count is at least $8-2\cdot2=4$ by the union bound. Equality
+  requires every triple to attain this bound, forbidding simultaneous
+  conflicts on a triple. Again each label faces a single row. The four
+  saturated rows are then a ring or two pairs of mass 2, since each
+  positive link needs facing mass at least 1 on each side. Two pairs
+  have count 4 and would give 8 on deleting an end of the first pair.
+  Only the four-ring works.
+
+At $t=1$ necessarily $\delta=1$, $x_0=2$ and the other rows are saturated.
+Equality requires $Z_0=2$ and some four of the other counts to sum to 40.
+By (S3) there are no heavy links. At that tight four-set (S4) forces the
+internal link masses to be 0 or 1. Saturation and the free row force the
+same on the fifth row. This leaves a five-cycle with $\mu_{-0}=2$.
+As before (S2) forces complete conflicts between facing halves.
+
+Conversely a ring has count 2 and its path after deletion has count equal
+to the original length, by counting monotone words of halves. The deletion
+vectors up to order are $(6,6,6,6,6,6)$ for both cycle covers,
+$(4,4,8,8,8,8)$ with the pair and $(2,10,10,10,10,10)$ with the free row.
+Each gives $h=1$.
+
+\topic{Verification and sources}
+These are written proofs. A separate Lean development for the definitions
+of [1] proves the five-row inequality, its weighted bound and reciprocal
+equality via support conditions and count vectors. The cycle description
+above is deduced in prose. We make no claim of a complete Lean verification
+of the six-row theorem. Exact rational checks of (S8) cover the eight
+small-excess vertices with multiplicity and two large-excess endpoints.
+The optimization alone admits extra equality vectors, for instance
+$(5,5,5,5,10,10)$ at $t=A=0$. The structural argument is essential.
+
+{\small
+[1] Sinity, \href{https://github.com/Sinity/independent-transversals/blob/master/paper/two-inequalities.tex}{\emph{Two inequalities for counting independent transversals}},
+v2, 24 December 2026, Sections 1 and 7.
+
+[2] BeiningWu, notes 2903030 and 2903033, \href{https://lefttosolve.com/p/independent-transversals-count-at-twice-maximum-degree}{Left to Solve}, 19 December 2026.
+The four- and five-vertex estimates are used here on surviving rows.
+
+[3] Sinity, \href{https://github.com/Sinity/independent-transversals/blob/master/paper/degree-two-or-seven-rows.tex}{\emph{Counting independent transversals: maximum degree two, or at most seven rows}},
+v5, Section 6, for the weighted presentation of [2].}
+\end{document}

@@ -944,3 +944,9 @@ W najmniejszym kontrprzykładzie do hipotezy ważonej każdy przekrój musi zawi
 
 Lean verifies the bound and characterizes equality for five rows.
 W Leanie sprawdzono oszacowanie dla pięciu wierszy i opis wszystkich przypadków równości.
+
+<a>The deletion inequality on five and six rows</a> · <a>TeX</a>
+<a>Nierówność po usunięciu wiersza w układach pięciu i sześciu wierszy</a> · <a>TeX</a>
+
+The paper proves the second inequality and classifies equality for five and six weighted rows. The six-row argument is a written proof.
+Praca zawiera dowód drugiej nierówności i klasyfikację przypadków równości dla pięciu i sześciu wierszy z wagami. Dowód dla sześciu wierszy jest pisemny.
