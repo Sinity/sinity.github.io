@@ -625,6 +625,18 @@ const catalogue = {
       "context": "Choose one symbol in each row and column. Each letter and each digit appears twice. Every row and column has three symbols."
     },
     {
+      "slug": "few",
+      "title": "Few perfect matchings under an edge cap",
+      "group": "families",
+      "claim": "Count each bipartite graph on two fixed labelled sides of size n once, up to a chosen edge limit. What fraction have at most n<sup>α</sup> perfect matchings for a fixed α &gt; 0?",
+      "status": "Written proof. Exact checks cover all graphs through n = 4 at α = 1 and a counting bound through n = 8. No Lean proof.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/6ff4e622838deed9839496a6e1992da9372c13cf/few/few.tex",
+      "lean": false,
+      "pdf": "../papers/few.pdf",
+      "record": "",
+      "context": "At a cap of n log n edges, the expected number of isolated vertices tends to two. The fraction with few perfect matchings tends to 1 − exp(−2)."
+    },
+    {
       "slug": "dyadic",
       "title": "The dyadic phase of a random permanent",
       "group": "families",

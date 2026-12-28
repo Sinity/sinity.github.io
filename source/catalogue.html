@@ -195,6 +195,7 @@
       <li><a href="#descent-sets"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How many descent sets are odd</span></a><span class="pdf"><a href="papers/descent-sets.pdf" aria-label="PDF: How many descent sets are odd">PDF</a></span></li>
       <li><a href="#odd-powers"><span class="plate oxblood"><img src="../figures/odd-powers.svg" alt=""></span><span>Odd upper counts in powers of a poset</span></a><span class="pdf"><a href="papers/odd-powers.pdf" aria-label="PDF: Odd upper counts in powers of a poset">PDF</a></span></li>
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
+      <li><a href="#few"><span class="plate sea"><img src="../figures/few.svg" alt=""></span><span>Few perfect matchings under an edge cap</span></a><span class="pdf"><a href="papers/few.pdf" aria-label="PDF: Few perfect matchings under an edge cap">PDF</a></span></li>
       <li><a href="#dyadic"><span class="plate sea"><img src="../figures/dyadic.svg" alt=""></span><span>The dyadic phase of a random permanent</span></a><span class="pdf"><a href="papers/dyadic.pdf" aria-label="PDF: The dyadic phase of a random permanent">PDF</a></span></li>
       <li><a href="#dense-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>The number of perfect matchings in hypergraphs of large minimum degree</span></a><span class="pdf"><a href="papers/dense-matchings.pdf" aria-label="PDF: The number of perfect matchings in hypergraphs of large minimum degree">PDF</a></span></li>
       <li><a href="#euler"><span class="plate sea"><img src="../figures/euler.svg" alt=""></span><span>Euler parity of induced subcomplexes</span></a><span class="pdf"><a href="papers/euler.pdf" aria-label="PDF: Euler parity of induced subcomplexes">PDF</a></span></li>
@@ -1147,6 +1148,20 @@
           <a href="papers/rainbow.pdf" aria-label="Paper (PDF): The sharp third-side threshold for fractionally balanced tripartite matchings">Paper (PDF)</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/519e29411f95644b6b9962d547120d1552a323ae/rainbow/rainbow.tex" aria-label="Source 519e294: The sharp third-side threshold for fractionally balanced tripartite matchings">Source 519e294</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/d098bf121d095cdbd551f95fa69a7ed9812e145e/rainbow/Rainbow.lean" aria-label="Lean code: The sharp third-side threshold for fractionally balanced tripartite matchings">Lean code</a>
+        </p>
+      </div>
+    </article>
+    <article id="few">
+      <figure><div class="plate sea"><img src="../figures/few.svg" alt="Two columns of five vertices. The middle vertex on the left has no neighbours."></div><figcaption>One isolated vertex rules out every perfect matching.</figcaption></figure>
+      <div>
+        <h3>Few perfect matchings under an edge cap</h3>
+        <p class="claim">Count each bipartite graph on two fixed labelled sides of size n once, up to a chosen edge limit. What fraction have at most n<sup>α</sup> perfect matchings for a fixed α &gt; 0?</p>
+        <p class="more">The fraction is asymptotic to the fraction with an isolated vertex. The relative error tends to zero uniformly over all limits, even when the fraction is exponentially small.</p>
+        <p class="status">Written proof. Exact checks cover all graphs through n = 4 at α = 1 and a counting bound through n = 8. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/few.pdf" aria-label="Paper (PDF): Few perfect matchings under an edge cap">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/6ff4e622838deed9839496a6e1992da9372c13cf/few/few.tex" aria-label="Source 6ff4e62: Few perfect matchings under an edge cap">Source 6ff4e62</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/6ff4e622838deed9839496a6e1992da9372c13cf/few/check.py" aria-label="Exact checks: Few perfect matchings under an edge cap">Exact checks</a>
         </p>
       </div>
     </article>

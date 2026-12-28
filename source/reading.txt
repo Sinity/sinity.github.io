@@ -1039,3 +1039,13 @@ The permanent counts perfect matchings between rows and columns. A logarithm tur
 Permanent zlicza skojarzenia doskonałe między wierszami i kolumnami. Po zlogarytmowaniu dostajemy kopie przedziału rozmieszczone w równych odstępach.
 The distribution on this scale is nearly normal. Its centre moves relative to the copies, so even a very small periodic variation survives.
 Rozkład w tej skali jest bliski normalnemu. Jego środek przesuwa się względem kopii przedziału, więc nawet bardzo małe wahania okresowe nie zanikają.
+
+few
+Where does the fraction change rapidly?
+Gdzie odsetek zmienia się gwałtownie?
+n log n
+n log n
+At a cap of n log n edges, the expected number of isolated vertices tends to two. The fraction with few perfect matchings tends to 1 − exp(−2).
+Gdy limit wynosi n log n krawędzi, oczekiwana liczba izolowanych wierzchołków dąży do dwóch. Odsetek grafów z małą liczbą skojarzeń doskonałych dąży do 1 − exp(−2).
+Allowing another n edges divides the limiting mean by e. The proof also shows why graphs with no isolated vertices rarely have just a handful of perfect matchings in this range.
+Zwiększenie limitu o n krawędzi dzieli graniczną średnią przez e. Dowód wyjaśnia też, dlaczego w tym zakresie grafy bez izolowanych wierzchołków rzadko mają zaledwie kilka skojarzeń doskonałych.

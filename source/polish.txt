@@ -2684,3 +2684,24 @@ Lean — równość dla sumy wag
 
 Lean components
 Lean — składowe
+
+@Few perfect matchings under an edge cap
+Mało skojarzeń doskonałych przy ograniczonej liczbie krawędzi
+
+Two columns of five vertices. The middle vertex on the left has no neighbours.
+Dwie kolumny po pięć wierzchołków. Środkowy wierzchołek po lewej nie ma sąsiadów.
+
+One isolated vertex rules out every perfect matching.
+Jeden izolowany wierzchołek wyklucza każde skojarzenie doskonałe.
+
+Count each bipartite graph on two fixed labelled sides of size n once, up to a chosen edge limit. What fraction have at most n<sup>α</sup> perfect matchings for a fixed α &gt; 0?
+Każdy graf dwudzielny na dwóch ustalonych zbiorach po n oznaczonych wierzchołków liczymy raz, o ile nie przekracza limitu krawędzi. Jaki odsetek ma co najwyżej n<sup>α</sup> skojarzeń doskonałych dla ustalonego α &gt; 0?
+
+The fraction is asymptotic to the fraction with an isolated vertex. The relative error tends to zero uniformly over all limits, even when the fraction is exponentially small.
+Wystarczy policzyć odsetek grafów z izolowanym wierzchołkiem. Błąd względny dąży do zera jednostajnie względem limitu, nawet gdy odsetek jest wykładniczo mały.
+
+Written proof. Exact checks cover all graphs through n = 4 at α = 1 and a counting bound through n = 8. No Lean proof.
+Dowód pisemny. Dokładne obliczenia obejmują wszystkie grafy do n = 4 dla α = 1 i oszacowanie kombinatoryczne do n = 8. Brak dowodu w Leanie.
+
+Source 6ff4e62
+Źródło 6ff4e62
