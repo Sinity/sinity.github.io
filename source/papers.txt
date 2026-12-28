@@ -105,3 +105,4 @@ pairs odd-upper-counts pairs/pairs.pdf
 stacks tilings papers/stacks/stacks.pdf
 pool determinantal-entropy pool/pool.pdf
 two-radii tilings papers/two-radii/two-radii.pdf
+five-tests independent-transversals lean-five-tests/five-tests.pdf

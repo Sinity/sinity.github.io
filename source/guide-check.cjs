@@ -61,6 +61,10 @@ for(const [url,rec] of Object.entries(index)){
       await get('#kind').selectOption('complete');
       assert.deepEqual(await page.locator('.entries li:visible').evaluateAll(rs=>rs.map(r=>r.dataset.slug)),
         await page.locator('.entries li[data-coverage="complete"]').evaluateAll(rs=>rs.map(r=>r.dataset.slug)));
+      assert.equal(await get('[data-slug="five-tests"]').isVisible(),true);
+      assert.equal(await get('[data-slug="five-tests"]').getAttribute("data-coverage"),"complete");
+      const audit=await page.locator('a[href$="audits/five-tests.html"]').first().getAttribute("href");
+      assert.equal(new URL(audit,base).pathname,"/math/audits/five-tests.html");
       assert.equal(await get('[data-slug="dense-matchings"]').getAttribute('data-coverage'),'partial');
       assert.equal(await get('[data-slug="dense-matchings"]').isVisible(),false);
       await get('#kind').selectOption('draft');assert.equal(await page.locator('.entries li:visible').count(),7);

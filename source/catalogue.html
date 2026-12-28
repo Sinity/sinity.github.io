@@ -163,6 +163,7 @@
       <li><a href="#tangrams"><span class="plate ochre"><img src="../figures/tangrams.svg" alt=""></span><span>Words that avoid tangrams</span></a><span class="pdf"><a href="papers/tangrams.pdf" aria-label="PDF: Words that avoid tangrams">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../figures/transversals.svg" alt=""></span><span>Counting independent transversals at twice the maximum degree</span></a><span class="pdf"><a href="papers/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></span></li>
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
+      <li><a href="#five-tests"><span class="plate sea"><img src="../figures/five-tests.svg" alt=""></span><span>Five tests for counting independent choices in four rows</span></a><span class="pdf"><a href="papers/five-tests.pdf" aria-label="PDF: Five tests for counting independent choices in four rows">PDF</a></span></li>
       <li><a href="#four-rows"><span class="plate sky"><img src="../figures/four-rows.svg" alt=""></span><span>Four rows: stability of the ring</span></a><span class="pdf"><a href="papers/four-rows.pdf" aria-label="PDF: Four rows: stability of the ring">PDF</a></span></li>
       <li><a href="#three-marked-rows"><span class="plate sky"><img src="../figures/three-marked-rows.svg" alt=""></span><span>Eight rows need three marked rows</span></a><span class="pdf"><a href="papers/three-marked-rows.pdf" aria-label="PDF: Eight rows need three marked rows">PDF</a></span></li>
       <li><a href="#seven-deletions"><span class="plate sky"><img src="../figures/seven-deletions.svg" alt=""></span><span>Deleting one of seven rows</span></a><span class="pdf"><a href="papers/seven-deletions.pdf" aria-label="PDF: Deleting one of seven rows">PDF</a></span></li>
@@ -623,6 +624,20 @@
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
+    <article id="five-tests">
+      <figure><div class="plate sea"><img src="../figures/five-tests.svg" alt="Three disjoint squares on pairs of rows 02, 03 and 23, with four isolated vertices in row 1."></div><figcaption>The fifth graph tests the coefficient of missing edges. The numbers identify the rows.</figcaption></figure>
+      <div>
+        <h3>Five tests for counting independent choices in four rows</h3>
+        <p class="claim">Choose one item from each of four rows of four. Each item clashes with at most two items in other rows. Which lower bounds on the number of choices without clashes hold for every such arrangement?</p>
+        <p class="more">For the five coefficients in inequality (1), testing five explicit graphs suffices. Every smaller collection misses at least one invalid inequality.</p>
+        <p class="status">Lean covers the counting identity, all bounds, the five examples, the exact coefficient region and minimality.</p>
+        <p class="links">
+          <a href="papers/five-tests.pdf" aria-label="Paper (PDF): Five tests for counting independent choices in four rows">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/ebdccf704786378179cccacbd4cd02531d181395/lean-five-tests/five-tests.tex" aria-label="Source ebdccf7: Five tests for counting independent choices in four rows">Source ebdccf7</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/ebdccf704786378179cccacbd4cd02531d181395/lean-five-tests/Check.lean" aria-label="Lean code: Five tests for counting independent choices in four rows">Lean code</a>
+        </p>
+      </div>
+    </article>
     <article id="four-rows">
       <figure><div class="plate sky"><img src="../figures/four-rows.svg" alt="Four groups of four dots in a ring. Two red lines cross it between the groups."></div><figcaption>A ring of four groups with d = 2, in which two clashes were exchanged for the two red ones. Now four items have clashes in two groups, and 48 choices avoid all clashes. In the ring it is 32.</figcaption></figure>
       <div>
@@ -1030,11 +1045,11 @@
         <h3>Which pairs of descent sets occur?</h3>
         <p class="claim">Can we prescribe the drops of both a permutation and its inverse? A single comparison of sorted run lengths decides whether such a permutation exists.</p>
         <p class="more">The missing fraction divided by n(3/4)ⁿ tends to 8/9. This answers Conjecture 5.1 and the asymptotic question in Conjecture 3.8 of Jandhyala.</p>
-        <p class="status"><b>Lean</b> checks the common shape under prefix bounds and the separation of the two orientations under witness inequalities. The construction of tableaux, the permutation criterion and the asymptotic estimate have written proofs.</p>
+        <p class="status"><b>Lean</b> proves necessity for permutations, the equivalent test for failure and the separation of the two orientations. It also checks the common shape under prefix bounds. Sufficiency and the asymptotic estimate have written proofs.</p>
         <p class="links">
           <a href="papers/pairs.pdf" aria-label="Paper (PDF): Which pairs of descent sets occur?">Paper (PDF)</a>
           <a href="https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/pairs.tex" aria-label="Source 74df2e0: Which pairs of descent sets occur?">Source 74df2e0</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/Shape.lean" aria-label="Lean code: Which pairs of descent sets occur?">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/aa244d05e2b0a0a8c2ff1cd26d4820e4d6e96d68/pairs/Runs.lean" aria-label="Lean code: Which pairs of descent sets occur?">Lean code</a>
         </p>
       </div>
     </article>

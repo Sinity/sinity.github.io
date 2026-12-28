@@ -34,6 +34,12 @@
     "sha256": "6259e4f7a689c069c172e255c05e13eca8e6283661664742681b25c6dee57837",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/521982403cf245af9ec087522a2035c8bf76e11f/density/Density.lean"
   },
+  "five-tests": {
+    "audit": "math/audits/five-tests.html",
+    "level": "complete",
+    "sha256": "fa835185e7329979be8dae2a67a058d5fcec84e8d1e825c0fe6bf59f760c26ce",
+    "source": "https://github.com/Sinity/independent-transversals/blob/ebdccf704786378179cccacbd4cd02531d181395/lean-five-tests/Check.lean"
+  },
   "fresh-reads": {
     "level": "partial",
     "sha256": "f8da3411c788b3a1059c80d54a853c48a60051d1cb338a4cb7ac775895db04f4",
@@ -57,7 +63,7 @@
   "pairs": {
     "level": "partial",
     "sha256": "883512f3294909787a7673a6ef6bbbb92a819ae271a49e6e54821f61c0f1f653",
-    "source": "https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/Shape.lean"
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/aa244d05e2b0a0a8c2ff1cd26d4820e4d6e96d68/pairs/Runs.lean"
   },
   "partial-counts": {
     "level": "partial",

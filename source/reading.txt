@@ -969,3 +969,13 @@ Two distinct triangles with these radii cannot have the same angle.
 Dwa nieprzystające trójkąty o tych promieniach nie mogą mieć jednakowego kąta.
 The sine law gives two possible angles opposite the side. The two partners must use different ones.
 Z twierdzenia sinusów wynikają dwie możliwości dla kąta naprzeciw wspólnego boku. Każdy z trójkątów musi wybrać inną.
+
+five-tests
+Why are five examples necessary?
+Dlaczego potrzeba pięciu przykładów?
+5
+5
+Each of five proposed inequalities fails on its own example.
+Każdą z pięciu proponowanych nierówności obala odpowiadający jej przykład.
+No graph can refute two of these particular inequalities. A collection of four graphs must therefore miss at least one.
+Żaden graf nie obala dwóch spośród tych nierówności. Zestaw czterech grafów musi więc pominąć co najmniej jedną.

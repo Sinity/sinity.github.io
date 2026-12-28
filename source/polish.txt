@@ -2463,8 +2463,8 @@ Czy można z góry zadać spadki permutacji i jej odwrotności? O istnieniu taki
 The missing fraction divided by n(3/4)ⁿ tends to 8/9. This answers Conjecture 5.1 and the asymptotic question in Conjecture 3.8 of Jandhyala.
 Odsetek brakujących par podzielony przez n(3/4)ⁿ dąży do 8/9. To rozstrzyga hipotezę 5.1 i pytanie asymptotyczne z hipotezy 3.8 Jandhyali.
 
-<b>Lean</b> checks the common shape under prefix bounds and the separation of the two orientations under witness inequalities. The construction of tableaux, the permutation criterion and the asymptotic estimate have written proofs.
-<b>Lean</b> sprawdza wspólny kształt przy założonych ograniczeniach sum początkowych i rozdzielenie dwóch orientacji przy założonych nierównościach. Konstrukcja tablic, kryterium istnienia permutacji i oszacowanie asymptotyczne mają dowody na piśmie.
+<b>Lean</b> proves necessity for permutations, the equivalent test for failure and the separation of the two orientations. It also checks the common shape under prefix bounds. Sufficiency and the asymptotic estimate have written proofs.
+<b>Lean</b> potwierdza konieczność warunku dla permutacji, równoważne kryterium jego niespełnienia i rozłączność przypadków niepowodzenia w obu orientacjach. Sprawdza też wspólny kształt przy założonych ograniczeniach sum początkowych. Wystarczalność warunku i oszacowanie asymptotyczne mają dowody pisemne.
 
 Source 74df2e0
 Źródło 74df2e0
@@ -2534,3 +2534,24 @@ Dowód pisemny. Osobny program sprawdza cztery ostre nierówności za pomocą ar
 
 Source 8b68f6f
 Źródło 8b68f6f
+
+@Five tests for counting independent choices in four rows
+Pięć testów dla liczby niezależnych wyborów z czterech rzędów
+
+Three disjoint squares on pairs of rows 02, 03 and 23, with four isolated vertices in row 1.
+Trzy rozłączne kwadraty na parach rzędów 02, 03 i 23 oraz cztery izolowane wierzchołki w rzędzie 1.
+
+The fifth graph tests the coefficient of missing edges. The numbers identify the rows.
+Piąty graf sprawdza współczynnik przy liczbie brakujących krawędzi. Cyfry oznaczają rzędy.
+
+Choose one item from each of four rows of four. Each item clashes with at most two items in other rows. Which lower bounds on the number of choices without clashes hold for every such arrangement?
+Z każdego z czterech rzędów po cztery elementy wybieramy jeden. Każdy element koliduje z co najwyżej dwoma elementami z innych rzędów. Jakie dolne ograniczenia liczby wyborów bez kolizji obowiązują dla każdego takiego układu?
+
+For the five coefficients in inequality (1), testing five explicit graphs suffices. Every smaller collection misses at least one invalid inequality.
+Dla pięciu współczynników z nierówności (1) wystarczy sprawdzić pięć wskazanych grafów. Każdy mniejszy zestaw przepuszcza przynajmniej jedną fałszywą nierówność.
+
+Lean covers the counting identity, all bounds, the five examples, the exact coefficient region and minimality.
+Lean obejmuje wzór na liczbę wyborów, wszystkie oszacowania, pięć przykładów, dokładny obszar współczynników i minimalność zestawu.
+
+Source ebdccf7
+Źródło ebdccf7

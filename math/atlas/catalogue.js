@@ -241,6 +241,18 @@ const catalogue = {
       "context": "The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis."
     },
     {
+      "slug": "five-tests",
+      "title": "Five tests for counting independent choices in four rows",
+      "group": "choices",
+      "claim": "Choose one item from each of four rows of four. Each item clashes with at most two items in other rows. Which lower bounds on the number of choices without clashes hold for every such arrangement?",
+      "status": "Lean covers the counting identity, all bounds, the five examples, the exact coefficient region and minimality.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/ebdccf704786378179cccacbd4cd02531d181395/lean-five-tests/Check.lean",
+      "lean": true,
+      "pdf": "../papers/five-tests.pdf",
+      "record": "",
+      "context": "Each of five proposed inequalities fails on its own example."
+    },
+    {
       "slug": "four-rows",
       "title": "Four rows: stability of the ring",
       "group": "choices",
@@ -533,8 +545,8 @@ const catalogue = {
       "title": "Which pairs of descent sets occur?",
       "group": "families",
       "claim": "Can we prescribe the drops of both a permutation and its inverse? A single comparison of sorted run lengths decides whether such a permutation exists.",
-      "status": "<b>Lean</b> checks the common shape under prefix bounds and the separation of the two orientations under witness inequalities. The construction of tableaux, the permutation criterion and the asymptotic estimate have written proofs.",
-      "source": "https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/Shape.lean",
+      "status": "<b>Lean</b> proves necessity for permutations, the equivalent test for failure and the separation of the two orientations. It also checks the common shape under prefix bounds. Sufficiency and the asymptotic estimate have written proofs.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/aa244d05e2b0a0a8c2ff1cd26d4820e4d6e96d68/pairs/Runs.lean",
       "lean": true,
       "pdf": "../papers/pairs.pdf",
       "record": "",
