@@ -39,6 +39,11 @@
     "sha256": "4da18eac6cf7977f7c21450b1ce2fc2abcfb4f9bec8003c7293483a01f522ead",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/d260136dd2ec11188b32b4d5bb73d18cf20cdcd2/odds/AlmostEndpoints.lean"
   },
+  "pairs": {
+    "level": "partial",
+    "sha256": "883512f3294909787a7673a6ef6bbbb92a819ae271a49e6e54821f61c0f1f653",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/Shape.lean"
+  },
   "partial-counts": {
     "level": "partial",
     "sha256": "d5e18ebe756b9fc7882680da5673eada3bd152c7773d76c00fe293885e15fe34",

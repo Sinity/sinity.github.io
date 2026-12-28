@@ -185,6 +185,7 @@
       <li><a href="#partial-transversals"><span class="plate sea"><img src="../figures/partial-ring.svg" alt=""></span><span>Partial independent transversals and the ring</span></a><span class="pdf"><a href="papers/partial-transversals.pdf" aria-label="PDF: Partial independent transversals and the ring">PDF</a></span></li>
       <li><a href="#partial-counts"><span class="plate sky"><img src="../figures/partial-counts.svg" alt=""></span><span>Partial independent transversals of a fixed size</span></a><span class="pdf"><a href="papers/partial-counts.pdf" aria-label="PDF: Partial independent transversals of a fixed size">PDF</a></span></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting set families with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-counts.pdf" aria-label="PDF: Counting set families with odd upper counts">PDF</a></span></li>
+      <li><a href="#pairs"><span class="plate sea"><img src="../figures/pairs.svg" alt=""></span><span>Which pairs of descent sets occur?</span></a><span class="pdf"><a href="papers/pairs.pdf" aria-label="PDF: Which pairs of descent sets occur?">PDF</a></span></li>
       <li><a href="#descent-sets"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How many descent sets are odd</span></a><span class="pdf"><a href="papers/descent-sets.pdf" aria-label="PDF: How many descent sets are odd">PDF</a></span></li>
       <li><a href="#odd-powers"><span class="plate oxblood"><img src="../figures/odd-powers.svg" alt=""></span><span>Odd upper counts in powers of a poset</span></a><span class="pdf"><a href="papers/odd-powers.pdf" aria-label="PDF: Odd upper counts in powers of a poset">PDF</a></span></li>
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
@@ -991,6 +992,20 @@
         </p>
         <p id="frontier">What remains? The limit gives the leading term of the logarithm. How large is the error after subtracting it?</p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="pairs">
+      <figure><div class="plate sea"><img src="../figures/pairs.svg" alt="The permutation 231 and its inverse 312, with drops marked."></div><figcaption>In 231 the drop comes second. In the inverse permutation 312 it comes first.</figcaption></figure>
+      <div>
+        <h3>Which pairs of descent sets occur?</h3>
+        <p class="claim">Can we prescribe the drops of both a permutation and its inverse? A single comparison of sorted run lengths decides whether such a permutation exists.</p>
+        <p class="more">The missing fraction divided by n(3/4)ⁿ tends to 8/9. This answers Conjecture 5.1 and the asymptotic question in Conjecture 3.8 of Jandhyala.</p>
+        <p class="status"><b>Lean</b> checks the common shape under prefix bounds and the separation of the two orientations under witness inequalities. The construction of tableaux, the permutation criterion and the asymptotic estimate have written proofs.</p>
+        <p class="links">
+          <a href="papers/pairs.pdf" aria-label="Paper (PDF): Which pairs of descent sets occur?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/pairs.tex" aria-label="Source 74df2e0: Which pairs of descent sets occur?">Source 74df2e0</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/Shape.lean" aria-label="Lean code: Which pairs of descent sets occur?">Lean code</a>
+        </p>
       </div>
     </article>
     <article id="descent-sets">

@@ -2447,3 +2447,24 @@ Oba dokładne maksima pozostają nieznane. Przy stałym prawdopodobieństwie kon
 
 Source 76389cc
 Źródło 76389cc
+
+@Which pairs of descent sets occur?
+Które pary zbiorów spadków są możliwe?
+
+The permutation 231 and its inverse 312, with drops marked.
+Permutacja 231 i jej odwrotność 312 z zaznaczonymi spadkami.
+
+In 231 the drop comes second. In the inverse permutation 312 it comes first.
+W 231 spadek jest na drugiej pozycji. W permutacji odwrotnej 312 jest na pierwszej.
+
+Can we prescribe the drops of both a permutation and its inverse? A single comparison of sorted run lengths decides whether such a permutation exists.
+Czy można z góry zadać spadki permutacji i jej odwrotności? O istnieniu takiej permutacji rozstrzyga jedno porównanie uporządkowanych długości ciągów monotonicznych.
+
+The missing fraction divided by n(3/4)ⁿ tends to 8/9. This answers Conjecture 5.1 and the asymptotic question in Conjecture 3.8 of Jandhyala.
+Odsetek brakujących par podzielony przez n(3/4)ⁿ dąży do 8/9. To rozstrzyga hipotezę 5.1 i pytanie asymptotyczne z hipotezy 3.8 Jandhyali.
+
+<b>Lean</b> checks the common shape under prefix bounds and the separation of the two orientations under witness inequalities. The construction of tableaux, the permutation criterion and the asymptotic estimate have written proofs.
+<b>Lean</b> sprawdza wspólny kształt przy założonych ograniczeniach sum początkowych i rozdzielenie dwóch orientacji przy założonych nierównościach. Konstrukcja tablic, kryterium istnienia permutacji i oszacowanie asymptotyczne mają dowody na piśmie.
+
+Source 74df2e0
+Źródło 74df2e0

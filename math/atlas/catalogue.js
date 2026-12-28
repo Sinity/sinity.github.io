@@ -505,6 +505,18 @@ const catalogue = {
       "context": "Each of the 2ⁿ subsets can be present or absent. Without the rule there are two choices per subset. With the oddness rule the effective number of choices tends to one and a half. This is a geometric average. It does not assert that the decisions are independent."
     },
     {
+      "slug": "pairs",
+      "title": "Which pairs of descent sets occur?",
+      "group": "families",
+      "claim": "Can we prescribe the drops of both a permutation and its inverse? A single comparison of sorted run lengths decides whether such a permutation exists.",
+      "status": "<b>Lean</b> checks the common shape under prefix bounds and the separation of the two orientations under witness inequalities. The construction of tableaux, the permutation criterion and the asymptotic estimate have written proofs.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/Shape.lean",
+      "lean": true,
+      "pdf": "../papers/pairs.pdf",
+      "record": "",
+      "context": "The number 1 is in position 3, the number 2 in position 1 and the number 3 in position 2. Reading off those positions gives the inverse."
+    },
+    {
       "slug": "descent-sets",
       "title": "How many descent sets are odd",
       "group": "families",
