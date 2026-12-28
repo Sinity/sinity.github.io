@@ -1937,12 +1937,13 @@
       <div>
         <h3>Extending independent sets of a fixed size in graphs of maximum degree nine</h3>
         <p class="claim">Choose an independent set uniformly among those of a given size. How many vertices could you add? For sufficiently large graphs of maximum degree at most nine, the average is at least as large as in a disjoint union of cliques with the same degrees, whenever that union exists and both samples are possible.</p>
-        <p class="more">It suffices to have 750 000 000 vertices in components that are not cliques. The separate result for sufficiently large total size gives no explicit threshold.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> degree nine. <b>Computation:</b> exact local inequalities. The earlier Lean proof covers degree eight.</p>
+        <p class="more">Lean proves this from 54 189 vertices on, and also whenever 2136 vertices lie in components that are not cliques. The written proof in the paper needs 750 000 000 there and gives no explicit threshold for the total size.</p>
+        <p class="status"><b>Lean:</b> the whole theorem, with smaller thresholds than the written proof, and every size k ≥ 100 if no component is a clique. <b>Computation:</b> exact local inequalities of the written proof. Smaller graphs remain open.</p>
         <p class="links">
           <a href="papers/fixed-size-nine.pdf" aria-label="Paper (PDF): Extending independent sets of a fixed size in graphs of maximum degree nine">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/f9ddf87ddf115475627cc877e006a60f752e477e/fixed-size-nine/fixed-size-nine.tex" aria-label="Source f9ddf87: Extending independent sets of a fixed size in graphs of maximum degree nine">Source f9ddf87</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/f9ddf87ddf115475627cc877e006a60f752e477e/fixed-size-nine/check.py" aria-label="Exact checks: Extending independent sets of a fixed size in graphs of maximum degree nine">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/b631664518c7d5d928d4d4edd68e1cdf2678757d/fixed-size-nine/fixed-size-nine.tex" aria-label="Source b631664: Extending independent sets of a fixed size in graphs of maximum degree nine">Source b631664</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/b631664518c7d5d928d4d4edd68e1cdf2678757d/fixed-size-nine/lean/FixedNine/Main.lean#L410" aria-label="Lean code: Extending independent sets of a fixed size in graphs of maximum degree nine">Lean code</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/b631664518c7d5d928d4d4edd68e1cdf2678757d/fixed-size-nine/check.py" aria-label="Exact checks: Extending independent sets of a fixed size in graphs of maximum degree nine">Exact checks</a>
         </p>
       </div>
     </article>

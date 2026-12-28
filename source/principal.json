@@ -293,5 +293,10 @@
     "sha256": "3a9a3ede3bb3cf245b06e4b08272e96bf30fa86819ea3051bd7f576b26a4184b",
     "level": "component",
     "evidence": "Lean: all of Conjecture 15. For cliques of size 4 also the reductions, with two published estimates as hypotheses. Written proofs, not in Lean: the case of size 5 uses recent Ramsey bounds. Sharpness for larger cliques is conditional."
+  },
+  "fixed-size-nine": {
+    "sha256": "e14e5e82967f90c6e1f8c47349dadfcca99f6cf43864d2a386b072e682c038d5",
+    "level": "main-proved",
+    "evidence": "Lean: the whole theorem, with smaller thresholds than the written proof, and every size k ≥ 100 if no component is a clique. Computation: exact local inequalities of the written proof. Smaller graphs remain open."
   }
 }

@@ -2199,14 +2199,14 @@ Oba grafy mają te same stopnie. W trójkątach czerwonej pary nie można powię
 Choose an independent set uniformly among those of a given size. How many vertices could you add? For sufficiently large graphs of maximum degree at most nine, the average is at least as large as in a disjoint union of cliques with the same degrees, whenever that union exists and both samples are possible.
 Losujemy jednostajnie zbiór niezależny ustalonej wielkości. Ile wierzchołków można do niego dodać pojedynczo? W dostatecznie dużym grafie o stopniu maksymalnym do dziewięciu średnia jest co najmniej tak duża jak w rozłącznej sumie klik o tych samych stopniach, o ile taka suma istnieje i w obu grafach można wylosować taki zbiór.
 
-It suffices to have 750 000 000 vertices in components that are not cliques. The separate result for sufficiently large total size gives no explicit threshold.
-Wystarczy, że 750 000 000 wierzchołków należy do składowych, które nie są klikami. Osobny wynik dla dostatecznie dużej łącznej liczby wierzchołków nie podaje jawnego progu.
+Lean proves this from 54 189 vertices on, and also whenever 2136 vertices lie in components that are not cliques. The written proof in the paper needs 750 000 000 there and gives no explicit threshold for the total size.
+Lean dowodzi tego od 54 189 wierzchołków, a także zawsze wtedy, gdy 2136 wierzchołków należy do składowych, które nie są klikami. Dowód pisemny w pracy wymaga tam 750 000 000 wierzchołków i nie podaje jawnego progu dla całego grafu.
 
-<b>Written proof, not in Lean:</b> degree nine. <b>Computation:</b> exact local inequalities. The earlier Lean proof covers degree eight.
-<b>Dowód na piśmie, nie w Leanie:</b> stopień dziewięć. <b>Obliczenia:</b> dokładne sprawdzenie lokalnych nierówności. Wcześniejszy dowód w Leanie obejmuje stopień osiem.
+<b>Lean:</b> the whole theorem, with smaller thresholds than the written proof, and every size k ≥ 100 if no component is a clique. <b>Computation:</b> exact local inequalities of the written proof. Smaller graphs remain open.
+<b>Lean:</b> całe twierdzenie, z niższymi progami niż w dowodzie pisemnym, oraz każda wielkość k ≥ 100, jeśli żadna składowa nie jest kliką. <b>Obliczenia:</b> dokładne sprawdzenie lokalnych nierówności dowodu pisemnego. Mniejsze grafy pozostają otwarte.
 
-Source f9ddf87
-Źródło f9ddf87
+Source b631664
+Źródło b631664
 
 @Finite memory under one-dependence and its loss under every merger
 Skończona pamięć procesów jednozależnych i jej utrata przy każdym scaleniu symboli

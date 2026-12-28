@@ -1241,9 +1241,9 @@ const catalogue = {
       "title": "Extending independent sets of a fixed size in graphs of maximum degree nine",
       "group": "independent-sets",
       "claim": "Choose an independent set uniformly among those of a given size. How many vertices could you add? For sufficiently large graphs of maximum degree at most nine, the average is at least as large as in a disjoint union of cliques with the same degrees, whenever that union exists and both samples are possible.",
-      "status": "<b>Written proof, not in Lean:</b> degree nine. <b>Computation:</b> exact local inequalities. The earlier Lean proof covers degree eight.",
-      "source": "https://github.com/Sinity/independent-sets/blob/f9ddf87ddf115475627cc877e006a60f752e477e/fixed-size-nine/fixed-size-nine.tex",
-      "lean": false,
+      "status": "<b>Lean:</b> the whole theorem, with smaller thresholds than the written proof, and every size k ≥ 100 if no component is a clique. <b>Computation:</b> exact local inequalities of the written proof. Smaller graphs remain open.",
+      "source": "https://github.com/Sinity/independent-sets/blob/b631664518c7d5d928d4d4edd68e1cdf2678757d/fixed-size-nine/lean/FixedNine/Main.lean#L410",
+      "lean": true,
       "pdf": "../papers/fixed-size-nine.pdf",
       "record": "",
       "context": "Let a(k) count independent sets of size k. Each larger set of size k + 1 can lose any one vertex, so it accounts for exactly k + 1 extensions."

@@ -60,6 +60,11 @@
     "sha256": "fa835185e7329979be8dae2a67a058d5fcec84e8d1e825c0fe6bf59f760c26ce",
     "source": "https://github.com/Sinity/independent-transversals/blob/ebdccf704786378179cccacbd4cd02531d181395/lean-five-tests/Check.lean"
   },
+  "fixed-size-nine": {
+    "level": "partial",
+    "sha256": "e14e5e82967f90c6e1f8c47349dadfcca99f6cf43864d2a386b072e682c038d5",
+    "source": "https://github.com/Sinity/independent-sets/blob/b631664518c7d5d928d4d4edd68e1cdf2678757d/fixed-size-nine/lean/FixedNine/Main.lean#L410"
+  },
   "fresh-reads": {
     "level": "partial",
     "sha256": "f8da3411c788b3a1059c80d54a853c48a60051d1cb338a4cb7ac775895db04f4",
