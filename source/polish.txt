@@ -207,8 +207,8 @@ Dwa nieskończone obszary: płaszczyzna z dziurą w kształcie litery L i krzyż
 If a polygon has horizontal and vertical edges and whole-number corners, the plane outside it can be tiled once everything is enlarged enough. For an infinite cross no enlargement helps: its four arms are strips.
 Jeśli wielokąt ma krawędzie poziome i pionowe oraz wierzchołki w punktach całkowitych, to po dostatecznym powiększeniu całości płaszczyznę na zewnątrz niego można pokryć. Nieskończonemu krzyżowi nie pomoże żadne powiększenie: jego cztery ramiona są pasami.
 
-<b>Lean:</b> all eight theorems.
-<b>Lean:</b> wszystkie osiem twierdzeń.
+<b>Lean</b> checks all eight theorems. The remarks in Sections 4–7 remain outside the formalization.
+<b>Lean</b> sprawdza wszystkie osiem twierdzeń. Uwagi w częściach 4–7 pozostają poza formalizacją.
 
 A rhombus of 42 equilateral triangles in 21 sizes, two of each size.
 Romb z 42 trójkątów równobocznych w 21 wielkościach, po dwa każdej wielkości.
@@ -240,8 +240,8 @@ Małe kwadraty nie mogą trzymać się razem
 Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece, even if touching at a corner counts. There is a tiling in which they form one for every <i>n</i> up to 18.
 Pokryjmy płaszczyznę kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości. Wtedy dla pewnej liczby <i>n</i> nie większej niż 19 kwadraty od 1 do <i>n</i> nie tworzą jednej spójnej całości, nawet jeśli za połączenie uznamy styk samymi rogami. Istnieje parkietaż, w którym tworzą ją dla każdego <i>n</i> do 18 włącznie.
 
-<b>Lean:</b> both theorems.
-<b>Lean:</b> oba twierdzenia.
+<b>Lean</b> checks both theorems. Lemma 5 and the uniqueness observation for the first 18 squares remain outside the formalization.
+<b>Lean</b> sprawdza oba twierdzenia. Lemat 5 i uwaga o jednoznaczności układu pierwszych 18 kwadratów pozostają poza formalizacją.
 
 Twenty-five squares with sides 46 to 70 packed closely in a larger square.
 Dwadzieścia pięć kwadratów o bokach od 46 do 70 ciasno upakowanych w większym kwadracie.
@@ -996,8 +996,8 @@ Pięć zbiorów niezależnych na ścieżce złożonej z trzech wierzchołków, p
 Each vertex contributes a term that depends on its weight and the weights of its neighbours. Add these contributions to bound the variance of the count. Equality holds exactly when the vertices of positive weight form a disjoint union of complete graphs.
 Dla każdego wierzchołka obliczamy składnik zależny od jego wagi i wag jego sąsiadów. Suma tych składników wyznacza dolne ograniczenie wariancji liczby wybranych wierzchołków. Równość zachodzi dokładnie wtedy, gdy wierzchołki o dodatnich wagach tworzą rozłączną sumę grafów pełnych.
 
-<b>Lean:</b> the bound for all nonnegative vertex weights, its common-weight form and the equality cases.
-<b>Lean:</b> ograniczenie dla dowolnych nieujemnych wag wierzchołków, przypadek równych wag i warunki równości.
+<b>Lean</b> checks the bounds for nonnegative weights and for equal weights and their equality cases. The convexity and semidefinite reformulations and numerical examples are outside this formalization.
+<b>Lean</b> sprawdza ograniczenia dla wag nieujemnych oraz dla wag równych oraz warunki równości. Wersje oparte na wypukłości i półokreśloności oraz przykłady liczbowe pozostają poza formalizacją.
 
 Source f72c083
 Źródło f72c083
@@ -2510,3 +2510,6 @@ Dowody pisemne. Osobne jawne oszacowanie wymaga dostępu do rezolwenty i przestr
 
 Source c369600
 Źródło c369600
+
+<b>Lean</b> checks the theorem. The sketch using two stronger results to reduce the number of layers remains outside the formalization.
+<b>Lean</b> sprawdza twierdzenie. Szkic wykorzystujący dwa mocniejsze wyniki do zmniejszenia liczby warstw pozostaje poza formalizacją.

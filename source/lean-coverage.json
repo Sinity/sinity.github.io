@@ -9,6 +9,16 @@
     "sha256": "ab952b9431fef880d715bb48de5e187354882e65c1501d4e9d307dd2ee5728fd",
     "source": "https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/lean/Codes.lean#L546"
   },
+  "connected": {
+    "level": "partial",
+    "sha256": "e0af2cb1ab1a918807a0af4334ff36751f0a1aeeacac5db989717e7b871c2565",
+    "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConnectedSquares.lean"
+  },
+  "consecutive": {
+    "level": "partial",
+    "sha256": "05107ce0c4f98c4fb5b23024c4b807330fade0da4f4068d93e4900ec8445f8de",
+    "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConsecutiveSquares.lean"
+  },
   "cubes": {
     "level": "partial",
     "sha256": "00e7e1ec103b6bdae42ec49c4fe76946022644222de0a16e834f624586eceec2",
@@ -38,6 +48,11 @@
     "level": "partial",
     "sha256": "4da18eac6cf7977f7c21450b1ce2fc2abcfb4f9bec8003c7293483a01f522ead",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/d260136dd2ec11188b32b4d5bb73d18cf20cdcd2/odds/AlmostEndpoints.lean"
+  },
+  "one-square": {
+    "level": "partial",
+    "sha256": "fbad20164b52123c9e461236858d733a1e845868f3e3241e92d448a02e66ce8e",
+    "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/OneSquare.lean"
   },
   "pairs": {
     "level": "partial",
@@ -78,5 +93,10 @@
     "level": "partial",
     "sha256": "b7c9c8353c302f72deacfc7f48b6393446cb7d4a3c3689c2d2d80d70ffe81ec7",
     "source": "https://github.com/Sinity/independent-sets/blob/3193a5a5f753d1c62235948986af1883a6c32bdf/twin-free/lean/Twin.lean"
+  },
+  "variance": {
+    "level": "partial",
+    "sha256": "9918acdde7a5541acf1f97231d3298489aa43539b49f29cad337793d1df7e8db",
+    "source": "https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/IndependentSets/HardCoreVariance.lean"
   }
 }

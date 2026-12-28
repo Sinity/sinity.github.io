@@ -297,7 +297,7 @@
         <p class="claim">With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, or exactly half of it.</p>
         <p class="more">Every tile is used, without gaps or overlaps. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.</p>
         <p class="more">Take an infinite region bounded by finitely many horizontal and vertical edges with whole-number end points. Enlarged by any large enough whole number, it can be tiled in the same way if no end of it is a strip of constant width. If some end is such a strip, no enlargement helps.</p>
-        <p class="status"><b>Lean:</b> all eight theorems.</p>
+        <p class="status"><b>Lean</b> checks all eight theorems. The remarks in Sections 4–7 remain outside the formalization.</p>
         <p class="links">
           <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/OneSquare.lean" aria-label="Lean snapshot 71e7940: One square of each size, and other tilings by different squares">Lean snapshot 71e7940</a>
           <a href="https://hexagonmath.org/2612.06348">Earlier work</a>
@@ -335,7 +335,7 @@
       <div>
         <h3>The small squares cannot stay together</h3>
         <p class="claim">Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece, even if touching at a corner counts. There is a tiling in which they form one for every <i>n</i> up to 18.</p>
-        <p class="status"><b>Lean:</b> both theorems.</p>
+        <p class="status"><b>Lean</b> checks both theorems. Lemma 5 and the uniqueness observation for the first 18 squares remain outside the formalization.</p>
         <p class="links">
           <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConnectedSquares.lean" aria-label="Lean snapshot 71e7940: The small squares cannot stay together">Lean snapshot 71e7940</a>
           <a href="https://aixiv.online/abs/2612.09239" aria-label="aiXiv: The small squares cannot stay together">aiXiv</a>
@@ -355,7 +355,7 @@
         <h3>Consecutive squares in disjoint rectangles</h3>
         <p class="claim">If <i>n</i> is large enough, the squares of sides 1 to <i>n</i> can be sorted into at least two groups, each of at least two squares, so that every group exactly fills a rectangle.</p>
         <p class="more">The proof does not say how large is enough.</p>
-        <p class="status"><b>Lean:</b> the theorem.</p>
+        <p class="status"><b>Lean</b> checks the theorem. The sketch using two stronger results to reduce the number of layers remains outside the formalization.</p>
         <p class="links">
           <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConsecutiveSquares.lean" aria-label="Lean snapshot 71e7940: Consecutive squares in disjoint rectangles">Lean snapshot 71e7940</a>
           <a href="https://aixiv.online/abs/2612.08344" aria-label="aiXiv: Consecutive squares in disjoint rectangles">aiXiv</a>
@@ -1623,12 +1623,12 @@
       <div>
         <h3>A degree-sequence lower bound for hard-core variance</h3>
         <p class="claim">Each vertex contributes a term that depends on its weight and the weights of its neighbours. Add these contributions to bound the variance of the count. Equality holds exactly when the vertices of positive weight form a disjoint union of complete graphs.</p>
-        <p class="status"><b>Lean:</b> the bound for all nonnegative vertex weights, its common-weight form and the equality cases.</p>
+        <p class="status"><b>Lean</b> checks the bounds for nonnegative weights and for equal weights and their equality cases. The convexity and semidefinite reformulations and numerical examples are outside this formalization.</p>
         <p class="links">
           <a href="papers/hard-core-variance.pdf" aria-label="Paper (PDF): A degree-sequence lower bound for hard-core variance">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-sets" aria-label="GitHub: A degree-sequence lower bound for hard-core variance">GitHub</a>
           <a href="https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/variance.tex" aria-label="Source f72c083: A degree-sequence lower bound for hard-core variance">Source f72c083</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/IndependentSets/Variance.lean" aria-label="Lean snapshot f72c083: A degree-sequence lower bound for hard-core variance">Lean snapshot f72c083</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/IndependentSets/HardCoreVariance.lean" aria-label="Lean snapshot f72c083: A degree-sequence lower bound for hard-core variance">Lean snapshot f72c083</a>
           <a href="https://arxiv.org/pdf/2505.13396v2#page=5">Davies, Sandhu and Tan</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
