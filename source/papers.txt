@@ -71,3 +71,7 @@ row-orders                 independent-transversals  paper/row-orders.pdf
 transition                 hypertrees                transition.pdf
 groups                     hypertrees                groups.pdf
 cocycles                   hypertrees                cocycles.pdf
+
+helper-bounds              independent-transversals   paper/helper-bounds.pdf
+
+forest-laws                independent-transversals   paper/forest-laws.pdf

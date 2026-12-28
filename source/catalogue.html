@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Sixty-two papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Sixty-seven papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -170,6 +170,8 @@
       <li><a href="#soft"><span class="plate sky"><img src="../figures/soft.svg" alt=""></span><span>Independent transversals with soft conflicts: the ring bound for weak conflicts</span></a><span class="pdf"><a href="papers/soft-conflicts.pdf" aria-label="PDF: Independent transversals with soft conflicts: the ring bound for weak conflicts">PDF</a></span></li>
       <li><a href="#one-half"><span class="plate sky"><img src="../figures/table.svg" alt=""></span><span>Avoiding conflicts up to load one half</span></a><span class="pdf"><a href="papers/local-lemma.pdf" aria-label="PDF: Avoiding conflicts up to load one half">PDF</a></span></li>
       <li><a href="#percolation"><span class="plate sky"><img src="../figures/percolation.svg" alt=""></span><span>When does an independent transversal survive?</span></a><span class="pdf"><a href="papers/percolation.pdf" aria-label="PDF: When does an independent transversal survive?">PDF</a></span></li>
+      <li><a href="#helper-bounds"><span class="plate sky"><img src="../figures/helper-bounds.svg" alt=""></span><span>Counting independent transversals with three helpers</span></a><span class="pdf"><a href="papers/helper-bounds.pdf" aria-label="PDF: Counting independent transversals with three helpers">PDF</a></span></li>
+      <li><a href="#forest-laws"><span class="plate sky"><img src="../figures/forest-laws.svg" alt=""></span><span>Projection laws on weighted row forests</span></a><span class="pdf"><a href="papers/forest-laws.pdf" aria-label="PDF: Projection laws on weighted row forests">PDF</a></span></li>
       <li><a href="#energy-transversals"><span class="plate sky"><img src="../figures/energy-transversals.svg" alt=""></span><span>Minimizing agreements between independent transversals</span></a><span class="pdf"><a href="papers/energy-transversals.pdf" aria-label="PDF: Minimizing agreements between independent transversals">PDF</a></span></li>
       <li><a href="#projection-laws"><span class="plate sky"><img src="../figures/projection-laws.svg" alt=""></span><span>One law for every projection of an independent transversal</span></a><span class="pdf"><a href="papers/projection-laws.pdf" aria-label="PDF: One law for every projection of an independent transversal">PDF</a></span></li>
       <li><a href="#row-orders"><span class="plate sky"><img src="../figures/row-orders.svg" alt=""></span><span>When the next row depends on a coin</span></a><span class="pdf"><a href="papers/row-orders.pdf" aria-label="PDF: When the next row depends on a coin">PDF</a></span></li>
@@ -225,7 +227,7 @@
     <details>
       <summary>Ten things we would like to know</summary>
       <ul>
-        <li><h3>Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?</h3><p>Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/6.455)<sup><i>n</i></sup> with a written proof, and (<i>d</i>/6.5)<sup><i>n</i></sup> checked in Lean.</p>
+        <li><h3>Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?</h3><p>Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/5.973)<sup><i>n</i></sup> with a written proof, and (<i>d</i>/6.5)<sup><i>n</i></sup> checked in Lean.</p>
           <p class="links"><a href="papers/independent-transversals.pdf" aria-label="Paper (PDF): Counting independent transversals at twice the maximum degree">Paper (PDF)</a></p></li>
         <li><h3>How many triangle sides must be repeated?</h3><p>Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated, as we have proved in Lean. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.</p>
           <p class="links"><a href="papers/triangles.pdf" aria-label="Paper (PDF): Every triangle twice">Paper (PDF)</a></p></li>
@@ -726,6 +728,34 @@
           <a href="https://github.com/Sinity/independent-transversals/tree/9fc51331ca99b14484f108041df78605cd9974fa/lean-percolation" aria-label="Lean code: When does an independent transversal survive?">Lean code</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/9fc51331ca99b14484f108041df78605cd9974fa/paper/percolation.tex" aria-label="Source 9fc5133: When does an independent transversal survive?">Source 9fc5133</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/9fc51331ca99b14484f108041df78605cd9974fa/computations/percolation" aria-label="Exact checks: When does an independent transversal survive?">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="helper-bounds">
+      <figure><div class="plate sky"><img src="../figures/helper-bounds.svg" alt="Three dark points block the red choice. Each has a free alternative to its right."></div><figcaption>Move the three dark choices to the open circles. Now the red choice is legal.</figcaption></figure>
+      <div>
+        <h3>Counting independent transversals with three helpers</h3>
+        <p class="claim">Take n groups of 2d items. Each item clashes with at most d others. Start with any choice of one item per group without clashes. By changing one group at a time and avoiding clashes throughout, you can reach more than (d/5.973)ⁿ choices, counting the starting one.</p>
+        <p class="more">The previous denominator was 6.455. The proof limits how often the same item has to help with a change elsewhere.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the bound with denominator 5.973. <b>Computation:</b> rational bounds for the integral.</p>
+        <p class="links">
+          <a href="papers/helper-bounds.pdf" aria-label="Paper (PDF): Counting independent transversals with three helpers">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/e6e26bd91f9f3d2346c924d3b6f80273d347a6da/paper/helper-bounds.tex" aria-label="Source e6e26bd: Counting independent transversals with three helpers">Source e6e26bd</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e6e26bd91f9f3d2346c924d3b6f80273d347a6da/computations/helper-bounds" aria-label="Exact checks: Counting independent transversals with three helpers">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="forest-laws">
+      <figure><div class="plate sky"><img src="../figures/forest-laws.svg" alt="Three marked leaves in a tree with two unmarked branching points."></div><figcaption>Observe just the red groups. The other groups still affect which choices can appear together.</figcaption></figure>
+      <div>
+        <h3>Projection laws on weighted row forests</h3>
+        <p class="claim">Join groups whenever their items clash. Suppose these links form no cycle. With 2d items per group and at most d clashes per item, one sampling rule gives legal choices whose independent draws agree on any k specified groups with probability at most 1/(2d<sup>k</sup>) for k ≥ 1.</p>
+        <p class="more">The groups we observe may lie far apart. The proof allows unequal probabilities and removes an earlier restriction on individual links.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the forest theorem. <b>Computation:</b> an exact polynomial inequality for hidden groups.</p>
+        <p class="links">
+          <a href="papers/forest-laws.pdf" aria-label="Paper (PDF): Projection laws on weighted row forests">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/0a95e65e13cfaea6b35bc576860ef64460a8ece3/paper/forest-laws.tex" aria-label="Source 0a95e65: Projection laws on weighted row forests">Source 0a95e65</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/0a95e65e13cfaea6b35bc576860ef64460a8ece3/computations/forest-laws" aria-label="Exact checks: Projection laws on weighted row forests">Exact checks</a>
         </p>
       </div>
     </article>

@@ -325,6 +325,30 @@ const catalogue = {
       "context": "A choice without clashes in the ring uses the same half of every group. Such a half survives if at least one of its d items is kept, which has probability q. The two halves use different items, so the two chances are independent, and the formula follows."
     },
     {
+      "slug": "helper-bounds",
+      "title": "Counting independent transversals with three helpers",
+      "group": "choices",
+      "claim": "Take n groups of 2d items. Each item clashes with at most d others. Start with any choice of one item per group without clashes. By changing one group at a time and avoiding clashes throughout, you can reach more than (d/5.973)ⁿ choices, counting the starting one.",
+      "status": "<b>Written proof, not in Lean:</b> the bound with denominator 5.973. <b>Computation:</b> rational bounds for the integral.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/e6e26bd91f9f3d2346c924d3b6f80273d347a6da/paper/helper-bounds.tex",
+      "lean": false,
+      "pdf": "../papers/helper-bounds.pdf",
+      "record": "",
+      "context": "This is the factor gained over the previous general bound. Each extra group multiplies the gain by about 1.08."
+    },
+    {
+      "slug": "forest-laws",
+      "title": "Projection laws on weighted row forests",
+      "group": "choices",
+      "claim": "Join groups whenever their items clash. Suppose these links form no cycle. With 2d items per group and at most d clashes per item, one sampling rule gives legal choices whose independent draws agree on any k specified groups with probability at most 1/(2d<sup>k</sup>) for k ≥ 1.",
+      "status": "<b>Written proof, not in Lean:</b> the forest theorem. <b>Computation:</b> an exact polynomial inequality for hidden groups.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/0a95e65e13cfaea6b35bc576860ef64460a8ece3/paper/forest-laws.tex",
+      "lean": false,
+      "pdf": "../papers/forest-laws.pdf",
+      "record": "",
+      "context": "Pick two groups at opposite ends of a path. Each has four items. The chance of matching at both ends in two independent draws is at most 1/8."
+    },
+    {
       "slug": "energy-transversals",
       "title": "Minimizing agreements between independent transversals",
       "group": "choices",

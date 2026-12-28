@@ -699,3 +699,23 @@ Mark the two gold edges together or leave both blank. Either decision preserves 
 Zaznaczmy obie złote krawędzie albo żadną z nich. W obu przypadkach każdy wybrany trójkąt ma parzystą liczbę zaznaczeń. Liczba izolowanych par jest zwykle co najmniej równa pewnej dodatniej stałej razy n.
 Reserve one vertex and use only pairs away from it. These choices do not mark any edge at the reserved vertex. Every nonempty cut does, so distinct choices still count separately after we identify markings that differ by a cut.
 Odłóżmy jeden wierzchołek i użyjmy tylko par z dala od niego. Nie zaznaczymy żadnej krawędzi przy tym wierzchołku. Każdy niepusty przekrój zawiera taką krawędź, więc różne wybory pozostają różne także po utożsamieniu zaznaczeń, które różnią się o przekrój.
+
+helper-bounds
+How much does one change cost?
+Ile kosztuje jedna zmiana?
+(6.455/5.973)ⁿ
+(6,455/5,973)ⁿ
+This is the factor gained over the previous general bound. Each extra group multiplies the gain by about 1.08.
+Tyle razy wzrasta poprzednie ogólne oszacowanie. Każda kolejna grupa zwiększa ten mnożnik około 1,08 raza.
+A blocked item may need several helpers before it can enter. The proof spreads those moves among the available helpers and counts each agreement once.
+Zanim wybierzemy zablokowany element, możemy potrzebować kilku pomocników. Dowód rozdziela ruchy między dostępnych pomocników i liczy każdą zgodność raz.
+
+forest-laws
+What if we skip the middle?
+Co się stanie, gdy pominiemy środek?
+k = 2, d = 2
+k = 2, d = 2
+Pick two groups at opposite ends of a path. Each has four items. The chance of matching at both ends in two independent draws is at most 1/8.
+Wybierz dwie grupy na końcach ścieżki. Każda ma cztery elementy. Szansa zgodności na obu końcach w dwóch niezależnych losowaniach wynosi co najwyżej 1/8.
+The groups between them can correlate the ends. The proof sums over the hidden choices while keeping the original sampling rule.
+Grupy pośrednie mogą uzależniać wyniki na końcach od siebie. Dowód sumuje po ukrytych wyborach bez zmiany reguły losowania.
