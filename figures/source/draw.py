@@ -967,6 +967,23 @@ def rates():
                 body.append(line(x, 8, x, 20, "k", 3))
     save("rates", SKY, -5, -180, 227, 206, body)
 
+def cube_cycles():
+    """A Hamilton cycle of the four-dimensional cube, in the projection with eight vertices outside."""
+    at = lambda v: tuple(37 * sum((1 if v >> k & 1 else -1) * w for k, w in enumerate(d)) for d in ([math.cos(math.pi * (k + .5) / 4) for k in range(4)], [math.sin(math.pi * (k + .5) / 4) for k in range(4)]))
+    E = [(u, v) for u, v in combinations(range(16), 2) if (u ^ v).bit_count() == 1]; tour = [i ^ i >> 1 for i in range(16)]
+    assert len(E) == 32 and sorted(tour) == list(range(16)) and all((u ^ v).bit_count() == 1 for u, v in zip(tour, tour[1:] + tour[:1]))
+    assert min(math.dist(at(u), at(v)) for u, v in combinations(range(16), 2)) > 20
+    path = "M" + "L".join(f"{f(x)} {f(y)}" for x, y in map(at, tour)) + "Z"
+    save("cube-cycles", SEA, -118, -118, 236, 236, [line(*at(u), *at(v), "q", 2) for u, v in E] + [f'<path fill="none" stroke="#f3d58a" d="{path}" stroke-width="6" stroke-linejoin="round"/>'] + [dot(*at(v), 8, "b") for v in range(16)])
+def product_cycles():
+    """A Hamilton cycle in the product of a path on four points and a path on three."""
+    V = list(product(range(4), range(3))); near = lambda u, v: abs(u[0] - v[0]) + abs(u[1] - v[1]) == 1; E = [(u, v) for u, v in combinations(V, 2) if near(u, v)]
+    tour = [(0, 0), (1, 0), (2, 0), (3, 0), (3, 1), (3, 2), (2, 2), (2, 1), (1, 1), (1, 2), (0, 2), (0, 1)]
+    assert len(E) == 17 and sorted(tour) == V and all(near(u, v) for u, v in zip(tour, tour[1:] + tour[:1]))
+    at = lambda v: ((v[0] - 1.5) * 60, (v[1] - 1) * 60)
+    path = "M" + "L".join(f"{f(x)} {f(y)}" for x, y in map(at, tour)) + "Z"
+    save("product-cycles", SEA, -118, -118, 236, 236, [line(*at(u), *at(v), "q", 2.5) for u, v in E] + [f'<path fill="none" stroke="#f3d58a" d="{path}" stroke-width="7" stroke-linejoin="round"/>'] + [dot(*at(v), 10, "b") for v in V])
+
 def preview(name, chrome, title, lines, figure):
     """A picture of 1200 x 630 for links to the page: the title beside an exact tiling."""
     side = 566; page = f'''<style>@font-face{{font-family:F;font-weight:400 700;src:url({(OUT.parent / "fonts/familjen-grotesk.woff2").as_uri()})}}@font-face{{font-family:F;font-weight:400 700;src:url({(OUT.parent / "fonts/familjen-grotesk-polish.woff2").as_uri()});unicode-range:U+104-17C}}
@@ -1002,7 +1019,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

@@ -128,3 +128,15 @@ one-square-v9 tilings papers/earlier/one-square-v9/one-square-v9.pdf
 triangles-v7 tilings papers/earlier/triangles-v7/triangles-v7.pdf
 fixed-size-through-nine independent-sets fixed-size-through-nine/fixed-size-through-nine.pdf
 twin-free-graphs independent-sets twin-free-graphs/twin-free-graphs.pdf
+cube-cycles hamilton-cycles cube-cycles/cube-cycles.pdf
+product-cycles hamilton-cycles product-cycles/product-cycles.pdf
+odd-upper-sets odd-upper-counts odd-upper-sets/odd-upper-sets.pdf
+perfect-matchings dense-matchings perfect-matchings/perfect-matchings.pdf
+lists words-from-lists papers/lists/lists.pdf
+tangrams-v1 words-from-lists papers/tangrams/first-edition/words-that-avoid-tangrams.pdf
+word-probabilities determinantal-entropy word-probabilities/word-probabilities.pdf
+cut-ranks determinantal-entropy cut-ranks/cut-ranks.pdf
+pairs-entropy determinantal-entropy pairs-entropy/pairs-entropy.pdf
+sparse-homology hypertrees sparse-homology.pdf
+uniform-hypertrees hypertrees uniform-hypertrees.pdf
+collapsible-hypertrees hypertrees collapsible-hypertrees.pdf

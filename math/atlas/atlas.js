@@ -12,7 +12,7 @@ const chapters=[
   ['choices','Choices','Which way will you <em>turn?</em>',
    'Six people sit around a table. Each looks one seat left or right. Two people who face each other clash. Can you change direction anywhere and keep the peace?',
    'Only two patterns survive around a closed ring. Give each direction two versions per seat and those patterns become 2 × 2⁶ = 128 choices. For n groups with 2d items each and at most d conflicts per item, is 2dⁿ always a lower bound? That remains open.',
-   papers.filter(p=>p.group==='choices').map(p=>p.slug),['All clockwise','Flip one','Alternate'],ring],
+   papers.filter(p=>['choices','codes'].includes(p.group)).map(p=>p.slug),['All clockwise','Flip one','Alternate'],ring],
   ['families','Families','What breaks when a set <em>leaves?</em>',
    'Take the sets A, B and AB, plus the empty set. For each member, count the members that contain it, itself included. Can you make every count odd?',
    'Remove AB. Both singletons now count only themselves, and the empty set counts three. The paper asks how fast the number of families passing this test grows.',
@@ -157,7 +157,7 @@ function reader(p){
     <div class="links"><a href="${p.pdf}">PDF ↗</a><a href="../#${p.slug}">Full entry ↗</a>
     ${p.record?`<a class="cta" href="${p.record}">Paper on Hexagon ↗</a>`:''}
     <a class="${p.record?'':'cta'}" href="${p.source}">${p.lean?'Lean snapshot':'Paper source'} ↗</a>
-    ${p.slug==='rates'?exhibit:''}</div>
+    ${p.slug==='word-probabilities'?exhibit:''}</div>
     <div class="notes"><small>Reported proof coverage</small><p>${p.status}</p></div>
     <nav><a href="#${order.at(i-1).slug}">← Previous</a><a href="#index" class="meta">${pad(i+1)} / ${order.length}</a><a href="#${order[(i+1)%order.length].slug}">Next →</a></nav>
     </article>${subjects(c)}`;

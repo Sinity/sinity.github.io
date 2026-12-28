@@ -36,33 +36,17 @@ Dodaj pola modulo dwa. Gdy bok zewnętrzny jest nieparzysty, liczba nieparzystyc
 A useful reformulation for any prime p is to mark each tile whose side survives reduction modulo p. To make p divide all remaining lengths, every marked tile must go. A lower bound on marked tiles becomes a guarantee against deletion.
 Dla dowolnej liczby pierwszej p zaznacz kwadraty, których bok jest niezerowy modulo p. Aby p dzieliła wszystkie pozostałe długości, musisz usunąć wszystkie zaznaczone kwadraty. Dolne ograniczenie ich liczby chroni przed skutkami usuwania.
 
-words-three
+words-lists
 Count the leaves
 Policz liście drzewa
 3 · 2 · 2 · 2 − 3 · 2 = 18
 3 · 2 · 2 · 2 − 3 · 2 = 18
 After AB the next letter can be A. A later B would complete ABAB. Thus two histories of the same length need not have the same continuation count. Optimizing the next move alone can miss the worst tree.
 Po AB kolejna litera może być A. Późniejsze B domknęłoby ABAB. Dwie historie tej samej długości mogą zatem mieć różne liczby kontynuacji. Optymalizacja wyłącznie następnego kroku może ominąć najgorsze drzewo.
-The adaptive theorem compares the total number of legal leaves at a fixed depth. The finite check used in the proof is large. The accompanying source records the criterion and its attribution to BeiningWu.
-Twierdzenie adaptacyjne porównuje łączną liczbę dopuszczalnych liści na ustalonej głębokości. Dowód wykorzystuje duże sprawdzenie skończone. Materiały źródłowe opisują kryterium i przypisują je BeiningWu.
-
-words-large
-Count four-letter words directly
-Policz słowa długości cztery
-q(q − 1)³ − q(q − 1) = q²(q − 1)(q − 2)
-q(q − 1)³ − q(q − 1) = q²(q − 1)(q − 2)
-With q fixed letters, exclude adjacent repeats first. The only remaining way to fail at length four is an alternating pair ABAB with A different from B. Setting q to four gives 108 candidates minus 12, hence 96.
-Przy q ustalonych literach wyklucz najpierw powtórzenia sąsiadów. Dla długości cztery jedyną pozostałą przeszkodą jest ABAB dla różnych A i B. Po podstawieniu czterech otrzymujemy 108 kandydatów minus 12, czyli 96.
-A fresh alphabet at each step breaks the symmetry of this calculation. The theorem nevertheless gives the fixed-alphabet count as a lower bound for every depth.
-Nowy alfabet w każdym kroku łamie symetrię rachunku. Mimo to twierdzenie daje liczbę słów dla stałego alfabetu jako dolne ograniczenie na każdej głębokości.
-
-words-power
-The last binary exception
-Ostatni wyjątek binarny
-(AB)² = ABAB &nbsp; · &nbsp; (AB)³ = ABABAB
-(AB)² = ABAB &nbsp; · &nbsp; (AB)³ = ABABAB
-The first example passes the cube-free test. Appending AB makes it fail. Allowing squares changes which suffixes can become dangerous and how long the proof has to remember them.
-Pierwszy przykład nie zawiera sześcianu. Po dopisaniu AB warunek przestaje zachodzić. Dopuszczenie kwadratów zmienia zbiór groźnych końcówek i to, jak długo trzeba je pamiętać w dowodzie.
+With four letters that never change, 4 · 3 · 3 · 3 = 108 words avoid a doubled letter. Twelve of them have the form ABAB, so 96 remain. New letters at each step break the symmetry of this count, but the theorem still gives it as a lower bound.
+Przy czterech stałych literach 4 · 3 · 3 · 3 = 108 słów nie ma podwójnej litery. Dwanaście z nich ma postać ABAB, więc zostaje 96. Nowe litery w każdym kroku łamią symetrię tego rachunku, ale według twierdzenia wciąż jest on dolnym ograniczeniem.
+The proof for three letters needs a large finite check. BeiningWu had proposed its criterion for lists fixed in advance.
+Dowód dla trzech liter wymaga dużego sprawdzenia skończonego. Jego kryterium dla list ustalonych z góry zaproponował wcześniej BeiningWu.
 Two letters and three consecutive copies remain the delicate case. Computations through length 14 agree with the proposed answer. They leave all longer words to be explained.
 Dwie litery i trzy kolejne kopie pozostają trudnym przypadkiem. Obliczenia do długości 14 są zgodne z przewidywaniem. Dłuższe słowa wciąż wymagają wyjaśnienia.
 
@@ -138,15 +122,19 @@ d / (2d) = ½ &nbsp; · &nbsp; (2d)ⁿ · 18⁻ⁿ = (d/9)ⁿ
 Condition on one label. Each conflicting label has probability 1/(2d) under uniform choice in its own row. Summing at most d of these terms gives the half-load hypothesis. This application uses a bound for every possible label.
 Ustal jedną etykietę. Każda skonfliktowana z nią etykieta ma prawdopodobieństwo 1/(2d) przy jednostajnym losowaniu w swoim wierszu. Suma co najwyżej d takich składników daje warunek obciążenia połową. Ograniczenie musi zachodzić dla każdej możliwej etykiety.
 
-odd-counts
+odd-upper-sets
 Normalize by the number of subsets
 Normalizacja przez liczbę podzbiorów
 Fₙ<sup>1/2ⁿ</sup> → 3/2
 Fₙ<sup>1/2ⁿ</sup> → 3/2
 Each of the 2ⁿ subsets can be present or absent. Without the rule there are two choices per subset. With the oddness rule the effective number of choices tends to one and a half. This is a geometric average. It does not assert that the decisions are independent.
 Każdy z 2ⁿ podzbiorów można włączyć albo pominąć. Bez reguły daje to dwie możliwości na podzbiór. Przy warunku nieparzystości efektywna liczba możliwości dąży do półtorej. To średnia geometryczna. Decyzje mogą zależeć od siebie.
+For each point let x say whether it is picked, and y whether the number of picked points strictly above it is odd. Only x = y = 1 is forbidden. Each allowed pair satisfies two of the three equations x = 0, y = 0 and x + y = 1. This is where the 3/2 comes from.
+Dla każdego punktu niech x mówi, czy go wybrano, a y, czy liczba wybranych punktów ściśle nad nim jest nieparzysta. Zabronione jest tylko x = y = 1. Każda dozwolona para spełnia dwa z trzech równań x = 0, y = 0 i x + y = 1. Stąd bierze się 3/2.
+A power of any such order splits into many copies of the subsets of a set, arranged one after another. The known bound applies to each copy, whatever has been picked above it.
+Potęga każdego takiego porządku rozpada się na wiele kopii podzbiorów zbioru, ułożonych jedna za drugą. Do każdej kopii stosuje się znane ograniczenie, niezależnie od tego, co wybrano nad nią.
 
-collapse
+collapsible-hypertrees
 An exponential penalty
 Wykładnicza strata
 s = (n − 1 choose d) &nbsp; · &nbsp; C / T ≤ exp(−c<sub>d</sub> s)
@@ -155,8 +143,12 @@ For fixed dimension d ≥ 2 and sufficiently many vertices, a positive constant 
 Przy ustalonym wymiarze d ≥ 2 i dostatecznie wielu wierzchołkach istnieje dodatnia stała c<sub>d</sub>. T oznacza liczbę wszystkich etykietowanych hiperdrzew nad liczbami wymiernymi, a C liczbę redukowalnych. Każde ma s ścian najwyższego wymiaru. Dla trójkątów wykładnik jest więc rzędu n².
 The count gives equal weight to every labelled hypertree. A sum weighted by the square of the torsion answers a different question. The proof compares an unrestricted count with the extra constraint visible partway through a successful collapse order.
 Każde etykietowane hiperdrzewo ma tę samą wagę. Suma ważona kwadratem rzędu torsji odpowiada na inne pytanie. Dowód porównuje zliczanie bez ograniczeń z dodatkowym warunkiem widocznym w trakcie udanej redukcji.
+Start with n − 1 active edges and activate the others one after another. Every other edge has a random threshold. It may become active as soon as enough triangles at this edge have their other two edges active. The chance that all edges become active gives the count.
+Zacznij od n − 1 aktywnych krawędzi i aktywuj kolejno pozostałe. Każda z nich ma losowy próg. Może stać się aktywna, gdy przy dostatecznie wielu trójkątach na tej krawędzi obie pozostałe krawędzie są już aktywne. Szansa, że aktywne staną się wszystkie krawędzie, wyznacza szukaną liczbę.
+Build the accepted triangles in the reverse order of taking them apart. A step loses something if it uses more than one new edge. The proof follows small classes of edges and shows that a large loss leads to many special triangles without a common edge, which have an order in time.
+Zbuduj przyjęte trójkąty w kolejności odwrotnej do rozbierania. Krok przynosi stratę, jeśli zużywa więcej niż jedną nową krawędź. Dowód śledzi małe klasy krawędzi i pokazuje, że duża strata prowadzi do wielu szczególnych trójkątów bez wspólnych krawędzi, które są uporządkowane w czasie.
 
-local-limit
+uniform-hypertrees
 Two kinds of triangle at an edge
 Dwa rodzaje trójkątów przy krawędzi
 1/λ − 1/(e<sup>λ</sup> − 1) = 1/(d + 1) &nbsp; · &nbsp; x = 1 − λ/(d + 1)
@@ -165,18 +157,10 @@ For triangles d = 2, λ ≈ 2.149 and x ≈ 0.284. A typical edge belongs to L +
 Dla trójkątów d = 2, λ ≈ 2,149 i x ≈ 0,284. Typowa krawędź należy do L + K trójkątów. L ma rozkład Poissona o średniej λ pod warunkiem, że jest dodatnie, a K jest niezależne i ma rozkład Poissona o średniej dx. Średnia wynosi d + 1 = 3, bo hiperdrzewo ma prawie tyle trójkątów, ile jest krawędzi, a każdy trójkąt ma trzy boki.
 A direct study of the random hypertree is hard, because linear independence is a global condition. The proof builds many hypertrees whose surroundings can be computed. A concentration inequality for bases of a matroid then shows that a family this large must contain typical examples.
 Bezpośrednie badanie losowego hiperdrzewa jest trudne, bo niezależność liniowa jest warunkiem globalnym. Dowód buduje wiele hiperdrzew, których otoczenia da się obliczyć. Nierówność koncentracji dla baz matroidu pokazuje, że tak duża rodzina musi zawierać typowe przykłady.
+Now take a random set of triangles whose size is the share α of a hypertree. It is a forest with probability exp(−D · K(α)), up to a factor exp(o(D)), where D is the number of edges. The cost K is zero up to α ≈ 0.918. At α = 1, the size of a hypertree, it is about 0.074.
+Weźmy teraz losowy zbiór trójkątów, którego rozmiar stanowi część α rozmiaru hiperdrzewa. Jest on lasem z prawdopodobieństwem exp(−D · K(α)), z dokładnością do czynnika exp(o(D)), gdzie D to liczba krawędzi. Koszt K wynosi zero aż do α ≈ 0,918. Dla α = 1, czyli rozmiaru hiperdrzewa, jest równy około 0,074.
 
-simplicial-forests
-The price of having no cycles
-Cena za brak cykli
-Pr(forest) = exp(−D · K(α)) &nbsp; · &nbsp; D = number of edges
-Pr(las) = exp(−D · K(α)) &nbsp; · &nbsp; D = liczba krawędzi
-Take a random set of triangles whose size is the share α of a hypertree. The formula gives the chance that it is a forest, up to a factor exp(o(D)). The cost K is zero up to α ≈ 0.918. At α = 1, the size of a hypertree, it is about 0.074.
-Weź losowy zbiór trójkątów o liczności równej ułamkowi α hiperdrzewa. Wzór podaje szansę, że jest on lasem, z dokładnością do czynnika exp(o(D)). Koszt K jest równy zeru do α ≈ 0,918. Dla α = 1, czyli rozmiaru hiperdrzewa, wynosi około 0,074.
-The core needs a separate argument, since changing one triangle can in principle destroy a whole core. If much of it could be lost, the forest would contain many almost closed pieces. The proof counts such pieces and shows that they are too rare.
-Rdzeń wymaga osobnego argumentu, bo zmiana jednego trójkąta może w zasadzie zniszczyć go w całości. Gdyby dało się stracić dużą jego część, las zawierałby wiele prawie domkniętych kawałków. Dowód zlicza takie kawałki i pokazuje, że są zbyt rzadkie.
-
-rates
+word-probabilities
 A derivative at one
 Pochodna w jedynce
 H<sub>q</sub>(p) = log(Σ pᵢ<sup>q</sup>) / (1 − q) &nbsp; · &nbsp; q ≠ 1
@@ -185,6 +169,8 @@ After dividing the determinant columns by four, each becomes a probability distr
 Po podzieleniu obu kolumn wyznaczników przez cztery każda staje się rozkładem prawdopodobieństwa. Druga jest iloczynem rozkładów brzegowych pierwszej. Różniczkowanie różnicy sum potęg w jedynce wprowadza logarytm. Pozostaje informacja wzajemna.
 Positive mutual information predicts the direction close to one. The explicit two-site calculation makes that prediction into a numerical counterexample. Establishing convergence for large blocks requires a separate argument.
 Dodatnia informacja wzajemna przewiduje znak w pobliżu jedynki. Jawny rachunek dla dwóch pozycji daje konkretny kontrprzykład. Ustalenie zbieżności dla dużych bloków wymaga osobnego argumentu.
+The same powers decide how long a word k readers can all find. If their lists of starting points have equal size, the order q = k counts. If one list is much longer than another, an order strictly between whole numbers can take over. The long list then finds almost any word, and the short one decides.
+Te same potęgi rozstrzygają, jak długie słowo znajdzie każdy z k czytelników. Gdy ich listy punktów startowych są równie długie, liczy się rząd q = k. Gdy jedna lista jest dużo dłuższa od innej, decydować może rząd leżący ściśle między liczbami całkowitymi. Na długiej liście jest wtedy prawie każde słowo, a rozstrzyga krótka.
 
 history-paper
 What one more read buys
@@ -206,15 +192,7 @@ Załóż porażkę nierówności ważonej i zminimalizuj liczbę wierszy przy us
 At equality the argument leaves a highly specific pattern. A single row has one isolated label and all its other labels have two neighbours each. Necessary conditions on this pattern still leave its existence unsettled.
 Przy równości argument zostawia szczególny wzór. Jeden wiersz ma izolowaną etykietę, a każda pozostała ma dwóch sąsiadów. Uzyskane warunki konieczne wciąż nie rozstrzygają istnienia takiego przykładu.
 
-cycle-covers
-The price of forbidding digons
-Cena wykluczenia cykli długości dwa
-a = −log(1 − 2/m) &nbsp; · &nbsp; T₂(m) = 1 + ⌈log(4m − 19) / a⌉
-a = −log(1 − 2/m) &nbsp; · &nbsp; T₂(m) = 1 + ⌈log(4m − 19) / a⌉
-For m ≥ 512 the draft gives the displayed threshold for simple covers. Allowing digons changes 4m − 19 to 2m − 7, with that latter formula valid from m = 5. The ceiling matters because the threshold is an integer number of factors.
-Dla m ≥ 512 w pracy podano widoczny próg dla pokryć prostych. Dopuszczenie cykli długości dwa zmienia 4m − 19 na 2m − 7. Drugi wzór obowiązuje już od m = 5. Zaokrąglenie w górę jest potrzebne, bo liczba czynników jest całkowita.
-
-hamilton-products
+product-cycles
 Cycles first, then one tour
 Najpierw cykle, potem jedna trasa
 T(m) = ½ m log m + (log 2) m + o(m)
@@ -223,16 +201,20 @@ One bad case sets the lower bound. Many factors are stars, where one centre has 
 Dolne ograniczenie wyznacza jeden zły przypadek. Wiele czynników to gwiazdy, w których jeden środek ma wiele liści. Jeszcze jeden czynnik to gwiazda połączona z trójkątem jedną krawędzią. Cała nierównowaga gwiazd musi przejść przez kopie tej krawędzi, a przy zbyt małej liczbie czynników kopii jest za mało.
 For the upper bound, a few more factors than this give long disjoint cycles through all vertices. Another o(m) factors are enough to join them into one.
 W górnym oszacowaniu nieco większa liczba czynników daje długie rozłączne cykle przez wszystkie wierzchołki. Kolejne o(m) czynników wystarcza, by połączyć je w jeden.
+If several disjoint cycles may cover the vertices, the exact number is 1 + ⌈log(4m − 19) / a⌉ with a = −log(1 − 2/m), for every m ≥ 512. Allowing cycles of length two changes 4m − 19 to 2m − 7, and that formula holds from m = 5 on.
+Jeśli wierzchołki może pokryć kilka rozłącznych cykli, dokładna liczba to 1 + ⌈log(4m − 19) / a⌉, gdzie a = −log(1 − 2/m), dla każdego m ≥ 512. Dopuszczenie cykli długości dwa zmienia 4m − 19 na 2m − 7 i ten wzór obowiązuje od m = 5.
 
-hypercube
+cube-cycles
 From one cycle to the count
 Od jednego cyklu do zliczania
 (d − 0.2105)/e ≤ H(d)<sup>1/2ᵈ</sup> ≤ d/e + O(d<sup>−1/10</sup>)
 (d − 0,2105)/e ≤ H(d)<sup>1/2ᵈ</sup> ≤ d/e + O(d<sup>−1/10</sup>)
 The leading multiplier in Mütze’s problem P12 is one. It was known to lie between 1/4 and 1. Taking a root of order 2ᵈ expresses the count per vertex. A single explicit Gray code shows existence but says little about this scale.
 Główny mnożnik w problemie P12 Mützego wynosi jeden. Wcześniej było wiadomo, że leży między 1/4 a 1. Pierwiastek stopnia 2ᵈ wyraża liczbę cykli w przeliczeniu na wierzchołek. Pojedynczy kod Graya pokazuje istnienie, ale niewiele mówi o tej skali.
-The argument starts with many cycle covers in separate layers. It needs enough ways to join their components, and a way to control how many starting choices give the same final cycle. An error of one part in d per vertex already moves the constant, so perfect matchings have to be counted to that precision first.
-Punktem wyjścia jest wiele pokryć cyklami w osobnych warstwach. Potrzeba dostatecznie wielu sposobów łączenia składowych i kontroli liczby wyborów początkowych prowadzących do tego samego cyklu. Błąd rzędu 1/d na wierzchołek zmienia już stałą, więc najpierw trzeba z taką dokładnością policzyć skojarzenia doskonałe.
+When the tour reaches a vertex, count the neighbours it has not visited yet and divide by the degree. For a random tour of a large cube this share is spread almost evenly between 0 and 1. The average of the logarithm of such a number is −1, which explains the one nat.
+Gdy trasa dociera do wierzchołka, policz jego nieodwiedzonych jeszcze sąsiadów i podziel przez stopień. Dla losowej trasy na dużej kostce ten udział rozkłada się niemal równomiernie między 0 a 1. Średni logarytm takiej liczby to −1, stąd jeden nat.
+The number of Hamilton cycles is known up to a bounded shift of its growth rate. So most cycles cannot be described in much less space than the logarithm of that number. Any rule that guesses well would give a shorter description.
+Liczbę cykli Hamiltona znamy z dokładnością do ograniczonego przesunięcia tempa wzrostu. Większości cykli nie da się więc opisać dużo krócej, niż wynosi logarytm tej liczby. Każda reguła, która dobrze zgaduje, dałaby krótszy opis.
 
 fixed-size
 Double-count an extension
@@ -296,56 +278,6 @@ Weź trzy wiersze z rysunku, gdzie d = 1. Jest jeden wybór pusty i sześć jedn
 At t = 1 this gives 18 choices. A large value of t puts more weight on larger choices. To isolate the count with no skipped rows, one would need control of the leading coefficient. A comparison on a bounded interval alone cannot do that.
 Przy t = 1 otrzymujemy 18 wyborów. Duże t mocniej premiuje większe wybory. Aby wyodrębnić liczbę wyborów bez pominiętych wierszy, trzeba kontrolować współczynnik wiodący. Samo porównanie na ograniczonym przedziale do tego nie wystarcza.
 
-cubes
-Folding needs a tree without torsion
-Drzewo z torsją się nie złoży
-exp(−a D (log n)<sup>3/2</sup> / √n) &nbsp;≤&nbsp; Pr(collapse) &nbsp;≤&nbsp; exp(−b D / n¹⁶)
-exp(−a D (log n)<sup>3/2</sup> / √n) &nbsp;≤&nbsp; Pr(złożenie) &nbsp;≤&nbsp; exp(−b D / n¹⁶)
-This is the case of squares, with positive constants a and b. Both exponents grow without bound, but more slowly than D, the number of edges. In higher dimensions the exponent is proportional to D.
-To przypadek kwadratów, ze stałymi dodatnimi a i b. Oba wykładniki rosną bez ograniczeń, ale wolniej niż liczba krawędzi D. W wyższych wymiarach wykładnik jest proporcjonalny do D.
-A tree that folds up completely has no torsion in its homology. A random square tree has 2-torsion of rank at least c · 2ⁿ / n¹⁵ with high probability. For most square trees this alone rules out folding.
-Drzewo, które da się złożyć do końca, nie ma torsji w homologii. Losowe drzewo kwadratowe ma z dużym prawdopodobieństwem 2-torsję rangi co najmniej c · 2ⁿ / n¹⁵. Dla większości drzew kwadratowych już to wyklucza złożenie.
-
-common-words
-The longest list may not matter
-Najdłuższa lista może nie mieć znaczenia
-C = min B(q) / A(q) &nbsp; · &nbsp; 1 &lt; q ≤ k
-C = min B(q) / A(q) &nbsp; · &nbsp; 1 &lt; q ≤ k
-A(q) measures how fast the sum of the q-th powers of all word probabilities decays with the length. B(q) adds up the exponents of the q shortest lists and is linear between whole numbers.
-A(q) mierzy, jak szybko suma q-tych potęg prawdopodobieństw słów maleje z ich długością. B(q) to suma wykładników q najkrótszych list, a między liczbami całkowitymi jest liniowa.
-With lists of equal size the simple count of coincidences is at q = k. If one list is much longer than another, a value of q strictly between whole numbers can win. The long list then finds almost any word, and the short one decides.
-Zwykłe zliczanie zgodności odpowiada q = k. Jeśli jedna lista jest dużo dłuższa od drugiej, minimum może wypaść dla q ściśle między liczbami całkowitymi. Długa lista zawiera wtedy prawie każde słowo, a decyduje krótka.
-
-entropy-extremes
-Scatter the values and the bits forget each other
-Rozprosz wartości, a bity o sobie zapomną
-sup h = −p log p − (1 − p) log(1 − p)
-sup h = −p log p − (1 − p) log(1 − p)
-The covariance of two bits at distance j is minus the squared size of the j-th Fourier coefficient. Moving the values of the function around changes these numbers but keeps the density p. If all of them are small, the process is hard to tell from independent bits.
-Kowariancja dwóch bitów w odległości j to minus kwadrat modułu j-tego współczynnika Fouriera. Przestawianie wartości funkcji zmienia te liczby, ale zachowuje gęstość p. Gdy wszystkie są małe, proces trudno odróżnić od niezależnych bitów.
-A single arc does the opposite. Among all sets of the same length it has the largest first coefficient. This is why it gives the minimum close to a constant. Whether an interval is also best among sets themselves is not known.
-Jeden łuk działa odwrotnie. Wśród zbiorów o tej samej długości ma największy pierwszy współczynnik. Dlatego blisko stałej daje minimum. Nie wiadomo, czy przedział jest też najlepszy wśród samych zbiorów.
-
-sine-variance
-Quiet counts leave little room
-Spokojne liczebności zostawiają mało miejsca
-h(X) ≤ V₁ log π + Σ Vⱼ log(j² / (j² − 1)) &nbsp; · &nbsp; j ≥ 2
-h(X) ≤ V₁ log π + Σ Vⱼ log(j² / (j² − 1)) &nbsp; · &nbsp; j ≥ 2
-For independent bits Vⱼ grows in proportion to j and the sum is infinite, so the bound says nothing. It bites when the counts are much steadier. In the sine process Vⱼ grows only like the logarithm of j.
-Dla niezależnych bitów Vⱼ rośnie proporcjonalnie do j, suma jest nieskończona i ograniczenie nic nie mówi. Działa, gdy liczebności są znacznie stabilniejsze. W procesie sinusowym Vⱼ rośnie tylko jak logarytm z j.
-The proof compares the sequence with a process on a cycle of N sites. There the probability of a set is a product over its pairs of points, so its logarithm only needs the pair statistics of the sequence. The gap in the inequality is the relative entropy per site.
-Dowód porównuje ciąg z procesem na cyklu o N miejscach. Prawdopodobieństwo zbioru jest tam iloczynem po parach jego punktów, więc do logarytmu wystarczą statystyki par. Różnica stron nierówności to entropia względna na jedno miejsce.
-
-random-sampling
-Exactly enough is enough
-Dokładnie tyle, ile trzeba, wystarczy
-waves are complete on E &nbsp; ⇔ &nbsp; t ≥ |E|
-fale są zupełne na E &nbsp; ⇔ &nbsp; t ≥ |E|
-Averages show that the space left over on one side minus the space left over on the other equals t − |E|. At equality both could still be positive. The proof has to rule this out.
-Uśrednianie pokazuje, że różnica między resztą po jednej i po drugiej stronie wynosi t − |E|. Przy równości obie mogłyby być nadal dodatnie. Dowód musi to wykluczyć.
-Suppose both are positive. Changing finitely many coin flips does not matter for such events, so one draw has a leftover of each kind, and the two overlap in finitely many points. A small shift of frequencies removes all overlaps but one. The two must then be orthogonal and yet have a nonzero product.
-Załóżmy, że obie są dodatnie. Zmiana skończenie wielu rzutów monetą nie ma tu znaczenia, więc przy jednym losowaniu występują reszty obu rodzajów, a wspólnych punktów mają skończenie wiele. Małe przesunięcie częstości usuwa wszystkie wspólne punkty oprócz jednego. Obie reszty musiałyby być ortogonalne, a zarazem mieć niezerowy iloczyn.
-
 short-memory
 Two candidates for the hidden signs
 Dwóch kandydatów na ukryte znaki
@@ -356,7 +288,7 @@ Ostatnie w iloczynów wyznacza ukryte znaki z dokładnością do odwrócenia wsz
 With no bias there is nothing to learn, and a large bias shows in a few signs. The loss is largest in between, when w signs are just about enough to notice the bias. That happens at order 1 / √w.
 Bez odchylenia nie ma się czego dowiedzieć, a duże odchylenie widać po kilku znakach. Strata jest największa pośrodku, gdy w znaków ledwie wystarcza, by zauważyć odchylenie. Dzieje się tak dla rzędu 1 / √w.
 
-dense-matchings
+perfect-matchings
 As few as chance would give
 Tak mało, jak daje przypadek
 least number = (p + o(1))<sup>n/k</sup> · number with all blocks allowed
@@ -365,6 +297,8 @@ Nine points can be split into three blocks of three in 280 ways. If each block i
 Dziewięć punktów można podzielić na trzy bloki po trzy na 280 sposobów. Jeśli każdy blok jest dozwolony z prawdopodobieństwem 2/3, oczekiwana liczba dozwolonych podziałów to 280 · (2/3)³, czyli około 83. Według twierdzenia przy wielu punktach żadna lista spełniająca warunek nie schodzi dużo poniżej tej wartości w przeliczeniu na punkt.
 A theorem of Kwan, Safavi and Wang turns the count into a question about one random block. It has to be allowed, treat all points alike and be as unpredictable as possible. The proof builds such a block from several random lists of points that are linked with each other.
 Twierdzenie Kwana, Safaviego i Wanga zamienia zliczanie w pytanie o jeden losowy blok. Ma być dozwolony, traktować wszystkie punkty jednakowo i być możliwie nieprzewidywalny. Dowód buduje taki blok z kilku powiązanych ze sobą losowych list punktów.
+Now take a random bipartite graph with n vertices on each side and n log n edges. On average it has about two isolated vertices. The chance of far fewer perfect matchings than expected tends to 1 − exp(−2), which is also the limiting chance of an isolated vertex.
+Weźmy teraz losowy graf dwudzielny o n wierzchołkach po każdej stronie i n log n krawędziach. Średnio ma on około dwóch izolowanych wierzchołków. Szansa na znacznie mniej skojarzeń doskonałych niż oczekiwano dąży do 1 − exp(−2), czyli do granicznej szansy na izolowany wierzchołek.
 
 lorentzian-colourings
 One positive direction
@@ -386,27 +320,7 @@ Idąc wokół kręgu, mijasz 2n połówek po d elementów. Dwie sąsiednie poł�
 All systems have the same number of choices from one group and the ring has the fewest from two. For larger k the proof writes the count as an integral over a circle and compares the two integrands. This works as long as k is not too large compared with n.
 Wszystkie układy mają tyle samo wyborów z jednej grupy, a krąg ma najmniej wyborów z dwóch. Dla większych k dowód zapisuje liczbę wyborów jako całkę po okręgu i porównuje funkcje podcałkowe. Działa to, dopóki k nie jest zbyt duże w stosunku do n.
 
-hamilton-prediction
-How many neighbours are still free?
-Ilu sąsiadów jest jeszcze wolnych?
-loss per step = log d − 1 + small error
-strata na krok = log d − 1 + mały błąd
-When the tour reaches a vertex, count the neighbours it has not visited yet and divide by the degree. For a random tour of a large cube this share is spread almost evenly between 0 and 1. The average of the logarithm of such a number is −1, which explains the one nat.
-Gdy trasa dociera do wierzchołka, policz jego nieodwiedzonych jeszcze sąsiadów i podziel przez stopień. Dla losowej trasy na dużej kostce ten udział rozkłada się niemal równomiernie między 0 a 1. Średni logarytm takiej liczby to −1, stąd jeden nat.
-The central inequality holds for every finite graph and any scores of these counts. It limits how unusual the counts can be on many tours at once. If the graph has enough tours, almost all of them must look typical.
-Główna nierówność obowiązuje dla każdego grafu skończonego i dowolnych ocen tych liczebności. Ogranicza to, jak nietypowe mogą być one na wielu trasach naraz. Jeśli graf ma dość tras, prawie wszystkie muszą wyglądać typowo.
-
-hamilton-memory
-A good guess would shorten the description
-Dobre zgadywanie skróciłoby opis
-saving per step ≤ C / log(N / (b + 1))
-oszczędność na krok ≤ C / log(N / (b + 1))
-The number of Hamilton cycles is known up to a bounded shift of its growth rate. So most cycles cannot be described in much less space than the logarithm of that number. Any rule that guesses well would give a shorter description.
-Liczbę cykli Hamiltona znamy z dokładnością do ograniczonego przesunięcia tempa wzrostu. Większości cykli nie da się więc opisać dużo krócej, niż wynosi logarytm tej liczby. Każda reguła, która dobrze zgaduje, dałaby krótszy opis.
-The proof cuts the cycle into blocks and reveals them in random order. Vertices that were revealed earlier already save the one nat, and the rule would have to save more on top. For this to work, few edges of the cube may run inside a block. That needs a separate argument about random signs on the blocks.
-Dowód tnie cykl na bloki i odsłania je w losowej kolejności. Wierzchołki odsłonięte wcześniej już dają oszczędność jednego nata, a reguła musiałaby oszczędzić jeszcze więcej. Wymaga to, by niewiele krawędzi kostki leżało wewnątrz bloków. Potrzebny jest do tego osobny argument z losowymi znakami na blokach.
-
-pair-information
+pairs-entropy
 Look at two bits at a time
 Patrz na dwa bity naraz
 I₂ ≤ D ≤ C · I₂ · (1 + log₊(s / I₂))
@@ -415,6 +329,8 @@ D is the total dependence: how far the process is from independent bits with the
 D to łączna zależność: odległość procesu od niezależnych bitów o tych samych gęstościach. I₂ sumuje informację wspólną dla każdej pary, a s jest sumą wariancji bitów. C to ta sama stała dla wszystkich procesów.
 The proof of the upper bound reveals the bits one at a time in random order. A revealed bit can make the others more dependent. The order therefore adapts: bits whose situation has changed too much are set aside, and a weighted count of closed walks shows that this happens rarely enough.
 Dowód górnego ograniczenia odsłania bity po jednym w losowej kolejności. Odsłonięty bit może zwiększyć zależność pozostałych. Kolejność więc się dostosowuje: bity, których sytuacja zmieniła się za bardzo, odkłada się na bok, a ważone zliczanie zamkniętych spacerów pokazuje, że zdarza się to dostatecznie rzadko.
+The covariance of two bits at distance j is minus the squared size of the j-th Fourier coefficient. Moving the values of the function around changes these numbers but keeps the density p. If all of them are small, the process is hard to tell from independent bits.
+Kowariancja dwóch bitów w odległości j to minus kwadrat modułu j-tego współczynnika Fouriera. Przestawianie wartości funkcji zmienia te liczby, ale zachowuje gęstość p. Gdy wszystkie są małe, proces trudno odróżnić od niezależnych bitów.
 
 finite-range
 A short memory is almost as good as a long one
@@ -498,16 +414,6 @@ Tutaj k ≥ 4 to liczba jedynek w zapisie dwójkowym n, a N to największy wspó
 Modulo 2 the count of orders equals a count of chains of subsets of a set with k elements, in which each subset is allowed by a fair coin. If one coin in the middle layer still matters, it makes odd and even equally likely. The proof shows that this almost always happens.
 Modulo 2 liczba kolejności równa się liczbie łańcuchów podzbiorów zbioru k-elementowego, w których o każdym podzbiorze decyduje rzut monetą. Jeśli choć jedna moneta w środkowej warstwie ma jeszcze znaczenie, parzyste i nieparzyste są równie prawdopodobne. Dowód pokazuje, że dzieje się tak prawie zawsze.
 
-odd-powers
-Three equations, one of them at random
-Trzy równania, losowo jedno z nich
-number of ways = (3/2 + o(1))<sup>number of points</sup>
-liczba sposobów = (3/2 + o(1))<sup>liczba punktów</sup>
-For each point let x say whether it is picked, and y whether the number of picked points strictly above it is odd. Only x = y = 1 is forbidden. Each allowed pair satisfies two of the three equations x = 0, y = 0 and x + y = 1. This is where the 3/2 comes from.
-Dla każdego punktu niech x mówi, czy go wybrano, a y, czy liczba wybranych punktów ściśle nad nim jest nieparzysta. Zabronione jest tylko x = y = 1. Każda dozwolona para spełnia dwa z trzech równań x = 0, y = 0 i x + y = 1. Stąd bierze się 3/2.
-A power of any such order splits into many copies of the subsets of a set, arranged one after another. The known bound applies to each copy, whatever has been picked above it.
-Potęga każdego takiego porządku rozpada się na wiele kopii podzbiorów zbioru, ułożonych jedna za drugą. Do każdej kopii stosuje się znane ograniczenie, niezależnie od tego, co wybrano nad nią.
-
 tangrams
 Why parity is a starting point
 Dlaczego zaczynamy od parzystości
@@ -560,34 +466,6 @@ Do typowania z w odczytami należy odcinek w + 2 symboli, który się na nim ko�
 Zero sums attain it. In each interval all symbols but one are independent, and the sum of all is zero. The last symbol is then determined by the others together, but if even one of them is missing, it remains completely open.
 Osiągają ją sumy zerowe. W każdym odcinku wszystkie symbole poza jednym są niezależne, a suma wszystkich wynosi zero. Ostatni symbol wyznaczają pozostałe razem, ale jeśli brakuje choć jednego z nich, pozostaje on zupełnie nieznany.
 
-greedy-hypertrees
-A loss needs many triangles that do not exist
-Strata wymaga trójkątów, których nie ma
-(1 − o(1)) · n²/2 &nbsp;≤&nbsp; accepted triangles &nbsp;≤&nbsp; (n − 1)(n − 2)/2
-(1 − o(1)) · n²/2 &nbsp;≤&nbsp; przyjęte trójkąty &nbsp;≤&nbsp; (n − 1)(n − 2)/2
-Build the accepted triangles in the reverse order of taking them apart. A step loses something if it uses more than one new edge. The proof follows small classes of edges and shows that a large loss leads to many special triangles without a common edge, which have an order in time.
-Zbuduj przyjęte trójkąty w kolejności odwrotnej do rozbierania. Krok przynosi stratę, jeśli zużywa więcej niż jedną nową krawędź. Dowód śledzi małe klasy krawędzi i pokazuje, że duża strata prowadzi do wielu szczególnych trójkątów bez wspólnych krawędzi, które są uporządkowane w czasie.
-If there are many of them, Szemerédi’s regularity lemma finds very many further triangles that could still have been accepted. At the end of the process there are none. In dimension three this argument fails, and there are orders with a real loss.
-Jeśli jest ich dużo, lemat Szemerédiego o regularności znajduje bardzo wiele dalszych trójkątów, które można by jeszcze przyjąć. Na końcu procesu nie ma już żadnego. W wymiarze trzy ten argument zawodzi i istnieją kolejności z prawdziwą stratą.
-
-collapsible
-Read the collapse backwards
-Czytaj rozbieranie od końca
-collapsible hypertrees &nbsp;=&nbsp; (cn + o(n))<sup>(n − 1)(n − 2)/2</sup>
-hiperdrzewa zapadalne &nbsp;=&nbsp; (cn + o(n))<sup>(n − 1)(n − 2)/2</sup>
-Start with n − 1 active edges and activate the others one after another. Every other edge has a random threshold. It may become active as soon as enough triangles at this edge have their other two edges active. The chance that all edges become active gives the count.
-Zacznij od n − 1 aktywnych krawędzi i aktywuj kolejno pozostałe. Każda z nich ma losowy próg. Może stać się aktywna, gdy przy dostatecznie wielu trójkątach na tej krawędzi obie pozostałe krawędzie są już aktywne. Szansa, że aktywne staną się wszystkie krawędzie, wyznacza szukaną liczbę.
-Success requires unusual thresholds, and this has a price. For large n the cheapest profile of thresholds and times determines the constant. An explicit profile gives the lower bound for c, and an inequality for all profiles gives the upper one.
-Powodzenie wymaga nietypowych progów, a to ma swoją cenę. Dla dużych n o stałej decyduje najtańszy profil progów i czasów. Jawnie podany profil daje dolne ograniczenie c, a nierówność dla wszystkich profili daje górne.
-
-exchange
-Draw one without exchanges
-Losowanie bez wymian
-time &nbsp;≤&nbsp; exp(C · n<sup>d − 1/4</sup> (log n)<sup>5/4</sup>)
-czas &nbsp;≤&nbsp; exp(C · n<sup>d − 1/4</sup> (log n)<sup>5/4</sup>)
-A second method draws a collapsible hypertree exactly uniformly. It proposes random thresholds from a suitable list of product laws, runs the activation of the edges and rejects failures. Simple rejection takes time exp(C · n<sup>d</sup>). The method is theoretical and has not been programmed.
-Druga metoda losuje hiperdrzewo zapadalne dokładnie jednostajnie. Proponuje losowe progi z odpowiedniej listy rozkładów produktowych, przeprowadza aktywację krawędzi i odrzuca nieudane próby. Zwykłe odrzucanie zajmuje czas exp(C · n<sup>d</sup>). Metoda jest teoretyczna i nie została zaprogramowana.
-
 bases
 Choose a basis step by step
 Wybieraj bazę krok po kroku
@@ -628,7 +506,7 @@ Oto dwie kolejności używane przez jedną ze skutecznych strategii. Druga grupa
 Join copies of the path end to end. In the complete order, keep only the groups from one copy. We can still read its first toss. Each copy contributes one independent bit, so each doubles the number of orders needed.
 Połączmy kopie ścieżki końcami. W całej kolejności zostawmy tylko grupy z jednej kopii. Nadal można odczytać wynik jej pierwszego rzutu. Każda kopia wnosi jeden niezależny bit, więc podwaja liczbę potrzebnych kolejności.
 
-transition
+sparse-homology
 Why five triangles help
 Po co nam pięć trójkątów
 2h = 0 &nbsp; · &nbsp; h ≠ 0
@@ -637,26 +515,10 @@ Suppose the rest of the complex fills the white star modulo 2 and no other trian
 Załóżmy, że reszta kompleksu wypełnia białą gwiazdę modulo 2 i żaden inny trójkąt nie zawiera złotej krawędzi. Odejmijmy to wypełnienie od wstęgi, weźmy brzeg nad liczbami całkowitymi i podzielmy współczynniki przez dwa. Otrzymamy cykl h.
 Every triangle has zero or two gold edges. Every boundary therefore has even total coefficient on them. The cycle uses all five with odd coefficients, so its class survives. Twice that class vanishes by construction.
 Każdy trójkąt ma zero lub dwie złote krawędzie. Suma współczynników na tych krawędziach jest więc parzysta dla każdego brzegu. Cykl ma na każdej z pięciu krawędzi nieparzysty współczynnik, więc jego klasa jest niezerowa. Jej dwukrotność znika z konstrukcji.
-
-finite-groups
-A triangle that adds three copies
-Trójkąt, który dodaje trzy kopie
-x + x + x = 0
-x + x + x = 0
 Follow the white zigzag in each strip. A value placed on its first directed edge changes sign at every step. After four triangles it has returned to the original value.
 Prześledźmy biały zygzak na każdym pasku. Wartość przypisana pierwszej skierowanej krawędzi zmienia znak przy każdym kroku. Po czterech trójkątach wraca do wartości początkowej.
-The strips give the three sides of the extra triangle the same value in cyclic order. Its boundary imposes the equation above. Longer systems of equations use repeated addition to obtain other orders.
-Dzięki paskom trzy boki dodatkowego trójkąta, czytane wzdłuż jego obwodu, mają jednakową wartość. Brzeg trójkąta narzuca powyższe równanie. Dłuższe układy równań pozwalają przez wielokrotne dodawanie uzyskać inne rzędy.
-
-cocycles
-One bit from two edges
-Jeden bit z dwóch krawędzi
-0 + 0 = 1 + 1 = 0 &nbsp; (mod 2)
-0 + 0 = 1 + 1 = 0 &nbsp; (mod 2)
-Mark the two gold edges together or leave both blank. Either decision preserves even parity in every chosen triangle. There are typically at least a constant times n isolated pairs.
-Zaznaczmy obie złote krawędzie albo żadną z nich. W obu przypadkach każdy wybrany trójkąt ma parzystą liczbę zaznaczeń. Liczba izolowanych par jest zwykle co najmniej równa pewnej dodatniej stałej razy n.
-Reserve one vertex and use only pairs away from it. These choices do not mark any edge at the reserved vertex. Every nonempty cut does, so distinct choices still count separately after we identify markings that differ by a cut.
-Odłóżmy jeden wierzchołek i użyjmy tylko par z dala od niego. Nie zaznaczymy żadnej krawędzi przy tym wierzchołku. Każdy niepusty przekrój zawiera taką krawędź, więc różne wybory pozostają różne także po utożsamieniu zaznaczeń, które różnią się o przekrój.
+The strips give the three sides of the extra triangle the same value in cyclic order. Its boundary imposes the equation x + x + x = 0. Longer systems of equations use repeated addition to obtain other orders.
+Dzięki paskom trzy boki dodatkowego trójkąta, czytane wzdłuż jego obwodu, mają jednakową wartość. Brzeg trójkąta narzuca równanie x + x + x = 0. Dłuższe układy równań pozwalają przez wielokrotne dodawanie uzyskać inne rzędy.
 
 helper-bounds
 How much does one change cost?
@@ -740,16 +602,6 @@ W każdym skończonym oknie pokazanego wzoru możliwe są prognozy dowolnie blis
 For a nondeterministic law, almost sure continuity holds exactly when some nonzero trigonometric polynomial h makes |h|² / (f(1 − f)) integrable. Lyons and Steif gave this same test for the strong full K property.
 Dla procesu niedeterministycznego ciągłość prawie na pewno zachodzi dokładnie wtedy, gdy dla pewnego niezerowego wielomianu trygonometrycznego h funkcja |h|² / (f(1 − f)) jest całkowalna. Lyons i Steif podali ten sam warunek dla własności strong full K.
 
-separators
-One edge outside the window
-Jedna krawędź poza oknem
-1/2 + 1/4 + 1/8 + 1/16 = 15/16
-1/2 + 1/4 + 1/8 + 1/16 = 15/16
-Take a weighted spanning tree of the five-edge cycle. Keep each tree edge with probability 1/2. For each of the four solid edges in turn, hide it and compare predictions with the dashed edge present and absent. The sum of the four mean differences can approach 15/16.
-Losujemy drzewo rozpinające ważonego cyklu o pięciu krawędziach. Każdą krawędź drzewa zachowujemy z prawdopodobieństwem 1/2. Ukrywamy kolejno każdą z czterech krawędzi ciągłych i porównujemy prognozy przy obecności i braku krawędzi przerywanej. Suma czterech średnich różnic może być dowolnie bliska 15/16.
-The dashed edge is almost always missing near the optimum. Even a very unlikely observation can determine one end of the prediction range.
-Blisko optimum przerywanej krawędzi prawie zawsze brakuje. Nawet bardzo mało prawdopodobna obserwacja może wyznaczać jeden z krańców przedziału prognoz.
-
 renewal
 The next mark or just another mark?
 Następny czy po prostu kolejny zaznaczony punkt?
@@ -770,7 +622,7 @@ Aby przewidzieć następną literę, porównaj dwie historie kończące się tym
 The earlier history can affect the relative probabilities of those sequences. In the example this happens for arbitrarily long shared endings.
 Wcześniejsza historia może zmienić względne prawdopodobieństwa tych ciągów. W tym przykładzie dzieje się tak dla dowolnie długich wspólnych końcówek.
 
-cut-profile
+cut-ranks
 Where did the last eighth go?
 Gdzie zniknęła ostatnia ósma część?
 7/8 − 3/4 = 1/8
@@ -779,6 +631,8 @@ For each hidden site, take the largest and smallest predictions consistent with 
 Dla każdego ukrytego miejsca bierzemy największą i najmniejszą prognozę zgodną z dwoma widocznymi bitami. Uśredniamy ich różnicę po wartościach tych bitów. Następnie dodajemy trzy średnie.
 Change the retention probability to p. For these ranks the general bound is p + p² + p³. For projections it is p + p². The missing term is exactly the chance that all three retention coins succeed.
 Zmieńmy prawdopodobieństwo zachowania punktu na p. Przy tych rzędach ogólna granica wynosi p + p² + p³, a dla rzutów wynosi p + p². Brakujący składnik to dokładnie prawdopodobieństwo trzech sukcesów w niezależnych próbach zachowania punktu.
+Take a weighted spanning tree of the five-edge cycle. Keep each tree edge with probability 1/2. For each of the four solid edges in turn, hide it and compare predictions with the dashed edge present and absent. The sum of the four mean differences can approach 15/16.
+Losujemy drzewo rozpinające ważonego cyklu o pięciu krawędziach. Każdą krawędź drzewa zachowujemy z prawdopodobieństwem 1/2. Ukrywamy kolejno każdą z czterech krawędzi ciągłych i porównujemy prognozy przy obecności i braku krawędzi przerywanej. Suma czterech średnich różnic może być dowolnie bliska 15/16.
 
 bandwidth-scale
 What does a longer window buy?
@@ -789,16 +643,6 @@ Score every site by the extra log loss from using only the last w bits instead o
 Dla każdego miejsca mierzymy dodatkową stratę logarytmiczną, gdy znamy tylko ostatnie w bitów zamiast całej przeszłości. W tym zakresie największa średnia strata na skończonym przedziale jest rzędu b²/w².
 One well-chosen site can keep a long memory. Packing many such sites into a short interval is harder. The lower examples allow the kernel to vary along the line.
 Jedno dobrze wybrane miejsce może długo zachowywać pamięć. Trudniej zmieścić wiele takich miejsc na krótkim przedziale. W przykładach dających dolną granicę jądro może się zmieniać wzdłuż prostej.
-
-port-circuits
-Five sites and three terms
-Pięć miejsc i trzy składniki
-1/2 + 1/4 + 1/8 = 7/8
-1/2 + 1/4 + 1/8 = 7/8
-Suppose every set of one, two, three, four or five sites has cut rank one, two, three, two or one, respectively. Keep each point independently with probability 1/2.
-Załóżmy, że dla każdego zbioru o liczbie miejsc od jednego do pięciu rząd przekroju wynosi odpowiednio jeden, dwa, trzy, dwa lub jeden. Każdy punkt zachowujemy niezależnie z prawdopodobieństwem 1/2.
-A minimal dependence through the extra column can use at most three other columns. Three are possible. They give three powers of the retention probability, so the sharp bound is 7/8.
-Minimalna zależność obejmująca dodatkową kolumnę może zawierać co najwyżej trzy inne kolumny. Trzy są możliwe. Dają trzy kolejne potęgi prawdopodobieństwa zachowania punktu, więc ostra granica wynosi 7/8.
 
 unequal-cycle-links
 A square with unequal risks
@@ -922,36 +766,6 @@ Decyzja wymuszona nie wymaga rzutu.
 When the first choice forces the second, both values of an unused coin lead to the same output.
 Gdy pierwszy wybór wymusza drugi, oba wyniki niewykorzystanego rzutu prowadzą do tego samego wyniku końcowego.
 
-dyadic
-Why does doubling matter?
-Dlaczego podwajamy końce?
-log 2
-log 2
-The permanent counts perfect matchings between rows and columns. A logarithm turns the repeated intervals into equally spaced copies.
-Permanent zlicza skojarzenia doskonałe między wierszami i kolumnami. Po zlogarytmowaniu dostajemy kopie przedziału rozmieszczone w równych odstępach.
-The distribution on this scale is nearly normal. Its centre moves relative to the copies, so even a very small periodic variation survives.
-Rozkład w tej skali jest bliski normalnemu. Jego środek przesuwa się względem kopii przedziału, więc nawet bardzo małe wahania okresowe nie zanikają.
-
-few
-Where does the fraction change rapidly?
-Gdzie odsetek zmienia się gwałtownie?
-n log n
-n log n
-At a cap of n log n edges, the expected number of isolated vertices tends to two. The fraction with few perfect matchings tends to 1 − exp(−2).
-Gdy limit wynosi n log n krawędzi, oczekiwana liczba izolowanych wierzchołków dąży do dwóch. Odsetek grafów z małą liczbą skojarzeń doskonałych dąży do 1 − exp(−2).
-Allowing another n edges divides the limiting mean by e. The proof also shows why graphs with no isolated vertices rarely have just a handful of perfect matchings in this range.
-Zwiększenie limitu o n krawędzi dzieli graniczną średnią przez e. Dowód wyjaśnia też, dlaczego w tym zakresie grafy bez izolowanych wierzchołków rzadko mają zaledwie kilka skojarzeń doskonałych.
-
-isolated
-Why is a list of disjoint matchings insufficient?
-Dlaczego sama lista rozłącznych skojarzeń nie wystarcza?
-k!
-k!
-Take all k cyclic shifts of a perfect matching between two sets of k points. They share no edge, but together they form the complete bipartite graph, with k! perfect matchings.
-Weźmy wszystkie k cyklicznych przesunięć skojarzenia doskonałego między dwoma zbiorami po k punktów. Nie mają wspólnych krawędzi, ale razem tworzą pełny graf dwudzielny, który ma k! skojarzeń doskonałych.
-The construction discards every partition that shares a block with another survivor. No mixture of the remaining blocks can give an extra matching.
-W konstrukcji odrzucamy każdy podział, który ma wspólny blok z innym podziałem po filtrowaniu. Z pozostałych bloków nie da się ułożyć dodatkowego skojarzenia.
-
 extraction
 How can a small matrix rule out a kernel?
 Jak mała macierz może wykluczyć istnienie jądra?
@@ -961,16 +775,6 @@ Fix all but two selected points. Evaluate their remaining pair density at five c
 Ustalamy wszystkie wybrane punkty oprócz dwóch. Dla każdej z dwóch współrzędnych wybieramy pięć wartości i obliczamy gęstość pary.
 A scalar kernel would force this matrix to have rank at most four. The proof finds choices for which all five rows are independent.
 Istnienie skalarnego jądra wymuszałoby rząd macierzy co najwyżej cztery. W dowodzie znajdujemy wartości, dla których wszystkie pięć wierszy jest liniowo niezależnych.
-
-biclique
-How often does one matching get counted?
-Ile razy liczymy jedno skojarzenie?
-2ⁿ
-2ⁿ
-Put one endpoint of each pair on the left. The other goes on the right. Every choice splits the vertices equally.
-Z każdej pary umieszczamy jeden koniec po lewej stronie, a drugi po prawej. Każdy wybór dzieli wierzchołki po równo.
-Each of the n pairs offers two independent choices. Dividing by their product removes exactly the repeated counts.
-Każda z n par daje dwa niezależne wybory. Po podzieleniu przez 2ⁿ każde skojarzenie liczymy dokładnie raz.
 
 faces
 What does unimodular mean here?

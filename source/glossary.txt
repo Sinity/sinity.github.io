@@ -4,19 +4,19 @@ Aktywność
 A weight paid once for including a vertex. Multiplying the activities of selected vertices gives an unnormalized weight. Zero removes a vertex from every positive-weight selection.
 Waga wnoszona przez wybrany wierzchołek. Iloczyn aktywności daje nieznormalizowaną wagę wyboru. Aktywność zero wyklucza wierzchołek z każdego wyboru o dodatniej wadze.
 
-words-three
+words-lists
 Adaptive list
 Lista adaptacyjna
 A set of available letters chosen after seeing the prefix. Two branches of the word tree may receive different lists at the same depth.
 Zbiór dostępnych liter wybierany po poznaniu prefiksu. Dwie gałęzie drzewa słów mogą na tej samej głębokości otrzymać różne listy.
 
-collapse
+uniform-hypertrees
 Boundary
 Brzeg
 For a triangle with ordered vertices a, b, c the signed boundary is bc − ac + ab. A linear relation between these boundary vectors describes cancellation along edges.
 Dla trójkąta o uporządkowanych wierzchołkach a, b, c brzeg ze znakami to bc − ac + ab. Zależność liniowa między takimi wektorami opisuje znoszenie się krawędzi.
 
-cycle-covers
+product-cycles
 Cartesian product
 Iloczyn kartezjański
 A graph whose vertices are tuples. Two tuples are adjacent when they agree except in one coordinate, where they follow an edge of the corresponding factor.
@@ -40,7 +40,7 @@ Stopień
 The number of neighbours of a vertex. In the transversal problem only conflicts across different rows count.
 Liczba sąsiadów wierzchołka. W problemie transwersal liczą się tylko konflikty pomiędzy różnymi wierszami.
 
-rates
+word-probabilities
 Determinantal process
 Proces determinantalny
 A random subset specified by a matrix K. The probability of containing every site of a finite set S is the determinant of K restricted to the rows and columns indexed by S.
@@ -64,7 +64,7 @@ Kod Graya
 An ordering of all bit strings of a given length with one bit changed between successive strings. In a cyclic code the last and first also differ in exactly one bit.
 Uporządkowanie wszystkich ciągów bitów danej długości ze zmianą jednego bitu między kolejnymi ciągami. W kodzie cyklicznym ostatni i pierwszy ciąg też różnią się dokładnie jednym bitem.
 
-hypercube
+cube-cycles
 Hamilton cycle
 Cykl Hamiltona
 A closed walk visiting each vertex once before returning to the start. In the d-dimensional cube it runs through all 2ᵈ bit strings.
@@ -112,7 +112,7 @@ Tangram
 A nonempty word with an even number of occurrences of every letter. Its cut number counts the fewest cuts allowing two identical strings to be assembled from the pieces without reversals.
 Niepuste słowo o parzystej liczbie wystąpień każdej litery. Liczba cięć to najmniejsza liczba rozcięć pozwalająca ułożyć dwa identyczne słowa z części bez ich odwracania.
 
-odd-counts
+odd-upper-sets
 Upper count
 Liczba nadzbiorów
 For a set A, count all members of the family containing A. Include A itself whenever it belongs to the family.

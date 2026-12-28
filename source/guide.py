@@ -117,7 +117,7 @@ def make(base,pl):
         doc=(ROOT/L('','pl')/route/'index.html').read_text()
         maps[name]=re.sub(r'((?:src|href)=")(?:\.\./)+',r'\1'+root,doc)
     records={}; bygroup={k:[] for k in ids}
-    for k in ids[:-1]:
+    for k in ids:
         for slug,body in re.findall(r'<article id="([^"]+)">(.*?)</article>',getsection(k),re.S):
             title=match('<h3>(.*?)</h3>',body)
             if pl and '</span>' in title:title=match('<small>(.*?)</small>',title)
@@ -127,8 +127,8 @@ def make(base,pl):
     if not pl:
         sync_atlas(records,notes)
     working=dict(re.findall('<p id="([^"]+)">(.*?)</p>',getsection('working'),re.S))
-    workinggroups=['entropy','choices','codes','codes','codes','codes','codes']
-    assert list(working)==['history-paper','weighted-cuts-paper','cycle-covers','hamilton-products','hypercube','hamilton-prediction','hamilton-memory']
+    workinggroups=['entropy','choices']
+    assert list(working)==['history-paper','weighted-cuts-paper']
     for (slug,body),k in zip(working.items(),workinggroups):
         pdf,title=links(body)[0]
         records[slug]=(k,body,title,pdf)
@@ -239,7 +239,7 @@ def make(base,pl):
     highlights=[
         ('helper-bounds','Full choices|Pełne wybory','The general lower bound is now (d/4.71)ⁿ, proved in Lean. The conjectured 2dⁿ remains open.|Ogólna dolna granica wynosi teraz (d/4,71)ⁿ i ma dowód w Leanie. Hipoteza 2dⁿ pozostaje otwarta.'),
         ('covers','Random triangles|Losowe trójkąty','Random triangles that cover every edge almost never form a hypertree. This answers a question of Gil Kalai from 2008.|Losowe trójkąty, które pokrywają każdą krawędź, prawie nigdy nie tworzą hiperdrzewa. To odpowiedź na pytanie Gila Kalaia z 2008 roku.'),
-        ('random-sampling','Random waves|Losowe fale','Waves with random frequencies of density t approximate every function on a set exactly if the set covers at most the share t.|Fale o losowych częstościach gęstości t przybliżają każdą funkcję na zbiorze dokładnie wtedy, gdy zajmuje on najwyżej ułamek t.'),
+        ('word-probabilities','Random waves|Losowe fale','Waves with random frequencies of density t approximate every function on a set exactly if the set covers at most the share t.|Fale o losowych częstościach gęstości t przybliżają każdą funkcję na zbiorze dokładnie wtedy, gdy zajmuje on najwyżej ułamek t.'),
         ('lorentzian-colourings','Graph colourings|Kolorowania grafów','A conjecture of Lee, Oh and Seo holds for all connected graphs except possibly regular ones with adjacent twins and at least 13 vertices.|Hipoteza Lee, Oha i Seo zachodzi dla wszystkich grafów spójnych, być może poza regularnymi z sąsiednimi bliźniakami i co najmniej 13 wierzchołkami.'),
     ]
     news=''.join(a('#'+k,'<strong>'+T(h)+' ↗</strong><span>'+T(t)+'</span>') for k,h,t in highlights)
@@ -364,7 +364,7 @@ def make(base,pl):
     questions=getsection('open')
     qlist=re.findall(r'<li><h3>(.*?)</h3>(.*?)</li>',questions,re.S)
     assert len(qlist)==10
-    qrefs=['degree-two','triangles','one-square','one-square','words-power','odd-tiles','free-rows','union','one-square','collapse']
+    qrefs=['degree-two','triangles','one-square','one-square','words-lists','odd-tiles','free-rows','union','one-square','collapsible-hypertrees']
     qs=''.join(det(f'<i>{i+1:02}</i> <span>{q}</span>',ans+reference(qrefs[i])) for i,(q,ans) in enumerate(qlist))
     top+=section('open',L('Open questions','Otwarte pytania'),L('Frontiers &nbsp; / &nbsp; 10 questions','Granice wiedzy &nbsp; / &nbsp; 10 pytań'),qs)
     terms=''

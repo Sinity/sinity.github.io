@@ -15,8 +15,6 @@ def outline(path, count):
     if b'<outline>' not in xml:
         # Printed headings for the two short PDFs without embedded outlines.
         headings={
-            'tangrams.pdf':[[1,'1 Saving cuts'],[2,'2 The scale of the correction'],
-                [3,'3 Many simple paths in five layers'],[4,'4 Paying for the two ends']],
             'cube.pdf':[[1,'The root constant'],[1,'Two permanent estimates'],
                 [2,'Selecting short cycles'],[3,'Joining and recovering the layers'],[3,'References']],
         }
@@ -41,7 +39,9 @@ def outline(path, count):
 def make():
     source=(root.parent/'source/catalogue.html').read_text() if (root.parent/'source/catalogue.html').exists() else (root/'index.html').read_text()
     urls = re.findall(r'<article [\s\S]*?href="(papers/[^"]+?\.pdf)"', source)
-    urls += re.findall(r'href="/math/(preprints/[^"]+?\.pdf)"', source)
+    # Earlier working papers keep their address in the history. Only current ones are indexed.
+    current = re.sub(r'<section id="history">[\s\S]*?</section>', '', source)
+    urls += re.findall(r'href="/math/(preprints/[^"]+?\.pdf)"', current)
     index={}
     for url in dict.fromkeys(urls):
         path = root/url

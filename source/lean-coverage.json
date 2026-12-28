@@ -4,26 +4,6 @@
     "sha256": "2ddafa6096f644730a5d84416ca7bc478aa536b68f69f616ea5b4d89c9f53bc4",
     "source": "https://github.com/Sinity/independent-transversals/blob/c376a7b1d8713bb94736c58393ed1f796a9d732a/lean-two-inequalities/Chains.lean#L163"
   },
-  "collapse": {
-    "level": "partial",
-    "sha256": "8e1143248a1c063ad4bea8336bf0f7222db5858439bb4f6b5a0385f08d6e3d37",
-    "source": "https://github.com/Sinity/hypertrees/tree/422c916dc43db1283597477f15ba531f675bc045/lean-rarity"
-  },
-  "collapsible": {
-    "level": "partial",
-    "sha256": "2a174f71e339461f7db6dc7ed577696f9390e9f3acdd576d3e9a231f7ced254d",
-    "source": "https://github.com/Sinity/hypertrees/blob/422c916dc43db1283597477f15ba531f675bc045/lean-rarity/Two.lean#L423"
-  },
-  "cubes": {
-    "level": "partial",
-    "sha256": "00e7e1ec103b6bdae42ec49c4fe76946022644222de0a16e834f624586eceec2",
-    "source": "https://github.com/Sinity/hypertrees/blob/5c39af80b66393d4038fe0237abcf4ccd58d923e/lean/FiveCubePacking.lean"
-  },
-  "dense-matchings": {
-    "level": "partial",
-    "sha256": "3121c6a74f23129f930ee47ab131de827fdfae4edaa47596d6aec5408fb48536",
-    "source": "https://github.com/Sinity/dense-matchings/blob/13fcd78ba6dcf67d27256f45853b47af259d8d59/lean/Coupling.lean"
-  },
   "density": {
     "level": "partial",
     "sha256": "6259e4f7a689c069c172e255c05e13eca8e6283661664742681b25c6dee57837",
@@ -94,11 +74,6 @@
     "sha256": "8407fc0d78cf0a24a946fecc472b1b15594bae8fad88baad9cadff16d7429d9c",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean"
   },
-  "tangrams": {
-    "level": "partial",
-    "sha256": "4d25c81b909da42ae3ec087279f9d9e8c61fa8e5cacdaff4e7fbbff497a2a593",
-    "source": "https://github.com/Sinity/words-from-lists/blob/25e4be2391659b4789054caed634584e40761c3d/lean/TangramSix/Sharp.lean"
-  },
   "three-marked-rows": {
     "level": "partial",
     "sha256": "21069579bc35a7348f9754f9cec395742414fe38429b8ab08443b780faf79dd1",
@@ -158,5 +133,50 @@
     "level": "partial",
     "sha256": "d829f17ad4d661ae5b454951e739038b6c82b34bf639d49cac7a52f3e67033a5",
     "source": "https://github.com/Sinity/independent-sets/blob/2bcba232e90c8d0bf05c4c33682ce41443ad798c/twin-free-graphs/README.md#what-is-proved-in-lean"
+  },
+  "cube-cycles": {
+    "level": "partial",
+    "sha256": "147b51e9ce795261adc61fa72c8f7eece17483e7052bc8e1cb69a43e3e1e49f8",
+    "source": "https://github.com/Sinity/hamilton-cycles/blob/f0137f90573fb7b2db990ef06f94f85c45e4fb8c/cube-cycles/README.md#what-lean-proves"
+  },
+  "product-cycles": {
+    "level": "partial",
+    "sha256": "2cd12012366f3e022261ab391df338b98a61852c8e1600ab443bd4234d04bffa",
+    "source": "https://github.com/Sinity/hamilton-cycles/blob/f0137f90573fb7b2db990ef06f94f85c45e4fb8c/product-cycles/README.md#what-lean-proves"
+  },
+  "odd-upper-sets": {
+    "level": "partial",
+    "sha256": "4516abf3fce795f1986be38cf86264aa38f270c5472f4f3725bb3a58262fc2f6",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/55aaa3df6f2f29911e438209c3a6d1b223fab857/odd-upper-sets/README.md#what-lean-proves"
+  },
+  "perfect-matchings": {
+    "level": "partial",
+    "sha256": "448c9e6365e0bd108d7b8e023d6eff1b9b35b3f35269fed61c1b08ce4cfeeea8",
+    "source": "https://github.com/Sinity/dense-matchings/blob/6e738adf9e491bae115856797a00a87e11dc21de/perfect-matchings/README.md#what-lean-proves"
+  },
+  "words-lists": {
+    "level": "partial",
+    "sha256": "d324051c73f21d3f78333e10fedbb068fa81788a6a24cf7711afdae832f73095",
+    "source": "https://github.com/Sinity/words-from-lists/blob/cc38d9f384c08bb5210d1b57bd913a46428be7cc/papers/lists/README.md#what-is-verified"
+  },
+  "tangrams": {
+    "level": "partial",
+    "sha256": "f1151966091baaa494024961bdd837a07b9b6dccea7b7d8032d8a9ac4f526ce0",
+    "source": "https://github.com/Sinity/words-from-lists/blob/cc38d9f384c08bb5210d1b57bd913a46428be7cc/papers/tangrams/README.md#what-lean-checks"
+  },
+  "word-probabilities": {
+    "level": "partial",
+    "sha256": "c7424bf0726170df685cc32ead12dbf37d5dac568f0b77da210e18ae07604504",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/cd49650761bfcc432d31f875a4cf164ac58cf89e/word-probabilities/README.md#what-lean-proves"
+  },
+  "uniform-hypertrees": {
+    "level": "partial",
+    "sha256": "b701679bd29d9de7eab6492d001419a1b8e2fa6ae3e9935380df8185a381241c",
+    "source": "https://github.com/Sinity/hypertrees/blob/046b5a87bbffb4e5edd950e2d450e2f7b9de1b9e/README.md#proof-status"
+  },
+  "collapsible-hypertrees": {
+    "level": "partial",
+    "sha256": "21ffe3546329a03b0b0a93058ef0e8769574c2f013bccc7cf8034059c3f51fa4",
+    "source": "https://github.com/Sinity/hypertrees/blob/046b5a87bbffb4e5edd950e2d450e2f7b9de1b9e/README.md#proof-status"
   }
 }

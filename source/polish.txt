@@ -207,9 +207,6 @@ Kwadraty o bokach od 1 do 18 leżące razem pośród większych kwadratów, nary
 The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 18.
 Środek parkietażu, w którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 18 włącznie.
 
-<b>Lean:</b> the theorem.
-<b>Lean:</b> twierdzenie.
-
 # ---- Squares cut into different squares
 
 A large square can be cut into smaller squares that all have different whole-number sides. Every such square obeys the rules in this paper.
@@ -250,50 +247,17 @@ Dwa drzewa słów. Górne, ze stałą listą, ma mniej gałęzi.
 Above, 0, 1, 2 are always offered: 18 words of four letters remain. Below, 0, 1, 3 are offered after a 2: 34 remain.
 U góry do wyboru są zawsze 0, 1, 2: zostaje 18 słów czteroliterowych. U dołu po literze 2 do wyboru są 0, 1, 3: zostają 34.
 
-@Square-free words from adaptive lists
-Słowa bezkwadratowe z list dobieranych na bieżąco
-
-Write a word letter by letter, never the same block twice in a row. If three letters are offered at every step, the same three every time leave you the fewest words, for every length.
-Piszemy słowo litera po literze tak, by ten sam blok (ciąg kolejnych liter) nigdy nie wystąpił dwa razy z rzędu; takie słowo nazywa się bezkwadratowym. Jeśli w każdym kroku do wyboru są trzy litery, to dla każdej długości najmniej słów zostaje wtedy, gdy są to stale te same trzy litery.
-
-A block twice in a row is what “hotshots” has.
-Na przykład w słowie „kuskus” ten sam blok, „kus”, występuje dwa razy z rzędu.
-
-<b>Lean:</b> the main theorems, including a very large computer-generated case check.
-<b>Lean:</b> główne twierdzenia, w tym wygenerowane komputerowo sprawdzenie bardzo wielu przypadków.
-
 A tree of words over four letters without repeated blocks, drawn outwards from the empty word.
 Drzewo słów nad alfabetem czteroliterowym bez powtórzonych bloków, narysowane od pustego słowa na zewnątrz.
 
 Four letters, always the same: 96 words of four letters remain. Dashed branches end in a repetition.
 Cztery litery, stale te same: zostaje 96 słów czteroliterowych. Przerywane gałęzie kończą się powtórzeniem.
 
-@Square-free words from large lists
-Słowa bezkwadratowe z dużych list
-
-The same holds if four letters are offered at every step, or five, or any larger fixed number: the same letters every time leave the fewest words without a repeated block.
-Tak samo jest, gdy w każdym kroku do wyboru są cztery litery albo pięć, albo dowolna większa ustalona liczba: najmniej słów bez powtórzonego bloku zostaje przy stale tych samych literach.
-
-<b>Lean:</b> all three theorems, including one on random letters. Also a <a>bound for the first list change</a>: if <i>r</i> of <i>q</i> letters are replaced after a constant start, at least 1 + <i>r</i>/(<i>q</i>(<i>q</i> − 1)) times as many words remain.
-<b>Lean:</b> wszystkie trzy twierdzenia, w tym jedno o literach losowych. Także <a>oszacowanie dla pierwszej zmiany listy</a>: jeśli po stałym początku wymieni się <i>r</i> z <i>q</i> liter, zostaje co najmniej 1 + <i>r</i>/(<i>q</i>(<i>q</i> − 1)) razy tyle słów.
-
 A tree of words over three letters without three equal blocks in a row, drawn outwards from the empty word.
 Drzewo słów nad alfabetem trzyliterowym bez trzech jednakowych bloków z rzędu, narysowane od pustego słowa na zewnątrz.
 
 Three letters, no block three times in a row: 66 words of four letters remain.
 Trzy litery, żaden blok trzy razy z rzędu: zostaje 66 słów czteroliterowych.
-
-@Power-free words from lists
-Słowa bez potęg tworzone z list
-
-Forbid three equal blocks in a row and allow two, or forbid four and allow three, and so on. With at least three letters on offer, the same letters every time again leave the fewest words.
-Zabrońmy trzech jednakowych bloków z rzędu, a dwa dopuśćmy, albo zabrońmy czterech, a trzy dopuśćmy, i tak dalej. Jeśli do wyboru są co najmniej trzy litery, to znów najmniej słów zostaje przy stale tych samych literach.
-
-With two letters this is proved from four blocks on.
-Dla dwóch liter jest to udowodnione przy zakazie czterech jednakowych bloków z rzędu, pięciu i tak dalej.
-
-<b>Lean:</b> all theorems, among them those on random letters and on circular words. <b>Computation:</b> some numbers, and three counterexamples for a related question with five letters.
-<b>Lean:</b> wszystkie twierdzenia, między innymi o literach losowych i o słowach cyklicznych. <b>Obliczenia:</b> niektóre liczby oraz trzy kontrprzykłady do pokrewnego pytania dla pięciu liter.
 
 # ---- Choosing and counting
 
@@ -405,12 +369,6 @@ Diagram szesnastu podzbiorów zbioru czteroelementowego; dziewięć jest zaznacz
 Nine subsets of a set of four, and for each the number of members that contain it. All nine numbers are odd.
 Dziewięć podzbiorów zbioru czteroelementowego i przy każdym liczba zbiorów rodziny, które go zawierają. Wszystkie dziewięć liczb jest nieparzystych.
 
-@Counting set families with odd upper counts
-Zliczanie rodzin zbiorów o nieparzystych liczbach nadzbiorów
-
-Collect subsets of a set with <i>n</i> elements so that every member of the collection is contained in an odd number of members, itself included. The logarithm of the number of such collections, divided by 2<sup><i>n</i></sup>, tends to the logarithm of 3/2.
-Rozważmy rodziny podzbiorów zbioru <i>n</i>-elementowego, w których każdy zbiór rodziny zawiera się w nieparzystej liczbie jej zbiorów, licząc jego samego. Logarytm liczby takich rodzin, podzielony przez 2<sup><i>n</i></sup>, dąży do logarytmu z 3/2.
-
 # ---- Links and footer
 
 Paper (PDF)
@@ -500,9 +458,6 @@ Palomar (wersja 2)
 
 Palomar (version 4)
 Palomar (wersja 4)
-
-Palomar (version 1)
-Palomar (wersja 1)
 
 Palomar (version 5)
 Palomar (wersja 5)
@@ -627,14 +582,8 @@ Co pozostaje do zbadania? Granica daje wyraz główny logarytmu. Jak duży jest 
 Lean snapshot e0293ec
 Wersja Lean e0293ec
 
-Lean snapshot fb451cc
-Wersja Lean fb451cc
-
 Lean snapshot 71e7940
 Wersja Lean 71e7940
-
-Lean snapshot cda7dcf
-Wersja Lean cda7dcf
 
 Closed ring
 Zamknięty pierścień
@@ -726,20 +675,11 @@ Od liści do wolnych krawędzi
 Join every pair of labelled vertices. Fill in just enough triangles for their oriented boundaries to form a basis of the cycle space over the rational numbers. This gives a two-dimensional hypertree. Now remove any edge that belongs to just one triangle, along with that triangle. Can you remove all the triangles?
 Połącz każdą parę ponumerowanych wierzchołków. Wypełnij takie trójkąty, by ich zorientowane brzegi tworzyły bazę przestrzeni cykli nad ciałem liczb wymiernych. Tak powstaje dwuwymiarowe hiperdrzewo. Usuń krawędź należącą do dokładnie jednego trójkąta wraz z tym trójkątem. Czy w ten sposób uda się usunąć wszystkie trójkąty?
 
-@Counting labelled rational hypertrees and the exponential cost of collapsibility
-Liczba etykietowanych hiperdrzew nad ciałem liczb wymiernych i wykładniczy koszt zapadalności
-
 Three triangles meet at a central vertex. The bottom triangle is gold.
 Trzy trójkąty mają wspólny wierzchołek w środku. Dolny trójkąt jest złoty.
 
 Start with the bottom edge. Only the gold triangle uses it. Its other two edges then become free.
 Zacznij od dolnej krawędzi. Należy tylko do złotego trójkąta. Po jego usunięciu dwie pozostałe krawędzie stają się wolne.
-
-For each fixed dimension <i>d</i> ≥ 2 the paper determines the exponential constant in the count of labelled rational hypertrees as the number of vertices grows. Among hypertrees on the same vertices, the fraction that can shed all their top-dimensional faces this way is exponentially small in the number of those faces.
-Dla każdego ustalonego wymiaru <i>d</i> ≥ 2 praca wyznacza stałą wzrostu wykładniczego liczby etykietowanych hiperdrzew nad ciałem liczb wymiernych, gdy przybywa wierzchołków. Wśród hiperdrzew na tych samych wierzchołkach odsetek tych, z których można tak usunąć wszystkie ściany najwyższego wymiaru, jest wykładniczo mały względem liczby tych ścian.
-
-<b>Lean:</b> the collapse bound for every fixed <i>d</i> ≥ 2, which was a conjecture of Linial and Peled. Also the lower bound for the number of all hypertrees and finite statements behind the upper one. <b>Written proof, not in Lean:</b> the limit in the upper bound.
-<b>Lean:</b> oszacowanie prawdopodobieństwa zapadania dla każdego ustalonego <i>d</i> ≥ 2, czyli hipoteza Liniala i Peleda. Także dolne ograniczenie liczby wszystkich hiperdrzew i twierdzenia skończone potrzebne do górnego. <b>Dowód na piśmie, nie w Leanie:</b> przejście do granicy w górnym ograniczeniu.
 
 Linial and Peled
 Linial i Peled
@@ -762,26 +702,11 @@ Dwa punkty i cztery wyniki
 Watch a random pattern of occupied and empty sites. Rényi entropy measures uncertainty in a block of this pattern. Its order controls how much weight common patterns get. Does entropy divided by the number of sites settle down as the block grows?
 Obserwuj losowy układ zajętych i pustych punktów. Entropia Rényiego mierzy niepewność w bloku takich punktów. Od jej rzędu zależy, jak dużą wagę mają częste układy. Czy entropia podzielona przez liczbę punktów zmierza do granicy, gdy blok rośnie?
 
-@Rényi entropy rates of stationary determinantal processes
-Tempo wzrostu entropii Rényiego dla stacjonarnych procesów determinantalnych
-
 Four pairs of bars. The red bars are shorter at the ends and taller in the middle.
 Cztery pary słupków. Czerwone słupki są niższe na krańcach i wyższe w środku.
 
 Each red bar shows a determinant for both sites. The dark bar beside it shows the product for the sites taken separately.
 Czerwony słupek pokazuje wyznacznik dla obu punktów, a sąsiedni ciemny słupek iloczyn wyznaczników dla osobnych punktów.
-
-For stationary determinantal processes on a lattice, entropy per site converges on growing cubes in every dimension for every positive order. A proposed shortcut fails. Raise each number in the last two columns to the power 101/100, then average each column. The joint average exceeds the product average by more than 1/4,000,000. For integer orders above one the inequality goes the other way.
-Dla stacjonarnych procesów determinantalnych na kracie entropia na punkt w rosnących sześcianach ma granicę w każdym wymiarze dla każdego dodatniego rzędu. Proponowany skrót zawodzi. Podnieś każdą liczbę w dwóch ostatnich kolumnach do potęgi 101/100 i oblicz średnią dla każdej kolumny. Średnia wyznaczników przewyższa średnią iloczynów o więcej niż 1/4000000. Dla rzędów całkowitych większych od jedności nierówność ma przeciwny zwrot.
-
-<b>Lean:</b> the two-site counterexample in Theorem 2, from the Fourier coefficients to the strict inequality. <b>Written proofs, not in Lean:</b> existence of the rates, the mutual information argument and the sharp two-site threshold.
-<b>Lean:</b> kontrprzykład dla dwóch punktów z twierdzenia 2, od współczynników Fouriera po ostrą nierówność. <b>Dowody na piśmie, nie w Leanie:</b> istnienie granic, argument z informacją wzajemną i dokładny próg dla dwóch punktów.
-
-Lean snapshot 9c3bbd8
-Kod w Leanie 9c3bbd8
-
-Source 9c3bbd8
-Źródło 9c3bbd8
 
 How fast does the chance of collapse fall?
 Jak szybko maleje prawdopodobieństwo zapadania?
@@ -813,12 +738,6 @@ Eksperyment z entropią
 <b>Working paper · 27 December 2026</b>
 <b>Wersja robocza · 27 grudnia 2026</b>
 
-<a>Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a>TeX</a> · <a>Source 2cb6a32</a> · <a>Lean</a>
-<a>Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a>TeX</a> · <a>Źródło 2cb6a32</a> · <a>Lean</a>
-
-How many ways are there to visit all words of d bits by flipping one bit at a time and return to the start? Written as a power with one factor per word, the factor lies between (d − 0.2105)/e and d/e + O(d<sup>−1/10</sup>) for all large d. This answers problem P12 of Mütze’s survey, which had asked for the leading multiplier. Lean checks the finite switching count given a construction and enough matchings. The asymptotic proof is written, without human review. The constant uses a short exact computation.
-Na ile sposobów można odwiedzić wszystkie słowa złożone z d bitów, zmieniając po jednym bicie, i wrócić na początek? Jeśli zapisać tę liczbę jako potęgę z jednym czynnikiem na słowo, czynnik leży między (d − 0,2105)/e a d/e + O(d<sup>−1/10</sup>) dla wszystkich dużych d. To odpowiedź na problem P12 z przeglądu Mützego, który pytał o główny mnożnik. Lean sprawdza skończony rachunek zamian przy założeniu konstrukcji i dostatecznej liczby skojarzeń. Dowód asymptotyczny jest na piśmie, bez recenzji człowieka. Stała korzysta z krótkiego dokładnego rachunku.
-
 Palomar records for <a>one square of each size</a>, <a>the small squares</a>, <a>additions to version 7 on odd tiles</a> and <a>the earlier large-list paper</a>. Registry versions and paper versions are numbered separately.
 Wpisy w rejestrze Palomar dotyczą <a>kwadratów każdego rozmiaru</a>, <a>małych kwadratów</a>, <a>uzupełnień do wersji 7 o nieparzystych płytkach</a> i <a>wcześniejszej pracy o dużych listach</a>. Wersje wpisów i prac mają osobną numerację.
 
@@ -831,12 +750,6 @@ The <a>weighted switches proof</a> rules out two proposed hypotheses. The genera
 aiXiv (earlier title)
 aiXiv (wcześniejszy tytuł)
 
-<a>Exact thresholds for cycle covers of Cartesian products</a> · <a>TeX</a>
-<a>Dokładne progi dla pokryć cyklami w iloczynach kartezjańskich</a> · <a>TeX</a>
-
-How many factors force disjoint cycles to cover every vertex? This draft treats two definitions of a cycle cover. The proofs have no Lean or human review.
-Ile czynników wystarczy, by rozłączne cykle pokryły wszystkie wierzchołki? W pracy rozważamy dwie definicje pokrycia cyklami. Dowody czekają na weryfikację przez człowieka i formalizację w Leanie.
-
 <b>Supplement · 27 December 2026</b>
 <b>Uzupełnienie · 27 grudnia 2026</b>
 
@@ -845,9 +758,6 @@ Ile czynników wystarczy, by rozłączne cykle pokryły wszystkie wierzchołki? 
 
 The proof in Lean covers weighted forests with any number of rows. The general inequality remains open.
 Dowód w Leanie obejmuje lasy z wagami i dowolną liczbą wierszy. Ogólny przypadek nierówności pozostaje otwarty.
-
-Five working papers
-Pięć prac w wersji roboczej
 
 Working papers
 Prace w wersji roboczej
@@ -978,23 +888,11 @@ Najmniejsze możliwe w granicy prawdopodobieństwo użycia wskazanego wiersza sp
 Source 22abdfe
 Źródło 22abdfe
 
-@The local limit of uniform rational hypertrees
-Lokalna granica jednostajnych hiperdrzew nad ciałem liczb wymiernych
-
-Choose a rational hypertree uniformly at random and look at the faces around a random face one dimension lower. For every fixed dimension <i>d</i> ≥ 2 the picture converges to an explicit random tree as the number of vertices grows. This answers a question of András Mészáros, who found the limit when each hypertree is weighted by the square of its torsion. The two limits differ already in the number of top faces at the starting face.
-Wybierz jednostajnie losowe hiperdrzewo nad ciałem liczb wymiernych i obejrzyj otoczenie losowej ściany o wymiar niższej niż ściany najwyższe. Dla każdego ustalonego wymiaru <i>d</i> ≥ 2 obraz ten zbiega do jawnie opisanego losowego drzewa, gdy przybywa wierzchołków. To odpowiedź na pytanie Andrása Mészárosa, który znalazł granicę dla hiperdrzew ważonych kwadratem rzędu torsji. Obie granice różnią się już liczbą najwyższych ścian przy ścianie początkowej.
-
-<b>Lean:</b> two finite steps, the rank of the boundary matrix and a counting lemma. <b>Written proofs, not in Lean:</b> the results themselves. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence.
-<b>Lean:</b> dwa skończone kroki: rząd macierzy brzegu i lemat o zliczaniu. <b>Dowody na piśmie, nie w Leanie:</b> same wyniki. Oszacowania prawdopodobieństwa błędu są wykładnicze względem liczby ścian przy ustalonym promieniu. Dowód nie podaje tempa zbieżności.
-
 For triangles: the share of edges in exactly 1, 2, 3, … triangles. Gold is the uniform choice, white the torsion-weighted one. An edge lies in just one triangle with probability 16.1% against 13.5%.
 Dla trójkątów: odsetek krawędzi należących do dokładnie 1, 2, 3, … trójkątów. Złote słupki to wybór jednostajny, białe to wybór ważony torsją. Krawędź należy do jednego trójkąta z prawdopodobieństwem 16,1% wobec 13,5%.
 
 Paired bars for one to seven triangles at an edge. Both series peak at two or three; the gold bars are higher at one triangle and from five on.
 Pary słupków dla od jednego do siedmiu trójkątów przy krawędzi. Obie serie mają szczyt przy dwóch lub trzech; złote są wyższe przy jednym trójkącie i od pięciu wzwyż.
-
-Source 5ca8713
-Źródło 5ca8713
 
 Mészáros
 Mészáros
@@ -1047,65 +945,11 @@ Sześć grup po cztery kropki ułożonych w krąg. Połowa kropek jest mała i b
 Source 9fc5133
 Źródło 9fc5133
 
-<a>How many factors make a Cartesian product Hamiltonian?</a> · <a>TeX</a> · <a>Lean</a> · <a>Source 822edaa</a>
-<a>How many factors make a Cartesian product Hamiltonian?</a> · <a>TeX</a> · <a>Lean</a> · <a>Źródło 822edaa</a>
-
-Combine connected graphs with 2 to m vertices each into a Cartesian product. If every factor is bipartite with parts of different sizes, no Hamilton cycle exists. Otherwise one exists as soon as there are enough factors. In the worst case the number needed is ½ m log m + (log 2) m + o(m), with natural logarithms. The exact number is open. Lean verifies the inequality behind the lower bound. The upper bound is a written proof without human review.
-Połącz spójne grafy, każdy o liczbie wierzchołków od 2 do m, w iloczyn kartezjański. Jeśli każdy czynnik jest dwudzielny i ma części różnej wielkości, cykl Hamiltona nie istnieje. W przeciwnym razie istnieje, gdy tylko czynników jest dość dużo. W najgorszym przypadku potrzeba ich ½ m log m + (log 2) m + o(m), z logarytmem naturalnym. Dokładna liczba pozostaje otwarta. Lean potwierdza nierówność, z której wynika dolne ograniczenie. Górne ograniczenie ma dowód na piśmie, bez recenzji człowieka.
-
-@Uniform simplicial forests beyond the homology threshold
-Jednostajne lasy symplicjalne powyżej progu homologii
-
-Fill in triangles on n points so that no combination of them has zero boundary. Such a set is a forest, and a largest forest is a hypertree. The paper counts the forests with a given number of triangles up to a factor exp(o(n²)), and it treats every higher dimension in the same way. Up to a density found by Linial and Peled it costs almost nothing to be a forest. Beyond it the cost grows.
-Wypełnij trójkąty na n punktach tak, by żadna ich kombinacja nie miała zerowego brzegu. Taki zbiór to las, a największy las to hiperdrzewo. Praca podaje liczbę lasów o danej liczbie trójkątów z dokładnością do czynnika exp(o(n²)) i tak samo traktuje każdy wyższy wymiar. Do gęstości wyznaczonej przez Liniala i Peleda bycie lasem prawie nic nie kosztuje. Powyżej niej koszt rośnie.
-
-From this density on, almost every forest contains a large core, in which no edge belongs to exactly one triangle. Removing triangles at free edges never breaks it up. In a uniform hypertree made of triangles the core has about 71.6% of all edges. The paper also describes what surrounds a typical edge at every density.
-Od tej gęstości prawie każdy las zawiera duży rdzeń, w którym żadna krawędź nie należy do dokładnie jednego trójkąta. Usuwanie trójkątów przy wolnych krawędziach nigdy go nie rozbije. W jednostajnym hiperdrzewie z trójkątów rdzeń ma około 71,6% wszystkich krawędzi. Praca opisuje też otoczenie typowej krawędzi przy każdej gęstości.
-
-<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the narrow window around the threshold density.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> wąskie okno wokół gęstości progowej.
-
 The cost of being a forest for triangles, from 80% to 100% of the size of a hypertree. It is zero up to the dot at 91.8% and then rises.
 Koszt bycia lasem dla trójkątów, od 80% do 100% rozmiaru hiperdrzewa. Do kropki przy 91,8% jest równy zeru, a potem rośnie.
 
 A curve that runs flat along the axis, passes a yellow dot and then bends upwards.
 Krzywa, która biegnie płasko wzdłuż osi, mija żółtą kropkę i zakrzywia się w górę.
-
-Source 8270e37
-Źródło 8270e37
-
-@Uniform cubical trees and the probability of collapse
-Jednostajne drzewa kostkowe i prawdopodobieństwo zapadania
-
-Take the squares of a cube in n dimensions. A square tree keeps all edges and as many squares as possible, so that no combination of the squares has zero boundary. The paper counts these trees up to a factor exp(o(D)), where D is the number of edges, and describes what surrounds a typical edge. It does the same for faces of every fixed dimension.
-Weź kwadraty kostki w n wymiarach. Drzewo kwadratowe zachowuje wszystkie krawędzie i możliwie wiele kwadratów, tak by żadna kombinacja kwadratów nie miała zerowego brzegu. Praca podaje liczbę takich drzew z dokładnością do czynnika exp(o(D)), gdzie D to liczba krawędzi, i opisuje otoczenie typowej krawędzi. To samo robi dla ścian każdego ustalonego wymiaru.
-
-Can you fold up a random tree by removing squares at free edges? The chance tends to zero. For faces of dimension three or more it is exponentially small. For squares it falls more slowly than that.
-Czy losowe drzewo można złożyć, usuwając kwadraty przy wolnych krawędziach? Szansa dąży do zera. Dla ścian wymiaru trzy i wyższego jest wykładniczo mała. Dla kwadratów maleje wolniej.
-
-<b>Lean</b> checks the extension inequality, the reverse count, the twenty squares and a bound on ranks given explicit packing estimates. The passage to torsion and the asymptotic results have written proofs. How fast the chance falls for squares remains open.
-<b>Lean</b> sprawdza nierówność dla rozszerzeń, liczenie wstecz, układ dwudziestu kwadratów i oszacowanie rzędów macierzy przy jawnych założeniach o upakowaniu. Przejście do torsji i wyniki asymptotyczne mają dowody na piśmie. Tempo spadku prawdopodobieństwa dla kwadratów pozostaje nieznane.
-
-Five of the six faces of a cube, seen through the open side. They form a tree. The sixth face would close the surface.
-Pięć z sześciu ścian sześcianu, widzianych przez otwartą stronę. Tworzą drzewo. Szósta ściana zamknęłaby powierzchnię.
-
-A square inside a larger square, with the corners joined.
-Kwadrat w większym kwadracie, z połączonymi rogami.
-
-Source bca2dbf
-Źródło bca2dbf
-
-@Common words along determinantal processes with unequal sampling
-Wspólne słowa w procesach wyznacznikowych przy nierównym próbkowaniu
-
-Several readers read a random pattern of zeros and ones, and each may choose a starting point from a list. How long is the longest word that all of them can read? For lists whose sizes are powers of n, its length divided by log n converges in probability to an explicit constant. This holds for every stationary determinantal process on the line whose bits are not all equal.
-Kilku czytelników odczytuje losowy wzór z zer i jedynek, a każdy może wybrać punkt startu ze swojej listy. Jak długie jest najdłuższe słowo, które wszyscy mogą odczytać? Gdy długości list są potęgami n, długość słowa podzielona przez log n zbiega według prawdopodobieństwa do jawnej stałej. Tak jest dla każdego stacjonarnego procesu wyznacznikowego na prostej, którego bity nie są wszystkie równe.
-
-The lists may have different sizes, and the readers may share one pattern or use independent copies. No mixing is assumed. A word shorter than the constant allows, by a fixed factor, has a chance below exp(−n<sup>δ</sup>) for some δ &gt; 0.
-Listy mogą mieć różne długości, a czytelnicy mogą korzystać z jednego wzoru albo z niezależnych kopii. Nie zakładamy mieszania. Szansa na słowo krótsze od przewidywanego o ustalony czynnik jest mniejsza niż exp(−n<sup>δ</sup>) dla pewnego δ &gt; 0.
-
-<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> a general criterion for almost sure convergence.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> ogólne kryterium zbieżności prawie na pewno.
 
 Two words of 14 bits. The pale bands mark the longest block they share. It has eight letters.
 Dwa słowa po 14 bitów. Jasne pasy oznaczają najdłuższy wspólny blok. Ma osiem liter.
@@ -1116,56 +960,14 @@ Dwa rzędy pełnych i pustych kropek. Pas w każdym rzędzie oznacza ten sam uk�
 Source ade1868
 Źródło ade1868
 
-@Entropy extremes of determinantal processes with a prescribed value distribution
-Skrajne entropie procesów wyznacznikowych o zadanym rozkładzie wartości
-
-A function on the circle with values between 0 and 1 defines a stationary determinantal process. Rearrange its values. How large can the entropy get? Lyons and Steif asked this. The supremum is the entropy of independent bits of the same density, and only constant functions attain it. Functions come arbitrarily close exactly if their largest nonzero Fourier coefficient tends to 0.
-Funkcja na okręgu o wartościach od 0 do 1 wyznacza stacjonarny proces wyznacznikowy. Poprzestawiaj jej wartości. Jak duża może być entropia? Pytali o to Lyons i Steif. Kresem górnym jest entropia niezależnych bitów o tej samej gęstości i osiągają go tylko funkcje stałe. Funkcje zbliżają się do niego dowolnie blisko dokładnie wtedy, gdy ich największy niezerowy współczynnik Fouriera dąży do 0.
-
-For the smallest entropy the paper treats small deviations from a constant. There the minimum is attained exactly by an interval, possibly wrapped several times around the circle. The results hold in every dimension.
-W pytaniu o najmniejszą entropię praca zajmuje się małymi odchyleniami od stałej. Minimum daje tam dokładnie przedział, być może nawinięty kilka razy na okrąg. Wyniki obowiązują w każdym wymiarze.
-
-<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the smallest entropy among functions with values 0 and 1.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> najmniejsza entropia wśród funkcji o wartościach 0 i 1.
-
 Two sets that each cover half of a circle. For small deviations from a constant the single arc gives the least entropy. Scattered sets with small Fourier coefficients come close to independent bits.
 Dwa zbiory, z których każdy pokrywa połowę okręgu. Przy małych odchyleniach od stałej jeden łuk daje najmniejszą entropię. Rozproszone zbiory o małych współczynnikach Fouriera zbliżają się do niezależnych bitów.
 
 Two rings. In the first a single red arc covers one half. In the second many short red arcs cover one half.
 Dwa pierścienie. W pierwszym połowę zajmuje jeden czerwony łuk. W drugim połowę zajmuje wiele krótkich czerwonych łuków.
 
-@The discrete sine process maximizes entropy among processes with the same count variances
-Wariancje liczebności, entropia i proces sinusowy
-
-Count the ones in a window of j bits and let Vⱼ be the variance of this count. The entropy of every stationary sequence of bits is at most an explicit sum of these variances with positive weights. Equality holds for the discrete sine process.
-Policz jedynki w oknie z j bitów i niech Vⱼ będzie wariancją tej liczby. Entropia każdego stacjonarnego ciągu bitów jest najwyżej równa jawnej sumie tych wariancji z dodatnimi wagami. Równość zachodzi dla dyskretnego procesu sinusowego.
-
-So the sine process has the largest entropy among all stationary sequences of the same density whose counts fluctuate no more than its own. A sequence that almost reaches the bound must be close to the sine process. The paper also gives the entropy of the sine process as a series. At density one half it is about 0.5442, against 0.6931 for independent bits.
-Proces sinusowy ma więc największą entropię wśród stacjonarnych ciągów o tej samej gęstości, których liczebności nie wahają się bardziej niż jego własne. Ciąg, który prawie osiąga to ograniczenie, musi być bliski procesowi sinusowemu. Praca podaje też entropię procesu sinusowego jako szereg. Przy gęstości jedna druga wynosi ona około 0,5442, a dla niezależnych bitów 0,6931.
-
 <b>Written proof, not in Lean:</b> the whole result.
 <b>Dowód na piśmie, nie w Leanie:</b> cały wynik.
-
-Variance of the number of ones in a window of 1 to 24 bits, at density one half. Dark dots show independent bits, red dots the sine process.
-Wariancja liczby jedynek w oknie od 1 do 24 bitów przy gęstości jedna druga. Ciemne kropki to niezależne bity, a czerwone proces sinusowy.
-
-Dark dots rise along a straight line. Red dots stay close to the bottom and rise very slowly.
-Ciemne kropki wznoszą się po linii prostej. Czerwone zostają nisko i rosną bardzo powoli.
-
-@Random exponentials at critical density and the words of a determinantal process
-Losowe funkcje wykładnicze przy gęstości krytycznej
-
-Keep each whole number with probability t, independently of the others, and use the kept numbers as frequencies. Can sums of these pure waves approximate every square-integrable function on a given part E of the circle? Almost surely yes if t is at least the share of the circle that E covers, and almost surely no otherwise. The case of equality is included.
-Zachowaj każdą liczbę całkowitą z prawdopodobieństwem t, niezależnie od pozostałych, i użyj zachowanych liczb jako częstości. Czy sumy takich fal przybliżą każdą funkcję całkowalną z kwadratem na danej części E okręgu? Prawie na pewno tak, jeśli t jest co najmniej równe udziałowi E w okręgu, a w przeciwnym razie prawie na pewno nie. Przypadek równości jest objęty wynikiem.
-
-E can be any measurable set, also in higher dimensions, but it has to be fixed before the numbers are drawn. The paper applies this to determinantal processes. It counts the words whose probability is at least exponentially small, and finds the limit of the Rényi entropy rates as the order goes to 0.
-E może być dowolnym zbiorem mierzalnym, także w wyższych wymiarach, ale trzeba go ustalić przed losowaniem liczb. Praca stosuje ten wynik do procesów wyznacznikowych. Zlicza słowa o prawdopodobieństwie co najmniej wykładniczo małym i wyznacza granicę tempa entropii Rényiego, gdy rząd dąży do 0.
-
-Left, a set E that covers exactly half of a square torus. Right, 144 lattice points, of which a fair coin kept 72.
-Po lewej zbiór E, który pokrywa dokładnie połowę kwadratowego torusa. Po prawej 144 punkty kraty, z których rzuty monetą zachowały 72.
-
-A square half filled below a wave, next to a grid of dots in which half of the dots are large.
-Kwadrat wypełniony do połowy poniżej fali, a obok siatka kropek, z których połowa jest duża.
 
 @The price of a short memory for one-dependent bits
 Cena krótkiej pamięci dla bitów jednozależnych
@@ -1185,26 +987,11 @@ Najgorszy przypadek. Górny rząd pokazuje znaki, czerwone plusy i niebieskie mi
 Seven coloured dots in a row, joined to six smaller dots below. Four of these are filled and two are empty.
 Siedem kolorowych kropek w rzędzie, połączonych z sześcioma mniejszymi poniżej. Cztery z nich są pełne, a dwie puste.
 
-@The number of perfect matchings in hypergraphs of large minimum degree
-Liczba skojarzeń doskonałych w hipergrafach o dużym stopniu minimalnym
-
-You have a list of allowed blocks of k points. A perfect matching splits all n points into allowed blocks. Suppose any d points can be completed to an allowed block in at least a share p of all possible ways, where d is less than k/2 and p is at least 1 − 1/⌈k/d⌉. Then the least possible number of perfect matchings is, up to a factor (1 + o(1))ⁿ, the number you expect when every block is allowed with probability p.
-Masz listę dozwolonych bloków po k punktów. Skojarzenie doskonałe dzieli wszystkie n punktów na dozwolone bloki. Załóżmy, że każde d punktów można uzupełnić do dozwolonego bloku na co najmniej ułamek p wszystkich sposobów, gdzie d jest mniejsze niż k/2, a p wynosi co najmniej 1 − 1/⌈k/d⌉. Wtedy najmniejsza możliwa liczba skojarzeń doskonałych jest, z dokładnością do czynnika (1 + o(1))ⁿ, taka jak oczekiwana liczba, gdy każdy blok jest dozwolony z prawdopodobieństwem p.
-
-For blocks of three points and d = 1 the condition is p ≥ 2/3. If d divides k and p lies strictly above the cutoff, the bound is due to Gvozdić. New here are all other d, the cutoff itself and a larger count when the list as a whole is denser.
-Dla bloków po trzy punkty i d = 1 warunek brzmi p ≥ 2/3. Jeśli d dzieli k, a p leży ściśle powyżej progu, oszacowanie pochodzi od Gvozdicia. Nowe są pozostałe d, sam próg i większa liczba skojarzeń, gdy cała lista jest gęstsza.
-
-<b>Lean</b> checks the coupling lemma on finite sets. The count at and above the cutoff has a written proof using cited theorems. Densities below the cutoff remain open.
-<b>Lean</b> sprawdza lemat o sprzężeniu na zbiorach skończonych. Dowód oszacowania na progu i powyżej niego jest na piśmie i korzysta z cytowanych twierdzeń. Pytanie o gęstości poniżej progu pozostaje otwarte.
-
 Twelve points split into four blocks of three. Every point lies in exactly one block.
 Dwanaście punktów podzielonych na cztery bloki po trzy. Każdy punkt należy do dokładnie jednego bloku.
 
 Twelve dots in three rows. Four triangles join them in groups of three.
 Dwanaście kropek w trzech rzędach. Cztery trójkąty łączą je po trzy.
-
-Source d034311
-Źródło d034311
 
 @Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model
 Grafy, których wielomiany homomorfizmów są lorentzowskie w każdym modelu antyferromagnetycznym
@@ -1248,32 +1035,8 @@ Trzydzieści słupków, które rosną i maleją jak wzgórze. Pierwszych czterna
 Source 92b1da5
 Źródło 92b1da5
 
-<a>Predicting the next step of a random Hamilton cycle</a> · <a>TeX</a> · <a>Lean</a> · <a>Source 5b0e820</a>
-<a>Predicting the next step of a random Hamilton cycle</a> · <a>TeX</a> · <a>Lean</a> · <a>Źródło 5b0e820</a>
-
-Follow a random Hamilton cycle and guess each next vertex. On graphs with many Hamilton cycles it is almost optimal to choose uniformly among the neighbours not yet visited. On the d-dimensional cube the logarithmic loss per step is log d − 1, with an average error O(√(log d / d)). So knowing the visited vertices is worth one nat per step, and the rest of the past is worth almost nothing. Lean verifies the central inequality and the general bound for the loss. The step to the cube is a written proof without human review.
-Idź wzdłuż losowego cyklu Hamiltona i zgaduj każdy następny wierzchołek. W grafach o wielu cyklach Hamiltona prawie optymalny jest równomierny wybór spośród jeszcze nieodwiedzonych sąsiadów. Na kostce d-wymiarowej logarytmiczna strata na krok wynosi log d − 1, ze średnim błędem O(√(log d / d)). Znajomość odwiedzonych wierzchołków jest więc warta jeden nat na krok, a reszta przeszłości prawie nic. Lean potwierdza główną nierówność i ogólne oszacowanie straty. Przejście do kostki to dowód na piśmie, bez recenzji człowieka.
-
-<a>Predicting a random Hamilton cycle of the hypercube takes linear memory</a> · <a>TeX</a> · <a>Source 587253e</a>
-<a>Predicting a random Hamilton cycle of the hypercube takes linear memory</a> · <a>TeX</a> · <a>Źródło 587253e</a>
-
-A random Hamilton cycle runs through all N = 2<sup>d</sup> vertices of a cube. Remembering every visited vertex saves one nat per step when you guess the next one. With b = o(N) bits of memory you save almost nothing, even if you know the current vertex and the time. The saving is O(1 / log(N / b)) except on a set of cycles of probability at most 2 exp(−N / d). It follows that a random generator with so little memory, which cannot read its own output, does not come close to a uniform random cycle. The proof is written and has no Lean or human review.
-Losowy cykl Hamiltona przechodzi przez wszystkie N = 2<sup>d</sup> wierzchołków kostki. Pamiętanie każdego odwiedzonego wierzchołka oszczędza jeden nat na krok przy zgadywaniu następnego. Mając b = o(N) bitów pamięci, nie oszczędzisz prawie nic, nawet jeśli znasz bieżący wierzchołek i czas. Oszczędność wynosi O(1 / log(N / b)) poza zbiorem cykli o prawdopodobieństwie najwyżej 2 exp(−N / d). Wynika stąd, że generator losowy o tak małej pamięci, który nie może czytać swojego wyjścia, nie zbliży się do jednostajnego losowego cyklu. Dowód jest na piśmie, bez Leana i bez recenzji człowieka.
-
 Supplement with Lean
 Dodatek z Leanem
-
-@Pair information of determinantal processes
-Informacja w parach procesów determinantalnych
-
-How much do the bits of a random sequence depend on each other in total, and how much of this can you see by looking at two bits at a time? For determinantal processes the pairs show almost everything. The total is at least the sum over all pairs, and at most a constant times that sum and a logarithmic factor.
-Jak bardzo bity losowego ciągu zależą od siebie łącznie i ile z tego widać, gdy patrzy się na dwa bity naraz? W procesach determinantalnych pary pokazują prawie wszystko. Łączna zależność jest co najmniej równa sumie po wszystkich parach, a najwyżej tej sumie razy stała i czynnik logarytmiczny.
-
-In general this fails. If the third bit says whether the first two agree, all pairs of fair bits look independent, but the three together are not. The bound holds for every finite Hermitian kernel, with no condition on its size, rank or density. The logarithm cannot be left out.
-W ogólności tak nie jest. Jeśli trzeci bit mówi, czy dwa pierwsze są zgodne, każda para rzetelnych bitów wygląda na niezależną, a cała trójka już nie. Ograniczenie zachodzi dla każdego skończonego jądra hermitowskiego, bez warunków na jego rozmiar, rząd ani gęstość. Logarytmu nie można pominąć.
-
-<b>Written proof, not in Lean:</b> the whole result. The constant is not computed.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. Stała nie jest obliczona.
 
 Eight neighbouring bits of the discrete sine process at density one half. A wider arc means that two bits tell more about each other. Bits at even distance tell nothing.
 Osiem sąsiednich bitów dyskretnego procesu sinusowego o gęstości jedna druga. Szerszy łuk oznacza, że dwa bity mówią o sobie więcej. Bity w parzystej odległości nie mówią nic.
@@ -1425,18 +1188,6 @@ Siatka osiem na osiem pól, z których połowa jest jasna.
 Source b673836
 Źródło b673836
 
-@Odd upper counts in powers of a poset
-Nieparzyste liczby górne w potęgach zbioru uporządkowanego
-
-Pick some points of an ordered set so that above every picked point, itself included, there is an odd number of picked points. For the subsets of a finite set, the number of ways grows like 3/2 per point. The same constant 3/2 appears for the powers of every finite order in which at least two elements can be compared.
-Wybierz punkty zbioru uporządkowanego tak, by nad każdym wybranym punktem, licząc jego samego, leżała nieparzysta liczba wybranych punktów. Dla podzbiorów zbioru skończonego liczba sposobów rośnie jak 3/2 na punkt. Ta sama stała 3/2 pojawia się dla potęg każdego skończonego porządku, w którym co najmniej dwa elementy da się porównać.
-
-Grids of any fixed side length are an example. If the count above a point has to be odd exactly for the picked points, the constant does change. For the subsets of a set it is √2, and for grids of side 3 or 4 the fourth root of 2.
-Przykładem są kraty o dowolnej ustalonej długości boku. Jeśli liczba nad punktem ma być nieparzysta dokładnie dla wybranych punktów, stała się zmienia. Dla podzbiorów zbioru wynosi √2, a dla krat o boku 3 lub 4 pierwiastek czwartego stopnia z 2.
-
-<b>Written proof, not in Lean:</b> both theorems. They use three facts from the paper on subsets, whose main theorem is in Lean.
-<b>Dowód na piśmie, nie w Leanie:</b> oba twierdzenia. Korzystają z trzech faktów z pracy o podzbiorach, której główne twierdzenie jest w Leanie.
-
 A grid of six by six points. A point lies above all points to its left and below it. For every bright point, the number of bright points above it, itself included, is odd.
 Krata sześć na sześć punktów. Punkt leży nad wszystkimi punktami na lewo i poniżej. Dla każdego jasnego punktu liczba jasnych punktów nad nim, wraz z nim samym, jest nieparzysta.
 
@@ -1449,20 +1200,11 @@ Słowa unikające tangramów
 Cut a word into pieces and put them together in another order. If this can give the same word twice in a row, the original is a tangram. How many letters do you need for arbitrarily long words in which no block is a tangram with at most k cuts? A little more than log₂ k, and the surplus grows without bound.
 Potnij słowo na kawałki i złóż je w innej kolejności. Jeśli można w ten sposób otrzymać to samo słowo dwa razy z rzędu, wyjściowe słowo jest tangramem. Ilu liter potrzeba, by istniały dowolnie długie słowa, w których żaden blok nie jest tangramem o co najwyżej k cięciach? Trochę więcej niż log₂ k, a nadwyżka rośnie bez ograniczeń.
 
-Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this and gives a formula for large k whose error, before rounding up, tends to zero. For k = 6, 7 and 8 the number is 5 or 6.
-Dębski, Grytczuk, Pawlik, Przybyło i Śleszyńska-Nowak zapytali, czy wystarczy stała nadwyżka. Praca odpowiada na to pytanie i podaje dla dużych k wzór, którego błąd przed zaokrągleniem w górę dąży do zera. Dla k = 6, 7 i 8 liczba ta wynosi 5 lub 6.
-
-<b>Lean</b> rules out a constant surplus and proves that the longest avoiding word on four letters has length 15 for every k ≥ 6. The full formula and the six-letter construction for k = 6, 7 and 8 have written proofs with finite checks. Whether five letters suffice for those budgets is open.
-<b>Lean</b> wyklucza stałą nadwyżkę i dowodzi, że dla każdego k ≥ 6 najdłuższe słowo na czterech literach unikające takich tangramów ma długość 15. Pełny wzór i konstrukcja na sześciu literach dla k = 6, 7 i 8 mają dowody pisemne z obliczeniami. Nie wiadomo, czy dla tych wartości wystarczy pięć liter.
-
 Each colour is a letter. Two cuts divide the upper word into three pieces. In another order they give the same word of two letters twice.
 Każdy kolor to litera. Dwa cięcia dzielą górne słowo na trzy kawałki. W innej kolejności dają dwa razy to samo słowo z dwóch liter.
 
 Four dots in three capsules above, and lines to four dots in two capsules below.
 U góry cztery kropki w trzech kapsułkach, a od nich linie do czterech kropek w dwóch kapsułkach na dole.
-
-Source 3faf937
-Źródło 3faf937
 
 The odd squares 3, 5 and 11 (bright) and the first even squares around them. The remaining even squares fill the two quarter-planes at the upper left and the lower right.
 Nieparzyste kwadraty 3, 5 i 11 (jasne) oraz pierwsze parzyste kwadraty wokół nich. Pozostałe parzyste kwadraty wypełniają dwie ćwiartki: u góry po lewej i u dołu po prawej.
@@ -1542,65 +1284,17 @@ Trzy rzędy po cztery kropki. W każdym rzędzie dwie kropki są żółte, jedna
 Source 65260b7
 Źródło 65260b7
 
-@Greedy collapsible complexes
-Zachłannie budowane kompleksy zapadalne
-
-Go through all triangles on n points in random order. Accept a triangle if the accepted ones can still be taken apart, by always removing one that has an edge of its own. Linial and Peled asked how many triangles are accepted in the end. Almost the maximum of (n − 1)(n − 2)/2, whatever the order is.
-Przejrzyj w losowej kolejności wszystkie trójkąty na n punktach. Przyjmij trójkąt, jeśli przyjęte trójkąty nadal można rozebrać, za każdym razem usuwając taki, który ma krawędź tylko dla siebie. Linial i Peled zapytali, ile trójkątów zostanie w końcu przyjętych. Prawie maksimum, czyli (n − 1)(n − 2)/2, bez względu na kolejność.
-
-The loss is always a vanishing share of n². For some orders it still exceeds every fixed power of n below n². In dimension three and higher some orders lose a fixed share of the maximum. For a random order in these dimensions the paper gives a lower bound, in dimension three about 0.8377 of the maximum.
-Strata stanowi zawsze znikomą część n². Dla niektórych kolejności przekracza jednak każdą ustaloną potęgę n mniejszą niż n². W wymiarze trzy i wyższych niektóre kolejności tracą stały ułamek maksimum. Dla losowej kolejności w tych wymiarach praca podaje dolne ograniczenie, w wymiarze trzy około 0,8377 maksimum.
-
-<b>Lean:</b> the answer for triangles, for every order. <b>Written proofs, not in Lean:</b> the other theorems. <b>Open:</b> whether a random order also loses a fixed share in dimension three or higher.
-<b>Lean:</b> odpowiedź dla trójkątów, przy każdej kolejności. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe twierdzenia. <b>Otwarte:</b> czy w wymiarze trzy lub wyższym także losowa kolejność traci stały ułamek.
-
 One random order of all 1140 triangles on 20 points. The curve counts the accepted ones from left to right. The dashed line is the maximum of 171.
 Jedna losowa kolejność wszystkich 1140 trójkątów na 20 punktach. Krzywa zlicza od lewej do prawej przyjęte trójkąty. Linia przerywana to maksimum 171.
 
 A curve that rises steeply and then flattens just below a dashed line.
 Krzywa, która stromo rośnie, a potem wypłaszcza się tuż pod linią przerywaną.
 
-Source 8ea1984
-Źródło 8ea1984
-
-@The number of collapsible hypertrees
-Liczba hiperdrzew zapadalnych
-
-A hypertree made of triangles is collapsible if it can be taken apart by always removing a triangle that has an edge of its own. How many collapsible hypertrees are there on n points? The number grows like cn to the power n²/2, with a constant c between 0.762 and 0.797. For all hypertrees this constant is about 0.841.
-Hiperdrzewo z trójkątów jest zapadalne, jeśli można je rozebrać, za każdym razem usuwając trójkąt, który ma krawędź tylko dla siebie. Ile jest hiperdrzew zapadalnych na n punktach? Ich liczba rośnie jak cn do potęgi n²/2, ze stałą c między 0,762 a 0,797. Dla wszystkich hiperdrzew ta stała wynosi około 0,841.
-
-Linial and Peled had asked for a better lower bound for this number. Theirs gave c ≥ 0.606. The new bounds also say how rare collapsible hypertrees are among all: the probability is exp(−κn²/2) up to smaller terms in the exponent, with κ between 0.054 and 0.099. A constant of this kind exists in every dimension.
-Linial i Peled pytali o lepsze dolne ograniczenie tej liczby. Ich wynik dawał c ≥ 0,606. Nowe ograniczenia mówią też, jak rzadkie są hiperdrzewa zapadalne wśród wszystkich: prawdopodobieństwo wynosi exp(−κn²/2) z dokładnością do mniejszych wyrazów w wykładniku, gdzie κ leży między 0,054 a 0,099. Taka stała istnieje w każdym wymiarze.
-
-<b>Lean</b> proves the upper bounds for the number of collapsible hypertrees, with c ≤ 0.797 for triangles. It also checks the code count for fixed roots. The existence of the constant, the lower bounds and the optimization problem that describes it have written proofs. The exact constant is open.
-<b>Lean</b> dowodzi górnych ograniczeń liczby hiperdrzew zapadalnych, dla trójkątów z c ≤ 0,797. Sprawdza też liczbę kodów przy ustalonych korzeniach. Istnienie stałej, dolne ograniczenia i opisujące ją zadanie optymalizacyjne mają dowody na piśmie. Dokładna wartość stałej pozostaje nieznana.
-
 The constant c as a length. Top: all hypertrees. Middle: collapsible ones, where the exact value lies in the dark end. Bottom: the earlier lower bound for collapsible ones.
 Stała c jako długość. U góry wszystkie hiperdrzewa. Pośrodku zapadalne, a dokładna wartość leży w ciemnym końcu. Na dole wcześniejsze dolne ograniczenie dla zapadalnych.
 
 Three horizontal bars. The top one is the longest, the bottom one the shortest, and the middle one has a dark end.
 Trzy poziome paski. Górny jest najdłuższy, dolny najkrótszy, a środkowy ma ciemny koniec.
-
-Source 422c916
-Źródło 422c916
-
-@Exchange and exact sampling for collapsible hypertrees
-Wymiana i dokładne losowanie hiperdrzew zapadalnych
-
-Take a collapsible hypertree made of triangles and exchange one triangle at a time, so that it always stays a collapsible hypertree. Can every other one be reached in this way? Yes, for any number of points. Linial and Peled had asked this question.
-Weź hiperdrzewo zapadalne z trójkątów i wymieniaj po jednym trójkącie tak, aby zawsze pozostawało hiperdrzewem zapadalnym. Czy można w ten sposób dojść do każdego innego? Tak, dla dowolnej liczby punktów. To pytanie zadali Linial i Peled.
-
-The path to a cone, the hypertree of all triangles at one point, never needs a detour: each exchange brings in one more triangle of the cone. In dimension d the answer is yes up to d + 3 points. For more points and d ≥ 3 it is open, but one connected part contains all collapsible hypertrees up to a factor of lower order.
-Droga do stożka, czyli hiperdrzewa ze wszystkich trójkątów przy jednym punkcie, nigdy nie wymaga objazdu: każda wymiana wprowadza kolejny trójkąt stożka. W wymiarze d odpowiedź jest twierdząca do d + 3 punktów. Dla większej liczby punktów i d ≥ 3 pytanie jest otwarte, ale jedna spójna część zawiera wszystkie hiperdrzewa zapadalne z dokładnością do czynnika niższego rzędu.
-
-<b>Lean:</b> for triangles, every collapsible hypertree can be reached. <b>Written proof, not in Lean:</b> the shortest paths and all other theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.
-<b>Lean:</b> dla trójkątów można dojść do każdego hiperdrzewa zapadalnego. <b>Dowód na piśmie, nie w Leanie:</b> najkrótsze drogi i wszystkie pozostałe twierdzenia. <b>Otwarte:</b> czy losowe wymiany szybko mieszają. Praca podaje tu tylko słabe oszacowania.
-
-All 125 collapsible hypertrees on five points. Lines are exchanges of one triangle between neighbouring rings. The cone in the centre is at most three exchanges away.
-Wszystkie 125 hiperdrzew zapadalnych na pięciu punktach. Linie to wymiany jednego trójkąta między sąsiednimi pierścieniami. Stożek w środku jest odległy o najwyżej trzy wymiany.
-
-A network of dots on three rings around a central dot.
-Sieć kropek na trzech pierścieniach wokół środkowej kropki.
 
 Source 04bf961
 Źródło 04bf961
@@ -1683,71 +1377,17 @@ Dla każdej dodatniej liczby całkowitej k istnieje ścieżka o 16k elementach w
 <b>Computation:</b> a Python program checks all 2401 states on four groups. <b>Written proofs, not in Lean:</b> the sampling bound and the passage to any number of copies.
 <b>Obliczenia:</b> program w Pythonie sprawdza wszystkie 2401 stanów dla czterech grup. <b>Dowody na piśmie, nie w Leanie:</b> oszacowanie prawdopodobieństwa i przejście do dowolnej liczby kopii.
 
-Source 49143a7
-Źródło 49143a7
-
-@Torsion in sparse random complexes on both sides of the transition
-Torsja w rzadkich kompleksach losowych po obu stronach progu
-
 A pentagon with gold sides and a white star formed by its diagonals.
 Pięciokąt o złotych bokach z białą gwiazdą utworzoną przez przekątne.
 
 Take the triangle at each corner. Each gold edge occurs twice and each white one once. The white star is the boundary of the band modulo 2.
 Weźmy trójkąt przy każdym wierzchołku. Każda złota krawędź występuje dwa razy, a biała raz. Biała gwiazda jest brzegiem wstęgi modulo 2.
 
-Join every pair of n points and keep each possible triangle independently with probability c/n. Can twice a loop be the boundary of an integer combination of triangles when the loop itself cannot? Below the threshold for large top homology, with high probability no such loop exists, even after deleting any set of triangles.
-Połączmy każdą parę spośród n punktów i zachowajmy każdy możliwy trójkąt niezależnie z prawdopodobieństwem c/n. Czy dwukrotność pętli może być brzegiem całkowitej kombinacji trójkątów, choć sama pętla nim nie jest? Poniżej progu, przy którym górna grupa homologii osiąga duży wymiar, z dużym prawdopodobieństwem nie ma takiej pętli, nawet po usunięciu dowolnego zbioru trójkątów.
-
-At every fixed c above the threshold, the probability of a direct summand of order 2 stays bounded away from zero. Xu proved the existence of 2-torsion with positive probability for c ≥ 58/5. In dimensions 3 and higher, above the corresponding threshold, a summand of order 2 occurs with high probability.
-Dla każdego ustalonego c powyżej progu prawdopodobieństwo, że w rozkładzie grupy homologii na sumę prostą pojawi się składnik rzędu 2, jest oddzielone od zera. Xu wykazał, że dla c ≥ 58/5 z dodatnim prawdopodobieństwem występuje 2-torsja. W wymiarach od 3 wzwyż, powyżej odpowiedniego progu, taki składnik rzędu 2 występuje z dużym prawdopodobieństwem.
-
-<b>Written proof, not in Lean:</b> the bounds on both sides. <b>Open:</b> the behaviour in the critical window.
-<b>Dowód na piśmie, nie w Leanie:</b> oszacowania po obu stronach progu. <b>Otwarte:</b> zachowanie w oknie krytycznym.
-
-Source 284f897
-Źródło 284f897
-
-@Finite abelian groups in the homology of sparse random complexes
-Skończone grupy abelowe w homologiach rzadkich kompleksów losowych
-
 Two strips of four triangles with numbered vertices. Each strip returns to its first vertex.
 Dwa paski po cztery trójkąty z ponumerowanymi wierzchołkami. Każdy pasek wraca do pierwszego wierzchołka.
 
 Identify equal numbers and add the triangle with vertices 0, 1 and 2. These two strips and the extra triangle give a pattern of 9 triangles on 7 vertices.
 Utożsammy wierzchołki o tych samych numerach i dodajmy trójkąt o wierzchołkach 0, 1 i 2. Oba paski wraz z dodatkowym trójkątem tworzą układ 9 trójkątów na 7 wierzchołkach.
-
-Choose any finite abelian group. In every sufficiently high fixed dimension, a sparse random complex above the homology threshold contains that group as a direct summand of its integral homology with high probability.
-Wybierzmy dowolną skończoną grupę abelową. W każdym dostatecznie wysokim ustalonym wymiarze, powyżej progu homologicznego, grupa ta z dużym prawdopodobieństwem jest składnikiem sumy prostej w rozkładzie grupy homologii całkowitej rzadkiego kompleksu losowego.
-
-The group of order 3 illustrates how dimension matters. Dimension 5 suffices for high probability. In dimension 4 the proof gives a positive lower bound on the probability as the number of vertices grows.
-Na przykładzie grupy rzędu 3 widać znaczenie wymiaru. Wymiar 5 wystarcza, by uzyskać duże prawdopodobieństwo. W wymiarze 4 dowód daje dodatnie dolne ograniczenie prawdopodobieństwa przy rosnącej liczbie wierzchołków.
-
-<b>Written proof, not in Lean:</b> lower bounds on the number of summands or the probability of finding one.
-<b>Dowód na piśmie, nie w Leanie:</b> dolne ograniczenia liczby składników lub prawdopodobieństwa wystąpienia choć jednego.
-
-Source 45c535f
-Źródło 45c535f
-
-@Cocycles of random 1-out complexes
-Kocykle losowych kompleksów 1-out
-
-Two triangles share a horizontal edge. Arrows point from the two gold edges into the upper triangle.
-Dwa trójkąty mają wspólną poziomą krawędź. Strzałki prowadzą od dwóch złotych krawędzi do wnętrza górnego trójkąta.
-
-An isolated pair. Both gold edges choose the upper triangle. No other edge chooses it, and neither gold edge lies in any other chosen triangle.
-Izolowana para. Obie złote krawędzie wybierają górny trójkąt. Żadna inna krawędź go nie wybiera, a złote krawędzie nie należą do żadnego innego wybranego trójkąta.
-
-Each edge on n points picks a triangle containing it, uniformly and independently. How many ways can we mark edges so that every chosen triangle has an even number of marks? The logarithm of the expected count grows linearly in n. This confirms the sharper estimate suggested by Linial and Peled.
-Każda krawędź na n punktach wybiera niezależnie i jednostajnie jeden z zawierających ją trójkątów. Na ile sposobów można zaznaczyć krawędzie tak, by każdy wybrany trójkąt miał parzystą liczbę zaznaczeń? Logarytm wartości oczekiwanej tej liczby rośnie liniowo względem n. Potwierdza to dokładniejsze oszacowanie zaproponowane przez Liniala i Peleda.
-
-Marking the edges across any cut always works. Even after accounting for cuts, the number of independent binary choices is typically of order n. Mészáros had proved a subquadratic bound for the logarithm.
-Zaznaczenie wszystkich krawędzi przekroju zawsze działa. Nawet po uwzględnieniu przekrojów liczba niezależnych wyborów binarnych jest zwykle rzędu n. Mészáros udowodnił wcześniej podkwadratowe ograniczenie logarytmu.
-
-<b>Written proof, not in Lean:</b> the linear bounds and the estimates in higher dimensions. <b>Open:</b> a limiting slope.
-<b>Dowód na piśmie, nie w Leanie:</b> ograniczenia liniowe i oszacowania w wyższych wymiarach. <b>Otwarte:</b> istnienie granicy po podzieleniu przez n.
-
-Checks and examples
-Testy i przykłady
 
 @Counting independent transversals with three helpers
 Liczenie transwersal niezależnych z trzema pomocnikami
@@ -1890,26 +1530,11 @@ Dla gładkich symboli na prostej obie własności są równoważne. Na płaszczy
 Source 7f20a97
 Źródło 7f20a97
 
-@A sharp cut-rank bound for determinantal prediction
-Ostre oszacowanie prognoz w procesie determinantalnym za pomocą rzędu przekroju
-
 A cycle with four solid edges labelled 1/2, 1/4, 1/8 and 1/16, and a dashed fifth edge.
 Cykl z czterema ciągłymi krawędziami oznaczonymi kolejno 1/2, 1/4, 1/8 i 1/16 oraz piątą, przerywaną krawędzią.
 
 How much can the dashed edge change four predictions?
 Jak bardzo przerywana krawędź może zmienić cztery prognozy?
-
-Hide one bit at a time. For each hole, change everything outside the window and measure the range of predictions. How large can the sum of the average ranges be?
-Ukrywamy po jednym bicie. Dla każdej luki zmieniamy wszystko poza oknem i mierzymy rozpiętość prognoz. Jak duża może być suma średnich rozpiętości?
-
-Three numbers give the sharp answer for a thinned determinantal process. They are the window size, the retention probability and the rank of the matrix connecting the window to the outside.
-Dla przerzedzonego procesu determinantalnego dokładną granicę wyznaczają trzy liczby. Są to rozmiar okna, prawdopodobieństwo zachowania jedynki i rząd macierzy łączącej okno z otoczeniem.
-
-<b>Written proofs, not in Lean:</b> the bounds and limiting examples for unequal retention probabilities. <b>Computation:</b> exact checks on finite samples and cycles.
-<b>Dowody na piśmie, nie w Leanie:</b> oszacowania i przykłady graniczne dla różnych prawdopodobieństw zachowania jedynek. <b>Obliczenia:</b> dokładne sprawdzenie na skończonych próbach i cyklach.
-
-Source c915b07
-Źródło c915b07
 
 @The densest two-dependent hard-core renewal process
 Najgęstszy dwuzależny proces odnowy bez sąsiednich punktów
@@ -1953,26 +1578,11 @@ Dla każdego dodatniego skończonego rzędu Markowa w stacjonarnym procesie jedn
 Source e6c13fc
 Źródło e6c13fc
 
-@Determinantal prediction with prescribed cut ranks
-Prognozowanie w procesie determinantalnym przy zadanych rzędach przekrojów
-
 Two bars divided into eighths. Seven parts are shaded above and six below.
 Dwa paski podzielone na ósme części. Na górze zaznaczono siedem części, na dole sześć.
 
 The same cut ranks give different limits.
 Te same rzędy przekrojów dają różne granice.
-
-Hide each of three sites in turn. How much can outside information change the predictions? Keep each point independently with probability 1/2.
-Ukrywamy kolejno każde z trzech miejsc. Jak bardzo informacje z zewnątrz mogą zmienić prognozy? Każdy punkt zachowujemy niezależnie z prawdopodobieństwem 1/2.
-
-Fix the cut ranks at one for a single site, two for each pair and one for the triple. The sum of the three mean prediction ranges can approach 7/8. Requiring the original kernel to be an orthogonal projection lowers the sharp bound to 3/4.
-Ustalmy rząd przekroju równy jeden dla pojedynczego miejsca, dwa dla każdej pary i jeden dla trójki. Suma trzech średnich rozpiętości prognoz może być dowolnie bliska 7/8. Jeśli wyjściowe jądro musi być rzutem ortogonalnym, ostra granica spada do 3/4.
-
-<b>Written proofs</b> give a matroid formula for general kernels and the sharp three-site comparison. Exact computations check finite examples.
-<b>Dowody na piśmie</b> dają wzór oparty na matroidach dla ogólnych jąder i ostre porównanie dla trzech miejsc. Dokładne obliczenia sprawdzają skończone przykłady.
-
-Source eddc246
-Źródło eddc246
 
 @How bandwidth controls determinantal prediction
 Jak szerokość pasma wpływa na prognozy w procesach determinantalnych
@@ -1994,27 +1604,6 @@ Dla wybranego miejsca dodatkowa informacja może pozostawać powyżej stałej do
 
 Source bcef57b
 Źródło bcef57b
-
-@Circuits and prediction for determinantal projections
-Obwody i prognozowanie w procesach determinantalnych z jądrem rzutowym
-
-Five points with heights one, two, three, two and one.
-Pięć punktów na wysokościach jeden, dwa, trzy, dwa i jeden.
-
-The cut rank rises and falls as the set grows.
-Wraz ze wzrostem zbioru rząd przekroju rośnie, a potem maleje.
-
-A single direction connects a window to the outside. How much can outside information change predictions inside it? Assume the kernel is a projection and retain each point in the window with the same probability.
-Okno łączy z otoczeniem jeden kierunek. Jak bardzo informacje z zewnątrz mogą zmienić prognozy w oknie? Zakładamy, że jądro jest rzutem i że każdy punkt w oknie zachowujemy z tym samym prawdopodobieństwem.
-
-Replace the outside by one extra column. Among matrices with the prescribed cut ranks, find the longest minimal dependence containing that column. Its length determines the sharp sum of mean prediction ranges.
-Zastępujemy otoczenie jedną dodatkową kolumną. Wśród macierzy o zadanych rzędach przekrojów szukamy najdłuższej minimalnej zależności obejmującej tę kolumnę. Jej długość wyznacza ostrą granicę sumy średnich rozpiętości prognoz.
-
-<b>Written proofs</b> give the sharp bounds for prescribed cut ranks and for a fixed matroid. The connection to the outside must have rank one.
-<b>Dowody na piśmie</b> dają ostre granice dla zadanych rzędów przekrojów oraz dla ustalonego matroidu. Połączenie z otoczeniem musi mieć rząd jeden.
-
-Source ce88849
-Źródło ce88849
 
 @A product bound for conflicts on a cycle
 Oszacowanie iloczynowe dla konfliktów na cyklu
@@ -2045,9 +1634,6 @@ Słowo 2012 z trzema możliwymi wstawieniami zaznaczonymi nad przerwami między 
 
 Insert 1, 2 or 0 in the corresponding gap. Each insertion avoids a repeated block.
 W odpowiednią przerwę wstaw 1, 2 lub 0. Żadne z tych wstawień nie tworzy dwóch jednakowych bloków obok siebie.
-
-Lean packing proof
-Dowód upakowania w Leanie
 
 A path with six vertices, numbered in order.
 Ścieżka o sześciu kolejno ponumerowanych wierzchołkach.
@@ -2274,74 +1860,17 @@ Po wycentrowaniu i przeskalowaniu liczba rzutów i rozmiar rodziny mają łączn
 Source 921d992
 Źródło 921d992
 
-@The dyadic phase of a random permanent
-Faza diadyczna losowego permanentu
-
-Three intervals starting at 1.2, 2.4 and 4.8, each twice as wide as the previous one.
-Trzy przedziały o początkach 1,2, 2,4 i 4,8. Każdy jest dwa razy szerszy od poprzedniego.
-
-Start with the interval from 6/5 to 3/2 and keep doubling both endpoints.
-Zaczynamy od przedziału od 6/5 do 3/2 i za każdym razem podwajamy oba końce.
-
-How often does the permanent of a random zero-one matrix land in one of these intervals? For any fixed interval of positive length strictly inside (1, 2), the fraction stays above a positive constant for all sufficiently large sizes.
-Jak często permanent losowej macierzy zero-jedynkowej trafia do jednego z tych przedziałów? Dla każdego ustalonego przedziału dodatniej długości wewnątrz (1, 2) odsetek ten przekracza pewną dodatnią stałą dla wszystkich dostatecznie dużych rozmiarów.
-
-The fraction does not converge. Its subsequential limits fill an interval, even though the oscillation is extremely small.
-Odsetek ten nie ma granicy. Granice podciągów wypełniają przedział, choć wahania są niezwykle małe.
-
-Written proof. Exact checks cover all matrices of sizes 2 through 4 and selected larger row-size profiles. No Lean proof.
-Dowód pisemny. Dokładne obliczenia obejmują wszystkie macierze o rozmiarach od 2 do 4 oraz wybrane większe układy sum wierszy. Brak dowodu w Leanie.
-
-Source f33eb36
-Źródło f33eb36
-
 Lean total equality
 Lean — równość dla sumy wag
 
 Lean components
 Lean — składowe
 
-@Few perfect matchings under an edge cap
-Mało skojarzeń doskonałych przy ograniczonej liczbie krawędzi
-
 Two columns of five vertices. The middle vertex on the left has no neighbours.
 Dwie kolumny po pięć wierzchołków. Środkowy wierzchołek po lewej nie ma sąsiadów.
 
 One isolated vertex rules out every perfect matching.
 Jeden izolowany wierzchołek wyklucza każde skojarzenie doskonałe.
-
-Count each bipartite graph on two fixed labelled sides of size n once, up to a chosen edge limit. What fraction have at most n<sup>α</sup> perfect matchings for a fixed α &gt; 0?
-Każdy graf dwudzielny na dwóch ustalonych zbiorach po n oznaczonych wierzchołków liczymy raz, o ile nie przekracza limitu krawędzi. Jaki odsetek ma co najwyżej n<sup>α</sup> skojarzeń doskonałych dla ustalonego α &gt; 0?
-
-The fraction is asymptotic to the fraction with an isolated vertex. The relative error tends to zero uniformly over all limits, even when the fraction is exponentially small.
-Wystarczy policzyć odsetek grafów z izolowanym wierzchołkiem. Błąd względny dąży do zera jednostajnie względem limitu, nawet gdy odsetek jest wykładniczo mały.
-
-Written proof. Exact checks cover all graphs through n = 4 at α = 1 and a counting bound through n = 8. No Lean proof.
-Dowód pisemny. Dokładne obliczenia obejmują wszystkie grafy do n = 4 dla α = 1 i oszacowanie kombinatoryczne do n = 8. Brak dowodu w Leanie.
-
-Source 6ff4e62
-Źródło 6ff4e62
-
-@Perfect matchings that share no edges
-Skojarzenia doskonałe bez wspólnych krawędzi
-
-A hexagon with alternating green and orange edges.
-Sześciokąt o krawędziach na przemian zielonych i pomarańczowych.
-
-The cycle has two perfect matchings. Choosing one edge forces the other two.
-Cykl ma dwa skojarzenia doskonałe. Wybór jednej krawędzi wymusza pozostałe dwie.
-
-How many perfect matchings can a hypergraph have if each edge belongs to at most one? With k edges of size r per matching, we determine the exponential rate for each fixed k ≥ 3.
-Ile skojarzeń doskonałych może mieć hipergraf, jeśli każda krawędź należy do co najwyżej jednego z nich? Dla skojarzeń złożonych z k krawędzi rozmiaru r wyznaczamy wykładnicze tempo wzrostu przy każdym ustalonym k ≥ 3.
-
-For r − 1 ≥ 32 log(2k), the construction comes within a factor exp(O(√r log k)) of the bound obtained by counting edges through one vertex. The exact maximum remains open in general.
-Dla r − 1 ≥ 32 log(2k) oszacowanie z góry uzyskane przez zliczenie krawędzi przez jeden wierzchołek przewyższa wynik konstrukcji co najwyżej o czynnik exp(O(√r log k)). Ogólne pytanie o dokładne maksimum pozostaje otwarte.
-
-Written proof. Exact checks cover 120 small filters and 36 instances of the collision bound. No Lean proof.
-Dowód pisemny. Dokładne obliczenia obejmują 120 małych przykładów filtrowania i 36 przypadków oszacowania prawdopodobieństwa kolizji. Brak dowodu w Leanie.
-
-Source e14a860
-Źródło e14a860
 
 @Which order statistics preserve a determinantal law?
 Które statystyki pozycyjne zachowują rozkład determinantalny?
@@ -2364,29 +1893,11 @@ Dowód pisemny. Dokładne obliczenia obejmują wszystkie pary pozycji dla trzech
 Source f9e409d
 Źródło f9e409d
 
-Sharp.lean
-Sharp.lean
-
-@Counting perfect matchings without a three-by-three biclique
-Liczba skojarzeń doskonałych w grafach bez K₃,₃
-
 Three vertices on each side with all nine edges across.
 Po obu stronach są trzy wierzchołki. Łączy je dziewięć krawędzi.
 
 These nine edges are forbidden together, even if other edges are present.
 Tych dziewięć krawędzi nie może wystąpić razem, nawet jeśli są też inne krawędzie.
-
-How many ways can we pair all 2n vertices along edges without allowing a copy of K₃,₃? The nth root of the maximum is asymptotic to (2n)^(2/3)/e.
-Na ile sposobów można połączyć w pary wszystkie 2n wierzchołków wzdłuż krawędzi grafu bez K₃,₃? Pierwiastek stopnia n z maksymalnej liczby skojarzeń jest asymptotycznie równy (2n)^(2/3)/e.
-
-We count matchings across many balanced cuts of one graph. Counting only one cut would lose a factor of two in the leading constant.
-Zliczamy skojarzenia przechodzące przez wiele równych podziałów jednego grafu. Jeden podział dałby dwukrotnie mniejszą stałą.
-
-Written proof. Exact checks cover all graphs of even order through six and the construction at five primes. No Lean proof.
-Dowód pisemny. Sprawdziliśmy wszystkie grafy o parzystej liczbie wierzchołków do sześciu oraz konstrukcję dla pięciu liczb pierwszych. Brak dowodu w Leanie.
-
-Source d70ae0c
-Źródło d70ae0c
 
 @Where a lattice triangulation loses faces
 Kiedy triangulacja kratowa ma mniej ścian
@@ -2675,3 +2186,213 @@ Prace o zbiorach niezależnych ustalonej wielkości dla <a>maksymalnego stopnia 
 
 The papers on twin-free graphs, one on <a>vertex covers</a> and one on <a>small cliques</a>, are now together in <a>Maximal independent sets in twin-free graphs</a>.
 Prace o grafach bez bliźniaków, jedna o <a>pokryciach wierzchołkowych</a>, a druga o <a>małych klikach</a>, są teraz razem w pracy <a>Maksymalne zbiory niezależne w grafach bez bliźniaków</a>.
+
+@Counting and predicting Hamilton cycles of the hypercube
+Zliczanie i przewidywanie cykli Hamiltona w hipersześcianie
+
+Sixteen dots on two rings, joined by thin lines. A thick gold line runs through all of them and closes.
+Szesnaście kropek na dwóch pierścieniach, połączonych cienkimi liniami. Gruba złota linia przechodzi przez wszystkie i się zamyka.
+
+The words of four bits. Lines join words that differ in one bit. The gold cycle visits all 16.
+Słowa czterobitowe. Linie łączą słowa, które różnią się jednym bitem. Złoty cykl odwiedza wszystkie 16.
+
+How many ways are there to visit all words of d bits by flipping one bit at a time and return to the start, and how well can one guess the next step? Written as a power with one factor per word, the number has a factor between (d − 0.2105)/e and d/e + O(d<sup>−1/10</sup>) for all large d. This answers problem P12 of Mütze’s survey of Gray codes, which asked for the leading multiplier.
+Na ile sposobów można odwiedzić wszystkie słowa d-bitowe, zmieniając za każdym razem jeden bit, i wrócić do początku? Jak dobrze można zgadywać następny krok? Zapisana jako potęga z jednym czynnikiem na każde słowo, liczba ta ma dla wszystkich dużych d czynnik między (d − 0,2105)/e a d/e + O(d<sup>−1/10</sup>). Jest to odpowiedź na problem P12 z przeglądu Mützego o kodach Graya, w którym pytano o główny mnożnik.
+
+Follow a random cycle and guess each next step. Remembering all visited words saves one nat per step, and the rest of the past is worth almost nothing. A memory much smaller than the number of words also saves almost nothing, even if it knows the current word and the time.
+Idźmy za losowym cyklem i zgadujmy każdy następny krok. Pamiętanie wszystkich odwiedzonych słów oszczędza jeden nat na krok, a reszta przeszłości nie daje prawie nic. Pamięć znacznie mniejsza niż liczba słów też nie daje prawie nic, nawet przy znajomości bieżącego słowa i czasu.
+
+<b>Lean:</b> the inequality for unvisited neighbours in all finite graphs and the resulting bound for the loss. Also a finite counting step for the cube, with hypotheses. <b>Written proof, not in Lean:</b> the count for the cube and all statements on memory. The constant uses a short exact computation.
+<b>Lean:</b> nierówność dla nieodwiedzonych sąsiadów we wszystkich grafach skończonych i wynikające z niej oszacowanie straty. Także skończony krok zliczania dla hipersześcianu, przy założeniach. <b>Dowód na piśmie, nie w Leanie:</b> liczba cykli w hipersześcianie i wszystkie twierdzenia o pamięci. Stała korzysta z krótkiego dokładnego obliczenia.
+
+Source f0137f9
+Źródło f0137f9
+
+@How many factors make a Cartesian product Hamiltonian?
+Ile czynników wystarcza, by iloczyn kartezjański miał cykl Hamiltona?
+
+Twelve dots in three rows of four. A gold line runs through all of them and closes.
+Dwanaście kropek w trzech rzędach po cztery. Złota linia przechodzi przez wszystkie i się zamyka.
+
+A path on three points splits into two points and one. Products of such paths alone never have a cycle through all points. Multiply by a path on four points, and here there is one.
+Ścieżka o trzech punktach dzieli się na dwa punkty i jeden. Iloczyny samych takich ścieżek nigdy nie mają cyklu przez wszystkie punkty. Po pomnożeniu przez ścieżkę o czterech punktach taki cykl tu istnieje.
+
+Multiply many small connected graphs, each with at most m vertices. When must the product have a cycle through all vertices? If in every factor the vertices split into two unequal sides with all edges between them, there is no such cycle. In all other cases enough factors suffice.
+Mnożymy wiele małych grafów spójnych, z których każdy ma co najwyżej m wierzchołków. Kiedy iloczyn musi mieć cykl przez wszystkie wierzchołki? Jeśli w każdym czynniku wierzchołki dzielą się na dwie nierówne części, a krawędzie biegną tylko między nimi, takiego cyklu nie ma. W pozostałych przypadkach wystarczy dostatecznie wiele czynników.
+
+In the worst case one needs ½ m log m + (log 2) m + o(m) factors. If several disjoint cycles are allowed, the exact number is known for all m ≥ 512. If a cycle may also go back and forth along one edge, it is known for all m.
+W najgorszym przypadku potrzeba ½ m log m + (log 2) m + o(m) czynników. Jeśli dopuszcza się kilka rozłącznych cykli, dokładna liczba jest znana dla wszystkich m ≥ 512. Jeśli cykl może też biec tam i z powrotem po jednej krawędzi, jest znana dla wszystkich m.
+
+<b>Lean:</b> the inequality behind the lower bound for Hamilton cycles and for disjoint cycles. <b>Written proof, not in Lean:</b> all upper bounds and the lower bound for cycles that may repeat one edge.
+<b>Lean:</b> nierówność, z której wynika dolne oszacowanie dla cykli Hamiltona i dla rozłącznych cykli. <b>Dowód na piśmie, nie w Leanie:</b> wszystkie górne oszacowania oraz dolne oszacowanie dla cykli, które mogą powtórzyć jedną krawędź.
+
+Cycles through every vertex
+Cykle przez wszystkie wierzchołki
+
+Visit every corner of a cube once and return to the start. How many such tours are there, and when do other products of graphs have one?
+Odwiedź każdy wierzchołek kostki dokładnie raz i wróć do początku. Ile jest takich tras i kiedy mają je inne iloczyny grafów?
+
+@Counting subsets with odd upper counts
+Zliczanie podzbiorów o nieparzystych licznikach górnych
+
+In how many families of sets is every member contained in an odd number of members? Every set counts itself. For subsets of an n-element set the number of such families is (3/2 + o(1))<sup>2ⁿ</sup>. This answers a question of Mikhail Tikhomirov.
+W ilu rodzinach zbiorów każdy należący do nich zbiór zawiera się w nieparzystej liczbie zbiorów tej rodziny? Każdy zbiór liczy także siebie. Dla podzbiorów zbioru n-elementowego liczba takich rodzin wynosi (3/2 + o(1))<sup>2ⁿ</sup>. Jest to odpowiedź na pytanie Michaiła Tichomirowa.
+
+The base 3/2 is the same for the powers of every finite poset with two comparable elements, for example for grids and for the subcubes of a cube. If an odd count also forces membership, the base depends on the poset, and we determine it.
+Podstawa 3/2 jest taka sama dla potęg każdego skończonego zbioru częściowo uporządkowanego z dwoma elementami porównywalnymi, na przykład dla krat i dla podkostek kostki. Jeśli nieparzysty licznik wymusza też przynależność, podstawa zależy od porządku i ją wyznaczamy.
+
+<b>Lean:</b> the theorem for families of sets, completely. <b>Written proof, not in Lean:</b> powers of other posets and the stricter count.
+<b>Lean:</b> twierdzenie dla rodzin zbiorów, w całości. <b>Dowód na piśmie, nie w Leanie:</b> potęgi innych porządków i liczba przy ostrzejszym warunku.
+
+Source 55aaa3d
+Źródło 55aaa3d
+
+@How many perfect matchings? Comparison with the random count
+Ile jest skojarzeń doskonałych? Porównanie z przypadkiem losowym
+
+A perfect matching splits the vertices of a graph or hypergraph into edges. If a random fraction p of all possible edges is present, the expected number of perfect matchings is a simple power of p times the largest possible number. How far can other graphs be from this value?
+Skojarzenie doskonałe dzieli wierzchołki grafu lub hipergrafu na krawędzie. Jeśli obecna jest losowa część p wszystkich możliwych krawędzi, oczekiwana liczba skojarzeń doskonałych jest prostą potęgą p razy największa możliwa liczba. Jak bardzo inne grafy mogą odbiegać od tej wartości?
+
+If every d vertices of a hypergraph with edges of size k lie in at least a fraction p of the possible edges, and p is at least 1 − 1/⌈k/d⌉, then the random value is the minimum, up to a factor that is subexponential. Graphs without a three-by-three biclique have at most as many perfect matchings as a random graph with the largest number of edges allowed, in the same sense.
+Jeśli w hipergrafie o krawędziach rozmiaru k każde d wierzchołków należy do co najmniej części p możliwych krawędzi, a p wynosi co najmniej 1 − 1/⌈k/d⌉, to wartość losowa jest minimum z dokładnością do czynnika podwykładniczego. Grafy bez pełnego grafu dwudzielnego trzy na trzy mają w tym samym sensie co najwyżej tyle skojarzeń doskonałych co graf losowy o największej dozwolonej liczbie krawędzi.
+
+In a random bipartite graph with a given number of edges, an isolated vertex is essentially the only way to have far fewer perfect matchings than expected. For random matrices of zeros and ones, the leading binary digits of the permanent keep a slow rhythm and have no limiting distribution.
+W losowym grafie dwudzielnym o danej liczbie krawędzi izolowany wierzchołek jest w zasadzie jedynym sposobem, by skojarzeń doskonałych było znacznie mniej niż oczekiwano. Dla losowych macierzy zer i jedynek początkowe cyfry dwójkowe permanentu zachowują powolny rytm i nie mają rozkładu granicznego.
+
+<b>Lean:</b> the coupling lemma in the proof for hypergraphs. <b>Written proof, not in Lean:</b> all theorems. The one for hypergraphs uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend.
+<b>Lean:</b> lemat o sprzężeniu z dowodu dla hipergrafów. <b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. Twierdzenie o hipergrafach korzysta z opublikowanych twierdzeń Kwana, Safaviego i Wanga oraz Kühn, Osthusa i Townsenda.
+
+Source 6e738ad
+Źródło 6e738ad
+
+@Constant lists leave the fewest power-free words
+Stałe listy zostawiają najmniej słów bez powtórzeń
+
+Write a word letter by letter, never the same block twice in a row. If at every step at least three letters are offered, always the same number, then offering the same ones every time leaves you the fewest words, for every length.
+Pisz słowo litera po literze tak, by żaden blok nie wystąpił dwa razy z rzędu. Jeśli w każdym kroku dostajesz do wyboru tyle samo liter, co najmniej trzy, to najmniej słów zostawiają zawsze te same litery, przy każdej długości.
+
+A block twice in a row is what “hotshots” has. The same holds if three equal blocks in a row are forbidden and two are allowed, and so on, for all exponents from 2 on. With two letters it is proved from four blocks on. It follows that every ring of points can be coloured from any lists of four colours without a repeated block.
+Dwa razy z rzędu ten sam blok ma na przykład „tamtam”. To samo zachodzi, gdy zabronione są trzy równe bloki z rzędu, a dwa dozwolone, i tak dalej, dla wszystkich wykładników od 2. Dla dwóch liter dowód działa od czterech bloków. Wynika stąd, że każdy cykl można pokolorować z dowolnych list czterech kolorów bez powtórzonego bloku.
+
+<b>Lean:</b> the main theorem in all cases, uniqueness for lists fixed in advance, and random letters (except for blocks twice in a row from lists of three). <b>Written proof, not in Lean:</b> the general versions of three consequences. <b>Open:</b> two letters and exponents from 2 to 3, so also three equal blocks.
+<b>Lean:</b> główne twierdzenie we wszystkich przypadkach, jedyność dla list ustalonych z góry i litery losowe (oprócz bloków podwójnych przy listach trzech liter). <b>Dowód na piśmie, nie w Leanie:</b> ogólne wersje trzech wniosków. <b>Otwarte:</b> dwie litery i wykładniki od 2 do 3, a więc także trzy równe bloki.
+
+Source cc38d9f
+Źródło cc38d9f
+
+Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this. It gives a formula for large k whose error, before rounding up, tends to zero, and bounds for given k. For k = 6, 7 and 8 the number is 5 or 6. On four letters, six cuts are enough for everything: a word that avoids all tangrams with at most six cuts avoids every tangram, and has at most 15 letters.
+Dębski, Grytczuk, Pawlik, Przybyło i Śleszyńska-Nowak zapytali, czy wystarczy stała nadwyżka. Praca odpowiada na to pytanie. Podaje dla dużych k wzór, którego błąd przed zaokrągleniem w górę dąży do zera, oraz oszacowania dla konkretnych k. Dla k = 6, 7 i 8 liczba ta wynosi 5 lub 6. Na czterech literach sześć cięć załatwia wszystko: słowo bez tangramów o co najwyżej sześciu cięciach nie zawiera żadnego tangramu i ma najwyżej 15 liter.
+
+<b>Lean:</b> no constant surplus is enough, and on four letters avoiding six cuts means avoiding every tangram, with at most 15 letters. <b>Written proofs, not in Lean:</b> the formula, the bounds, and six letters for k = 6, 7 and 8, the last with finite checks by a program. <b>Open:</b> whether five letters are enough for six cuts.
+<b>Lean:</b> żadna stała nadwyżka nie wystarcza, a na czterech literach unikanie sześciu cięć oznacza unikanie wszystkich tangramów i najwyżej 15 liter. <b>Dowody na piśmie, nie w Leanie:</b> wzór, oszacowania i sześć liter dla k = 6, 7 i 8, to ostatnie ze skończonymi sprawdzeniami programem. <b>Otwarte:</b> czy pięć liter wystarcza przy sześciu cięciach.
+
+@Word probabilities of determinantal processes
+Prawdopodobieństwa słów w procesach determinantalnych
+
+A function on the circle or the torus with values between 0 and 1 defines a random pattern of zeros and ones, a determinantal process. Its Rényi entropy per site converges for every positive order, whatever the function is.
+Funkcja na okręgu lub torusie o wartościach od 0 do 1 wyznacza losowy układ zer i jedynek, czyli proces determinantalny. Jego entropia Rényiego na punkt jest zbieżna dla każdego dodatniego rzędu, niezależnie od wyboru funkcji.
+
+As the order goes to 0, the limit counts the words that are not extremely unlikely. On the line the rates give the length of the longest word that several readers find when each may choose a start from a list. A proposed shortcut to the rates fails on two sites, and exactly from order 3/2 on it holds there. The proof also shows: random whole numbers of density t, used as frequencies, almost surely suffice to approximate all functions on a set E if t is at least the measure of E, and not otherwise.
+Gdy rząd dąży do 0, granica zlicza słowa, które nie są skrajnie mało prawdopodobne. Na prostej te wielkości wyznaczają długość najdłuższego słowa, które znajdzie kilku czytelników, gdy każdy może wybrać start ze swojej listy. Proponowany skrót zawodzi już dla dwóch punktów, a zawsze działa tam dokładnie od rzędu 3/2. Dowód pokazuje też, że losowe liczby całkowite o gęstości t, użyte jako częstości, prawie na pewno wystarczają do przybliżenia wszystkich funkcji na zbiorze E, jeśli t jest co najmniej równe mierze E, a w przeciwnym razie nie wystarczają.
+
+<b>Lean:</b> the whole of Theorem 1 on the entropy rates, and the counterexample on two sites. <b>Written proofs, not in Lean:</b> likely words, random frequencies, common words and the threshold 3/2. <b>Open:</b> a general criterion for almost sure convergence of the longest common word.
+<b>Lean:</b> całe twierdzenie 1 o tempie entropii i kontrprzykład dla dwóch punktów. <b>Dowody na piśmie, nie w Leanie:</b> prawdopodobne słowa, losowe częstości, wspólne słowa i próg 3/2. <b>Otwarte:</b> ogólne kryterium zbieżności prawie na pewno dla najdłuższego wspólnego słowa.
+
+Source cd49650
+Źródło cd49650
+
+@Cut ranks and determinantal prediction
+Rzędy przekrojów i prognozy w procesach determinantalnych
+
+Hide one bit of a random pattern at a time and predict it from all the others. How much can the bits outside a window change the predictions inside? For thinned determinantal processes the ranks of the matrix across all cuts of the window give the exact answer.
+Ukrywaj po jednym bicie losowego układu i przewiduj go na podstawie pozostałych. Jak bardzo bity spoza okna mogą zmienić prognozy w oknie? Dla przerzedzonych procesów determinantalnych dokładną odpowiedź dają rzędy macierzy na wszystkich przekrojach okna.
+
+The answer is an average over coin tosses of the best independent set in a matroid. If only the rank of the window itself is known, weighted cycles already come close to the bound at rank one. If the kernel has to be a projection, the bound can drop. For three sites kept with probability 1/2 it falls from 7/8 to 3/4.
+Odpowiedź to średnia po rzutach monetą z najlepszego zbioru niezależnego w matroidzie. Gdy znany jest tylko rząd dla całego okna, przy rzędzie jeden już cykle z wagami zbliżają się do ograniczenia. Jeśli jądro musi być rzutem, ograniczenie może spaść. Dla trzech punktów zachowywanych z prawdopodobieństwem 1/2 spada z 7/8 do 3/4.
+
+<b>Written proofs, not in Lean:</b> all results. <b>Computation:</b> exact checks of finite cases. <b>Open:</b> projections with a cut of rank two or more.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie wyniki. <b>Obliczenia:</b> dokładne sprawdzenie przypadków skończonych. <b>Otwarte:</b> rzuty z przekrojem o rzędzie co najmniej dwa.
+
+@How pairs control the entropy of a determinantal process
+Jak pary określają entropię procesu determinantalnego
+
+How much do random bits depend on each other in total, and how much of this can you see by looking at two bits at a time? For determinantal processes the pairs show almost everything. The total is at least the sum over all pairs, and at most a constant times that sum and a logarithmic factor.
+Jak bardzo losowe bity zależą od siebie łącznie i jaką część tej zależności widać, gdy patrzy się na dwa bity naraz? W procesach determinantalnych pary pokazują prawie wszystko. Całość jest co najmniej równa sumie po wszystkich parach i co najwyżej równa tej sumie pomnożonej przez stałą i czynnik logarytmiczny.
+
+This answers a question of Lyons and Steif. Rearrange the values of a function on the circle. The entropy of its process comes close to that of independent bits exactly if the largest nonzero Fourier coefficient tends to 0. Near a constant function the smallest entropy belongs to intervals. For every stationary sequence of bits the variances of the counts in windows bound the entropy, and the discrete sine process attains this bound.
+Daje to odpowiedź na pytanie Lyonsa i Steifa. Przestaw wartości funkcji na okręgu. Entropia jej procesu zbliża się do entropii niezależnych bitów dokładnie wtedy, gdy największy niezerowy współczynnik Fouriera dąży do 0. W pobliżu funkcji stałej najmniejszą entropię dają przedziały. Dla każdego stacjonarnego ciągu bitów wariancje liczby jedynek w oknach ograniczają entropię, a dyskretny proces sinusowy osiąga to ograniczenie.
+
+<b>Written proofs, not in Lean:</b> all results. The constant is not computed. <b>Open:</b> the smallest entropy among functions with values 0 and 1.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie wyniki. Stała nie jest obliczona. <b>Otwarte:</b> najmniejsza entropia wśród funkcji o wartościach 0 i 1.
+
+@Uniform hypertrees and simplicial forests
+Jednostajne hiperdrzewa i lasy symplicjalne
+
+Fill in triangles on n points so that no combination of them has zero boundary. Such a set is a forest, and a largest forest is a hypertree. How many are there, and what does a random one look like near a typical edge? The paper answers both questions for hypertrees, for forests with any number of triangles, and in every dimension.
+Wypełnij trójkąty na n punktach tak, by żadna ich kombinacja nie miała zerowego brzegu. Taki zbiór to las, a największy las to hiperdrzewo. Ile ich jest i jak wygląda losowy las w pobliżu typowej krawędzi? Praca odpowiada na oba pytania dla hiperdrzew i dla lasów o dowolnej liczbie trójkątów, w każdym wymiarze.
+
+The number of hypertrees made of triangles grows like cn to the power n²/2 with c = 0.841…. An edge lies in just one triangle with probability 16.1%. András Mészáros had asked for this local picture. Most hypertrees also contain a large core, with about 71.6% of all edges, in which no edge belongs to exactly one triangle. The count works for trees made of faces of a cube too.
+Liczba hiperdrzew z trójkątów rośnie jak cn do potęgi n²/2, gdzie c = 0,841…. Krawędź należy do dokładnie jednego trójkąta z prawdopodobieństwem 16,1%. O ten obraz lokalny pytał András Mészáros. Większość hiperdrzew zawiera też duży rdzeń z około 71,6% wszystkich krawędzi, w którym żadna krawędź nie należy do dokładnie jednego trójkąta. Zliczanie działa też dla drzew ze ścian kostki.
+
+<b>Lean:</b> the lower bound for the number of hypertrees, the finite inequality behind the upper bound, and the rank of the boundary matrix. <b>Written proofs, not in Lean:</b> the upper bound as a limit, the local limits, the forests and the core. <b>Open:</b> the narrow window around the threshold density.
+<b>Lean:</b> dolne ograniczenie liczby hiperdrzew, skończona nierówność potrzebna do górnego i rząd macierzy brzegu. <b>Dowody na piśmie, nie w Leanie:</b> przejście do granicy w górnym ograniczeniu, granice lokalne, lasy i rdzeń. <b>Otwarte:</b> wąskie okno wokół gęstości progowej.
+
+Source 046b5a8
+Źródło 046b5a8
+
+@Collapsible hypertrees
+Hiperdrzewa zapadalne
+
+A hypertree made of triangles is collapsible if it can be taken apart by always removing a triangle that has an edge of its own. How rare is that? The number of collapsible hypertrees on n points grows like cn to the power n²/2, with a constant c between 0.762 and 0.797. For all hypertrees this constant is about 0.841. So from dimension two on a random hypertree is collapsible with exponentially small probability.
+Hiperdrzewo z trójkątów jest zapadalne, jeśli można je rozebrać, za każdym razem usuwając trójkąt, który ma krawędź tylko dla siebie. Jak rzadko się to zdarza? Liczba hiperdrzew zapadalnych na n punktach rośnie jak cn do potęgi n²/2, ze stałą c między 0,762 a 0,797. Dla wszystkich hiperdrzew ta stała wynosi około 0,841. Od wymiaru dwa wzwyż losowe hiperdrzewo jest więc zapadalne z wykładniczo małym prawdopodobieństwem.
+
+The paper answers further questions of Linial and Peled. You can reach every collapsible hypertree made of triangles from every other one by exchanging one triangle at a time. If you go through all triangles in any order and accept those that keep the family collapsible, you end up with almost the maximum. In dimension three and higher some orders lose a fixed share. For trees made of faces of a cube the chance of collapse is exponentially small from dimension three on, but for squares it falls more slowly.
+Praca odpowiada też na inne pytania Liniala i Peleda. Od każdego hiperdrzewa zapadalnego z trójkątów można dojść do każdego innego, wymieniając po jednym trójkącie. Gdy przejrzy się wszystkie trójkąty w dowolnej kolejności i przyjmie te, z którymi rodzina pozostaje zapadalna, wychodzi prawie maksimum. W wymiarze trzy i wyższych niektóre kolejności tracą stały ułamek. Dla drzew ze ścian kostki szansa zapadnięcia jest wykładniczo mała od wymiaru trzy, ale dla kwadratów maleje wolniej.
+
+<b>Lean:</b> the exponentially small probability in every fixed dimension d ≥ 2, a conjecture of Linial and Peled, the bound c ≤ 0.797, the exchanges for triangles and the answer for triangles in any order. <b>Written proofs, not in Lean:</b> the other theorems, among them the existence of the constant and the results on cubes. <b>Open:</b> the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly.
+<b>Lean:</b> wykładniczo małe prawdopodobieństwo w każdym ustalonym wymiarze d ≥ 2, czyli hipoteza Liniala i Peleda, ograniczenie c ≤ 0,797, wymiany dla trójkątów i wynik dla trójkątów w dowolnej kolejności. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe twierdzenia, w tym istnienie stałej i wyniki o kostkach. <b>Otwarte:</b> dokładna wartość stałej, wymiany w wymiarze trzy i wyższych przy więcej niż d + 3 punktach oraz to, czy losowe wymiany szybko mieszają.
+
+@Torsion and finite coefficients in sparse random complexes
+Torsja i współczynniki skończone w rzadkich kompleksach losowych
+
+Join every pair of n points and keep each possible triangle with probability c/n. Can twice a loop be a boundary when the loop itself is not? Łuczak and Peled conjectured that away from one critical density this does not happen. Below that density they were right. Above it they were not.
+Połączmy każdą parę spośród n punktów i zachowajmy każdy możliwy trójkąt z prawdopodobieństwem c/n. Czy dwukrotność pętli może być brzegiem, choć sama pętla nim nie jest? Łuczak i Peled przypuszczali, że poza jedną gęstością krytyczną tak się nie dzieje. Poniżej tej gęstości mieli rację, powyżej nie.
+
+At every density above the critical one a summand of order 2 occurs with probability bounded away from zero, and in dimension 3 and higher with high probability. In sufficiently high dimension every fixed finite abelian group occurs. If instead each edge picks one triangle, the number of independent parity patterns modulo 2 is typically of order n, as Linial and Peled thought conceivable.
+Przy każdej gęstości powyżej krytycznej składnik rzędu 2 występuje z prawdopodobieństwem oddzielonym od zera, a w wymiarze 3 i wyższych z dużym prawdopodobieństwem. W dostatecznie wysokim wymiarze pojawia się każda ustalona skończona grupa abelowa. Jeśli zamiast tego każda krawędź wybiera jeden trójkąt, liczba niezależnych wzorów parzystości modulo 2 jest zwykle rzędu n, co Linial i Peled uważali za możliwe.
+
+<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the critical window and upper bounds for the torsion above it.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> okno krytyczne i górne ograniczenia torsji powyżej niego.
+
+Three working papers are now together in <a>Counting and predicting Hamilton cycles of the hypercube</a>: one on <a>the number of cycles</a>, one on <a>guessing the next step</a> and one on <a>guessing with little memory</a>.
+Trzy wersje robocze są teraz razem w pracy <a>Zliczanie i przewidywanie cykli Hamiltona w hipersześcianie</a>: o <a>liczbie cykli</a>, o <a>zgadywaniu następnego kroku</a> i o <a>zgadywaniu przy małej pamięci</a>.
+
+The working papers on <a>cycle covers</a> and on <a>Hamilton cycles</a> of Cartesian products are now together in <a>How many factors make a Cartesian product Hamiltonian?</a>
+Wersje robocze o <a>pokryciach cyklami</a> i o <a>cyklach Hamiltona</a> w iloczynach kartezjańskich są teraz razem w pracy <a>Ile czynników wystarcza, by iloczyn kartezjański miał cykl Hamiltona?</a>
+
+<a>Counting set families with odd upper counts</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>) and the paper on <a>powers of a poset</a> are now together in <a>Counting subsets with odd upper counts</a>.
+<a>Zliczanie rodzin zbiorów o nieparzystych liczbach nadzbiorów</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>) i praca o <a>potęgach zbioru uporządkowanego</a> są teraz razem w pracy <a>Zliczanie podzbiorów o nieparzystych licznikach górnych</a>.
+
+Five papers and notes are now together in <a>How many perfect matchings?</a> They treat <a>hypergraphs of large minimum degree</a>, graphs <a>without a three-by-three biclique</a>, <a>perfect matchings that share no edges</a>, <a>few perfect matchings under an edge cap</a> and <a>the leading digits of a random permanent</a>.
+Pięć prac i notatek jest teraz razem w pracy <a>Ile jest skojarzeń doskonałych?</a> Dotyczą one <a>hipergrafów o dużym stopniu minimalnym</a>, grafów <a>bez pełnego grafu dwudzielnego trzy na trzy</a>, <a>skojarzeń doskonałych bez wspólnych krawędzi</a>, <a>małej liczby skojarzeń przy ograniczonej liczbie krawędzi</a> i <a>początkowych cyfr losowego permanentu</a>.
+
+Three papers are now together in <a>Constant lists leave the fewest power-free words</a>: <a>Square-free words from adaptive lists</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>), <a>Square-free words from large lists</a> (<a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>) and <a>Power-free words from lists</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>). It also contains the note on <a>the first list change</a>.
+Trzy prace są teraz razem w pracy <a>Stałe listy zostawiają najmniej słów bez powtórzeń</a>: <a>Słowa bezkwadratowe z list dobieranych na bieżąco</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>), <a>Słowa bezkwadratowe z dużych list</a> (<a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>) i <a>Słowa bez potęg tworzone z list</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>). Zawiera ona też notatkę o <a>pierwszej zmianie listy</a>.
+
+<a>Words that avoid tangrams</a> has a second edition. It contains the <a>first edition</a> and the working paper on <a>the cost of avoiding tangrams</a>.
+<a>Słowa unikające tangramów</a> mają drugie wydanie. Obejmuje ono <a>pierwsze wydanie</a> i wersję roboczą o <a>koszcie unikania tangramów</a>.
+
+The papers on <a>Rényi entropy rates</a>, on <a>common words</a> and on <a>random frequencies</a> are now together in <a>Word probabilities of determinantal processes</a>.
+Prace o <a>tempie entropii Rényiego</a>, o <a>wspólnych słowach</a> i o <a>losowych częstościach</a> są teraz razem w pracy <a>Prawdopodobieństwa słów w procesach determinantalnych</a>.
+
+Three papers on prediction are now together in <a>Cut ranks and determinantal prediction</a>. They treat <a>the rank of one cut</a>, <a>the ranks of all cuts</a> and <a>projections</a>.
+Trzy prace o prognozach są teraz razem w pracy <a>Rzędy przekrojów i prognozy w procesach determinantalnych</a>. Dotyczą one <a>rzędu jednego przekroju</a>, <a>rzędów wszystkich przekrojów</a> i <a>rzutów</a>.
+
+The papers on <a>pair information</a>, on <a>extreme entropies</a> and on <a>count variances and the sine process</a> are now together in <a>How pairs control the entropy of a determinantal process</a>.
+Prace o <a>informacji w parach</a>, o <a>skrajnych entropiach</a> i o <a>wariancjach liczebności i procesie sinusowym</a> są teraz razem w pracy <a>Jak pary określają entropię procesu determinantalnego</a>.
+
+The papers on torsion <a>on both sides of the transition</a>, on <a>finite abelian groups</a> and on <a>cocycles of 1-out complexes</a> are now together in <a>Torsion and finite coefficients in sparse random complexes</a>.
+Prace o torsji <a>po obu stronach progu</a>, o <a>skończonych grupach abelowych</a> i o <a>kocyklach kompleksów 1-out</a> są teraz razem w pracy <a>Torsja i współczynniki skończone w rzadkich kompleksach losowych</a>.
+
+Seven papers on hypertrees are now two. <a>Uniform hypertrees and simplicial forests</a> contains the papers on <a>the local limit</a> and on <a>forests</a>. <a>Collapsible hypertrees</a> contains those on <a>the number of collapsible hypertrees</a>, on <a>exchange and sampling</a> and on <a>greedy complexes</a>. The papers on <a>the cost of collapsibility</a> and on <a>cubical trees</a> are divided between the two.
+Z siedmiu prac o hiperdrzewach powstały dwie. <a>Jednostajne hiperdrzewa i lasy symplicjalne</a> obejmują prace o <a>granicy lokalnej</a> i o <a>lasach</a>. <a>Hiperdrzewa zapadalne</a> obejmują prace o <a>liczbie hiperdrzew zapadalnych</a>, o <a>wymianie i losowaniu</a> i o <a>kompleksach budowanych zachłannie</a>. Prace o <a>koszcie zapadalności</a> i o <a>drzewach kostkowych</a> są podzielone między obie.
