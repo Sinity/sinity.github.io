@@ -97,6 +97,18 @@ const catalogue = {
       "context": "The first example passes the cube-free test. Appending AB makes it fail. Allowing squares changes which suffixes can become dangerous and how long the proof has to remember them."
     },
     {
+      "slug": "words-deletions",
+      "title": "Square-free words that survive deletions",
+      "group": "words",
+      "claim": "A word is square-free if no block stands twice in a row. Now someone may delete any one letter, and still no block may repeat. If at every step you are offered five letters, you can always choose one so that the word stays safe for ever. The offers may depend on everything you have written.",
+      "status": "<b>Lean:</b> Theorems 1 to 5, among them all results above. <b>Written proof, not in Lean:</b> a bound for a fixed alphabet, which uses the proof of Dejean’s conjecture. <b>Open:</b> whether four letters suffice for one deletion.",
+      "source": "https://github.com/Sinity/words-from-lists/blob/be90ec50f4d93bb0eab8dcab3b54a4d2b4b8fd24/lean/Check/Deletions.lean",
+      "lean": true,
+      "pdf": "../papers/words-deletions.pdf",
+      "record": "",
+      "context": "A square that appears after deletions was already there as two rows of equal letters with a few unused places in between. The writer therefore avoids all such pairs of rows, whoever deletes the letters later."
+    },
+    {
       "slug": "transversals",
       "title": "Counting independent transversals at twice the maximum degree",
       "group": "choices",
@@ -197,9 +209,9 @@ const catalogue = {
       "title": "The ring bound for soft conflicts up to strength 18/25",
       "group": "choices",
       "claim": "Every clash multiplies the weight of a choice by 1 − u instead of being forbidden. For every u up to 0.72 the total weight of all choices is smallest for the ring, and only for the ring. The earlier paper reached 1/220.",
-      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Computation:</b> an exact interval computation is part of the proof. <b>Open:</b> in general, every u above 18/25, the conjecture included.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/d2083af0a4f63e17bbc10cf2fb77618326da77c3/paper/soft-ring.tex",
-      "lean": false,
+      "status": "<b>Lean:</b> every u up to 1, if each empty group counts with a weight of at least ud/2. <b>Written proof, not in Lean:</b> the bound up to 18/25 without empty groups, and smaller weights for larger u. <b>Computation:</b> an exact interval computation is part of that proof. <b>Open:</b> every u above 18/25 without empty groups, the conjecture included.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/e0b65af9f77245c17891ba664005955e59d15632/lean-soft-conflicts/CheckEmptyRows.lean",
+      "lean": true,
       "pdf": "../papers/soft-ring.pdf",
       "record": "",
       "context": "This is the total weight of the ring if each group has total weight 2. At u = 0 it is 2ⁿ, since clashes cost nothing. At u = 1 it is 2, one for each direction around the ring. The theorem says that no other system has a smaller total for u up to 0.72."
@@ -299,6 +311,30 @@ const catalogue = {
       "pdf": "../papers/odd-upper-counts.pdf",
       "record": "https://hexagonmath.org/2612.05298",
       "context": "Each of the 2ⁿ subsets can be present or absent. Without the rule there are two choices per subset. With the oddness rule the effective number of choices tends to one and a half. This is a geometric average. It does not assert that the decisions are independent."
+    },
+    {
+      "slug": "descent-sets",
+      "title": "How many descent sets are odd",
+      "group": "families",
+      "claim": "Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets? Not exactly, but almost: the share tends to one half very fast as the number of ones in the binary form of n grows.",
+      "status": "<b>Written proof, not in Lean:</b> the limit and the two procedures. <b>Computation:</b> the exact values. The one for seven ones comes from a single program.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/b673836b2325e20e612220b0e13f6ea94d1cd634/descents/odd-descent-sets.tex",
+      "lean": false,
+      "pdf": "../papers/descent-sets.pdf",
+      "record": "",
+      "context": "Here k ≥ 4 is the number of ones in the binary form of n, and N is the largest binomial coefficient in row k. So the bound falls doubly exponentially in k."
+    },
+    {
+      "slug": "odd-powers",
+      "title": "Odd upper counts in powers of a poset",
+      "group": "families",
+      "claim": "Pick some points of an ordered set so that above every picked point, itself included, there is an odd number of picked points. For the subsets of a finite set, the number of ways grows like 3/2 per point. The same constant 3/2 appears for the powers of every finite order in which at least two elements can be compared.",
+      "status": "<b>Written proof, not in Lean:</b> both theorems. They use three facts from the paper on subsets, whose main theorem is in Lean.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/b673836b2325e20e612220b0e13f6ea94d1cd634/powers/odd-upper-counts-in-powers.tex",
+      "lean": false,
+      "pdf": "../papers/odd-powers.pdf",
+      "record": "",
+      "context": "For each point let x say whether it is picked, and y whether the number of picked points strictly above it is odd. Only x = y = 1 is forbidden. Each allowed pair satisfies two of the three equations x = 0, y = 0 and x + y = 1. This is where the 3/2 comes from."
     },
     {
       "slug": "dense-matchings",

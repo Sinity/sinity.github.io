@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Forty-one papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Forty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -152,6 +152,7 @@
       <li><a href="#words-three"><span class="plate ochre"><img src="../figures/words-three.svg" alt=""></span><span>Square-free words from adaptive lists</span></a><span class="pdf"><a href="papers/square-free-lists.pdf" aria-label="PDF: Square-free words from adaptive lists">PDF</a></span></li>
       <li><a href="#words-large"><span class="plate ochre"><img src="../figures/words-large.svg" alt=""></span><span>Square-free words from large lists</span></a><span class="pdf"><a href="papers/square-free-large-lists.pdf" aria-label="PDF: Square-free words from large lists">PDF</a></span></li>
       <li><a href="#words-power"><span class="plate ochre"><img src="../figures/words-power.svg" alt=""></span><span>Power-free words from lists</span></a><span class="pdf"><a href="papers/power-free-lists.pdf" aria-label="PDF: Power-free words from lists">PDF</a></span></li>
+      <li><a href="#words-deletions"><span class="plate ochre"><img src="../figures/words-deletions.svg" alt=""></span><span>Square-free words that survive deletions</span></a><span class="pdf"><a href="papers/words-deletions.pdf" aria-label="PDF: Square-free words that survive deletions">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../figures/transversals.svg" alt=""></span><span>Counting independent transversals at twice the maximum degree</span></a><span class="pdf"><a href="papers/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></span></li>
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
       <li><a href="#four-rows"><span class="plate sky"><img src="../figures/four-rows.svg" alt=""></span><span>Four rows: stability of the ring</span></a><span class="pdf"><a href="papers/four-rows.pdf" aria-label="PDF: Four rows: stability of the ring">PDF</a></span></li>
@@ -169,6 +170,8 @@
       <li><a href="#partial-transversals"><span class="plate sea"><img src="../figures/partial-ring.svg" alt=""></span><span>Partial independent transversals and the ring</span></a><span class="pdf"><a href="papers/partial-transversals.pdf" aria-label="PDF: Partial independent transversals and the ring">PDF</a></span></li>
       <li><a href="#partial-counts"><span class="plate sky"><img src="../figures/partial-counts.svg" alt=""></span><span>Partial independent transversals of a fixed size</span></a><span class="pdf"><a href="papers/partial-counts.pdf" aria-label="PDF: Partial independent transversals of a fixed size">PDF</a></span></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting set families with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-counts.pdf" aria-label="PDF: Counting set families with odd upper counts">PDF</a></span></li>
+      <li><a href="#descent-sets"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How many descent sets are odd</span></a><span class="pdf"><a href="papers/descent-sets.pdf" aria-label="PDF: How many descent sets are odd">PDF</a></span></li>
+      <li><a href="#odd-powers"><span class="plate oxblood"><img src="../figures/odd-powers.svg" alt=""></span><span>Odd upper counts in powers of a poset</span></a><span class="pdf"><a href="papers/odd-powers.pdf" aria-label="PDF: Odd upper counts in powers of a poset">PDF</a></span></li>
       <li><a href="#dense-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>The number of perfect matchings in hypergraphs of large minimum degree</span></a><span class="pdf"><a href="papers/dense-matchings.pdf" aria-label="PDF: The number of perfect matchings in hypergraphs of large minimum degree">PDF</a></span></li>
       <li><a href="#collapse"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Counting labelled rational hypertrees and the exponential cost of collapsibility</span></a><span class="pdf"><a href="papers/collapse.pdf" aria-label="PDF: Counting labelled rational hypertrees and the exponential cost of collapsibility">PDF</a></span></li>
       <li><a href="#local-limit"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>The local limit of uniform rational hypertrees</span></a><span class="pdf"><a href="papers/local-limit.pdf" aria-label="PDF: The local limit of uniform rational hypertrees">PDF</a></span></li>
@@ -393,6 +396,20 @@
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
+    <article id="words-deletions">
+      <figure><div class="plate ochre"><img src="../figures/words-deletions.svg" alt="A row of nine dots, three of them hollow. Lines lead from the six others to a row below in which three colours appear twice."></div><figcaption>Each colour is a letter, and the three rings are three other letters. In the upper word no block stands twice in a row. Delete the rings, and the block of three does.</figcaption></figure>
+      <div>
+        <h3>Square-free words that survive deletions</h3>
+        <p class="claim">A word is square-free if no block stands twice in a row. Now someone may delete any one letter, and still no block may repeat. If at every step you are offered five letters, you can always choose one so that the word stays safe for ever. The offers may depend on everything you have written.</p>
+        <p class="more">Against k deletions k + 14 letters per offer are enough, and k + 2 are too few. So each further deletion costs one letter, up to a bounded error. The rule for choosing is fixed in advance. For one deletion Dębski, Grytczuk and Pawlik had shown that seven letters suffice if the offers do not react to you. They conjecture that four do.</p>
+        <p class="status"><b>Lean:</b> Theorems 1 to 5, among them all results above. <b>Written proof, not in Lean:</b> a bound for a fixed alphabet, which uses the proof of Dejean’s conjecture. <b>Open:</b> whether four letters suffice for one deletion.</p>
+        <p class="links">
+          <a href="papers/words-deletions.pdf" aria-label="Paper (PDF): Square-free words that survive deletions">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/be90ec50f4d93bb0eab8dcab3b54a4d2b4b8fd24/papers/deletions/words-with-deletions.tex" aria-label="Source be90ec5: Square-free words that survive deletions">Source be90ec5</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/be90ec50f4d93bb0eab8dcab3b54a4d2b4b8fd24/lean/Check/Deletions.lean" aria-label="Lean code: Square-free words that survive deletions">Lean code</a>
+        </p>
+      </div>
+    </article>
   </section>
 
   <section class="subject" id="choices">
@@ -549,12 +566,13 @@
       <div>
         <h3>The ring bound for soft conflicts up to strength 18/25</h3>
         <p class="claim">Every clash multiplies the weight of a choice by 1 − u instead of being forbidden. For every u up to 0.72 the total weight of all choices is smallest for the ring, and only for the ring. The earlier paper reached 1/220.</p>
-        <p class="more">This holds for three or more groups of 2d items with at most d clashes per item, for every d. The conjecture of Buys, Kang and Ozeki is the case u = 1. The paper also shows an obstacle on the way there: in one system with 456 groups the ratio to the ring falls when u is very close to 1.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the whole result. <b>Computation:</b> an exact interval computation is part of the proof. <b>Open:</b> in general, every u above 18/25, the conjecture included.</p>
+        <p class="more">This holds for three or more groups of 2d items with at most d clashes per item, for every d. The conjecture of Buys, Kang and Ozeki is the case u = 1. The paper also shows an obstacle on the way there: in one system with 456 groups the ratio to the ring falls when u is very close to 1. If groups may also stay empty, each with a small positive weight, the ring is the minimum for every u up to 1.</p>
+        <p class="status"><b>Lean:</b> every u up to 1, if each empty group counts with a weight of at least ud/2. <b>Written proof, not in Lean:</b> the bound up to 18/25 without empty groups, and smaller weights for larger u. <b>Computation:</b> an exact interval computation is part of that proof. <b>Open:</b> every u above 18/25 without empty groups, the conjecture included.</p>
         <p class="links">
           <a href="papers/soft-ring.pdf" aria-label="Paper (PDF): The ring bound for soft conflicts up to strength 18/25">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/d2083af0a4f63e17bbc10cf2fb77618326da77c3/paper/soft-ring.tex" aria-label="Source d2083af: The ring bound for soft conflicts up to strength 18/25">Source d2083af</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/d2083af0a4f63e17bbc10cf2fb77618326da77c3/computations/soft-ring" aria-label="Exact checks: The ring bound for soft conflicts up to strength 18/25">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/e0b65af9f77245c17891ba664005955e59d15632/paper/soft-ring.tex" aria-label="Source e0b65af: The ring bound for soft conflicts up to strength 18/25">Source e0b65af</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/e0b65af9f77245c17891ba664005955e59d15632/lean-soft-conflicts/CheckEmptyRows.lean" aria-label="Lean code: The ring bound for soft conflicts up to strength 18/25">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/e0b65af9f77245c17891ba664005955e59d15632/computations/soft-ring" aria-label="Exact checks: The ring bound for soft conflicts up to strength 18/25">Exact checks</a>
         </p>
       </div>
     </article>
@@ -700,6 +718,33 @@
         </p>
         <p id="frontier">What remains? The limit gives the leading term of the logarithm. How large is the error after subtracting it?</p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="descent-sets">
+      <figure><div class="plate oxblood"><img src="../figures/descent-sets.svg" alt="A grid of eight by eight squares, half of them bright."></div><figcaption>The 64 possible sets of marks for n = 7, one square each. Bright squares have an odd number of orders. Seven has three ones in binary, and here the share is exactly one half.</figcaption></figure>
+      <div>
+        <h3>How many descent sets are odd</h3>
+        <p class="claim">Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets? Not exactly, but almost: the share tends to one half very fast as the number of ones in the binary form of n grows.</p>
+        <p class="more">Chebikin, Ehrenborg, Pylyavskyy and Readdy had shown that the share depends only on this number of ones. Richard Stanley asked for a formula or a recurrence. The paper gives two exact procedures and a new value, for seven ones. A short formula is not known.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the limit and the two procedures. <b>Computation:</b> the exact values. The one for seven ones comes from a single program.</p>
+        <p class="links">
+          <a href="papers/descent-sets.pdf" aria-label="Paper (PDF): How many descent sets are odd">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/b673836b2325e20e612220b0e13f6ea94d1cd634/descents/odd-descent-sets.tex" aria-label="Source b673836: How many descent sets are odd">Source b673836</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/tree/b673836b2325e20e612220b0e13f6ea94d1cd634/descents" aria-label="Exact checks: How many descent sets are odd">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="odd-powers">
+      <figure><div class="plate oxblood"><img src="../figures/odd-powers.svg" alt="Thirty-six dots in a square, some of them large and bright."></div><figcaption>A grid of six by six points. A point lies above all points to its left and below it. For every bright point, the number of bright points above it, itself included, is odd.</figcaption></figure>
+      <div>
+        <h3>Odd upper counts in powers of a poset</h3>
+        <p class="claim">Pick some points of an ordered set so that above every picked point, itself included, there is an odd number of picked points. For the subsets of a finite set, the number of ways grows like 3/2 per point. The same constant 3/2 appears for the powers of every finite order in which at least two elements can be compared.</p>
+        <p class="more">Grids of any fixed side length are an example. If the count above a point has to be odd exactly for the picked points, the constant does change. For the subsets of a set it is √2, and for grids of side 3 or 4 the fourth root of 2.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> both theorems. They use three facts from the paper on subsets, whose main theorem is in Lean.</p>
+        <p class="links">
+          <a href="papers/odd-powers.pdf" aria-label="Paper (PDF): Odd upper counts in powers of a poset">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/b673836b2325e20e612220b0e13f6ea94d1cd634/powers/odd-upper-counts-in-powers.tex" aria-label="Source b673836: Odd upper counts in powers of a poset">Source b673836</a>
+        </p>
       </div>
     </article>
     <article id="dense-matchings">

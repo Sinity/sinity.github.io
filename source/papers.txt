@@ -51,3 +51,6 @@ covers                     hypertrees                covers.pdf
 one-out                    hypertrees                one-out.pdf
 torsion                    hypertrees                torsion.pdf
 four-rows                  independent-transversals  paper/four-rows.pdf
+words-deletions            words-from-lists          papers/deletions/words-with-deletions.pdf
+descent-sets               odd-upper-counts          descents/odd-descent-sets.pdf
+odd-powers                 odd-upper-counts          powers/odd-upper-counts-in-powers.pdf

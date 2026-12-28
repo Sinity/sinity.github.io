@@ -511,3 +511,33 @@ F is the number of choices divided by d⁴, and E the number of clashes divided 
 F to liczba wyborów podzielona przez d⁴, a E to liczba konfliktów podzielona przez d². Gdy nie brakuje żadnego konfliktu, E wynosi 4. W zlicza pary konfliktów, które prowadzą od jednego elementu do dwóch różnych grup, a T trójkąty konfliktów, w obu przypadkach po podzieleniu przez d³.
 Every triangle contains three such pairs, so the new term is never negative. It is zero only if each item has all its clashes in one group. When no clash is missing, that leaves the ring as the only minimum.
 Każdy trójkąt zawiera trzy takie pary, więc nowy składnik nigdy nie jest ujemny. Jest zerem tylko wtedy, gdy każdy element ma wszystkie konflikty w jednej grupie. Jeśli żadnego konfliktu nie brakuje, jedynym minimum pozostaje krąg.
+
+words-deletions
+Keep equal letters far apart
+Trzymaj równe litery daleko od siebie
+k + 3 &nbsp;≤&nbsp; letters needed &nbsp;≤&nbsp; k + 14
+k + 3 &nbsp;≤&nbsp; potrzebne litery &nbsp;≤&nbsp; k + 14
+A square that appears after deletions was already there as two rows of equal letters with a few unused places in between. The writer therefore avoids all such pairs of rows, whoever deletes the letters later.
+Kwadrat, który pojawia się po usunięciach, istniał już wcześniej jako dwa rzędy równych liter z kilkoma nieużytymi miejscami. Piszący unika więc wszystkich takich par rzędów, niezależnie od tego, kto później usunie litery.
+Every unfinished pair of rows gets a weight that grows as it comes closer to completion. The rule picks a letter that keeps the total weight small. For one deletion a finite table with 1914 states does this with five letters.
+Każda nieukończona para rzędów dostaje wagę, która rośnie, gdy zbliża się do końca. Reguła wybiera literę, przy której łączna waga pozostaje mała. Dla jednego usunięcia skończona tabela o 1914 stanach robi to przy pięciu literach.
+
+descent-sets
+Parity becomes a count of chains
+Parzystość jako liczba łańcuchów
+| share of odd sets − ½ | &nbsp;≤&nbsp; ½ · 2<sup>−c √(N / k³)</sup>
+| udział nieparzystych − ½ | &nbsp;≤&nbsp; ½ · 2<sup>−c √(N / k³)</sup>
+Here k ≥ 4 is the number of ones in the binary form of n, and N is the largest binomial coefficient in row k. So the bound falls doubly exponentially in k.
+Tutaj k ≥ 4 to liczba jedynek w zapisie dwójkowym n, a N to największy współczynnik dwumianowy w wierszu k. Oszacowanie maleje więc podwójnie wykładniczo względem k.
+Modulo 2 the count of orders equals a count of chains of subsets of a set with k elements, in which each subset is allowed by a fair coin. If one coin in the middle layer still matters, it makes odd and even equally likely. The proof shows that this almost always happens.
+Modulo 2 liczba kolejności równa się liczbie łańcuchów podzbiorów zbioru k-elementowego, w których o każdym podzbiorze decyduje rzut monetą. Jeśli choć jedna moneta w środkowej warstwie ma jeszcze znaczenie, parzyste i nieparzyste są równie prawdopodobne. Dowód pokazuje, że dzieje się tak prawie zawsze.
+
+odd-powers
+Three equations, one of them at random
+Trzy równania, losowo jedno z nich
+number of ways = (3/2 + o(1))<sup>number of points</sup>
+liczba sposobów = (3/2 + o(1))<sup>liczba punktów</sup>
+For each point let x say whether it is picked, and y whether the number of picked points strictly above it is odd. Only x = y = 1 is forbidden. Each allowed pair satisfies two of the three equations x = 0, y = 0 and x + y = 1. This is where the 3/2 comes from.
+Dla każdego punktu niech x mówi, czy go wybrano, a y, czy liczba wybranych punktów ściśle nad nim jest nieparzysta. Zabronione jest tylko x = y = 1. Każda dozwolona para spełnia dwa z trzech równań x = 0, y = 0 i x + y = 1. Stąd bierze się 3/2.
+A power of any such order splits into many copies of the subsets of a set, arranged one after another. The known bound applies to each copy, whatever has been picked above it.
+Potęga każdego takiego porządku rozpada się na wiele kopii podzbiorów zbioru, ułożonych jedna za drugą. Do każdej kopii stosuje się znane ograniczenie, niezależnie od tego, co wybrano nad nią.

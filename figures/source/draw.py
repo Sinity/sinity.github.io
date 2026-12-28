@@ -461,6 +461,40 @@ def four_rows():
     body = [f'<rect class="p" x="{f(80 * c - (44 if s_ else 15))}" y="{f(80 * s_ - (15 if s_ else 44))}" width="{88 if s_ else 30}" height="{30 if s_ else 88}" rx="15"/>' for c, s_ in ((0, -1), (1, 0), (0, 1), (-1, 0))]
     body += [line(*at(u), *at(v), "q", 2.6) for u, v in kept] + [line(*at(u), *at(v), "r", 5) for u, v in new]
     save("four-rows", SKY, -118, -118, 236, 236, body + [dot(*at(v), 7.5, "b" if v in two else "a") for v in I])
+def words_deletions():
+    """A square-free word of nine letters, and what is left after three deletions."""
+    word, cut = "axbcyabzc", {1, 4, 7}; rest = [i for i in range(9) if i not in cut]
+    square = lambda w: any(w[i:i + m] == w[i + m:i + 2 * m] for m in range(1, len(w) // 2 + 1) for i in range(len(w) - 2 * m + 1))
+    left = "".join(word[i] for i in rest); assert not square(word) and left == "abcabc" and square(left)
+    X, Y = lambda i: (i - 4) * 25, lambda k: (k - 2.5) * 25; body = [f'<rect class="p" x="{f(Y(a) - 14)}" y="38" width="78" height="28" rx="14"/>' for a in (0, 3)]
+    body += [line(X(i), -48, Y(k), 52, "q", 2) for k, i in enumerate(rest)] + [f'<circle fill="{OCHRE["g"]}" stroke="{OCHRE["m"]}" cx="{f(X(i))}" cy="-48" r="8" stroke-width="2.6"/>' for i in sorted(cut)]
+    save("words-deletions", OCHRE, -118, -118, 236, 236, body + [dot(X(i), -48, 9.5, word[i]) for i in rest] + [dot(Y(k), 52, 9.5, left[k]) for k in range(6)])
+def descent_sets():
+    """The 64 descent sets of permutations of 1..7; bright if the number of permutations is odd."""
+    n = 7; odd = []
+    for S in range(64):
+        b = 0
+        for T in range(64):
+            if T & ~S: continue
+            c = [0] + [i for i in range(1, n) if T >> (i - 1) & 1] + [n]; m = math.factorial(n)
+            for u, v in zip(c, c[1:]): m //= math.factorial(v - u)
+            b += (-1)**(S ^ T).bit_count() * m
+        assert b > 0; odd.append(b % 2)
+    assert sum(odd) == 32
+    save("descent-sets", OXBLOOD, -118, -118, 236, 236, [f'<rect class="{"c" if x else "p"}" x="{f((k % 8 - 4) * 25 + 1.5)}" y="{f((k // 8 - 4) * 25 + 1.5)}" width="22" height="22" rx="4"/>' for k, x in enumerate(odd)])
+def odd_powers():
+    """An odd subset of the product of two chains with six elements."""
+    n = 6
+    def subset(seed):
+        rng, S = random.Random(seed), set()
+        for x, y in sorted(product(range(n), repeat=2), key=lambda p: -sum(p)):
+            if sum(u >= x and v >= y for u, v in S) % 2 == 0 and rng.random() < .6: S.add((x, y))
+        return S
+    S = max(map(subset, range(200)), key=lambda S: (len({x for x, _ in S}) + len({y for _, y in S}), -abs(len(S) - 13)))
+    assert all(sum(u >= x and v >= y for u, v in S) % 2 for x, y in S)
+    at = lambda k: (k - 2.5) * 34
+    body = [line(at(k), at(0), at(k), at(5), "q", 1.8) for k in range(n)] + [line(at(0), at(k), at(5), at(k), "q", 1.8) for k in range(n)]
+    save("odd-powers", OXBLOOD, -118, -118, 236, 236, body + [dot(at(x), -at(y), 10 if (x, y) in S else 4, "c" if (x, y) in S else "a") for x, y in product(range(n), repeat=2)])
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -716,7 +750,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

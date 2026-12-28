@@ -33,8 +33,8 @@ Ile kwadratów musi mieć bok nieparzysty i co się dzieje, gdy kilka z nich usu
 Words without repetitions
 Słowa bez powtórzeń
 
-Someone offers you letters at every step. Which offers leave the fewest words? Three papers.
-W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zostaje najmniej słów? Trzy prace.
+Someone offers you letters at every step. Which offers leave the fewest words? Four papers.
+W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zostaje najmniej słów? Cztery prace.
 
 Choosing and counting
 Wybieranie i zliczanie
@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Forty-one papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Czterdzieści jeden prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Forty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Czterdzieści cztery prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -777,8 +777,8 @@ Przeczytaj trzeci wiersz od końca. Iloczyn 8 jednakowych liczb daje 43. Każda 
 ↑ Six questions
 ↑ Sześć pytań
 
-Each member must be a subset of an odd number of members, including itself. How many families qualify? Two papers.
-Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, wliczając siebie. Ile rodzin spełnia ten warunek? Dwie prace.
+Each member must be a subset of an odd number of members, including itself. How many families qualify? Four papers.
+Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, wliczając siebie. Ile rodzin spełnia ten warunek? Cztery prace.
 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
@@ -1153,16 +1153,16 @@ Source 2cf2ae0
 Źródło 2cf2ae0
 
 @The ring bound for soft conflicts up to strength 18/25
-Ograniczenie z pierścieniem dla konfliktów o sile do 18/25
+Oszacowanie przez krąg dla konfliktów o sile do 18/25
 
 Every clash multiplies the weight of a choice by 1 − u instead of being forbidden. For every u up to 0.72 the total weight of all choices is smallest for the ring, and only for the ring. The earlier paper reached 1/220.
 Każdy konflikt mnoży wagę wyboru przez 1 − u, zamiast być zakazany. Dla każdego u do 0,72 łączna waga wszystkich wyborów jest najmniejsza dla kręgu i tylko dla niego. Poprzednia praca dochodziła do 1/220.
 
-This holds for three or more groups of 2d items with at most d clashes per item, for every d. The conjecture of Buys, Kang and Ozeki is the case u = 1. The paper also shows an obstacle on the way there: in one system with 456 groups the ratio to the ring falls when u is very close to 1.
-Wynik obejmuje co najmniej trzy grupy po 2d elementów i najwyżej d konfliktów na element, dla każdego d. Hipoteza Buysa, Kanga i Ozekiego to przypadek u = 1. Praca pokazuje też przeszkodę na tej drodze: w pewnym układzie 456 grup stosunek do kręgu maleje, gdy u jest bardzo bliskie 1.
+This holds for three or more groups of 2d items with at most d clashes per item, for every d. The conjecture of Buys, Kang and Ozeki is the case u = 1. The paper also shows an obstacle on the way there: in one system with 456 groups the ratio to the ring falls when u is very close to 1. If groups may also stay empty, each with a small positive weight, the ring is the minimum for every u up to 1.
+Wynik obejmuje co najmniej trzy grupy po 2d elementów i najwyżej d konfliktów na element, dla każdego d. Hipoteza Buysa, Kanga i Ozekiego to przypadek u = 1. Praca pokazuje też przeszkodę na tej drodze: w pewnym układzie 456 grup stosunek do kręgu maleje, gdy u jest bardzo bliskie 1. Jeśli grupy mogą też pozostać puste, każda z małą dodatnią wagą, krąg daje minimum dla każdego u do 1.
 
-<b>Written proof, not in Lean:</b> the whole result. <b>Computation:</b> an exact interval computation is part of the proof. <b>Open:</b> in general, every u above 18/25, the conjecture included.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Obliczenia:</b> częścią dowodu jest dokładny rachunek na przedziałach. <b>Otwarte:</b> w ogólności każde u większe niż 18/25, łącznie z hipotezą.
+<b>Lean:</b> every u up to 1, if each empty group counts with a weight of at least ud/2. <b>Written proof, not in Lean:</b> the bound up to 18/25 without empty groups, and smaller weights for larger u. <b>Computation:</b> an exact interval computation is part of that proof. <b>Open:</b> every u above 18/25 without empty groups, the conjecture included.
+<b>Lean:</b> każde u do 1, jeśli każda pusta grupa liczy się z wagą co najmniej ud/2. <b>Dowód na piśmie, nie w Leanie:</b> ograniczenie do 18/25 bez pustych grup oraz mniejsze wagi przy większych u. <b>Obliczenia:</b> częścią tego dowodu jest dokładny rachunek na przedziałach. <b>Otwarte:</b> każde u większe niż 18/25 bez pustych grup, łącznie z hipotezą.
 
 Total weight of all choices in the ring of six groups, as u grows from 0 to 1. The solid part is where the ring is proved to be the minimum. The dashed part is open.
 Łączna waga wszystkich wyborów w kręgu sześciu grup, gdy u rośnie od 0 do 1. Na odcinku ciągłym udowodniono, że krąg daje minimum. Odcinek przerywany jest otwarty.
@@ -1170,8 +1170,8 @@ Total weight of all choices in the ring of six groups, as u grows from 0 to 1. T
 A falling curve, solid over almost three quarters of the width and dashed after that.
 Malejąca krzywa, ciągła na prawie trzech czwartych szerokości, a dalej przerywana.
 
-Source d2083af
-Źródło d2083af
+Source e0b65af
+Źródło e0b65af
 
 @When does an independent transversal survive?
 Kiedy przetrwa transwersala niezależna?
@@ -1547,3 +1547,63 @@ Cztery grupy po cztery kropki w kręgu. Dwie czerwone linie biegną między grup
 
 Source c6363f9
 Źródło c6363f9
+
+@Square-free words that survive deletions
+Słowa bezkwadratowe odporne na usuwanie liter
+
+A word is square-free if no block stands twice in a row. Now someone may delete any one letter, and still no block may repeat. If at every step you are offered five letters, you can always choose one so that the word stays safe for ever. The offers may depend on everything you have written.
+Słowo jest bezkwadratowe, jeśli żaden blok nie stoi dwa razy z rzędu. Teraz ktoś może usunąć dowolną jedną literę, a blok nadal nie może się powtórzyć. Jeśli w każdym kroku dostajesz do wyboru pięć liter, zawsze możesz wybrać tak, by słowo na zawsze pozostało bezpieczne. Oferty mogą zależeć od wszystkiego, co już napisano.
+
+Against k deletions k + 14 letters per offer are enough, and k + 2 are too few. So each further deletion costs one letter, up to a bounded error. The rule for choosing is fixed in advance. For one deletion Dębski, Grytczuk and Pawlik had shown that seven letters suffice if the offers do not react to you. They conjecture that four do.
+Przeciw k usunięciom wystarcza k + 14 liter w każdej ofercie, a k + 2 to za mało. Każde kolejne usunięcie kosztuje więc jedną literę, z ograniczonym błędem. Reguła wyboru jest ustalona z góry. Dla jednego usunięcia Dębski, Grytczuk i Pawlik pokazali, że wystarcza siedem liter, jeśli oferty nie reagują na wybory. Przypuszczają, że wystarczą cztery.
+
+<b>Lean:</b> Theorems 1 to 5, among them all results above. <b>Written proof, not in Lean:</b> a bound for a fixed alphabet, which uses the proof of Dejean’s conjecture. <b>Open:</b> whether four letters suffice for one deletion.
+<b>Lean:</b> twierdzenia od 1 do 5, w tym wszystkie wyniki powyżej. <b>Dowód na piśmie, nie w Leanie:</b> ograniczenie dla stałego alfabetu, które korzysta z dowodu hipotezy Dejean. <b>Otwarte:</b> czy przy jednym usunięciu wystarczą cztery litery.
+
+Each colour is a letter, and the three rings are three other letters. In the upper word no block stands twice in a row. Delete the rings, and the block of three does.
+Każdy kolor to litera, a trzy kółka to trzy inne litery. W górnym słowie żaden blok nie stoi dwa razy z rzędu. Po usunięciu kółek blok trzech liter już się powtarza.
+
+A row of nine dots, three of them hollow. Lines lead from the six others to a row below in which three colours appear twice.
+Rząd dziewięciu kropek, w tym trzy puste. Od sześciu pozostałych biegną linie do dolnego rzędu, w którym trzy kolory występują dwukrotnie.
+
+Source be90ec5
+Źródło be90ec5
+
+@How many descent sets are odd
+Ile zbiorów spadków jest nieparzystych
+
+Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets? Not exactly, but almost: the share tends to one half very fast as the number of ones in the binary form of n grows.
+Zapisz liczby od 1 do n w dowolnej kolejności i zaznacz miejsca, po których następna liczba jest mniejsza. Dla każdego zbioru zaznaczeń policz kolejności, które go dają. Czy ta liczba jest nieparzysta dla połowy zbiorów? Nie dokładnie, ale prawie: udział dąży bardzo szybko do jednej drugiej, gdy rośnie liczba jedynek w zapisie dwójkowym n.
+
+Chebikin, Ehrenborg, Pylyavskyy and Readdy had shown that the share depends only on this number of ones. Richard Stanley asked for a formula or a recurrence. The paper gives two exact procedures and a new value, for seven ones. A short formula is not known.
+Chebikin, Ehrenborg, Pylyavskyy i Readdy pokazali, że udział zależy tylko od tej liczby jedynek. Richard Stanley zapytał o wzór albo rekurencję. Praca podaje dwie dokładne procedury i nową wartość, dla siedmiu jedynek. Krótkiego wzoru nie znamy.
+
+<b>Written proof, not in Lean:</b> the limit and the two procedures. <b>Computation:</b> the exact values. The one for seven ones comes from a single program.
+<b>Dowód na piśmie, nie w Leanie:</b> granica i obie procedury. <b>Obliczenia:</b> dokładne wartości. Ta dla siedmiu jedynek pochodzi z jednego programu.
+
+The 64 possible sets of marks for n = 7, one square each. Bright squares have an odd number of orders. Seven has three ones in binary, and here the share is exactly one half.
+64 możliwe zbiory zaznaczeń dla n = 7, każdy jako jedno pole. Jasne pola mają nieparzystą liczbę kolejności. Siedem ma w zapisie dwójkowym trzy jedynki, a udział wynosi tu dokładnie połowę.
+
+A grid of eight by eight squares, half of them bright.
+Siatka osiem na osiem pól, z których połowa jest jasna.
+
+Source b673836
+Źródło b673836
+
+@Odd upper counts in powers of a poset
+Nieparzyste liczby górne w potęgach zbioru uporządkowanego
+
+Pick some points of an ordered set so that above every picked point, itself included, there is an odd number of picked points. For the subsets of a finite set, the number of ways grows like 3/2 per point. The same constant 3/2 appears for the powers of every finite order in which at least two elements can be compared.
+Wybierz punkty zbioru uporządkowanego tak, by nad każdym wybranym punktem, licząc jego samego, leżała nieparzysta liczba wybranych punktów. Dla podzbiorów zbioru skończonego liczba sposobów rośnie jak 3/2 na punkt. Ta sama stała 3/2 pojawia się dla potęg każdego skończonego porządku, w którym co najmniej dwa elementy da się porównać.
+
+Grids of any fixed side length are an example. If the count above a point has to be odd exactly for the picked points, the constant does change. For the subsets of a set it is √2, and for grids of side 3 or 4 the fourth root of 2.
+Przykładem są kraty o dowolnej ustalonej długości boku. Jeśli liczba nad punktem ma być nieparzysta dokładnie dla wybranych punktów, stała się zmienia. Dla podzbiorów zbioru wynosi √2, a dla krat o boku 3 lub 4 pierwiastek czwartego stopnia z 2.
+
+<b>Written proof, not in Lean:</b> both theorems. They use three facts from the paper on subsets, whose main theorem is in Lean.
+<b>Dowód na piśmie, nie w Leanie:</b> oba twierdzenia. Korzystają z trzech faktów z pracy o podzbiorach, której główne twierdzenie jest w Leanie.
+
+A grid of six by six points. A point lies above all points to its left and below it. For every bright point, the number of bright points above it, itself included, is odd.
+Krata sześć na sześć punktów. Punkt leży nad wszystkimi punktami na lewo i poniżej. Dla każdego jasnego punktu liczba jasnych punktów nad nim, wraz z nim samym, jest nieparzysta.
+
+Thirty-six dots in a square, some of them large and bright.
+Trzydzieści sześć kropek w kwadracie, niektóre duże i jasne.
