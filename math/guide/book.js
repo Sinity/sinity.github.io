@@ -75,7 +75,7 @@
     const terms=fold(q.value.trim()).split(' ').filter(Boolean);
     const allTerms=s=>terms.every(word=>s.includes(word));
     const valid=rows.filter(r=>(!topic.value||topic.value===r.topic)&&
-      (!kind.value||kind.value===r.kind||(kind.value==='complete'&&r.row.dataset.coverage==='complete')||(kind.value==='lean'&&r.lean)));
+      (!kind.value||kind.value===r.kind||kind.value===r.row.dataset.principal||(kind.value==='complete'&&r.row.dataset.coverage==='complete')||(kind.value==='lean'&&r.lean)));
     const deep=full.checked && terms.length>0;
     matches.hidden=true;matches.replaceChildren();library.hidden=deep;
     q.placeholder=full.checked?t('Search inside the PDFs, e.g. torsion','Szukaj w PDF, np. torsion'):q.getAttribute('aria-label');

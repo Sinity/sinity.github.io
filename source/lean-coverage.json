@@ -4,10 +4,15 @@
     "sha256": "2ddafa6096f644730a5d84416ca7bc478aa536b68f69f616ea5b4d89c9f53bc4",
     "source": "https://github.com/Sinity/independent-transversals/blob/c376a7b1d8713bb94736c58393ed1f796a9d732a/lean-two-inequalities/Chains.lean#L163"
   },
+  "collapse": {
+    "level": "partial",
+    "sha256": "8e1143248a1c063ad4bea8336bf0f7222db5858439bb4f6b5a0385f08d6e3d37",
+    "source": "https://github.com/Sinity/hypertrees/tree/422c916dc43db1283597477f15ba531f675bc045/lean-rarity"
+  },
   "collapsible": {
     "level": "partial",
-    "sha256": "ab952b9431fef880d715bb48de5e187354882e65c1501d4e9d307dd2ee5728fd",
-    "source": "https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/lean/Codes.lean#L546"
+    "sha256": "2a174f71e339461f7db6dc7ed577696f9390e9f3acdd576d3e9a231f7ced254d",
+    "source": "https://github.com/Sinity/hypertrees/blob/422c916dc43db1283597477f15ba531f675bc045/lean-rarity/Two.lean#L423"
   },
   "connected": {
     "level": "partial",
@@ -133,8 +138,13 @@
   },
   "twin-free": {
     "level": "partial",
-    "sha256": "b7c9c8353c302f72deacfc7f48b6393446cb7d4a3c3689c2d2d80d70ffe81ec7",
+    "sha256": "24b644097b5c7eaab64cce703506a3a302e0a296af827077abc74d63c10b8f92",
     "source": "https://github.com/Sinity/independent-sets/blob/3193a5a5f753d1c62235948986af1883a6c32bdf/twin-free/lean/Twin.lean"
+  },
+  "twin-free-cliques": {
+    "level": "partial",
+    "sha256": "3a9a3ede3bb3cf245b06e4b08272e96bf30fa86819ea3051bd7f576b26a4184b",
+    "source": "https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free-cliques/Trace.lean#L1117"
   },
   "variance": {
     "level": "partial",

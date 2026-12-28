@@ -13,6 +13,9 @@ def data(name):
     return entries
 def txt(s):
     return ' '.join(unescape(re.sub('<[^>]*>','',s)).replace('\xad','').replace('\xa0',' ').split())
+def inline(s):
+    """Keep the inline mathematics. Without it an exponent would read as a factor."""
+    return re.sub(r'<(?!/?(?:b|i|sup|sub)>)[^>]*>','',s).strip()
 def match(pattern,s):
     return re.search(pattern,s,re.S)[1]
 def picture(t):
@@ -158,6 +161,7 @@ def make(base,pl):
     toc=label(L('Overview','Przegląd'))+navrow('start',L('Introduction','Wprowadzenie'),'⌂')+navrow('lab',L('Experiments','Eksperymenty'),'◇')+navrow('recent',L('New results','Nowe wyniki'),'+')+navrow('all',L('Paper index','Spis prac'),'≡')
     toc+=label(L('Chapters','Rozdziały'))+''.join(navrow(k,navnames[k],f'{i+1:02}') for i,k in enumerate(ids))
     toc+=label(L('Reference','Materiały'))+navrow('open',L('Open questions','Otwarte pytania'),'?')+navrow('glossary',L('Glossary','Słownik'),'Aa')+navrow('methods',L('Proofs & checks','Weryfikacja'),'✓')+navrow('history',L('Earlier versions','Starsze wersje'),'↺')
+    toc=toc.replace(navrow('all',L('Paper index','Spis prac'),'≡'),navrow('collections',L('Research by question','Badania według pytań'),'§')+navrow('all',L('Source index','Indeks źródeł'),'≡'))
     count=len(records)
     pdfindex=ROOT/'math/pages.json'
     pdfs=json.loads(pdfindex.read_text()) if pdfindex.exists() else {}
@@ -218,7 +222,7 @@ def make(base,pl):
 <div id="dimensions" class="jscontrol" role="group" aria-label="{L('Dimension','Wymiar')}">{''.join(f'<button data-d="{i}" aria-pressed="{str(i==5).lower()}">{i}D</button>' for i in [3,4,5,6])}</div></div>
 <noscript><img src="{root}figures/connected-wide.svg" alt="{L('Connected squares','Połączone kwadraty')}"></noscript>
 </div></header>'''
-    stats=[('all',count-len(working),'Research papers|Prace badawcze'),('working',len(working),'Working papers|Wersje robocze'),('lab',len(groups),'Chapters|Rozdziały'),('open',10,'Open questions|Otwarte pytania')]
+    stats=[('collections',len((ROOT/'source/collections.txt').read_text().splitlines()),'Collections|Zbiory wyników'),('working',len(working),'Working papers|Wersje robocze'),('lab',len(groups),'Chapters|Rozdziały'),('open',10,'Open questions|Otwarte pytania')]
     top+='<div class="stats">'+''.join(a('#'+k,f'<b>{n}</b>{T(name)}') for k,n,name in stats)+'</div>'
     top+=f'''<p class="byline">{L('AI systems developed the proofs, code and text under Sinity’s direction. No human peer review is claimed.','Dowody, kod i tekst opracowały systemy AI pod kierunkiem Sinity. Prace nie przeszły recenzji naukowej.')} {a('#methods',L('How the proofs are checked','Jak sprawdzamy dowody')+' ↗')}</p>'''
     top+=f'<section id="lab"><span id="guide"></span><div class="subhead"><h2>{L("Start with an experiment","Zacznij od eksperymentu")}</h2><a href="#experiments">{L("All experiments","Wszystkie eksperymenty")} ↓</a></div><div class="posters">'
@@ -240,12 +244,47 @@ def make(base,pl):
     ]
     news=''.join(a('#'+k,'<strong>'+T(h)+' ↗</strong><span>'+T(t)+'</span>') for k,h,t in highlights)
     top+='<section id="recent"><div class="subhead"><h2>'+L('New results','Nowe wyniki')+'</h2>'+label(L('28 December 2026','28 grudnia 2026'))+'</div><div class="news">'+news+'</div></section>'
-    alltitle=L('Paper index','Spis prac')
+    series=[r.split('|') for r in (ROOT/'source/collections.txt').read_text().splitlines() if r]
+    members=[s for _,_,ss,_,_ in series for s in ss.split()]
+    assert len(set(members))==len(members) and set(members)==set(records), set(members)^set(records)
+    proof_labels={
+        'complete':L('Full edition','Pełna weryfikacja'),
+        'main-proved':L('Main result in Lean','Główny wynik w Leanie'),
+        'conditional':L('Conditional proof','Dowód warunkowy'),
+        'component':L('Selected steps in Lean','Wybrane kroki w Leanie'),
+        'written':L('Written proof','Dowód pisemny'),
+        'exploratory':L('Exploratory','Wstępne badania'),
+        'unknown':L('Scope under review','Zakres do sprawdzenia')}
+    claims=json.loads((ROOT/'source/principal.json').read_text())
+    def proof_scope(slug):
+        slug_pdf=records[slug][-1].split('math/')[-1]
+        entry=claims.get(slug,{})
+        if coverage(slug)=='complete': return 'complete'
+        if entry.get('sha256')!=pdfs[slug_pdf]['sha256']: return 'unknown'
+        if not pl and entry['evidence'] not in txt(records[slug][1]): return 'unknown'
+        assert entry['level']!='complete' and entry['evidence'].strip()
+        return entry['level']
+    overview='<p>'+L('Read each question as a whole. Each section links to the original proof and its exact scope. Labels summarise the authors’ proof notes. Only a full edition has a separate audit of all claims.','Każde pytanie łączy powiązane wyniki. Odsyłacze prowadzą do dowodów i opisu ich zakresu. Etykiety streszczają informacje autorów. Pełna weryfikacja wymaga osobnego audytu wszystkich twierdzeń.')+'</p>'
+    for i,(en,pol,items,qen,qpl) in enumerate(series,1):
+        content='<p><strong>'+escape(L(qen,qpl))+'</strong></p>'
+        for slug in items.split():
+            _,b,title,pdf=records[slug]
+            claim=re.search(r'<p class="claim">(.*?)</p>',b,re.S)
+            status=re.search(r'<p class="status">(.*?)</p>',b,re.S)
+            tag=proof_labels[proof_scope(slug)]
+            if slug in working: tag=L('Working paper','Wersja robocza')+' · '+tag
+            content+=f'<h4>{reference(slug)}</h4><p>{inline(claim[1] if claim else b.split("<br>")[-1])}</p>'
+            content+='<p class="fine">'+a(pdf,'PDF ↗')+' · '+tag+' · '+(inline(status[1]) if status else a('#'+slug,L('Proof notes','Opis dowodu')))+'</p>'
+            if slug=='two-inequalities':content+=a(local+'preprints/deletions/deletions.pdf',L('Deletion supplement','Dodatek o usuwaniu wierszy'))
+        overview+=det(f'<i>{i:02}</i> <span>{escape(L(en,pol))}</span>',content)
+    top+=section('collections',L('Research by question','Badania według pytań'),L('Collected results','Zebrane wyniki'),overview)
+
+    alltitle=L('Source index','Indeks źródeł')
     searchtext=L('Search titles, results and proof notes','Szukaj w tytułach, wynikach i opisach dowodów')
     filters=f'''<div class="filter jscontrol">
     <div class="filters"><input id="query" type="search" aria-label="{searchtext}" placeholder="{searchtext}">
     <select id="topic" aria-label="{L('Subject','Temat')}"><option value="">{L('All subjects','Wszystkie tematy')}</option>{''.join(f'<option value="{k}">{v}</option>' for k,v in navnames.items())}</select>
-    <select id="kind" aria-label="{L('Document type','Rodzaj dokumentu')}"><option value="">{L('All papers','Wszystkie prace')}</option><option value="main">{L('Research papers','Prace badawcze')}</option><option value="draft">{L('Working papers','Wersje robocze')}</option><option value="complete">{L('Complete Lean proofs only','Tylko pełna weryfikacja w Leanie')}</option><option value="lean">{L('With a Lean link','Z odsyłaczem do Leana')}</option></select></div>
+    <select id="kind" aria-label="{L('Document type','Rodzaj dokumentu')}"><option value="">{L('All papers','Wszystkie prace')}</option><option value="main">{L('Published sources','Opublikowane źródła')}</option><option value="draft">{L('Working papers','Wersje robocze')}</option><option value="complete">{L('Complete Lean proofs only','Tylko pełna weryfikacja w Leanie')}</option>{''.join(f'<option value="{code}">{name}</option>' for code,name in proof_labels.items() if code!='complete')}<option value="lean">{L('With a Lean link','Z odsyłaczem do Leana')}</option></select></div>
     <div class="filterbar"><label><input id="full" type="checkbox"> {L(f'Search inside the PDFs in English ({npages} pages)',f'Szukaj w angielskich plikach PDF ({npages} stron)')}</label><button id="clear">{L('Clear','Wyczyść')}</button></div></div>
     <div id="summary" role="status"></div><div id="matches" hidden></div>'''
     lib=''
@@ -256,7 +295,7 @@ def make(base,pl):
         lean=next(((url,t) for url,t in links(primary) if ('Lean' in t and ('github.com' in url or '.lean' in url))),None)
         level=coverage(slug)
         chip=a(lean[0],badges[level]+' ↗','lean') if lean else ''
-        lib+=f'<li data-coverage="{level}" data-slug="{slug}" data-topic="{k}" data-kind="{("draft" if draft else "main")}" data-path="{pdf.split("math/")[-1]}"><a class="entry" href="#{slug}"><i>{nums[slug]}</i><span>{title}<small>{navnames[k]}</small></span></a>{chip}<a href="{pdf}" aria-label="PDF · {escape(txt(title))}" class="pdf">PDF</a></li>\n'
+        lib+=f'<li data-principal="{proof_scope(slug)}" data-coverage="{level}" data-slug="{slug}" data-topic="{k}" data-kind="{("draft" if draft else "main")}" data-path="{pdf.split("math/")[-1]}"><a class="entry" href="#{slug}"><i>{nums[slug]}</i><span>{title}<small>{navnames[k]}</small></span></a>{chip}<a href="{pdf}" aria-label="PDF · {escape(txt(title))}" class="pdf">PDF</a></li>\n'
     lib=lib.replace('<h3 id="working">','</ul><h3 id="working">').replace('</h3>','</h3><ul class="entries">')
     card=f'<div id="library"><ul class="entries">{lib}</ul></div>'
     top+=section('all',alltitle,L(f'Library &nbsp; / &nbsp; {count} titles',f'Biblioteka &nbsp; / &nbsp; {count} tytułów'),filters+card+'<p class="fine">'+L('Complete means every mathematical claim in this edition has been checked in Lean. Partial covers selected claims. Unaudited means the edition still needs a coverage review. Follow a title for details. The deletion supplement is indexed with its parent paper.','Pełna weryfikacja oznacza, że Lean sprawdził wszystkie twierdzenia tego wydania. Częściowa obejmuje wybrane wyniki. Brak audytu oznacza, że zakres weryfikacji wydania wymaga przeglądu. Kliknij tytuł, aby poznać szczegóły. Dodatek o usuwaniu wierszy znajduje się przy pracy głównej.')+'</p>')
@@ -292,6 +331,7 @@ def make(base,pl):
             if level=='complete':
                 badge+=a(root+audits[slug]['audit'],L('Claim audit','Zakres audytu'))
             body=body.replace('</h3>','</h3>'+badge,1)
+        body=body.replace('</h3>','</h3><p class="fine">'+proof_labels[proof_scope(slug)]+'</p>',1)
         sections=contents(pdf)
         if slug=='two-inequalities':
             sections+=contents('/math/preprints/deletions/deletions.pdf',True)

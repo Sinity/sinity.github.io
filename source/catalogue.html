@@ -1315,12 +1315,12 @@
       <div>
         <h3>Counting labelled rational hypertrees and the exponential cost of collapsibility</h3>
         <p class="claim">For each fixed dimension <i>d</i> ≥ 2 the paper determines the exponential constant in the count of labelled rational hypertrees as the number of vertices grows. Among hypertrees on the same vertices, the fraction that can shed all their top-dimensional faces this way is exponentially small in the number of those faces.</p>
-        <p class="status"><b>Lean:</b> the finite statements. These are the upper bounds for the number of hypertrees on n vertices, the rank of the boundary matrix, and the exact code for collapsible sets. <b>Written proofs, not in Lean:</b> the asymptotic count and the collapse bound.</p>
+        <p class="status"><b>Lean:</b> the collapse bound for every fixed <i>d</i> ≥ 2, which was a conjecture of Linial and Peled. Also the lower bound for the number of all hypertrees and finite statements behind the upper one. <b>Written proof, not in Lean:</b> the limit in the upper bound.</p>
         <p class="links">
           <a href="papers/collapse.pdf" aria-label="Paper (PDF): Counting labelled rational hypertrees and the exponential cost of collapsibility">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/hypertrees/tree/ba82380d1bfc4910ebf86734bca2bc14ab20079c/lean" aria-label="Lean code: Counting labelled rational hypertrees and the exponential cost of collapsibility">Lean code</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/422c916dc43db1283597477f15ba531f675bc045/lean-rarity" aria-label="Lean code: Counting labelled rational hypertrees and the exponential cost of collapsibility">Lean code</a>
           <a href="https://github.com/Sinity/hypertrees" aria-label="GitHub: Counting labelled rational hypertrees and the exponential cost of collapsibility">GitHub</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/ba82380d1bfc4910ebf86734bca2bc14ab20079c/hypertrees.tex" aria-label="Source ba82380: Counting labelled rational hypertrees and the exponential cost of collapsibility">Source ba82380</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/422c916dc43db1283597477f15ba531f675bc045/hypertrees.tex" aria-label="Source 422c916: Counting labelled rational hypertrees and the exponential cost of collapsibility">Source 422c916</a>
           <a href="https://arxiv.org/abs/1801.02423v1" aria-label="Linial and Peled: Counting labelled rational hypertrees and the exponential cost of collapsibility">Linial and Peled</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
@@ -1332,12 +1332,12 @@
         <h3>The number of collapsible hypertrees</h3>
         <p class="claim">A hypertree made of triangles is collapsible if it can be taken apart by always removing a triangle that has an edge of its own. How many collapsible hypertrees are there on n points? The number grows like cn to the power n²/2, with a constant c between 0.762 and 0.797. For all hypertrees this constant is about 0.841.</p>
         <p class="more">Linial and Peled had asked for a better lower bound for this number. Theirs gave c ≥ 0.606. The new bounds also say how rare collapsible hypertrees are among all: the probability is exp(−κn²/2) up to smaller terms in the exponent, with κ between 0.054 and 0.099. A constant of this kind exists in every dimension.</p>
-        <p class="status"><b>Lean</b> checks the code count for fixed roots and the resulting counting bound. The probability argument and asymptotic estimates have written proofs. The exact constant is open. The paper describes it by an optimization problem.</p>
+        <p class="status"><b>Lean</b> proves the upper bounds for the number of collapsible hypertrees, with c ≤ 0.797 for triangles. It also checks the code count for fixed roots. The existence of the constant, the lower bounds and the optimization problem that describes it have written proofs. The exact constant is open.</p>
         <p class="links">
           <a href="papers/collapsible.pdf" aria-label="Paper (PDF): The number of collapsible hypertrees">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/collapsible.tex" aria-label="Source 465b609: The number of collapsible hypertrees">Source 465b609</a>
-          <a href="https://github.com/Sinity/hypertrees/tree/465b6096e680c9451de671672ea16feb50c0017b/computations/collapsible" aria-label="Exact checks: The number of collapsible hypertrees">Exact checks</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/lean/Codes.lean#L546" aria-label="Lean code: The number of collapsible hypertrees">Lean code</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/422c916dc43db1283597477f15ba531f675bc045/collapsible.tex" aria-label="Source 422c916: The number of collapsible hypertrees">Source 422c916</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/422c916dc43db1283597477f15ba531f675bc045/computations/collapsible" aria-label="Exact checks: The number of collapsible hypertrees">Exact checks</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/422c916dc43db1283597477f15ba531f675bc045/lean-rarity/Two.lean#L423" aria-label="Lean code: The number of collapsible hypertrees">Lean code</a>
         </p>
       </div>
     </article>
@@ -1894,10 +1894,11 @@
         <h3>Maximal independent sets in twin-free graphs with small cliques</h3>
         <p class="claim">In a triangle-free graph with no isolated vertices and distinct open neighbourhoods, at least ⌈n/2⌉ + 1 maximal independent sets are needed. At even order, equality forces the graph to be bipartite.</p>
         <p class="more">This proves Conjecture 15 of Cambie and Wagner. The paper also determines the order of the logarithm of the minimum when the forbidden clique has size 4 or 5.</p>
-        <p class="status"><b>Written proofs, not in Lean:</b> the case of size 5 uses recent Ramsey bounds. Sharpness for larger cliques is conditional.</p>
+        <p class="status"><b>Lean:</b> all of Conjecture 15. For cliques of size 4 also the reductions, with two published estimates as hypotheses. <b>Written proofs, not in Lean:</b> the case of size 5 uses recent Ramsey bounds. Sharpness for larger cliques is conditional.</p>
         <p class="links">
           <a href="papers/twin-free-cliques.pdf" aria-label="Paper (PDF): Maximal independent sets in twin-free graphs with small cliques">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/006782b7f1b3a7c21e2b8581055a0fef936d8677/twin-free-cliques/twin-free-cliques.tex" aria-label="Source 006782b: Maximal independent sets in twin-free graphs with small cliques">Source 006782b</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free-cliques/twin-free-cliques.tex" aria-label="Source 8b63719: Maximal independent sets in twin-free graphs with small cliques">Source 8b63719</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free-cliques/Trace.lean#L1117" aria-label="Lean code: Maximal independent sets in twin-free graphs with small cliques">Lean code</a>
         </p>
       </div>
     </article>
@@ -1911,8 +1912,8 @@
         <p class="links">
           <a href="papers/twin-free.pdf" aria-label="Paper (PDF): Maximal independent sets and vertex covers in twin-free graphs">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-sets/blob/3193a5a5f753d1c62235948986af1883a6c32bdf/twin-free/lean/Twin.lean" aria-label="Lean code: Maximal independent sets and vertex covers in twin-free graphs">Lean code</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/4290d7fbd933d10a53c51948a45d9671e2132c71/twin-free/twin-free.tex" aria-label="Source 4290d7f: Maximal independent sets and vertex covers in twin-free graphs">Source 4290d7f</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/4290d7fbd933d10a53c51948a45d9671e2132c71/twin-free/check.py" aria-label="Exact checks: Maximal independent sets and vertex covers in twin-free graphs">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free/twin-free.tex" aria-label="Source 8b63719: Maximal independent sets and vertex covers in twin-free graphs">Source 8b63719</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free/check.py" aria-label="Exact checks: Maximal independent sets and vertex covers in twin-free graphs">Exact checks</a>
         </p>
       </div>
     </article>

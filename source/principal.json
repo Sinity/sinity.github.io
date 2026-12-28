@@ -1,0 +1,297 @@
+{
+  "faces": {
+    "sha256": "92d1ac049934a76bcfc731522dde57ea089000339dcf3b5586e46e84dc537c89",
+    "level": "written",
+    "evidence": "Expository note. Three exact counts agree on 29 examples through dimension five. No Lean proof."
+  },
+  "stacks": {
+    "sha256": "b45fc4c92e165aa8a2adb874a7f0934490e51b61c4c4727567dd28f796c0ae7a",
+    "level": "written",
+    "evidence": "A written proof and exhaustive search give the upper bounds. The code replays a construction at every width. No Lean proof."
+  },
+  "one-square": {
+    "sha256": "fbad20164b52123c9e461236858d733a1e845868f3e3241e92d448a02e66ce8e",
+    "level": "main-proved",
+    "evidence": "Lean checks all eight theorems. The remarks in Sections 4–7 remain outside the formalization."
+  },
+  "two-radii": {
+    "sha256": "397a24997fe4b630033f3aa1602e08601fc37d3f96206840e1fa51c5bdca8d73",
+    "level": "written",
+    "evidence": "Written proof. A separate program verifies four strict inequalities by rational arithmetic. No Lean proof."
+  },
+  "connected": {
+    "sha256": "e0af2cb1ab1a918807a0af4334ff36751f0a1aeeacac5db989717e7b871c2565",
+    "level": "main-proved",
+    "evidence": "Lean checks both theorems. Lemma 5 and the uniqueness observation for the first 18 squares remain outside the formalization."
+  },
+  "consecutive": {
+    "sha256": "05107ce0c4f98c4fb5b23024c4b807330fade0da4f4068d93e4900ec8445f8de",
+    "level": "main-proved",
+    "evidence": "Lean checks the theorem. The sketch using two stronger results to reduce the number of layers remains outside the formalization."
+  },
+  "sparse-evens": {
+    "sha256": "5f272245998ff801ef20bed245158d5984c5d6169d598a2b6e8f28d89f6aa0e3",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: both theorems. They use a filling lemma that is in Lean. Open: the right order between log x and (log x)³."
+  },
+  "greedy-colours": {
+    "sha256": "1aa793df23223192fccd83b51d9ec4ebabdfc5a22d69cd42e3b27fecc3b61f84",
+    "level": "written",
+    "evidence": "Written proofs, not in Lean: both theorems. The tiling uses a lemma on filling rectangles that is in Lean. Open: how fast the smallest number of squares grows. The factor per colour is between 4/3 and about 1.618."
+  },
+  "words-three": {
+    "sha256": "447ff431cb2257cf50d6d7787687b640b2537fa3b8f8ee52313479b8df4224cb",
+    "level": "main-proved",
+    "evidence": "Lean: the main theorems, including a very large computer-generated case check."
+  },
+  "words-large": {
+    "sha256": "1076e204b9f35537bb2e6eafd54fb8df7029544903c2d2b607da0aa22f081fd4",
+    "level": "main-proved",
+    "evidence": "Lean: all three theorems, including one on random letters. Also a bound for the first list change: if r of q letters are replaced after a constant start, at least 1 + r/(q(q − 1)) times as many words remain."
+  },
+  "words-power": {
+    "sha256": "c6f357f69e825645d9894c56a85a79af5faa9b9ac180dfcdec767271b210db04",
+    "level": "main-proved",
+    "evidence": "Lean: all theorems, among them those on random letters and on circular words. Computation: some numbers, and three counterexamples for a related question with five letters."
+  },
+  "words-deletions": {
+    "sha256": "14e91ae3799bfc312dfefe02a6bb598a37a797b55dc2df758242d404b5e0d553",
+    "level": "main-proved",
+    "evidence": "Lean: Theorems 1 to 5, among them all results above. Written proof, not in Lean: a bound for a fixed alphabet, which uses the proof of Dejean’s conjecture. Open: whether four letters suffice for one deletion."
+  },
+  "degree-two": {
+    "sha256": "52c9d345e9880e16b1461e06449daed3dda8e0fa4cc1f532b9340ee2e5a8c090",
+    "level": "main-proved",
+    "evidence": "Lean: all theorems."
+  },
+  "cacti": {
+    "sha256": "2ddafa6096f644730a5d84416ca7bc478aa536b68f69f616ea5b4d89c9f53bc4",
+    "level": "component",
+    "evidence": "Lean checks the final sum for subdivisions given the partition, the deletion estimates and the budget bound. The proofs of those inputs and the cactus results are written. Computation covers finitely many cases for the first class. The inequality remains open for all cacti and for general systems."
+  },
+  "soft": {
+    "sha256": "cf18493815f23aa31943b6a27849a598cd9aa12015914ed19910356de3ec063b",
+    "level": "main-proved",
+    "evidence": "Lean: both theorems. Open: in general, every u above 18/25, the conjecture included."
+  },
+  "helper-bounds": {
+    "sha256": "ee1344ca3eefba2fbf63cd08448090a3367170d3d093f62485d05c37b2811b29",
+    "level": "conditional",
+    "evidence": "Lean: the count given the initial bound and the agreement estimates. Written proof, not in Lean: the bound with denominator 5.973. Computation: rational bounds for the integral."
+  },
+  "forest-laws": {
+    "sha256": "dad075e1e307f6dffb4facb2384bdaf9df0af20c132ab3c4c23a22315c4cbc56",
+    "level": "conditional",
+    "evidence": "Lean: the recursion given local inequalities. Written proof, not in Lean: the forest theorem. Computation: an exact polynomial inequality for hidden groups."
+  },
+  "energy-transversals": {
+    "sha256": "ccc32d89423e04133de160a5912ffe6c081e8a613d50c92c32f8f0b41a884c7b",
+    "level": "component",
+    "evidence": "Lean: for every component the count with divisor 6.5, and larger bases for single degrees (5.02 for d = 10 and 34 for d = 100). Also Theorem 2, which is the main inequality behind them, and parts of a supplement on two independent samples. Written proofs, not in Lean: the count with divisor 6.455 and the other new results. Computation: the numerical steps and a five-row example use exact arithmetic."
+  },
+  "cylinder-packing": {
+    "sha256": "2714578a99cdf5ef70bec0f5292a0a2e3c4079fac5ad8790084095917c83df9a",
+    "level": "conditional",
+    "evidence": "Computation: exact classification through four groups. Written proof, not in Lean: products and extensions. Lean: the cost calculation given the slice bounds."
+  },
+  "johnson": {
+    "sha256": "597051e17ce09dd933aa3d46cc539a2fbb5dfb6b7d852ff520ac845980e500ea",
+    "level": "written",
+    "evidence": "The proof uses finite cases. Two independent programs each construct and check 21,380 paths. No Lean proof."
+  },
+  "halin": {
+    "sha256": "28d15351562aba9ee64c1b50282c9d94b448967e2af2e7b50197036f5e75c6b6",
+    "level": "written",
+    "evidence": "The proof uses 164 exact checks. Direct enumeration agrees on 988 trees through order twelve. No Lean proof."
+  },
+  "unequal-cycle-links": {
+    "sha256": "c1516782dd7873b5c006c730075f324b5ef6971368fff7762e618e95107dd65f",
+    "level": "conditional",
+    "evidence": "Lean proves the product bound from inequalities for rows and paths. A written argument derives those inequalities from the random choices."
+  },
+  "odd-counts": {
+    "sha256": "221873e4e6649dc40848edcbdcd45b2bde30fd65c5d0648b74405f4cd8dc1acc",
+    "level": "main-proved",
+    "evidence": "Lean: the theorem."
+  },
+  "columns": {
+    "sha256": "7a5db9d465de6fd95407aededdb478fbf66d08b3ee452dfe7123ae7ef57294c8",
+    "level": "written",
+    "evidence": "Written proof. Direct counts through four columns, rank counts through twelve and series checks through forty. No Lean proof."
+  },
+  "pairs": {
+    "sha256": "883512f3294909787a7673a6ef6bbbb92a819ae271a49e6e54821f61c0f1f653",
+    "level": "main-proved",
+    "evidence": "Lean proves both conjectures for permutations and their inverses. It verifies the criterion in both directions and bounds the normalized missing fraction between 2/27 and 8 for all sufficiently large n. The limit 8/9 and the sharper expansion have written proofs."
+  },
+  "odd-powers": {
+    "sha256": "e20639a8053960eeb82db1f26f71d25ce75d75f65991b1089720da707e47e29b",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: both theorems. They use three facts from the paper on subsets, whose main theorem is in Lean."
+  },
+  "rainbow": {
+    "sha256": "60b90d0a4781f5c5e6b34298574be0f683a0edfd9a2e71e7384da1faef6ce5aa",
+    "level": "main-proved",
+    "evidence": "Lean proves the matching theorem, the stronger capacity threshold, sharpness and the guarantee of n − 1 edges at the boundary. The classification of reduced optima and the interval construction in Sections 5 and 6 have written proofs."
+  },
+  "biclique": {
+    "sha256": "8cd959fbf3a2fc339118a69ec66969fefb3b34a64b47a1c4969e389cab6894a9",
+    "level": "written",
+    "evidence": "Written proof. Exact checks cover all graphs of even order through six and the construction at five primes. No Lean proof."
+  },
+  "isolated": {
+    "sha256": "a388cec3608de704efa9fbc9ebff3af4c61bb634aff5813fda7aeee9afbb965f",
+    "level": "written",
+    "evidence": "Written proof. Exact checks cover 120 small filters and 36 instances of the collision bound. No Lean proof."
+  },
+  "few": {
+    "sha256": "bf52d80faec31adeca72ad7b94e5224c5ffeab33e4523183069cfb94bc51f1ca",
+    "level": "written",
+    "evidence": "Written proof. Exact checks cover all graphs through n = 4 at α = 1 and a counting bound through n = 8. No Lean proof."
+  },
+  "dyadic": {
+    "sha256": "2e66e20f0324d7e384ad42b79bebd3560ba6d639feb1a172077424e4877af174",
+    "level": "written",
+    "evidence": "Written proof. Exact checks cover all matrices of sizes 2 through 4 and selected larger row-size profiles. No Lean proof."
+  },
+  "collapse": {
+    "sha256": "8e1143248a1c063ad4bea8336bf0f7222db5858439bb4f6b5a0385f08d6e3d37",
+    "level": "component",
+    "evidence": "Lean: the collapse bound for every fixed d ≥ 2, which was a conjecture of Linial and Peled. Also the lower bound for the number of all hypertrees and finite statements behind the upper one. Written proof, not in Lean: the limit in the upper bound."
+  },
+  "collapsible": {
+    "sha256": "2a174f71e339461f7db6dc7ed577696f9390e9f3acdd576d3e9a231f7ced254d",
+    "level": "component",
+    "evidence": "Lean proves the upper bounds for the number of collapsible hypertrees, with c ≤ 0.797 for triangles. It also checks the code count for fixed roots. The existence of the constant, the lower bounds and the optimization problem that describes it have written proofs. The exact constant is open."
+  },
+  "exchange": {
+    "sha256": "d6140dc07180ba1e6349b6aa667ad70995df3cbca121eca747a96a9fd32208ae",
+    "level": "component",
+    "evidence": "Lean: for triangles, every collapsible hypertree can be reached. Written proof, not in Lean: the shortest paths and all other theorems. Open: whether random exchanges mix quickly. The paper has only weak bounds for this."
+  },
+  "bases": {
+    "sha256": "20e02fd191102923a614100dce5860f29d984f5d25b66e05daa97e1d9f7e194c",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: all theorems. A second bound works for every matroid and gives a weaker estimate for hypertrees over every field."
+  },
+  "local-limit": {
+    "sha256": "d42c19bda83d88e9f46ee4825d0e34a258913d18f8f2084909034e0fa49aa34d",
+    "level": "component",
+    "evidence": "Lean: two finite steps, the rank of the boundary matrix and a counting lemma. Written proofs, not in Lean: the results themselves. The bounds on the error probability are exponential in the number of faces, for a fixed radius. The proof gives no rate of convergence."
+  },
+  "simplicial-forests": {
+    "sha256": "0ac04227af8f316d6f0f9e89f359339b5237c473020d842c4783a919f4f00a37",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result. Open: the narrow window around the threshold density."
+  },
+  "cubes": {
+    "sha256": "00e7e1ec103b6bdae42ec49c4fe76946022644222de0a16e834f624586eceec2",
+    "level": "component",
+    "evidence": "Lean checks the extension inequality, the reverse count, the twenty squares and a bound on ranks given explicit packing estimates. The passage to torsion and the asymptotic results have written proofs. How fast the chance falls for squares remains open."
+  },
+  "covers": {
+    "sha256": "7b02e8897ff89546e079037cff3874196da5c0939da47809d6161c76a0a137fa",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result."
+  },
+  "one-out": {
+    "sha256": "3802ccc82c3ea4c930b9a67b617bc5dfd6611a6ae49869adc14b6568920707b3",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result. The constant has only been estimated numerically."
+  },
+  "torsion": {
+    "sha256": "9e45371aa4d504488858c3d4bba40b369924ddc2d86e538cef4fb267216a8eb8",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result. Open: the typical size of the group when all hypertrees are equally likely."
+  },
+  "binary": {
+    "sha256": "ee065f21674c603eb02a80b91d193a4ad3cb2432e58c363dc6beb5f29a72458d",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: all theorems. Computation: exact checks of small cases, which are not part of the proof."
+  },
+  "rates": {
+    "sha256": "a1de12602f6704f8099761fe572e70868a636dbfb043a57acaf5be24616a5ef2",
+    "level": "component",
+    "evidence": "Lean: the two-site counterexample in Theorem 2, from the Fourier coefficients to the strict inequality. Written proofs, not in Lean: existence of the rates, the mutual information argument and the sharp two-site threshold."
+  },
+  "common-words": {
+    "sha256": "254a13feb904efa22dd903ac0b84dc950eb03e0303f55c21dbfe82826cbf2aa1",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result. Open: a general criterion for almost sure convergence."
+  },
+  "entropy-extremes": {
+    "sha256": "fb907320ecb7423d4e7841b415baede559dbff731d4f2cf32fc34e08ca1b725c",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result. Open: the smallest entropy among functions with values 0 and 1."
+  },
+  "sine-variance": {
+    "sha256": "8e9bc48571694ba365cb24c127f4a7b46232bbe8e9d31e6c1e027cba1f2df844",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result."
+  },
+  "random-sampling": {
+    "sha256": "f6e8f53cd52fbca91bb359b9a59fca614a93964b461576dc2adfb6e738b1259b",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result."
+  },
+  "short-memory": {
+    "sha256": "1618b636a436484e08562da1f1c07827327ab460d31375b62589ff0d1763f447",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: all bounds. Computation: the numerical constant. Open: the best constant for all stationary one-dependent sequences."
+  },
+  "extraction": {
+    "sha256": "f6b2f10d177b98ae2fb932d2da8e11a7e99c9a113aecf510534abea64f93e655",
+    "level": "written",
+    "evidence": "Written proof. Exact calculations cover all pairs of ranks for three points with constant weight on the unit interval. No Lean proof of this classification."
+  },
+  "pool": {
+    "sha256": "e9ee7132f2c510db78db7ab780e98aacc894bb0a904841796d695bc27bf6ad1a",
+    "level": "written",
+    "evidence": "Written proofs. A separate explicit bound assumes access to the resolvent and the eigenspace at one. No Lean proof."
+  },
+  "memory": {
+    "sha256": "79987846b4937282538c544fc52c176ba6ecd04de93ad05c17112c54171b0231",
+    "level": "written",
+    "evidence": "Written proof. Exact checks compare predictions, matrix ranks and pattern occurrences through length 12 for L from 3 to 12. No Lean proof."
+  },
+  "pair-information": {
+    "sha256": "3ad1db45645fc6f7a800fcb840a1db8c8678395330461dd3817e051b90cf6a5b",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result. The constant is not computed."
+  },
+  "odds": {
+    "sha256": "4da18eac6cf7977f7c21450b1ce2fc2abcfb4f9bec8003c7293483a01f522ead",
+    "level": "component",
+    "evidence": "Written proofs, not in Lean: both criteria and the examples. Lean: parts of the dimension, trace and conditional probability arguments under explicit hypotheses. Computation: exact checks on a 3 × 3 square."
+  },
+  "finite-range": {
+    "sha256": "933bf526d2dbefad1dd0776b9ac03dbb512f449fb85a31dd45e10c909ef69646",
+    "level": "written",
+    "evidence": "Written proof, not in Lean: the whole result. Open: the best rate for each range."
+  },
+  "variance": {
+    "sha256": "9918acdde7a5541acf1f97231d3298489aa43539b49f29cad337793d1df7e8db",
+    "level": "main-proved",
+    "evidence": "Lean checks the bounds for nonnegative weights and for equal weights and their equality cases. The convexity and semidefinite reformulations and numerical examples are outside this formalization."
+  },
+  "fixed-size": {
+    "sha256": "652b0e0c55256320beb41aae459ec827c2bf11777a3e8758958b4263f434b160",
+    "level": "main-proved",
+    "evidence": "Lean: both theorems, the version for graphs with at least 5·10⁹ vertices outside the complete components, and small set sizes for every maximum degree."
+  },
+  "statistics": {
+    "sha256": "0848b05e8b50d9e7d9ebbd527129c36d6f82e18faea6edd4acf99f522f7af940",
+    "level": "main-proved",
+    "evidence": "Lean: the unit bound, the covariance result, both characterizations and the bound for random matchings, with the equality cases. Written proof, not in Lean: on general graphs the bound can fail once the squared scores differ by more than a factor of 2."
+  },
+  "twin-free": {
+    "sha256": "24b644097b5c7eaab64cce703506a3a302e0a296af827077abc74d63c10b8f92",
+    "level": "component",
+    "evidence": "Lean verifies the order of growth in Question 24 and a counterexample on 60 vertices. The results for Question 23 have written proofs. A program checks six examples."
+  },
+  "twin-free-cliques": {
+    "sha256": "3a9a3ede3bb3cf245b06e4b08272e96bf30fa86819ea3051bd7f576b26a4184b",
+    "level": "component",
+    "evidence": "Lean: all of Conjecture 15. For cliques of size 4 also the reductions, with two published estimates as hypotheses. Written proofs, not in Lean: the case of size 5 uses recent Ramsey bounds. Sharpness for larger cliques is conditional."
+  }
+}
