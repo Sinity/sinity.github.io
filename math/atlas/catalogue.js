@@ -757,6 +757,30 @@ const catalogue = {
       "context": "The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product."
     },
     {
+      "slug": "renewal",
+      "title": "The densest two-dependent hard-core renewal process",
+      "group": "entropy",
+      "claim": "Mark integers at random without marking neighbours. Require a stationary law and independence between sets of sites at least three steps apart. Can more than 1/3 of the sites be marked on average? Yes. A renewal process reaches density 0.355293425804…",
+      "status": "<b>Lean:</b> the algebraic optimum and exact gap support. <b>Written proof, not in Lean:</b> the probability argument, density curve and switches. <b>Open:</b> the maximum without renewal.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean",
+      "lean": true,
+      "pdf": "../papers/renewal.pdf",
+      "record": "",
+      "context": "Starting at a mark, look six steps ahead. Even at the optimum that site can be marked. But there must then be another mark in between."
+    },
+    {
+      "slug": "one-dependent",
+      "title": "Finite memory under one-dependence and its loss under every merger",
+      "group": "entropy",
+      "claim": "Skip one letter and the past and future are independent. In one example the last three letters suffice for prediction, yet merging any two of the three symbols makes every fixed history length insufficient.",
+      "status": "<b>Written proof, not in Lean:</b> the constructions and memory bounds. <b>Computation:</b> exact finite examples.",
+      "source": "https://github.com/Sinity/words-from-lists/blob/e6c13fc26b499168d35ab8505ccd67a387306702/papers/one-dependent/one-dependent.tex",
+      "lean": false,
+      "pdf": "../papers/one-dependent.pdf",
+      "record": "",
+      "context": "To predict the next letter, compare two pasts that end in the same visible word. After a merger the word may stand for several different sequences of the original letters."
+    },
+    {
       "slug": "fresh-reads",
       "title": "The exact price of predicting from a few fresh reads",
       "group": "entropy",
@@ -875,6 +899,18 @@ const catalogue = {
       "pdf": "../papers/fixed-size.pdf",
       "record": "",
       "context": "Let a and b count independent sets in the original graph and the comparison graph. Every independent set of size k + 1 can be reached by adding a vertex in exactly k + 1 ways, depending on which vertex was last. The mean number of extensions is therefore (k + 1)a<sub>k+1</sub>/a<sub>k</sub>. Cross-multiplication keeps the statement meaningful even when a denominator vanishes."
+    },
+    {
+      "slug": "fixed-size-nine",
+      "title": "Extending independent sets of a fixed size in graphs of maximum degree nine",
+      "group": "independent-sets",
+      "claim": "Choose an independent set uniformly among those of a given size. How many vertices could you add? For sufficiently large graphs of maximum degree at most nine, the average is at least as large as in a disjoint union of cliques with the same degrees, whenever that union exists and both samples are possible.",
+      "status": "<b>Written proof, not in Lean:</b> degree nine. <b>Computation:</b> exact local inequalities. The earlier Lean proof covers degree eight.",
+      "source": "https://github.com/Sinity/independent-sets/blob/f9ddf87ddf115475627cc877e006a60f752e477e/fixed-size-nine/fixed-size-nine.tex",
+      "lean": false,
+      "pdf": "../papers/fixed-size-nine.pdf",
+      "record": "",
+      "context": "Let a(k) count independent sets of size k. Each larger set of size k + 1 can lose any one vertex, so it accounts for exactly k + 1 extensions."
     },
     {
       "slug": "statistics",

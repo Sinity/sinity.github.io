@@ -2168,3 +2168,66 @@ Dla przerzedzonego procesu determinantalnego dokładną granicę wyznaczają trz
 
 Source c915b07
 Źródło c915b07
+
+@The densest two-dependent hard-core renewal process
+Najgęstszy dwuzależny proces odnowy bez sąsiednich punktów
+
+Four rows of dots with the two middle rows crossed out.
+Cztery rzędy kropek. Dwa środkowe rzędy są przekreślone.
+
+Distances between successive points. At maximum density, gaps of 5 and 8 are possible, but 6 and 7 never occur.
+Odległości między kolejnymi punktami. Przy największej gęstości możliwe są odstępy 5 i 8, ale nigdy 6 ani 7.
+
+Mark integers at random without marking neighbours. Require a stationary law and independence between sets of sites at least three steps apart. Can more than 1/3 of the sites be marked on average? Yes. A renewal process reaches density 0.355293425804…
+Zaznaczamy losowo liczby całkowite, nigdy dwie sąsiednie. Rozkład ma być stacjonarny, a wybory na zbiorach oddalonych od siebie o co najmniej trzy kroki mają być niezależne. Czy można zaznaczyć średnio więcej niż 1/3 liczb? Tak. Proces odnowy osiąga gęstość 0,355293425804…
+
+Given a mark at the origin, the successive gaps to its right are independent and identically distributed. Under this renewal assumption the optimum is unique. The construction answers the question about 1/3 posed by Holroyd and Liggett.
+Pod warunkiem, że zaznaczono zero, kolejne odstępy na prawo od niego są niezależne i mają ten sam rozkład. Przy tym założeniu odnowy rozkład optymalny jest jedyny. Konstrukcja odpowiada na pytanie Holroyda i Liggetta o 1/3.
+
+<b>Lean:</b> the algebraic optimum and exact gap support. <b>Written proof, not in Lean:</b> the probability argument, density curve and switches. <b>Open:</b> the maximum without renewal.
+<b>Lean:</b> optimum algebraiczne i zbiór możliwych odstępów. <b>Dowód na piśmie, nie w Leanie:</b> argument probabilistyczny, krzywa gęstości i zmiany aktywnego ograniczenia. <b>Otwarte:</b> maksimum bez założenia odnowy.
+
+Source 2012238
+Źródło 2012238
+
+@Extending independent sets of a fixed size in graphs of maximum degree nine
+Rozszerzanie zbiorów niezależnych ustalonej wielkości w grafach o stopniu maksymalnym do dziewięciu
+
+Three alternating vertices on a hexagon and one vertex in each of two triangles are red.
+Na czerwono zaznaczono co drugi wierzchołek sześciokąta i po jednym wierzchołku w każdym z dwóch trójkątów.
+
+Both graphs have the same degrees. In the triangles the red pair cannot grow. On the cycle three vertices fit.
+Oba grafy mają te same stopnie. W trójkątach czerwonej pary nie można powiększyć. Na cyklu mieszczą się trzy wierzchołki.
+
+Choose an independent set uniformly among those of a given size. How many vertices could you add? For sufficiently large graphs of maximum degree at most nine, the average is at least as large as in a disjoint union of cliques with the same degrees, whenever that union exists and both samples are possible.
+Losujemy jednostajnie zbiór niezależny ustalonej wielkości. Ile wierzchołków można do niego dodać pojedynczo? W dostatecznie dużym grafie o stopniu maksymalnym do dziewięciu średnia jest co najmniej tak duża jak w rozłącznej sumie klik o tych samych stopniach, o ile taka suma istnieje i w obu grafach można wylosować taki zbiór.
+
+It suffices to have 750 000 000 vertices in components that are not cliques. The separate result for sufficiently large total size gives no explicit threshold.
+Wystarczy, że 750 000 000 wierzchołków należy do składowych, które nie są klikami. Osobny wynik dla dostatecznie dużej łącznej liczby wierzchołków nie podaje jawnego progu.
+
+<b>Written proof, not in Lean:</b> degree nine. <b>Computation:</b> exact local inequalities. The earlier Lean proof covers degree eight.
+<b>Dowód na piśmie, nie w Leanie:</b> stopień dziewięć. <b>Obliczenia:</b> dokładne sprawdzenie lokalnych nierówności. Wcześniejszy dowód w Leanie obejmuje stopień osiem.
+
+Source f9ddf87
+Źródło f9ddf87
+
+@Finite memory under one-dependence and its loss under every merger
+Skończona pamięć procesów jednozależnych i jej utrata przy każdym scaleniu symboli
+
+Three dots map to two, with the first two sharing an image.
+Trzy kropki przechodzą w dwie. Pierwsze dwie mają wspólny obraz.
+
+Two letters become indistinguishable. The third keeps its own label.
+Dwie litery stają się nierozróżnialne. Trzecia zachowuje własną etykietę.
+
+Skip one letter and the past and future are independent. In one example the last three letters suffice for prediction, yet merging any two of the three symbols makes every fixed history length insufficient.
+Gdy pominiemy jedną literę, przeszłość i przyszłość są niezależne. W jednym z przykładów do prognozowania wystarczą trzy ostatnie litery, ale po scaleniu dowolnych dwóch z trzech symboli żaden fragment przeszłości o ustalonej długości już nie wystarcza.
+
+Three symbols are necessary and sufficient for each positive finite Markov order under stationary one-dependence. A separate construction attains the largest finite order at every Hankel rank n ≥ 3 and loses finite memory under every nonconstant recoding that merges symbols.
+Dla każdego dodatniego skończonego rzędu Markowa w stacjonarnym procesie jednozależnym potrzeba i wystarcza trzech symboli. Osobna konstrukcja osiąga największy skończony rząd dla każdej rangi Hankela n ≥ 3 i traci skończoną pamięć przy każdym niestałym przekodowaniu scalającym symbole.
+
+<b>Written proof, not in Lean:</b> the constructions and memory bounds. <b>Computation:</b> exact finite examples.
+<b>Dowód na piśmie, nie w Leanie:</b> konstrukcje i ograniczenia pamięci. <b>Obliczenia:</b> dokładne sprawdzenie skończonych przykładów.
+
+Source e6c13fc
+Źródło e6c13fc

@@ -83,3 +83,6 @@ twin-free                  independent-sets          twin-free/twin-free.pdf
 remote-past                determinantal-entropy     remote-past.pdf
 odds                       determinantal-entropy     odds.pdf
 separators                 determinantal-entropy     separators.pdf
+renewal                    determinantal-entropy     renewal.pdf
+fixed-size-nine            independent-sets          fixed-size-nine/fixed-size-nine.pdf
+one-dependent              words-from-lists          papers/one-dependent/one-dependent.pdf

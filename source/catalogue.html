@@ -206,6 +206,8 @@
       <li><a href="#sine-variance"><span class="plate sky"><img src="../figures/sine-variance.svg" alt=""></span><span>The discrete sine process maximizes entropy among processes with the same count variances</span></a><span class="pdf"><a href="papers/sine-variance.pdf" aria-label="PDF: The discrete sine process maximizes entropy among processes with the same count variances">PDF</a></span></li>
       <li><a href="#random-sampling"><span class="plate sky"><img src="../figures/random-sampling.svg" alt=""></span><span>Random exponentials at critical density and the words of a determinantal process</span></a><span class="pdf"><a href="papers/random-sampling.pdf" aria-label="PDF: Random exponentials at critical density and the words of a determinantal process">PDF</a></span></li>
       <li><a href="#short-memory"><span class="plate sky"><img src="../figures/short-memory.svg" alt=""></span><span>The price of a short memory for one-dependent bits</span></a><span class="pdf"><a href="papers/short-memory.pdf" aria-label="PDF: The price of a short memory for one-dependent bits">PDF</a></span></li>
+      <li><a href="#renewal"><span class="plate sky"><img src="../figures/renewal.svg" alt=""></span><span>The densest two-dependent hard-core renewal process</span></a><span class="pdf"><a href="papers/renewal.pdf" aria-label="PDF: The densest two-dependent hard-core renewal process">PDF</a></span></li>
+      <li><a href="#one-dependent"><span class="plate sky"><img src="../figures/one-dependent.svg" alt=""></span><span>Finite memory under one-dependence and its loss under every merger</span></a><span class="pdf"><a href="papers/one-dependent.pdf" aria-label="PDF: Finite memory under one-dependence and its loss under every merger">PDF</a></span></li>
       <li><a href="#fresh-reads"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>The exact price of predicting from a few fresh reads</span></a><span class="pdf"><a href="papers/fresh-reads.pdf" aria-label="PDF: The exact price of predicting from a few fresh reads">PDF</a></span></li>
       <li><a href="#pair-information"><span class="plate sky"><img src="../figures/pair-information.svg" alt=""></span><span>Pair information of determinantal processes</span></a><span class="pdf"><a href="papers/pair-information.pdf" aria-label="PDF: Pair information of determinantal processes">PDF</a></span></li>
       <li><a href="#remote-past"><span class="plate sky"><img src="../figures/remote-past.svg" alt=""></span><span>The remote past of a stationary determinantal process</span></a><span class="pdf"><a href="papers/remote-past.pdf" aria-label="PDF: The remote past of a stationary determinantal process">PDF</a></span></li>
@@ -216,6 +218,7 @@
       <li><a href="#variance"><span class="plate sea"><img src="../figures/variance.svg" alt=""></span><span>A degree-sequence lower bound for hard-core variance</span></a><span class="pdf"><a href="papers/hard-core-variance.pdf" aria-label="PDF: A degree-sequence lower bound for hard-core variance">PDF</a></span></li>
       <li><a href="#twin-free"><span class="plate sea"><img src="../figures/twin-free.svg" alt=""></span><span>Maximal independent sets and vertex covers in twin-free graphs</span></a><span class="pdf"><a href="papers/twin-free.pdf" aria-label="PDF: Maximal independent sets and vertex covers in twin-free graphs">PDF</a></span></li>
       <li><a href="#fixed-size"><span class="plate sea"><img src="../figures/fixed-size.svg" alt=""></span><span>Extending independent sets of a fixed size in graphs of maximum degree eight</span></a><span class="pdf"><a href="papers/fixed-size.pdf" aria-label="PDF: Extending independent sets of a fixed size in graphs of maximum degree eight">PDF</a></span></li>
+      <li><a href="#fixed-size-nine"><span class="plate sea"><img src="../figures/fixed-size-nine.svg" alt=""></span><span>Extending independent sets of a fixed size in graphs of maximum degree nine</span></a><span class="pdf"><a href="papers/fixed-size-nine.pdf" aria-label="PDF: Extending independent sets of a fixed size in graphs of maximum degree nine">PDF</a></span></li>
       <li><a href="#statistics"><span class="plate sea"><img src="../figures/coverage.svg" alt=""></span><span>Variance bounds for statistics of a random independent set</span></a><span class="pdf"><a href="papers/statistics.pdf" aria-label="PDF: Variance bounds for statistics of a random independent set">PDF</a></span></li>
       <li><a href="#lorentzian-colourings"><span class="plate sea"><img src="../figures/lorentzian-colourings.svg" alt=""></span><span>Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model</span></a><span class="pdf"><a href="papers/lorentzian-colourings.pdf" aria-label="PDF: Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model">PDF</a></span></li>
     </ul>
@@ -1293,6 +1296,35 @@
         </p>
       </div>
     </article>
+    <article id="renewal">
+      <figure><div class="plate sky"><img src="../figures/renewal.svg" alt="Four rows of dots with the two middle rows crossed out."></div><figcaption>Distances between successive points. At maximum density, gaps of 5 and 8 are possible, but 6 and 7 never occur.</figcaption></figure>
+      <div>
+        <h3>The densest two-dependent hard-core renewal process</h3>
+        <p class="claim">Mark integers at random without marking neighbours. Require a stationary law and independence between sets of sites at least three steps apart. Can more than 1/3 of the sites be marked on average? Yes. A renewal process reaches density 0.355293425804…</p>
+        <p class="more">Given a mark at the origin, the successive gaps to its right are independent and identically distributed. Under this renewal assumption the optimum is unique. The construction answers the question about 1/3 posed by Holroyd and Liggett.</p>
+        <p class="status"><b>Lean:</b> the algebraic optimum and exact gap support. <b>Written proof, not in Lean:</b> the probability argument, density curve and switches. <b>Open:</b> the maximum without renewal.</p>
+        <p class="links">
+          <a href="papers/renewal.pdf" aria-label="Paper (PDF): The densest two-dependent hard-core renewal process">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal.tex" aria-label="Source 2012238: The densest two-dependent hard-core renewal process">Source 2012238</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean" aria-label="Lean code: The densest two-dependent hard-core renewal process">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/check.py" aria-label="Exact checks: The densest two-dependent hard-core renewal process">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="one-dependent">
+      <figure><div class="plate sky"><img src="../figures/one-dependent.svg" alt="Three dots map to two, with the first two sharing an image."></div><figcaption>Two letters become indistinguishable. The third keeps its own label.</figcaption></figure>
+      <div>
+        <h3>Finite memory under one-dependence and its loss under every merger</h3>
+        <p class="claim">Skip one letter and the past and future are independent. In one example the last three letters suffice for prediction, yet merging any two of the three symbols makes every fixed history length insufficient.</p>
+        <p class="more">Three symbols are necessary and sufficient for each positive finite Markov order under stationary one-dependence. A separate construction attains the largest finite order at every Hankel rank n ≥ 3 and loses finite memory under every nonconstant recoding that merges symbols.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the constructions and memory bounds. <b>Computation:</b> exact finite examples.</p>
+        <p class="links">
+          <a href="papers/one-dependent.pdf" aria-label="Paper (PDF): Finite memory under one-dependence and its loss under every merger">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/e6c13fc26b499168d35ab8505ccd67a387306702/papers/one-dependent/one-dependent.tex" aria-label="Source e6c13fc: Finite memory under one-dependence and its loss under every merger">Source e6c13fc</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/e6c13fc26b499168d35ab8505ccd67a387306702/papers/one-dependent/check.py" aria-label="Exact checks: Finite memory under one-dependence and its loss under every merger">Exact checks</a>
+        </p>
+      </div>
+    </article>
     <article id="fresh-reads">
       <figure><div class="plate sky"><img src="../figures/fresh-reads.svg" alt="Three rows of four dots. In every row two dots are yellow, one is empty and the last one is red."></div><figcaption>A worst case for twelve bits, read line by line, with two reads before each guess. Each line contains an even number of ones, so the first three bits determine the red one. Two of them (yellow) say nothing about it.</figcaption></figure>
       <div>
@@ -1455,6 +1487,20 @@
           <a href="https://github.com/Sinity/independent-sets/tree/e94ef9ebac9a4580a9472e56f60f73dfdac75499/fixed-size">Source e94ef9e</a>
           <a href="https://github.com/Sinity/independent-sets/blob/e94ef9ebac9a4580a9472e56f60f73dfdac75499/fixed-size/FixedSize/Main.lean">Lean e94ef9e</a>
           <a href="https://arxiv.org/pdf/2505.13396v2#page=6">Davies, Sandhu and Tan</a>
+        </p>
+      </div>
+    </article>
+    <article id="fixed-size-nine">
+      <figure><div class="plate sea"><img src="../figures/fixed-size-nine.svg" alt="Three alternating vertices on a hexagon and one vertex in each of two triangles are red."></div><figcaption>Both graphs have the same degrees. In the triangles the red pair cannot grow. On the cycle three vertices fit.</figcaption></figure>
+      <div>
+        <h3>Extending independent sets of a fixed size in graphs of maximum degree nine</h3>
+        <p class="claim">Choose an independent set uniformly among those of a given size. How many vertices could you add? For sufficiently large graphs of maximum degree at most nine, the average is at least as large as in a disjoint union of cliques with the same degrees, whenever that union exists and both samples are possible.</p>
+        <p class="more">It suffices to have 750 000 000 vertices in components that are not cliques. The separate result for sufficiently large total size gives no explicit threshold.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> degree nine. <b>Computation:</b> exact local inequalities. The earlier Lean proof covers degree eight.</p>
+        <p class="links">
+          <a href="papers/fixed-size-nine.pdf" aria-label="Paper (PDF): Extending independent sets of a fixed size in graphs of maximum degree nine">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/f9ddf87ddf115475627cc877e006a60f752e477e/fixed-size-nine/fixed-size-nine.tex" aria-label="Source f9ddf87: Extending independent sets of a fixed size in graphs of maximum degree nine">Source f9ddf87</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/f9ddf87ddf115475627cc877e006a60f752e477e/fixed-size-nine/check.py" aria-label="Exact checks: Extending independent sets of a fixed size in graphs of maximum degree nine">Exact checks</a>
         </p>
       </div>
     </article>

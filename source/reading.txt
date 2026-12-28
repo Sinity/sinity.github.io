@@ -799,3 +799,33 @@ Take a weighted spanning tree of the five-edge cycle. Keep each tree edge with p
 Losujemy drzewo rozpinające ważonego cyklu o pięciu krawędziach. Każdą krawędź drzewa zachowujemy z prawdopodobieństwem 1/2. Ukrywamy kolejno każdą z czterech krawędzi ciągłych i porównujemy prognozy przy obecności i braku krawędzi przerywanej. Suma czterech średnich różnic może być dowolnie bliska 15/16.
 The dashed edge is almost always missing near the optimum. Even a very unlikely observation can determine one end of the prediction range.
 Blisko optimum przerywanej krawędzi prawie zawsze brakuje. Nawet bardzo mało prawdopodobna obserwacja może wyznaczać jeden z krańców przedziału prognoz.
+
+renewal
+The next mark or just another mark?
+Następny czy po prostu kolejny zaznaczony punkt?
+0.355293425804… &gt; 1/3
+0,355293425804… &gt; 1/3
+Starting at a mark, look six steps ahead. Even at the optimum that site can be marked. But there must then be another mark in between.
+Od zaznaczonego punktu przesuwamy się o sześć kroków w prawo. Nawet przy optymalnej gęstości ten punkt może być zaznaczony. Wtedy jednak po drodze musi wystąpić jeszcze jeden zaznaczony punkt.
+Subtract the cases with an earlier return. The remainder is the probability that the point six steps away is the next one. Raising the density too far would make a return probability negative.
+Odejmujemy przypadki wcześniejszego powrotu. Pozostaje prawdopodobieństwo, że pierwszy powrót nastąpi po sześciu krokach. Gdybyśmy za bardzo zwiększyli gęstość, któreś z prawdopodobieństw powrotu stałoby się ujemne.
+
+fixed-size-nine
+Count each extension twice, from both ends
+Policz rozszerzenia z obu stron
+average at size k = (k + 1) a(k + 1) / a(k)
+średnia dla wielkości k = (k + 1) a(k + 1) / a(k)
+Let a(k) count independent sets of size k. Each larger set of size k + 1 can lose any one vertex, so it accounts for exactly k + 1 extensions.
+Niech a(k) oznacza liczbę zbiorów niezależnych wielkości k. Z każdego zbioru wielkości k + 1 można usunąć dowolny wierzchołek, więc odpowiada mu dokładnie k + 1 rozszerzeń.
+On the six-cycle there are nine independent pairs and two independent triples. The average number of extensions of a pair is 6/9. In two disjoint triangles it is zero.
+Na cyklu długości sześć jest dziewięć niezależnych par i dwie niezależne trójki. Średnia liczba rozszerzeń pary wynosi 6/9. W dwóch rozłącznych trójkątach wynosi zero.
+
+one-dependent
+What does the hidden letter change?
+Co zmienia ukryta litera?
+largest finite order = n(n − 1)/2 for n ≥ 3
+największy skończony rząd = n(n − 1)/2 dla n ≥ 3
+To predict the next letter, compare two pasts that end in the same visible word. After a merger the word may stand for several different sequences of the original letters.
+Aby przewidzieć następną literę, porównaj dwie historie kończące się tym samym widocznym słowem. Po scaleniu słowo może odpowiadać kilku różnym ciągom pierwotnych liter.
+The earlier history can affect the relative probabilities of those sequences. In the example this happens for arbitrarily long shared endings.
+Wcześniejsza historia może zmienić względne prawdopodobieństwa tych ciągów. W tym przykładzie dzieje się tak dla dowolnie długich wspólnych końcówek.
