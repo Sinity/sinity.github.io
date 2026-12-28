@@ -127,8 +127,8 @@ Dziesięć rzeczy, które chcielibyśmy wiedzieć
 Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?
 Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?
 
-Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/6.455)<sup><i>n</i></sup> with a written proof, and (<i>d</i>/9)<sup><i>n</i></sup> checked in Lean.
-Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Tę hipotezę postawili w równoważnej postaci Buys, Kang i Ozeki, a dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/6,455)<sup><i>n</i></sup> z dowodem na piśmie oraz (<i>d</i>/9)<sup><i>n</i></sup> sprawdzone w Leanie.
+Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/6.455)<sup><i>n</i></sup> with a written proof, and (<i>d</i>/6.5)<sup><i>n</i></sup> checked in Lean.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Tę hipotezę postawili w równoważnej postaci Buys, Kang i Ozeki, a dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/6,455)<sup><i>n</i></sup> z dowodem na piśmie oraz (<i>d</i>/6,5)<sup><i>n</i></sup> sprawdzone w Leanie.
 
 How many triangle sides must be repeated?
 Ile boków trójkątów musi się powtarzać?
@@ -1044,17 +1044,17 @@ Więcej transwersal niezależnych
 With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/7.629)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row.
 Dla n wierszy po 2d wierzchołków i co najwyżej d sąsiadów każdego wierzchołka w innych wierszach każda składowa grafu rekonfiguracji zawiera co najmniej (d/7,629)ⁿ poprawnych wyborów. W tym grafie wybory sąsiadują, gdy różnią się w jednym wierszu.
 
-<b>Written proof, not in Lean:</b> the improved general count and the degree-specific bounds. <b>Computation:</b> the numerical steps use exact arithmetic. The earlier bound with divisor 9 is verified in Lean.
-<b>Dowód na piśmie, nie w Leanie:</b> poprawiony wynik ogólny i oszacowania zależne od stopnia. <b>Obliczenia:</b> kroki numeryczne wykorzystują dokładną arytmetykę. Wcześniejszy wynik z dzielnikiem 9 sprawdzono w Leanie.
+<b>Lean:</b> the main inequality, and the count with divisor 6.5 by a later proof. <b>Written proofs, not in Lean:</b> this paper’s own route to 7.629, the degree-specific bounds and the limit of the method. <b>Computation:</b> the numerical steps use exact arithmetic.
+<b>Lean:</b> główna nierówność oraz ograniczenie z dzielnikiem 6,5, udowodnione później inną drogą. <b>Dowody na piśmie, nie w Leanie:</b> droga tej pracy do 7,629, oszacowania zależne od stopnia i granica metody. <b>Obliczenia:</b> kroki numeryczne wykorzystują dokładną arytmetykę.
 
 The ring gives the conjectured minimum. The new general lower bound still leaves an exponential gap.
 Pierścień osiąga przewidywane minimum. Pomiędzy nim a nowym dolnym ograniczeniem wciąż pozostaje wykładnicza różnica.
 
-A second bound uses the degree more closely. Its base exceeds 5.01 for d = 10 and 185.7 for d = 1000. The associated probability estimate at load one half improves from 18⁻ⁿ to 15.258⁻ⁿ.
-Drugie oszacowanie dokładniej uwzględnia stopień. Podstawa przekracza 5,01 dla d = 10 oraz 185,7 dla d = 1000. Przy obciążeniu równym połowie oszacowanie prawdopodobieństwa poprawia się z 18⁻ⁿ do 15,258⁻ⁿ.
+A second bound uses the degree more closely. Its base exceeds 5.01 for d = 10 and 185.7 for d = 1000. The associated probability estimate at load one half improves from 18⁻ⁿ to 15.258⁻ⁿ. Version 2 also shows a limit of the method: if such an inequality is to work from a share 1/a of the groups on, its constant must grow almost exponentially with a.
+Drugie oszacowanie dokładniej uwzględnia stopień. Podstawa przekracza 5,01 dla d = 10 oraz 185,7 dla d = 1000. Przy obciążeniu równym połowie oszacowanie prawdopodobieństwa poprawia się z 18⁻ⁿ do 15,258⁻ⁿ. Wersja 2 pokazuje też granicę tej metody: jeśli taka nierówność ma działać już od ułamka 1/a wszystkich grup, jej stała musi rosnąć z a prawie wykładniczo.
 
-Source 346bf08
-Źródło 346bf08
+Source 4430e5b
+Źródło 4430e5b
 
 Exact checks
 Dokładne obliczenia
@@ -1134,8 +1134,8 @@ Dla n wierszy po 2d wierzchołków i co najwyżej d sąsiadów każdego wierzcho
 For a given degree the base is larger: above 5.29 for d = 10 and above 218.8 for d = 1000. At load one half independent variables avoid all conflicts with probability at least 12.91⁻ⁿ. Another question is how rarely two independent samples can be made to agree, and whether the ring is the hardest case. The paper confirms this for systems made from pairs of rows by splitting rows.
 Dla konkretnego stopnia podstawa jest większa: ponad 5,29 dla d = 10 i ponad 218,8 dla d = 1000. Przy obciążeniu jedna druga niezależne zmienne unikają wszystkich konfliktów z prawdopodobieństwem co najmniej 12,91⁻ⁿ. Inne pytanie brzmi: jak rzadko mogą się zgadzać dwie niezależne próbki i czy pierścień jest najtrudniejszym przypadkiem. Praca potwierdza to dla układów powstających z par wierszy przez dzielenie wierszy.
 
-<b>Lean:</b> Theorem 2, the main inequality behind the count, and parts of a supplement on two independent samples. The older bound with divisor 9 is in Lean too. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.
-<b>Lean:</b> twierdzenie 2, czyli główna nierówność używana przy zliczaniu, i części dodatku o dwóch niezależnych próbkach. W Leanie jest też starsze ograniczenie z dzielnikiem 9. <b>Dowody na piśmie, nie w Leanie:</b> ograniczenie z dzielnikiem 6,455 i pozostałe nowe wyniki. <b>Obliczenia:</b> kroki numeryczne i przykład z pięcioma wierszami korzystają z dokładnej arytmetyki.
+<b>Lean:</b> the count with divisor 6.5 for every component, Theorem 2, which is the main inequality behind it, and parts of a supplement on two independent samples. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.
+<b>Lean:</b> ograniczenie z dzielnikiem 6,5 dla każdej składowej, twierdzenie 2, czyli jego główna nierówność, i części dodatku o dwóch niezależnych próbkach. <b>Dowody na piśmie, nie w Leanie:</b> ograniczenie z dzielnikiem 6,455 i pozostałe nowe wyniki. <b>Obliczenia:</b> kroki numeryczne i przykład z pięcioma wierszami korzystają z dokładnej arytmetyki.
 
 The proven base divided by d, for d = 10, 50, 100 and 1000. Dark bars show the previous paper, red bars the new one. The conjecture asks for a base of at least d.
 Udowodniona podstawa podzielona przez d, dla d = 10, 50, 100 i 1000. Ciemne słupki to poprzednia praca, czerwone to nowa. Według hipotezy podstawa wynosi co najmniej d.

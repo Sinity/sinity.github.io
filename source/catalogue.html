@@ -213,7 +213,7 @@
     <details>
       <summary>Ten things we would like to know</summary>
       <ul>
-        <li><h3>Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?</h3><p>Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/6.455)<sup><i>n</i></sup> with a written proof, and (<i>d</i>/9)<sup><i>n</i></sup> checked in Lean.</p>
+        <li><h3>Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?</h3><p>Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/6.455)<sup><i>n</i></sup> with a written proof, and (<i>d</i>/6.5)<sup><i>n</i></sup> checked in Lean.</p>
           <p class="links"><a href="papers/independent-transversals.pdf" aria-label="Paper (PDF): Counting independent transversals at twice the maximum degree">Paper (PDF)</a></p></li>
         <li><h3>How many triangle sides must be repeated?</h3><p>Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated, as we have proved in Lean. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.</p>
           <p class="links"><a href="papers/triangles.pdf" aria-label="Paper (PDF): Every triangle twice">Paper (PDF)</a></p></li>
@@ -694,10 +694,10 @@
         <h3>Minimizing agreements between independent transversals</h3>
         <p class="claim">With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/6.455)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row. The previous paper had 7.629 in place of 6.455.</p>
         <p class="more">For a given degree the base is larger: above 5.29 for d = 10 and above 218.8 for d = 1000. At load one half independent variables avoid all conflicts with probability at least 12.91⁻ⁿ. Another question is how rarely two independent samples can be made to agree, and whether the ring is the hardest case. The paper confirms this for systems made from pairs of rows by splitting rows.</p>
-        <p class="status"><b>Lean:</b> Theorem 2, the main inequality behind the count, and parts of a supplement on two independent samples. The older bound with divisor 9 is in Lean too. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.</p>
+        <p class="status"><b>Lean:</b> the count with divisor 6.5 for every component, Theorem 2, which is the main inequality behind it, and parts of a supplement on two independent samples. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.</p>
         <p class="links">
           <a href="papers/energy-transversals.pdf" aria-label="Paper (PDF): Minimizing agreements between independent transversals">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/1093ba3bdfada1801ff3e2c33c0070f79feb28c9/CheckTilt.lean" aria-label="Lean code: Minimizing agreements between independent transversals">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/4430e5b722a72ebd9abc08197ed40e009f5e3bf4/CheckMore.lean" aria-label="Lean code: Minimizing agreements between independent transversals">Lean code</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/a56c65468d916a8bc092efad6e597bb3b3f42e8b/lean-energy" aria-label="Supplement with Lean: Minimizing agreements between independent transversals">Supplement with Lean</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/2cf2ae01497f9c4539bd60113ee9aacb912c50e3/paper/energy-transversals.tex" aria-label="Source 2cf2ae0: Minimizing agreements between independent transversals">Source 2cf2ae0</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/2cf2ae01497f9c4539bd60113ee9aacb912c50e3/computations/energy-transversals" aria-label="Exact checks: Minimizing agreements between independent transversals">Exact checks</a>
@@ -709,12 +709,13 @@
       <div>
         <h3>More independent transversals</h3>
         <p class="claim">With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/7.629)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row.</p>
-        <p class="more">A second bound uses the degree more closely. Its base exceeds 5.01 for d = 10 and 185.7 for d = 1000. The associated probability estimate at load one half improves from 18⁻ⁿ to 15.258⁻ⁿ.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the improved general count and the degree-specific bounds. <b>Computation:</b> the numerical steps use exact arithmetic. The earlier bound with divisor 9 is verified in Lean.</p>
+        <p class="more">A second bound uses the degree more closely. Its base exceeds 5.01 for d = 10 and 185.7 for d = 1000. The associated probability estimate at load one half improves from 18⁻ⁿ to 15.258⁻ⁿ. Version 2 also shows a limit of the method: if such an inequality is to work from a share 1/a of the groups on, its constant must grow almost exponentially with a.</p>
+        <p class="status"><b>Lean:</b> the main inequality, and the count with divisor 6.5 by a later proof. <b>Written proofs, not in Lean:</b> this paper’s own route to 7.629, the degree-specific bounds and the limit of the method. <b>Computation:</b> the numerical steps use exact arithmetic.</p>
         <p class="links">
           <a href="papers/more-transversals.pdf">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/346bf085c180fbdbddf1f5f00bb19a339c31227e/paper">Source 346bf08</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/346bf085c180fbdbddf1f5f00bb19a339c31227e/computations/more-transversals">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/4430e5b722a72ebd9abc08197ed40e009f5e3bf4/CheckMore.lean">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/4430e5b722a72ebd9abc08197ed40e009f5e3bf4/paper">Source 4430e5b</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/4430e5b722a72ebd9abc08197ed40e009f5e3bf4/computations/more-transversals">Exact checks</a>
         </p>
       </div>
     </article>
