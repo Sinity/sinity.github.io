@@ -213,7 +213,10 @@
       <li><a href="#remote-past"><span class="plate sky"><img src="../figures/remote-past.svg" alt=""></span><span>The remote past of a stationary determinantal process</span></a><span class="pdf"><a href="papers/remote-past.pdf" aria-label="PDF: The remote past of a stationary determinantal process">PDF</a></span></li>
       <li><a href="#odds"><span class="plate sky"><img src="../figures/odds.svg" alt=""></span><span>When is determinantal prediction continuous?</span></a><span class="pdf"><a href="papers/odds.pdf" aria-label="PDF: When is determinantal prediction continuous?">PDF</a></span></li>
       <li><a href="#separators"><span class="plate sky"><img src="../figures/separators.svg" alt=""></span><span>A sharp cut-rank bound for determinantal prediction</span></a><span class="pdf"><a href="papers/separators.pdf" aria-label="PDF: A sharp cut-rank bound for determinantal prediction">PDF</a></span></li>
+      <li><a href="#cut-profile"><span class="plate sky"><img src="../figures/cut-profile.svg" alt=""></span><span>Determinantal prediction with prescribed cut ranks</span></a><span class="pdf"><a href="papers/cut-profile.pdf" aria-label="PDF: Determinantal prediction with prescribed cut ranks">PDF</a></span></li>
+      <li><a href="#port-circuits"><span class="plate sky"><img src="../figures/port-circuits.svg" alt=""></span><span>Circuits and prediction for determinantal projections</span></a><span class="pdf"><a href="papers/port-circuits.pdf" aria-label="PDF: Circuits and prediction for determinantal projections">PDF</a></span></li>
       <li><a href="#quasilocality"><span class="plate sky"><img src="../figures/quasilocality.svg" alt=""></span><span>Finite-range determinantal processes on the line are quasi-local</span></a><span class="pdf"><a href="papers/quasilocality.pdf" aria-label="PDF: Finite-range determinantal processes on the line are quasi-local">PDF</a></span></li>
+      <li><a href="#bandwidth-scale"><span class="plate sky"><img src="../figures/bandwidth-scale.svg" alt=""></span><span>How bandwidth controls determinantal prediction</span></a><span class="pdf"><a href="papers/bandwidth-scale.pdf" aria-label="PDF: How bandwidth controls determinantal prediction">PDF</a></span></li>
       <li><a href="#finite-range"><span class="plate sky"><img src="../figures/finite-range.svg" alt=""></span><span>Determinantal processes of finite range forget exponentially fast</span></a><span class="pdf"><a href="papers/finite-range.pdf" aria-label="PDF: Determinantal processes of finite range forget exponentially fast">PDF</a></span></li>
       <li><a href="#variance"><span class="plate sea"><img src="../figures/variance.svg" alt=""></span><span>A degree-sequence lower bound for hard-core variance</span></a><span class="pdf"><a href="papers/hard-core-variance.pdf" aria-label="PDF: A degree-sequence lower bound for hard-core variance">PDF</a></span></li>
       <li><a href="#twin-free"><span class="plate sea"><img src="../figures/twin-free.svg" alt=""></span><span>Maximal independent sets and vertex covers in twin-free graphs</span></a><span class="pdf"><a href="papers/twin-free.pdf" aria-label="PDF: Maximal independent sets and vertex covers in twin-free graphs">PDF</a></span></li>
@@ -1396,6 +1399,33 @@
         </p>
       </div>
     </article>
+    <article id="cut-profile">
+      <figure><div class="plate sky"><img src="../figures/cut-profile.svg" alt="Two bars divided into eighths. Seven parts are shaded above and six below."></div><figcaption>The same cut ranks give different limits.</figcaption></figure>
+      <div>
+        <h3>Determinantal prediction with prescribed cut ranks</h3>
+        <p class="claim">Hide each of three sites in turn. How much can outside information change the predictions? Keep each point independently with probability 1/2.</p>
+        <p class="more">Fix the cut ranks at one for a single site, two for each pair and one for the triple. The sum of the three mean prediction ranges can approach 7/8. Requiring the original kernel to be an orthogonal projection lowers the sharp bound to 3/4.</p>
+        <p class="status"><b>Written proofs</b> give a matroid formula for general kernels and the sharp three-site comparison. Exact computations check finite examples.</p>
+        <p class="links">
+          <a href="papers/cut-profile.pdf" aria-label="Paper (PDF): Determinantal prediction with prescribed cut ranks">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/eddc246a2934666a61b223d5cecd679530948eb3/cut-profile.tex" aria-label="Source eddc246: Determinantal prediction with prescribed cut ranks">Source eddc246</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/eddc246a2934666a61b223d5cecd679530948eb3/profile_check.py" aria-label="Exact checks: Determinantal prediction with prescribed cut ranks">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="port-circuits">
+      <figure><div class="plate sky"><img src="../figures/port-circuits.svg" alt="Five points with heights one, two, three, two and one."></div><figcaption>The cut rank rises and falls as the set grows.</figcaption></figure>
+      <div>
+        <h3>Circuits and prediction for determinantal projections</h3>
+        <p class="claim">A single direction connects a window to the outside. How much can outside information change predictions inside it? Assume the kernel is a projection and retain each point in the window with the same probability.</p>
+        <p class="more">Replace the outside by one extra column. Among matrices with the prescribed cut ranks, find the longest minimal dependence containing that column. Its length determines the sharp sum of mean prediction ranges.</p>
+        <p class="status"><b>Written proofs</b> give the sharp bounds for prescribed cut ranks and for a fixed matroid. The connection to the outside must have rank one.</p>
+        <p class="links">
+          <a href="papers/port-circuits.pdf" aria-label="Paper (PDF): Circuits and prediction for determinantal projections">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/ce8884911d41c617cb6d1762492897d483844a90/port-circuits.tex" aria-label="Source ce88849: Circuits and prediction for determinantal projections">Source ce88849</a>
+        </p>
+      </div>
+    </article>
     <article id="quasilocality">
       <figure><div class="plate sky"><img src="../figures/quasilocality.svg" alt="Two rows agree on three bits to each side of the missing bit. The outer bits differ."></div><figcaption>Keep the six middle neighbours fixed. How far apart can the two predictions be?</figcaption></figure>
       <div>
@@ -1409,6 +1439,20 @@
           <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/SpectralSeparation.lean" aria-label="Lean code: Finite-range determinantal processes on the line are quasi-local">Lean code</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/exteriors.py" aria-label="Exact checks: Finite-range determinantal processes on the line are quasi-local">Exact checks</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/masks.py" aria-label="Checks with gaps: Finite-range determinantal processes on the line are quasi-local">Checks with gaps</a>
+        </p>
+      </div>
+    </article>
+    <article id="bandwidth-scale">
+      <figure><div class="plate sky"><img src="../figures/bandwidth-scale.svg" alt="A square of sixteen past bits in four rows of four, followed by one unknown bit."></div><figcaption>A range of four and a window of sixteen</figcaption></figure>
+      <div>
+        <h3>How bandwidth controls determinantal prediction</h3>
+        <p class="claim">Bits more than b steps apart are independent. If we already know the last b² bits, how much can the rest of the past still tell us about the next bit?</p>
+        <p class="more">For a chosen site, the extra information can stay above a positive constant as b grows. In the same window the largest loss averaged over a finite interval is of order 1/b².</p>
+        <p class="status"><b>Written proofs</b> establish both bounds and their limiting regimes. <b>Lean</b> checks auxiliary inequalities for comparing probability laws.</p>
+        <p class="links">
+          <a href="papers/bandwidth-scale.pdf" aria-label="Paper (PDF): How bandwidth controls determinantal prediction">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/bcef57bc601f6cfb18e43688362c9053b6cfd275/bandwidth-scale.tex" aria-label="Source bcef57b: How bandwidth controls determinantal prediction">Source bcef57b</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/bcef57bc601f6cfb18e43688362c9053b6cfd275/bandwidth/Affinity.lean" aria-label="Lean code: How bandwidth controls determinantal prediction">Lean code</a>
         </p>
       </div>
     </article>

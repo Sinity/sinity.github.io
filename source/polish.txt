@@ -2231,3 +2231,66 @@ Dla każdego dodatniego skończonego rzędu Markowa w stacjonarnym procesie jedn
 
 Source e6c13fc
 Źródło e6c13fc
+
+@Determinantal prediction with prescribed cut ranks
+Prognozowanie w procesie determinantalnym przy zadanych rzędach przekrojów
+
+Two bars divided into eighths. Seven parts are shaded above and six below.
+Dwa paski podzielone na ósme części. Na górze zaznaczono siedem części, na dole sześć.
+
+The same cut ranks give different limits.
+Te same rzędy przekrojów dają różne granice.
+
+Hide each of three sites in turn. How much can outside information change the predictions? Keep each point independently with probability 1/2.
+Ukrywamy kolejno każde z trzech miejsc. Jak bardzo informacje z zewnątrz mogą zmienić prognozy? Każdy punkt zachowujemy niezależnie z prawdopodobieństwem 1/2.
+
+Fix the cut ranks at one for a single site, two for each pair and one for the triple. The sum of the three mean prediction ranges can approach 7/8. Requiring the original kernel to be an orthogonal projection lowers the sharp bound to 3/4.
+Ustalmy rząd przekroju równy jeden dla pojedynczego miejsca, dwa dla każdej pary i jeden dla trójki. Suma trzech średnich rozpiętości prognoz może być dowolnie bliska 7/8. Jeśli wyjściowe jądro musi być rzutem ortogonalnym, ostra granica spada do 3/4.
+
+<b>Written proofs</b> give a matroid formula for general kernels and the sharp three-site comparison. Exact computations check finite examples.
+<b>Dowody na piśmie</b> dają wzór oparty na matroidach dla ogólnych jąder i ostre porównanie dla trzech miejsc. Dokładne obliczenia sprawdzają skończone przykłady.
+
+Source eddc246
+Źródło eddc246
+
+@How bandwidth controls determinantal prediction
+Jak szerokość pasma wpływa na prognozy w procesach determinantalnych
+
+A square of sixteen past bits in four rows of four, followed by one unknown bit.
+Kwadrat z szesnastu poprzednich bitów w czterech rzędach po cztery. Za nim jeden nieznany bit.
+
+A range of four and a window of sixteen
+Zasięg czterech miejsc i okno długości szesnastu
+
+Bits more than b steps apart are independent. If we already know the last b² bits, how much can the rest of the past still tell us about the next bit?
+Bity odległe o więcej niż b miejsc są niezależne. Gdy znamy już ostatnie b² bitów, ile jeszcze o następnym bicie może nam powiedzieć reszta przeszłości?
+
+For a chosen site, the extra information can stay above a positive constant as b grows. In the same window the largest loss averaged over a finite interval is of order 1/b².
+Dla wybranego miejsca dodatkowa informacja może pozostawać powyżej stałej dodatniej mimo wzrostu b. Przy tej samej długości okna największa średnia strata na skończonym przedziale jest rzędu 1/b².
+
+<b>Written proofs</b> establish both bounds and their limiting regimes. <b>Lean</b> checks auxiliary inequalities for comparing probability laws.
+<b>Dowody na piśmie</b> dają oba oszacowania i opisują ich zachowanie graniczne. <b>Lean</b> sprawdza pomocnicze nierówności służące do porównywania rozkładów.
+
+Source bcef57b
+Źródło bcef57b
+
+@Circuits and prediction for determinantal projections
+Obwody i prognozowanie w procesach determinantalnych z jądrem rzutowym
+
+Five points with heights one, two, three, two and one.
+Pięć punktów na wysokościach jeden, dwa, trzy, dwa i jeden.
+
+The cut rank rises and falls as the set grows.
+Wraz ze wzrostem zbioru rząd przekroju rośnie, a potem maleje.
+
+A single direction connects a window to the outside. How much can outside information change predictions inside it? Assume the kernel is a projection and retain each point in the window with the same probability.
+Okno łączy z otoczeniem jeden kierunek. Jak bardzo informacje z zewnątrz mogą zmienić prognozy w oknie? Zakładamy, że jądro jest rzutem i że każdy punkt w oknie zachowujemy z tym samym prawdopodobieństwem.
+
+Replace the outside by one extra column. Among matrices with the prescribed cut ranks, find the longest minimal dependence containing that column. Its length determines the sharp sum of mean prediction ranges.
+Zastępujemy otoczenie jedną dodatkową kolumną. Wśród macierzy o zadanych rzędach przekrojów szukamy najdłuższej minimalnej zależności obejmującej tę kolumnę. Jej długość wyznacza ostrą granicę sumy średnich rozpiętości prognoz.
+
+<b>Written proofs</b> give the sharp bounds for prescribed cut ranks and for a fixed matroid. The connection to the outside must have rank one.
+<b>Dowody na piśmie</b> dają ostre granice dla zadanych rzędów przekrojów oraz dla ustalonego matroidu. Połączenie z otoczeniem musi mieć rząd jeden.
+
+Source ce88849
+Źródło ce88849

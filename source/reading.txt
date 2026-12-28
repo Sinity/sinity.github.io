@@ -829,3 +829,33 @@ To predict the next letter, compare two pasts that end in the same visible word.
 Aby przewidzieć następną literę, porównaj dwie historie kończące się tym samym widocznym słowem. Po scaleniu słowo może odpowiadać kilku różnym ciągom pierwotnych liter.
 The earlier history can affect the relative probabilities of those sequences. In the example this happens for arbitrarily long shared endings.
 Wcześniejsza historia może zmienić względne prawdopodobieństwa tych ciągów. W tym przykładzie dzieje się tak dla dowolnie długich wspólnych końcówek.
+
+cut-profile
+Where did the last eighth go?
+Gdzie zniknęła ostatnia ósma część?
+7/8 − 3/4 = 1/8
+7/8 − 3/4 = 1/8
+For each hidden site, take the largest and smallest predictions consistent with the two visible bits. Average their difference over those bits. Then add the three averages.
+Dla każdego ukrytego miejsca bierzemy największą i najmniejszą prognozę zgodną z dwoma widocznymi bitami. Uśredniamy ich różnicę po wartościach tych bitów. Następnie dodajemy trzy średnie.
+Change the retention probability to p. For these ranks the general bound is p + p² + p³. For projections it is p + p². The missing term is exactly the chance that all three retention coins succeed.
+Zmieńmy prawdopodobieństwo zachowania punktu na p. Przy tych rzędach ogólna granica wynosi p + p² + p³, a dla rzutów wynosi p + p². Brakujący składnik to dokładnie prawdopodobieństwo trzech sukcesów w niezależnych próbach zachowania punktu.
+
+bandwidth-scale
+What does a longer window buy?
+Co daje dłuższe okno?
+b ≤ w ≤ b²
+b ≤ w ≤ b²
+Score every site by the extra log loss from using only the last w bits instead of its full past. In this range the worst average over a finite interval has order b²/w².
+Dla każdego miejsca mierzymy dodatkową stratę logarytmiczną, gdy znamy tylko ostatnie w bitów zamiast całej przeszłości. W tym zakresie największa średnia strata na skończonym przedziale jest rzędu b²/w².
+One well-chosen site can keep a long memory. Packing many such sites into a short interval is harder. The lower examples allow the kernel to vary along the line.
+Jedno dobrze wybrane miejsce może długo zachowywać pamięć. Trudniej zmieścić wiele takich miejsc na krótkim przedziale. W przykładach dających dolną granicę jądro może się zmieniać wzdłuż prostej.
+
+port-circuits
+Five sites and three terms
+Pięć miejsc i trzy składniki
+1/2 + 1/4 + 1/8 = 7/8
+1/2 + 1/4 + 1/8 = 7/8
+Suppose every set of one, two, three, four or five sites has cut rank one, two, three, two or one, respectively. Keep each point independently with probability 1/2.
+Załóżmy, że dla każdego zbioru o liczbie miejsc od jednego do pięciu rząd przekroju wynosi odpowiednio jeden, dwa, trzy, dwa lub jeden. Każdy punkt zachowujemy niezależnie z prawdopodobieństwem 1/2.
+A minimal dependence through the extra column can use at most three other columns. Three are possible. They give three powers of the retention probability, so the sharp bound is 7/8.
+Minimalna zależność obejmująca dodatkową kolumnę może zawierać co najwyżej trzy inne kolumny. Trzy są możliwe. Dają trzy kolejne potęgi prawdopodobieństwa zachowania punktu, więc ostra granica wynosi 7/8.

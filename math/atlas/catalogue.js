@@ -841,6 +841,30 @@ const catalogue = {
       "context": "Take a weighted spanning tree of the five-edge cycle. Keep each tree edge with probability 1/2. For each of the four solid edges in turn, hide it and compare predictions with the dashed edge present and absent. The sum of the four mean differences can approach 15/16."
     },
     {
+      "slug": "cut-profile",
+      "title": "Determinantal prediction with prescribed cut ranks",
+      "group": "entropy",
+      "claim": "Hide each of three sites in turn. How much can outside information change the predictions? Keep each point independently with probability 1/2.",
+      "status": "<b>Written proofs</b> give a matroid formula for general kernels and the sharp three-site comparison. Exact computations check finite examples.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/eddc246a2934666a61b223d5cecd679530948eb3/cut-profile.tex",
+      "lean": false,
+      "pdf": "../papers/cut-profile.pdf",
+      "record": "",
+      "context": "For each hidden site, take the largest and smallest predictions consistent with the two visible bits. Average their difference over those bits. Then add the three averages."
+    },
+    {
+      "slug": "port-circuits",
+      "title": "Circuits and prediction for determinantal projections",
+      "group": "entropy",
+      "claim": "A single direction connects a window to the outside. How much can outside information change predictions inside it? Assume the kernel is a projection and retain each point in the window with the same probability.",
+      "status": "<b>Written proofs</b> give the sharp bounds for prescribed cut ranks and for a fixed matroid. The connection to the outside must have rank one.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/ce8884911d41c617cb6d1762492897d483844a90/port-circuits.tex",
+      "lean": false,
+      "pdf": "../papers/port-circuits.pdf",
+      "record": "",
+      "context": "Suppose every set of one, two, three, four or five sites has cut rank one, two, three, two or one, respectively. Keep each point independently with probability 1/2."
+    },
+    {
       "slug": "quasilocality",
       "title": "Finite-range determinantal processes on the line are quasi-local",
       "group": "entropy",
@@ -851,6 +875,18 @@ const catalogue = {
       "pdf": "../papers/quasilocality.pdf",
       "record": "",
       "context": "Take the symbol (1 + cos θ)/2. Observe n bits on either side of the hole. When they are all ones, two long tails of zeros and two long tails of ones give the largest possible gap in the limit. With n = 3 the gap is 1/7."
+    },
+    {
+      "slug": "bandwidth-scale",
+      "title": "How bandwidth controls determinantal prediction",
+      "group": "entropy",
+      "claim": "Bits more than b steps apart are independent. If we already know the last b² bits, how much can the rest of the past still tell us about the next bit?",
+      "status": "<b>Written proofs</b> establish both bounds and their limiting regimes. <b>Lean</b> checks auxiliary inequalities for comparing probability laws.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/bcef57bc601f6cfb18e43688362c9053b6cfd275/bandwidth/Affinity.lean",
+      "lean": true,
+      "pdf": "../papers/bandwidth-scale.pdf",
+      "record": "",
+      "context": "Score every site by the extra log loss from using only the last w bits instead of its full past. In this range the worst average over a finite interval has order b²/w²."
     },
     {
       "slug": "finite-range",
