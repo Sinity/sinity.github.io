@@ -14,16 +14,6 @@
     "sha256": "2a174f71e339461f7db6dc7ed577696f9390e9f3acdd576d3e9a231f7ced254d",
     "source": "https://github.com/Sinity/hypertrees/blob/422c916dc43db1283597477f15ba531f675bc045/lean-rarity/Two.lean#L423"
   },
-  "connected": {
-    "level": "partial",
-    "sha256": "e0af2cb1ab1a918807a0af4334ff36751f0a1aeeacac5db989717e7b871c2565",
-    "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConnectedSquares.lean"
-  },
-  "consecutive": {
-    "level": "partial",
-    "sha256": "05107ce0c4f98c4fb5b23024c4b807330fade0da4f4068d93e4900ec8445f8de",
-    "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConsecutiveSquares.lean"
-  },
   "cubes": {
     "level": "partial",
     "sha256": "00e7e1ec103b6bdae42ec49c4fe76946022644222de0a16e834f624586eceec2",
@@ -54,30 +44,15 @@
     "sha256": "d19bdad28c238fd8026ad2a82d3c5ae147a6fa1d58b5e79e4a55da65cc389e56",
     "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/families/Coins.lean"
   },
-  "fixed-size-nine": {
-    "level": "partial",
-    "sha256": "e14e5e82967f90c6e1f8c47349dadfcca99f6cf43864d2a386b072e682c038d5",
-    "source": "https://github.com/Sinity/independent-sets/blob/b631664518c7d5d928d4d4edd68e1cdf2678757d/fixed-size-nine/lean/FixedNine/Main.lean#L410"
-  },
   "fresh-reads": {
     "level": "partial",
     "sha256": "f8da3411c788b3a1059c80d54a853c48a60051d1cb338a4cb7ac775895db04f4",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/FreshReads.lean"
   },
-  "nonchalant-seeds": {
-    "level": "partial",
-    "sha256": "efc708c76ca71f2bd846d8cdf76ae354dde74e27676dc5d09fa747ff45716d17",
-    "source": "https://github.com/Sinity/words-from-lists/blob/025ca9d941a5d475f8011f5e2abcea783985ec37/papers/nonchalant-seeds/Endpoint.lean"
-  },
   "odds": {
     "level": "partial",
     "sha256": "4da18eac6cf7977f7c21450b1ce2fc2abcfb4f9bec8003c7293483a01f522ead",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/d260136dd2ec11188b32b4d5bb73d18cf20cdcd2/odds/AlmostEndpoints.lean"
-  },
-  "one-square": {
-    "level": "partial",
-    "sha256": "fbad20164b52123c9e461236858d733a1e845868f3e3241e92d448a02e66ce8e",
-    "source": "https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/OneSquare.lean"
   },
   "pairs": {
     "level": "partial",
@@ -129,16 +104,6 @@
     "sha256": "21069579bc35a7348f9754f9cec395742414fe38429b8ab08443b780faf79dd1",
     "source": "https://github.com/Sinity/independent-transversals/blob/98311fdd44b7761c3bca377e0a40574a9ba3c67b/lean-three-marked-rows/CheckMarks.lean"
   },
-  "twin-free": {
-    "level": "partial",
-    "sha256": "24b644097b5c7eaab64cce703506a3a302e0a296af827077abc74d63c10b8f92",
-    "source": "https://github.com/Sinity/independent-sets/blob/3193a5a5f753d1c62235948986af1883a6c32bdf/twin-free/lean/Twin.lean"
-  },
-  "twin-free-cliques": {
-    "level": "partial",
-    "sha256": "3a9a3ede3bb3cf245b06e4b08272e96bf30fa86819ea3051bd7f576b26a4184b",
-    "source": "https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free-cliques/Trace.lean#L1117"
-  },
   "helper-bounds": {
     "level": "partial",
     "sha256": "38cdc7dd4b6410c60ab8dc52852699c8b70849fae91aa4f5f24adf59bdba0874",
@@ -168,5 +133,30 @@
     "level": "partial",
     "sha256": "52c7ce51eb7d0d6cab02153c7ff2811c1276a98a991652c4a2584f070c0cd8f9",
     "source": "https://github.com/Sinity/independent-transversals/tree/8f0ed37e5bd42a47abf09400ac9a73da42b2f2c1/lean-soft-conflicts"
+  },
+  "edits": {
+    "level": "partial",
+    "sha256": "de60e0bd2f724105ab9993048173702e0d253b47205309f8d1c4e296616a4c70",
+    "source": "https://github.com/Sinity/words-from-lists/blob/b1529698131ddd0d4b988ac32f7e275d10ea7e83/papers/edits/README.md#what-lean-proves"
+  },
+  "one-square": {
+    "level": "partial",
+    "sha256": "5961eae1cff74c7f8c21af401a15142963a624cc2cfcaf67313332720b26e0da",
+    "source": "https://github.com/Sinity/tilings/tree/83eb2f5e2e949df6054a7fa3bba66f0f960b9d20/Check"
+  },
+  "triangles": {
+    "level": "partial",
+    "sha256": "11ebf4f956bc04d9cb73087b05fcc63ee75d15ed819a2b35086401ab7e3c2f87",
+    "source": "https://github.com/Sinity/tilings/blob/83eb2f5e2e949df6054a7fa3bba66f0f960b9d20/Check/TriangleRepeats.lean"
+  },
+  "fixed-size": {
+    "level": "partial",
+    "sha256": "7f275c5fa19386648515b994f8c433da6bc5e5333dac22b7f5467c09eb0b5e16",
+    "source": "https://github.com/Sinity/independent-sets/blob/2bcba232e90c8d0bf05c4c33682ce41443ad798c/fixed-size-nine/lean/FixedNine/Main.lean"
+  },
+  "twin-free": {
+    "level": "partial",
+    "sha256": "d829f17ad4d661ae5b454951e739038b6c82b34bf639d49cac7a52f3e67033a5",
+    "source": "https://github.com/Sinity/independent-sets/blob/2bcba232e90c8d0bf05c4c33682ce41443ad798c/twin-free-graphs/README.md#what-is-proved-in-lean"
   }
 }

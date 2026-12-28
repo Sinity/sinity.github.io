@@ -7,6 +7,12 @@ A strip extending to infinity has infinite area. Deep inside a strip of fixed in
 Nieskończony pas ma nieskończone pole. W głębi pasa o ustalonej całkowitej szerokości w kwadrat może mieć bok co najwyżej w. Wszystkie te rozmiary razem dają skończone pole. Po powiększeniu pasa zmieni się w, lecz przeszkoda pozostanie.
 In the quadrant there is room for a different strategy. At each enlargement the smallest unused size has a reserved place. This matters because a construction that only covers more and more area might quietly skip a size forever.
 W ćwiartce płaszczyzny można postąpić inaczej. Przy każdym powiększeniu rezerwujemy miejsce na najmniejszy niewykorzystany rozmiar. To ważne, bo samo pokrywanie coraz większego obszaru mogłoby na zawsze pominąć pewien rozmiar.
+A picture of 18 touching squares is only part of the evidence. Cover up the largest square. Do the rest stay connected? Repeat this until you reach the unit square. This checks the entire chain of finite conditions in reverse.
+Rysunek 18 stykających się kwadratów to tylko część świadectwa. Zasłoń największy kwadrat. Czy reszta jest nadal spójna? Powtarzaj aż do kwadratu jednostkowego. W ten sposób sprawdzisz od końca cały ciąg warunków skończonych.
+For example, the first eleven squares have total area 506, which factors as 22 × 23. Even an exact area match says nothing about whether edges and corners can be made to fit. Partitioning the sizes adds another constraint. No size may be shared between the rectangles.
+Na przykład pierwszych jedenaście kwadratów ma łączne pole 506, czyli 22 × 23. Nawet przy równych polach nie wiadomo, czy da się dopasować boki i narożniki. Podział rozmiarów dodaje kolejny warunek. Prostokąty nie mogą współdzielić żadnego rozmiaru.
+A square gets colour h if it touches squares of all smaller colours. They stand side by side in a row, and a shorter row with i − 2 squares hangs below square number i. The sizes of these patterns add up like the Fibonacci numbers.
+Kwadrat dostaje kolor h, jeśli dotyka kwadratów we wszystkich mniejszych kolorach. Stoją one obok siebie w rzędzie, a pod kwadratem numer i wisi krótszy rząd z i − 2 kwadratami. Wielkości tych wzorów sumują się jak liczby Fibonacciego.
 
 triangles
 From squares to pairs
@@ -17,26 +23,8 @@ Map the two unit coordinate vectors to unit vectors at 60 degrees. A square beco
 Przekształć jednostkowe wektory osi w wektory jednostkowe pod kątem 60 stopni. Kwadrat stanie się rombem. Jego krótsza przekątna ma długość boku, więc po przecięciu powstają dwa trójkąty równoboczne. Ta sama mapa liniowa zastosowana wszędzie zachowuje wszystkie połączenia.
 The converse question has a trap. A construction using distinct sizes might skip some integers. To force repetitions the statement explicitly requires every positive integer to occur.
 W pytaniu odwrotnym kryje się pułapka. Konstrukcja z różnymi rozmiarami może pomijać pewne liczby. Żeby wymusić powtórzenia, w twierdzeniu trzeba zażądać wystąpienia każdej dodatniej liczby całkowitej.
-
-connected
-Every step matters
-Liczy się każdy krok
-∀ k ≤ 18 &nbsp; · &nbsp; {1, …, k}
-∀ k ≤ 18 &nbsp; · &nbsp; {1, …, k}
-A picture of 18 touching squares is only part of the evidence. Cover up the largest square. Do the rest stay connected? Repeat this until you reach the unit square. This checks the entire chain of finite conditions in reverse.
-Rysunek 18 stykających się kwadratów to tylko część świadectwa. Zasłoń największy kwadrat. Czy reszta jest nadal spójna? Powtarzaj aż do kwadratu jednostkowego. W ten sposób sprawdzisz od końca cały ciąg warunków skończonych.
-The other requirement is global. The patch must admit a completion using each remaining side exactly once. An argument ruling out 19 can discard a branch of the search as soon as a forced hole cannot be filled.
-Drugi wymóg jest globalny. Układ trzeba uzupełnić, używając każdego pozostałego rozmiaru dokładnie raz. Wykluczając 19, można odrzucić gałąź przeszukiwania, gdy tylko powstanie luka niemożliwa do wypełnienia.
-
-consecutive
-Area is only the first test
-Pole to dopiero pierwszy test
-22 × 23 = 1² + 2² + ⋯ + 11² = 506
-22 × 23 = 1² + 2² + ⋯ + 11² = 506
-For example, the first eleven squares have total area 506, which factors as 22 × 23. Even an exact area match says nothing about whether edges and corners can be made to fit. Partitioning the sizes adds another constraint. No size may be shared between the rectangles.
-Na przykład pierwszych jedenaście kwadratów ma łączne pole 506, czyli 22 × 23. Nawet przy równych polach nie wiadomo, czy da się dopasować boki i narożniki. Podział rozmiarów dodaje kolejny warunek. Prostokąty nie mogą współdzielić żadnego rozmiaru.
-The quantifier “every sufficiently large n” is stronger than an infinite list of successful examples. A proof has to handle all gaps between those examples as well.
-Warunek „dla każdego dostatecznie dużego n” jest silniejszy od nieskończonej listy udanych przykładów. Dowód musi uwzględnić również wszystkie przerwy między tymi przykładami.
+Two different triangles with the same two radii can share a side. The sine law gives two possible angles opposite it, and the two partners must use different ones. These angles add up to 180°.
+Dwa różne trójkąty o tych samych dwóch promieniach mogą mieć wspólny bok. Z twierdzenia sinusów wynikają dwie możliwości dla kąta naprzeciw niego i każdy z trójkątów musi wybrać inną. Te kąty dają w sumie 180°.
 
 odd-tiles
 Parity sees only part of the story
@@ -488,7 +476,7 @@ F to liczba wyborów podzielona przez d⁴, a E to liczba konfliktów podzielona
 Every triangle contains three such pairs, so the new term is never negative. It is zero only if each item has all its clashes in one group. When no clash is missing, that leaves the ring as the only minimum.
 Każdy trójkąt zawiera trzy takie pary, więc nowy składnik nigdy nie jest ujemny. Jest zerem tylko wtedy, gdy każdy element ma wszystkie konflikty w jednej grupie. Jeśli żadnego konfliktu nie brakuje, jedynym minimum pozostaje krąg.
 
-words-deletions
+edits
 Keep equal letters far apart
 Trzymaj równe litery daleko od siebie
 k + 3 &nbsp;≤&nbsp; letters needed &nbsp;≤&nbsp; k + 14
@@ -497,6 +485,8 @@ A square that appears after deletions was already there as two rows of equal let
 Kwadrat, który pojawia się po usunięciach, istniał już wcześniej jako dwa rzędy równych liter z kilkoma nieużytymi miejscami. Piszący unika więc wszystkich takich par rzędów, niezależnie od tego, kto później usunie litery.
 Every unfinished pair of rows gets a weight that grows as it comes closer to completion. The rule picks a letter that keeps the total weight small. For one deletion a finite table with 1914 states does this with five letters.
 Każda nieukończona para rzędów dostaje wagę, która rośnie, gdy zbliża się do końca. Reguła wybiera literę, przy której łączna waga pozostaje mała. Dla jednego usunięcia skończona tabela o 1914 stanach robi to przy pięciu literach.
+Now put letters back. Start from 2012 and insert as far to the right as possible. Appending 0 or 1 works, while 2 would repeat the last letter. The smaller letter wins, so the next word is 20120.
+Teraz przywracajmy litery. Zacznij od 2012 i wstawiaj jak najdalej na prawo. Można dopisać 0 lub 1, a cyfra 2 powtórzyłaby ostatnią literę. Wygrywa mniejsza, więc następne słowo to 20120.
 
 descent-sets
 Parity becomes a count of chains
@@ -559,16 +549,6 @@ This is the bound for a multigraph with k vertices and m edges, after new groups
 To oszacowanie dla multigrafu o k wierzchołkach i m krawędziach, gdy na wszystkich krawędziach umieszczono nowe grupy. Z<sub>r</sub> to liczba, która zostaje bez grupy r. Każda kolejna krawędź podwaja mianownik, więc suma szybko spada poniżej 1.
 With a single cycle the trees attached to it have to help. Many groups off the cycle or many leaves make the counts large. A program adds exact bounds for fewer than 128 groups off the cycle, and a short estimate covers all larger numbers.
 Przy jednym cyklu muszą pomóc doczepione do niego drzewa. Wiele grup poza cyklem lub wiele liści sprawia, że liczby te są duże. Program dodaje dokładne ograniczenia, gdy poza cyklem leży mniej niż 128 grup, a krótkie oszacowanie obejmuje wszystkie większe liczby.
-
-greedy-colours
-Rows hang below rows
-Rzędy wiszą pod rzędami
-3 · (4/3)<sup>h − 3</sup> &nbsp;≤&nbsp; squares for colour h &nbsp;≤&nbsp; F<sub>h + 2</sub> − 1 − (h mod 2)
-3 · (4/3)<sup>h − 3</sup> &nbsp;≤&nbsp; kwadraty dla koloru h &nbsp;≤&nbsp; F<sub>h + 2</sub> − 1 − (h mod 2)
-A square gets colour h if it touches squares of all smaller colours. They stand side by side in a row, and a shorter row with i − 2 squares hangs below square number i. The sizes of these patterns add up like the Fibonacci numbers.
-Kwadrat dostaje kolor h, jeśli dotyka kwadratów we wszystkich mniejszych kolorach. Stoją one obok siebie w rzędzie, a pod kwadratem numer i wisi krótszy rząd z i − 2 kwadratami. Wielkości tych wzorów sumują się jak liczby Fibonacciego.
-For the lower bound count the touching pairs. A square with a high colour touches many earlier ones, but in the plane there are fewer than three touching pairs per square on average. So every further colour needs more squares by a fixed factor.
-Dla dolnego ograniczenia policz stykające się pary. Kwadrat w wysokim kolorze dotyka wielu wcześniejszych, ale na płaszczyźnie na jeden kwadrat przypadają średnio mniej niż trzy takie pary. Dlatego każdy kolejny kolor wymaga więcej kwadratów o stały czynnik.
 
 fresh-reads
 Every symbol can be charged once
@@ -737,6 +717,8 @@ Number the path from left to right. The three pairs shown are precisely its maxi
 Ponumeruj ścieżkę od lewej do prawej. Podane trzy pary to wszystkie jej maksymalne zbiory niezależne. Żadna para nie zawiera sąsiadów i do żadnej nie można dodać kolejnego wierzchołka.
 In any graph, two vertices are adjacent exactly when no maximal independent set contains them both. The proof records which sets contain each vertex and counts the possible records.
 W dowolnym grafie dwa wierzchołki są sąsiadami dokładnie wtedy, gdy żaden maksymalny zbiór niezależny nie zawiera ich obu. Dowód polega na zliczaniu możliwych list zbiorów zawierających dany wierzchołek.
+The path has four vertices and three such sets, so it attains the bound ⌈n/2⌉ + 1. It is bipartite, as it must be.
+Ścieżka ma cztery wierzchołki i trzy takie zbiory, więc osiąga ograniczenie ⌈n/2⌉ + 1. Jest dwudzielna, tak jak musi być.
 
 remote-past
 Two ways to continue a past
@@ -777,16 +759,6 @@ Starting at a mark, look six steps ahead. Even at the optimum that site can be m
 Od zaznaczonego punktu przesuwamy się o sześć kroków w prawo. Nawet przy optymalnej gęstości ten punkt może być zaznaczony. Wtedy jednak po drodze musi wystąpić jeszcze jeden zaznaczony punkt.
 Subtract the cases with an earlier return. The remainder is the probability that the point six steps away is the next one. Raising the density too far would make a return probability negative.
 Odejmujemy przypadki wcześniejszego powrotu. Pozostaje prawdopodobieństwo, że pierwszy powrót nastąpi po sześciu krokach. Gdybyśmy za bardzo zwiększyli gęstość, któreś z prawdopodobieństw powrotu stałoby się ujemne.
-
-fixed-size-nine
-Count each extension twice, from both ends
-Policz rozszerzenia z obu stron
-average at size k = (k + 1) a(k + 1) / a(k)
-średnia dla wielkości k = (k + 1) a(k + 1) / a(k)
-Let a(k) count independent sets of size k. Each larger set of size k + 1 can lose any one vertex, so it accounts for exactly k + 1 extensions.
-Niech a(k) oznacza liczbę zbiorów niezależnych wielkości k. Z każdego zbioru wielkości k + 1 można usunąć dowolny wierzchołek, więc odpowiada mu dokładnie k + 1 rozszerzeń.
-On the six-cycle there are nine independent pairs and two independent triples. The average number of extensions of a pair is 6/9. In two disjoint triangles it is zero.
-Na cyklu długości sześć jest dziewięć niezależnych par i dwie niezależne trójki. Średnia liczba rozszerzeń pary wynosi 6/9. W dwóch rozłącznych trójkątach wynosi zero.
 
 one-dependent
 What does the hidden letter change?
@@ -837,26 +809,6 @@ In the square, each diagonal joins a site with red probability 1/4 to one with p
 Na każdej przekątnej kwadratu prawdopodobieństwo czerwieni wynosi 1/4 na jednym końcu i 1/8 na drugim. Z prawdopodobieństwem 21/32 żaden z końców nie jest czerwony.
 No conflict means at least one diagonal has no red. Subtract the overlap once. Each red site sees a red neighbour with probability 11/32, so the product bound is (117/128 × 245/256)², about 0.765.
 Konfliktu nie ma, gdy co najmniej jedna przekątna jest bez czerwieni. Część wspólną odejmujemy raz. Każde czerwone pole ma czerwonego sąsiada z prawdopodobieństwem 11/32, więc dolne oszacowanie wynosi (117/128 × 245/256)², czyli około 0,765.
-
-nonchalant-seeds
-Why does the first move go to the end?
-Dlaczego pierwszy ruch wypada na końcu?
-2012 → 20120
-2012 → 20120
-Appending 0 or 1 works. Appending 2 would repeat the last letter. The rightmost gap wins, then the smaller letter wins.
-Można dopisać 0 lub 1. Cyfra 2 powtórzyłaby ostatnią literę. Wygrywa skrajna prawa przerwa, a potem mniejsza litera.
-The longer examples have blocks with one letter removed. In some examples every legal insertion restores a missing letter. Whichever repair comes first, the same word ends the process.
-W dłuższych przykładach niektórym blokom brakuje po jednej literze. Czasem każde dozwolone wstawienie przywraca brakującą literę. Niezależnie od kolejności napraw na końcu otrzymujemy to samo słowo.
-
-twin-free-cliques
-Maximal need not mean largest
-Maksymalny nie zawsze jest największy
-{2, 5} · {1, 3, 5}
-{2, 5} · {1, 3, 5}
-On the path, vertices 2 and 5 together block every other vertex. The second set has an extra member. Neither set can grow.
-Na ścieżce wierzchołki 2 i 5 razem blokują wszystkie pozostałe. Drugi zbiór ma o jeden element więcej. Żadnego z nich nie da się powiększyć.
-The proof counts different intersections with the neighbourhood of a vertex of minimum degree. A second count tracks what changes as its neighbours return one at a time.
-Dowód zlicza różne przecięcia z sąsiedztwem wierzchołka o najmniejszym stopniu. Drugi rachunek śledzi zmiany przy przywracaniu po jednym sąsiedzie.
 
 rainbow
 Six colours fall short
@@ -919,16 +871,6 @@ In this example four points survive. Next time all twelve starting locations are
 W tym przykładzie zostają cztery punkty. Następnym razem od nowa losujemy wszystkie dwanaście położeń.
 On a fixed finite set every output is confined to that set. Averaging over new candidates is essential to the guarantee.
 Przy ustalonym zbiorze skończonym każdy wynik jest jego podzbiorem. Gwarancja wymaga uśrednienia po nowych zestawach kandydatów.
-
-two-radii
-Why does a shared side matter?
-Co wynika ze wspólnego boku?
-180°
-180°
-Two distinct triangles with these radii cannot have the same angle.
-Dwa nieprzystające trójkąty o tych promieniach nie mogą mieć jednakowego kąta.
-The sine law gives two possible angles opposite the side. The two partners must use different ones.
-Z twierdzenia sinusów wynikają dwie możliwości dla kąta naprzeciw wspólnego boku. Każdy z trójkątów musi wybrać inną.
 
 memory
 How far back must we look?

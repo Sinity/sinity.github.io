@@ -364,7 +364,7 @@ def make(base,pl):
     questions=getsection('open')
     qlist=re.findall(r'<li><h3>(.*?)</h3>(.*?)</li>',questions,re.S)
     assert len(qlist)==10
-    qrefs=['degree-two','triangles','connected','consecutive','words-power','odd-tiles','free-rows','union','one-square','collapse']
+    qrefs=['degree-two','triangles','one-square','one-square','words-power','odd-tiles','free-rows','union','one-square','collapse']
     qs=''.join(det(f'<i>{i+1:02}</i> <span>{q}</span>',ans+reference(qrefs[i])) for i,(q,ans) in enumerate(qlist))
     top+=section('open',L('Open questions','Otwarte pytania'),L('Frontiers &nbsp; / &nbsp; 10 questions','Granice wiedzy &nbsp; / &nbsp; 10 pytań'),qs)
     terms=''

@@ -123,3 +123,8 @@ johnson hamilton-cycles johnson/johnson.pdf
 races words-from-lists papers/races/races.pdf
 odd-squares tilings papers/odd-squares/odd-squares.pdf
 fluctuations independent-sets fluctuations/fluctuations.pdf
+edits words-from-lists papers/edits/edits.pdf
+one-square-v9 tilings papers/earlier/one-square-v9/one-square-v9.pdf
+triangles-v7 tilings papers/earlier/triangles-v7/triangles-v7.pdf
+fixed-size-through-nine independent-sets fixed-size-through-nine/fixed-size-through-nine.pdf
+twin-free-graphs independent-sets twin-free-graphs/twin-free-graphs.pdf

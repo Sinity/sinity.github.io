@@ -9,31 +9,6 @@
     "level": "written",
     "evidence": "A written proof and exhaustive search give the upper bounds. The code replays a construction at every width. No Lean proof."
   },
-  "one-square": {
-    "sha256": "fbad20164b52123c9e461236858d733a1e845868f3e3241e92d448a02e66ce8e",
-    "level": "main-proved",
-    "evidence": "Lean checks all eight theorems. The remarks in Sections 4–7 remain outside the formalization."
-  },
-  "two-radii": {
-    "sha256": "397a24997fe4b630033f3aa1602e08601fc37d3f96206840e1fa51c5bdca8d73",
-    "level": "written",
-    "evidence": "Written proof. A separate program verifies four strict inequalities by rational arithmetic. No Lean proof."
-  },
-  "connected": {
-    "sha256": "e0af2cb1ab1a918807a0af4334ff36751f0a1aeeacac5db989717e7b871c2565",
-    "level": "main-proved",
-    "evidence": "Lean checks both theorems. Lemma 5 and the uniqueness observation for the first 18 squares remain outside the formalization."
-  },
-  "consecutive": {
-    "sha256": "05107ce0c4f98c4fb5b23024c4b807330fade0da4f4068d93e4900ec8445f8de",
-    "level": "main-proved",
-    "evidence": "Lean checks the theorem. The sketch using two stronger results to reduce the number of layers remains outside the formalization."
-  },
-  "greedy-colours": {
-    "sha256": "1aa793df23223192fccd83b51d9ec4ebabdfc5a22d69cd42e3b27fecc3b61f84",
-    "level": "written",
-    "evidence": "Written proofs, not in Lean: both theorems. The tiling uses a lemma on filling rectangles that is in Lean. Open: how fast the smallest number of squares grows. The factor per colour is between 4/3 and about 1.618."
-  },
   "words-three": {
     "sha256": "447ff431cb2257cf50d6d7787687b640b2537fa3b8f8ee52313479b8df4224cb",
     "level": "main-proved",
@@ -48,11 +23,6 @@
     "sha256": "c6f357f69e825645d9894c56a85a79af5faa9b9ac180dfcdec767271b210db04",
     "level": "main-proved",
     "evidence": "Lean: all theorems, among them those on random letters and on circular words. Computation: some numbers, and three counterexamples for a related question with five letters."
-  },
-  "words-deletions": {
-    "sha256": "14e91ae3799bfc312dfefe02a6bb598a37a797b55dc2df758242d404b5e0d553",
-    "level": "main-proved",
-    "evidence": "Lean: Theorems 1 to 5, among them all results above. Written proof, not in Lean: a bound for a fixed alphabet, which uses the proof of Dejean’s conjecture. Open: whether four letters suffice for one deletion."
   },
   "degree-two": {
     "sha256": "52c9d345e9880e16b1461e06449daed3dda8e0fa4cc1f532b9340ee2e5a8c090",
@@ -259,26 +229,6 @@
     "level": "written",
     "evidence": "Written proof, not in Lean: the whole result. Open: the best rate for each range."
   },
-  "fixed-size": {
-    "sha256": "652b0e0c55256320beb41aae459ec827c2bf11777a3e8758958b4263f434b160",
-    "level": "main-proved",
-    "evidence": "Lean: both theorems, the version for graphs with at least 5·10⁹ vertices outside the complete components, and small set sizes for every maximum degree."
-  },
-  "twin-free": {
-    "sha256": "24b644097b5c7eaab64cce703506a3a302e0a296af827077abc74d63c10b8f92",
-    "level": "component",
-    "evidence": "Lean verifies the order of growth in Question 24 and a counterexample on 60 vertices. The results for Question 23 have written proofs. A program checks six examples."
-  },
-  "twin-free-cliques": {
-    "sha256": "3a9a3ede3bb3cf245b06e4b08272e96bf30fa86819ea3051bd7f576b26a4184b",
-    "level": "component",
-    "evidence": "Lean: all of Conjecture 15. For cliques of size 4 also the reductions, with two published estimates as hypotheses. Written proofs, not in Lean: the case of size 5 uses recent Ramsey bounds. Sharpness for larger cliques is conditional."
-  },
-  "fixed-size-nine": {
-    "sha256": "e14e5e82967f90c6e1f8c47349dadfcca99f6cf43864d2a386b072e682c038d5",
-    "level": "main-proved",
-    "evidence": "Lean: the whole theorem, with smaller thresholds than the written proof, and every size k ≥ 100 if no component is a clique. Computation: exact local inequalities of the written proof. Smaller graphs remain open."
-  },
   "races": {
     "sha256": "f0c27c6b600c030a25b9a2d528ccae4bf2687e16489935d5299dd7ccd25d2e33",
     "level": "component",
@@ -303,5 +253,30 @@
     "sha256": "52c7ce51eb7d0d6cab02153c7ff2811c1276a98a991652c4a2584f070c0cd8f9",
     "level": "component",
     "evidence": "Lean: the bound and its case of equality for u up to 1/220, a stability estimate for u up to 1/100, and every u up to 1 if each empty group counts with a weight of at least ud/2. Written proof, not in Lean: the bound up to 18/25 without empty groups, and smaller weights for larger u. Computation: an exact interval computation is part of that proof. Open: every u above 18/25 without empty groups, the conjecture included."
+  },
+  "edits": {
+    "sha256": "de60e0bd2f724105ab9993048173702e0d253b47205309f8d1c4e296616a4c70",
+    "level": "main-proved",
+    "evidence": "Lean: the numbers of offered letters, the counterexample 2012 and a condition under which the insertion process from the empty word cannot stop. Written proof, not in Lean: a bound for a fixed alphabet, and the words with freely deletable letters, which also need finite checks by a program. Open: whether four letters are enough for one deletion, and whether the process from the empty word over three letters ever stops."
+  },
+  "one-square": {
+    "sha256": "5961eae1cff74c7f8c21af401a15142963a624cc2cfcaf67313332720b26e0da",
+    "level": "main-proved",
+    "evidence": "Lean: all theorems except the two on colours, up to a few additions that Section 15 lists. Written proofs, not in Lean: the two theorems on colours. Open: whether the first n squares can be connected for infinitely many n."
+  },
+  "triangles": {
+    "sha256": "11ebf4f956bc04d9cb73087b05fcc63ee75d15ed819a2b35086401ab7e3c2f87",
+    "level": "component",
+    "evidence": "Lean: the theorems on equilateral triangles, if each of them points up or down, but not the explicit list of sides in Theorem 4. Written proof, not in Lean: the short step from other directions to these, and the theorem on two fixed radii, with four inequalities checked in exact arithmetic. Open: smaller r/R when corners may fall inside sides."
+  },
+  "fixed-size": {
+    "sha256": "7f275c5fa19386648515b994f8c433da6bc5e5333dac22b7f5467c09eb0b5e16",
+    "level": "component",
+    "evidence": "Lean: maximum degree nine with the slightly larger numbers 54,189 and 2,136, and two degrees whose closed neighbourhoods differ in size at most by a factor of two. Written proof, not in Lean: the better numbers and the other cases, with exact rational checks. Open: below these sizes, cases with at least three different degrees."
+  },
+  "twin-free": {
+    "sha256": "d829f17ad4d661ae5b454951e739038b6c82b34bf639d49cac7a52f3e67033a5",
+    "level": "main-proved",
+    "evidence": "Lean: the conjecture for triangle-free graphs and the growth rate 2k/2, both completely. With two published estimates as hypotheses also graphs without four mutually adjacent vertices, up to a short written step. Written proof, not in Lean: all other results. The case without five mutually adjacent vertices uses recent preprints on Ramsey numbers."
   }
 }

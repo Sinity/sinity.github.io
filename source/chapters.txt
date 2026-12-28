@@ -165,8 +165,8 @@ extend
 <strong>Co się dzieje, gdy ustalimy rozmiar?</strong>
 Compare a cycle on n vertices with n/3 disjoint triangles. Everyone has exactly two neighbours in either graph. Select a size k, then count how many vertices can be added to a uniformly chosen independent k-set on average.
 Porównaj cykl na n wierzchołkach z n/3 rozłącznymi trójkątami. W obu grafach każdy wierzchołek ma dokładnie dwóch sąsiadów. Wybierz rozmiar k i sprawdź, ile wierzchołków można średnio dodać do jednostajnie wylosowanego niezależnego k-zbioru.
-The experiment enumerates all independent sets in these small graphs. The <a href="#fixed-size">preprint</a> compares a general graph of maximum degree at most eight with a union of cliques under a divisibility assumption and for sufficiently large order. The small examples illustrate the statistic directly.
-Eksperyment wylicza wszystkie zbiory niezależne tych małych grafów. <a href="#fixed-size">Preprint</a> porównuje dowolny dostatecznie duży graf o maksymalnym stopniu co najwyżej osiem z sumą rozłączną klik przy założeniu podzielności. Małe przykłady bezpośrednio ilustrują badaną wielkość.
+The experiment enumerates all independent sets in these small graphs. The <a href="#fixed-size">preprint</a> compares a general graph of maximum degree at most nine and at least 51,780 vertices with a union of cliques under a divisibility assumption. The small examples illustrate the statistic directly.
+Eksperyment wylicza wszystkie zbiory niezależne tych małych grafów. <a href="#fixed-size">Preprint</a> porównuje dowolny graf o maksymalnym stopniu co najwyżej dziewięć i co najmniej 51 780 wierzchołkach z sumą rozłączną klik przy założeniu podzielności. Małe przykłady bezpośrednio ilustrują badaną wielkość.
 
 partition
 <strong>Which sizes matter?</strong>

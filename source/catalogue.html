@@ -33,7 +33,7 @@
       <a class="tile sky" style="--s:10;--x:14;--y:22" href="#degree-two"><img src="../figures/ring-six.svg" alt=""><span>Six groups of four, at most two clashes for every item: at least 128 choices without a clash.</span></a>
       <a class="tile oxblood" style="--s:9;--x:24;--y:23" href="#odd-tiles"><img src="../figures/odd-tiles.svg" alt=""><span>A square cut into different squares: at least eight are odd, if the sides have no common divisor.</span></a>
       <a class="tile sea" style="--s:8;--x:25;--y:15" href="#triangles"><img src="../figures/triangles.svg" alt=""><span>Triangles of every size, each size exactly twice.</span></a>
-      <a class="tile sea" style="--s:7;--x:18;--y:15" href="#connected"><img class="middle" src="../figures/connected-wide.svg" alt=""><span>The small squares cannot stay together.</span></a>
+      <a class="tile sea" style="--s:7;--x:18;--y:15" href="#one-square"><img class="middle" src="../figures/connected-wide.svg" alt=""><span>The small squares cannot stay together.</span></a>
       <a class="tile slate question" style="--s:4;--x:14;--y:18" href="#open"><span role="img" aria-label="Open questions">?</span></a>
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
@@ -79,8 +79,8 @@
       <p>With one square of each integer side you can even tile the whole plane. Ask for a particular region and the boundary starts to matter.</p>
       <a href="#one-square">A quarter of the plane, exactly</a>
       <a href="#triangles">Why triangles need repeats</a>
-      <a href="#connected">The first break in a cluster</a>
-      <a href="#consecutive">Packing whole rectangles</a>
+      <a href="#one-square">The first break in a cluster</a>
+      <a href="#one-square">Packing whole rectangles</a>
       <a href="#odd-tiles">What survives removing seven tiles?</a>
       <a class="deep" href="maps/tilings/">Methods and open questions →</a></div>
     <div style="--c:var(--ochre)"><div class="motif ochre"><img src="../figures/words-three.svg" alt=""></div><h3>Can changing the alphabet make writing harder?</h3>
@@ -145,19 +145,14 @@
     <ul>
       <li><a href="#faces"><span class="plate sea"><img src="../figures/faces.svg" alt=""></span><span>Where a lattice triangulation loses faces</span></a><span class="pdf"><a href="papers/faces.pdf" aria-label="PDF: Where a lattice triangulation loses faces">PDF</a></span></li>
       <li><a href="#stacks"><span class="plate sea"><img src="../figures/stacks.svg" alt=""></span><span>Stacking distinct squares in strips of width 1 through 61</span></a><span class="pdf"><a href="papers/stacks.pdf" aria-label="PDF: Stacking distinct squares in strips of width 1 through 61">PDF</a></span></li>
-      <li><a href="#one-square"><span class="plate sea"><img src="../figures/one-square.svg" alt=""></span><span>One square of each size, and other tilings by different squares</span></a><span class="pdf"><a href="papers/one-square-of-each-size.pdf" aria-label="PDF: One square of each size, and other tilings by different squares">PDF</a></span></li>
-      <li><a href="#two-radii"><span class="plate sea"><img src="../figures/two-radii.svg" alt=""></span><span>Two fixed radii in a triangular tiling</span></a><span class="pdf"><a href="papers/two-radii.pdf" aria-label="PDF: Two fixed radii in a triangular tiling">PDF</a></span></li>
-      <li><a href="#triangles"><span class="plate sea"><img src="../figures/triangles.svg" alt=""></span><span>Every triangle twice</span></a><span class="pdf"><a href="papers/triangles.pdf" aria-label="PDF: Every triangle twice">PDF</a></span></li>
-      <li><a href="#connected"><span class="plate sea"><img src="../figures/connected.svg" alt=""></span><span>The small squares cannot stay together</span></a><span class="pdf"><a href="papers/connected-squares.pdf" aria-label="PDF: The small squares cannot stay together">PDF</a></span></li>
-      <li><a href="#consecutive"><span class="plate sea"><img src="../figures/consecutive.svg" alt=""></span><span>Consecutive squares in disjoint rectangles</span></a><span class="pdf"><a href="papers/consecutive-squares.pdf" aria-label="PDF: Consecutive squares in disjoint rectangles">PDF</a></span></li>
+      <li><a href="#one-square"><span class="plate sea"><img src="../figures/one-square.svg" alt=""></span><span>One square of each size</span></a><span class="pdf"><a href="papers/one-square-of-each-size.pdf" aria-label="PDF: One square of each size">PDF</a></span></li>
+      <li><a href="#triangles"><span class="plate sea"><img src="../figures/triangles.svg" alt=""></span><span>How different can the triangles of a tiling be?</span></a><span class="pdf"><a href="papers/triangles.pdf" aria-label="PDF: How different can the triangles of a tiling be?">PDF</a></span></li>
       <li><a href="#odd-squares"><span class="plate sea"><img src="../figures/three-odd-tiles.svg" alt=""></span><span>Odd squares among the even ones</span></a><span class="pdf"><a href="papers/odd-squares.pdf" aria-label="PDF: Odd squares among the even ones">PDF</a></span></li>
-      <li><a href="#greedy-colours"><span class="plate sea"><img src="../figures/greedy-colours.svg" alt=""></span><span>Greedy colours of touching squares</span></a><span class="pdf"><a href="papers/greedy-colours.pdf" aria-label="PDF: Greedy colours of touching squares">PDF</a></span></li>
       <li><a href="#odd-tiles"><span class="plate oxblood"><img src="../figures/odd-tiles.svg" alt=""></span><span>Odd tiles and the gcd of a perfect squared square</span></a><span class="pdf"><a href="papers/tile-gcd.pdf" aria-label="PDF: Odd tiles and the gcd of a perfect squared square">PDF</a></span></li>
       <li><a href="#words-three"><span class="plate ochre"><img src="../figures/words-three.svg" alt=""></span><span>Square-free words from adaptive lists</span></a><span class="pdf"><a href="papers/square-free-lists.pdf" aria-label="PDF: Square-free words from adaptive lists">PDF</a></span></li>
       <li><a href="#words-large"><span class="plate ochre"><img src="../figures/words-large.svg" alt=""></span><span>Square-free words from large lists</span></a><span class="pdf"><a href="papers/square-free-large-lists.pdf" aria-label="PDF: Square-free words from large lists">PDF</a></span></li>
       <li><a href="#words-power"><span class="plate ochre"><img src="../figures/words-power.svg" alt=""></span><span>Power-free words from lists</span></a><span class="pdf"><a href="papers/power-free-lists.pdf" aria-label="PDF: Power-free words from lists">PDF</a></span></li>
-      <li><a href="#words-deletions"><span class="plate ochre"><img src="../figures/words-deletions.svg" alt=""></span><span>Square-free words that survive deletions</span></a><span class="pdf"><a href="papers/words-deletions.pdf" aria-label="PDF: Square-free words that survive deletions">PDF</a></span></li>
-      <li><a href="#nonchalant-seeds"><span class="plate ochre"><img src="../figures/nonchalant-seeds.svg" alt=""></span><span>Many internal extensions can lead to a finite nonchalant sequence</span></a><span class="pdf"><a href="papers/nonchalant-seeds.pdf" aria-label="PDF: Many internal extensions can lead to a finite nonchalant sequence">PDF</a></span></li>
+      <li><a href="#edits"><span class="plate ochre"><img src="../figures/words-deletions.svg" alt=""></span><span>Deleting and restoring letters in square-free words</span></a><span class="pdf"><a href="papers/edits.pdf" aria-label="PDF: Deleting and restoring letters in square-free words">PDF</a></span></li>
       <li><a href="#races"><span class="plate ochre"><img src="../figures/best-reply.svg" alt=""></span><span>Races between order patterns</span></a><span class="pdf"><a href="papers/races.pdf" aria-label="PDF: Races between order patterns">PDF</a></span></li>
       <li><a href="#tangrams"><span class="plate ochre"><img src="../figures/tangrams.svg" alt=""></span><span>Words that avoid tangrams</span></a><span class="pdf"><a href="papers/tangrams.pdf" aria-label="PDF: Words that avoid tangrams">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../figures/transversals.svg" alt=""></span><span>Counting independent transversals at twice the maximum degree</span></a><span class="pdf"><a href="papers/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></span></li>
@@ -239,16 +234,14 @@
       <li><a href="#bandwidth-scale"><span class="plate sky"><img src="../figures/bandwidth-scale.svg" alt=""></span><span>How bandwidth controls determinantal prediction</span></a><span class="pdf"><a href="papers/bandwidth-scale.pdf" aria-label="PDF: How bandwidth controls determinantal prediction">PDF</a></span></li>
       <li><a href="#finite-range"><span class="plate sky"><img src="../figures/finite-range.svg" alt=""></span><span>Determinantal processes of finite range forget exponentially fast</span></a><span class="pdf"><a href="papers/finite-range.pdf" aria-label="PDF: Determinantal processes of finite range forget exponentially fast">PDF</a></span></li>
       <li><a href="#fluctuations"><span class="plate sea"><img src="../figures/coverage.svg" alt=""></span><span>Fluctuations of random independent sets and matchings</span></a><span class="pdf"><a href="papers/fluctuations.pdf" aria-label="PDF: Fluctuations of random independent sets and matchings">PDF</a></span></li>
-      <li><a href="#twin-free-cliques"><span class="plate sea"><img src="../figures/twin-free-cliques.svg" alt=""></span><span>Maximal independent sets in twin-free graphs with small cliques</span></a><span class="pdf"><a href="papers/twin-free-cliques.pdf" aria-label="PDF: Maximal independent sets in twin-free graphs with small cliques">PDF</a></span></li>
-      <li><a href="#twin-free"><span class="plate sea"><img src="../figures/twin-free.svg" alt=""></span><span>Maximal independent sets and vertex covers in twin-free graphs</span></a><span class="pdf"><a href="papers/twin-free.pdf" aria-label="PDF: Maximal independent sets and vertex covers in twin-free graphs">PDF</a></span></li>
-      <li><a href="#fixed-size"><span class="plate sea"><img src="../figures/fixed-size.svg" alt=""></span><span>Extending independent sets of a fixed size in graphs of maximum degree eight</span></a><span class="pdf"><a href="papers/fixed-size.pdf" aria-label="PDF: Extending independent sets of a fixed size in graphs of maximum degree eight">PDF</a></span></li>
-      <li><a href="#fixed-size-nine"><span class="plate sea"><img src="../figures/fixed-size-nine.svg" alt=""></span><span>Extending independent sets of a fixed size in graphs of maximum degree nine</span></a><span class="pdf"><a href="papers/fixed-size-nine.pdf" aria-label="PDF: Extending independent sets of a fixed size in graphs of maximum degree nine">PDF</a></span></li>
+      <li><a href="#twin-free"><span class="plate sea"><img src="../figures/twin-free.svg" alt=""></span><span>Maximal independent sets in twin-free graphs</span></a><span class="pdf"><a href="papers/twin-free-graphs.pdf" aria-label="PDF: Maximal independent sets in twin-free graphs">PDF</a></span></li>
+      <li><a href="#fixed-size"><span class="plate sea"><img src="../figures/fixed-size.svg" alt=""></span><span>Extending independent sets of a fixed size through maximum degree nine</span></a><span class="pdf"><a href="papers/fixed-size-through-nine.pdf" aria-label="PDF: Extending independent sets of a fixed size through maximum degree nine">PDF</a></span></li>
       <li><a href="#lorentzian-colourings"><span class="plate sea"><img src="../figures/lorentzian-colourings.svg" alt=""></span><span>Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model</span></a><span class="pdf"><a href="papers/lorentzian-colourings.pdf" aria-label="PDF: Graphs whose homomorphism polynomials are Lorentzian for every antiferromagnetic model">PDF</a></span></li>
     </ul>
   </section>
 
   <section id="history"><h2>Where earlier papers went</h2>
-    <p><a href="papers/more-tilings.pdf">More tilings</a> is part of <a href="#one-square">One square of each size</a>. The paper on <a href="papers/odd-tiles.pdf">odd tiles</a> is now part of the <a href="#odd-tiles">gcd paper</a>.</p>
+    <p><a href="papers/more-tilings.pdf">More tilings</a> (<a href="https://hexagonmath.org/2612.06348">Hexagon</a>) is part of <a href="#one-square">One square of each size</a>. The paper on <a href="papers/odd-tiles.pdf">odd tiles</a> is now part of the <a href="#odd-tiles">gcd paper</a>.</p>
     <p>Versions 1–3 covered <a href="papers/up-to-seven-rows.pdf">up to seven rows</a>. Version 4 added <a href="papers/degree-two-transversals.pdf">maximum degree two</a>. The <a href="#degree-two">combined paper</a> gives a table of the old theorem numbers.</p>
     <p><a href="papers/rows-without-conflicts.pdf">Rows without conflicts</a> and <a href="papers/sets-of-rows.pdf">Sets of rows</a> are now together in <a href="#free-rows">Clear rows</a>.</p>
     <p>The papers on <a id="best-reply" href="papers/best-reply.pdf">the best reply</a> and <a id="rotation-race" href="papers/rotation-race.pdf">the rotation race</a> in the permutation Penney game are now together in <a href="#races">Races between order patterns</a>.</p>
@@ -256,6 +249,11 @@
     <p><a id="five-tests" href="papers/five-tests.pdf">Five tests</a> and the <a href="https://github.com/Sinity/independent-transversals/blob/98311fdd44b7761c3bca377e0a40574a9ba3c67b/lean-five-tests/six-tests.pdf">first paper on a sixth test</a> are now together in <a href="#six-tests">Six tests decide weighted choices in four rows</a>. The coverage reports on <a href="/math/audits/five-tests.html">five</a> and <a href="/math/audits/six-tests.html">six tests</a> describe these earlier papers.</p>
     <p>The papers on <a id="variance" href="papers/hard-core-variance.pdf">the variance of the size</a>, on <a id="statistics" href="papers/statistics.pdf">other statistics</a> and on <a id="matching-scores" href="papers/matching-scores.pdf">score deficits of matchings</a> are now together in <a href="#fluctuations">Fluctuations of random independent sets and matchings</a>.</p>
     <p>The papers on <a id="soft" href="papers/soft-conflicts.pdf">weak conflicts</a> (<a href="https://aixiv.online/abs/2612.10023">aiXiv</a>, <a href="https://hexagonmath.org/2612.06847">Hexagon</a>, <a href="https://projectdiderot.com/papers/0dfc3155-9f0a-46e4-929a-b744eea01ed7">Diderot</a>) and on <a href="https://github.com/Sinity/independent-transversals/blob/98311fdd44b7761c3bca377e0a40574a9ba3c67b/paper/soft-ring.pdf?raw=true">soft conflicts up to strength 18/25</a> are now together in <a href="#soft-ring">The ring bound for soft conflicts</a>.</p>
+    <p>Four papers are now together in <a href="#one-square">One square of each size</a>: <a href="papers/one-square-v9.pdf">version 9</a> of that paper, <a id="connected" href="papers/connected-squares.pdf">The small squares cannot stay together</a> (<a href="https://aixiv.online/abs/2612.09239">aiXiv</a>, <a href="https://hexagonmath.org/2612.06334">Hexagon</a>, <a href="https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8">Diderot</a>, <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000081&amp;version=1">Palomar</a>), <a id="consecutive" href="papers/consecutive-squares.pdf">Consecutive squares in disjoint rectangles</a> (<a href="https://aixiv.online/abs/2612.08344">aiXiv</a>, <a href="https://hexagonmath.org/2612.05604">Hexagon</a>, <a href="https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b">Diderot</a>, <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=2">Palomar</a>) and <a id="greedy-colours" href="papers/greedy-colours.pdf">Greedy colours of touching squares</a>.</p>
+    <p><a href="papers/triangles-v7.pdf">Every triangle twice</a> (<a href="https://aixiv.online/abs/2612.09341">aiXiv</a>, <a href="https://hexagonmath.org/2612.06327">Hexagon</a>, <a href="https://projectdiderot.com/papers/87693460-8ee9-47bf-b90f-ff5d50885a06">Diderot</a>) and the paper on <a id="two-radii" href="papers/two-radii.pdf">two fixed radii</a> are now together in <a href="#triangles">How different can the triangles of a tiling be?</a></p>
+    <p>The papers on <a id="words-deletions" href="papers/words-deletions.pdf">words that survive deletions</a> and on <a id="nonchalant-seeds" href="papers/nonchalant-seeds.pdf">finite nonchalant sequences</a> are now together in <a href="#edits">Deleting and restoring letters in square-free words</a>.</p>
+    <p>The papers on independent sets of a fixed size for <a href="papers/fixed-size.pdf">maximum degree eight</a> and <a id="fixed-size-nine" href="papers/fixed-size-nine.pdf">nine</a> are now together in <a href="#fixed-size">Extending independent sets of a fixed size through maximum degree nine</a>.</p>
+    <p>The papers on twin-free graphs, one on <a href="papers/twin-free.pdf">vertex covers</a> and one on <a id="twin-free-cliques" href="papers/twin-free-cliques.pdf">small cliques</a>, are now together in <a href="#twin-free">Maximal independent sets in twin-free graphs</a>.</p>
     <p>The <a href="#transversals">general counting paper</a> gives a tenth of the degree as the base. Version 7 of <a href="#one-half">Avoiding conflicts</a> improves it to a ninth, with 18 in place of 20 in the probability bound.</p>
     <p>Palomar records for <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000268&amp;version=1">one square of each size</a>, <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000267&amp;version=1">the small squares</a>, <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000265&amp;version=1">additions to version 7 on odd tiles</a> and <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&amp;version=2">the earlier large-list paper</a>. Registry versions and paper versions are numbered separately.</p>
     <p>Earlier papers on Diderot include <a href="https://projectdiderot.com/papers/7e559916-0a75-49a2-84ad-21b920ad66b1">odd tiles</a>, <a href="https://projectdiderot.com/papers/0bcc324f-5978-43e7-9d20-3e0d552fe175">more tilings</a>, <a href="https://projectdiderot.com/papers/53877fbf-2c31-4e1b-821c-f46ffd1f7121">maximum degree two</a> and <a href="https://projectdiderot.com/papers/8e39fc93-ff49-44d8-aa37-41d79670d61e">clear sets of rows</a>. The earlier odd tiles paper also appears on <a href="https://hexagonmath.org/2612.05367v3">Hexagon</a> and <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&amp;version=1">Palomar</a>.</p>
@@ -268,12 +266,12 @@
       <ul>
         <li><h3>Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?</h3><p>Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/4.71)<sup><i>n</i></sup>, checked in Lean.</p>
           <p class="links"><a href="papers/independent-transversals.pdf" aria-label="Paper (PDF): Counting independent transversals at twice the maximum degree">Paper (PDF)</a></p></li>
-        <li><h3>How many triangle sides must be repeated?</h3><p>Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated, as we have proved in Lean. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.</p>
-          <p class="links"><a href="papers/triangles.pdf" aria-label="Paper (PDF): Every triangle twice">Paper (PDF)</a></p></li>
+        <li><h3>How many triangle sides must be repeated?</h3><p>Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated, as we have proved. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.</p>
+          <p class="links"><a href="papers/triangles.pdf" aria-label="Paper (PDF): How different can the triangles of a tiling be?">Paper (PDF)</a></p></li>
         <li><h3>Can the small squares come together again and again?</h3><p>Tile the plane with one square of each side. The squares 1 to <i>n</i> can be connected for every <i>n</i> up to 18, but not for every <i>n</i> up to 19. Is there a tiling in which they are connected for infinitely many <i>n</i>?</p>
-          <p class="links"><a href="papers/connected-squares.pdf" aria-label="Paper (PDF): The small squares cannot stay together">Paper (PDF)</a></p></li>
+          <p class="links"><a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size">Paper (PDF)</a></p></li>
         <li><h3>When can consecutive squares first be sorted into rectangles?</h3><p>For every large enough <i>n</i>, the squares of sides 1 to <i>n</i> can be sorted into at least two groups, each of at least two squares that fill a rectangle. The proof gives no practical bound, so we do not know the smallest such <i>n</i>.</p>
-          <p class="links"><a href="papers/consecutive-squares.pdf" aria-label="Paper (PDF): Consecutive squares in disjoint rectangles">Paper (PDF)</a></p></li>
+          <p class="links"><a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size">Paper (PDF)</a></p></li>
         <li><h3>Do the same two letters every time leave the fewest words?</h3><p>Two letters are on offer at every step, and three equal blocks in a row are forbidden. If four or more are forbidden instead, the answer is yes. For three we have only computed it, for words of up to 14 letters and every way of offering two letters: yes so far.</p>
           <p class="links"><a href="papers/power-free-lists.pdf" aria-label="Paper (PDF): Power-free words from lists">Paper (PDF)</a></p></li>
         <li><h3>At least how many sides are not divisible by 11?</h3><p>Cut a square into different squares whose sides have no common divisor greater than 1. At least ten of the sides are not divisible by 11, as we have proved in Lean. A written proof with computer searches, not in Lean, gives at least 13. There is an example with 16. For the prime numbers 2, 3, 5 and 7 the smallest possible numbers are 8, 9, 12 and 13. For 11 and every larger prime number we do not know it.</p>
@@ -283,7 +281,7 @@
         <li><h3>What if two clashing items together block at most one group?</h3><p>Take <i>n</i> groups of <i>r</i> items. For any two clashing items, let at most <i>r</i> items clash with at least one of them. We conjecture that there are at least <i>r</i><sup><i>n</i></sup>&nbsp;·&nbsp;<i>n</i>!/<i>n</i><sup><i>n</i></sup> choices without clashes. This is proved for up to five groups; six is the first open case.</p>
           <p class="links"><a href="papers/union-transversals.pdf" aria-label="Paper (PDF): Independent transversals under a union condition">Paper (PDF)</a></p></li>
         <li><h3>How many extra squares does it take to complete the squares 1 to <i>n</i>?</h3><p>For every large <i>n</i>, some large square can be cut into the squares of sides 1 to <i>n</i> and further, larger ones, all different. For <i>n</i>&nbsp;&gt;&nbsp;1 at least one further square is needed; our proof uses up to 4000<i>n</i><sup>0.95</sup>. We do not know whether some fixed number is always enough.</p>
-          <p class="links"><a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size, and other tilings by different squares">Paper (PDF)</a></p></li>
+          <p class="links"><a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size">Paper (PDF)</a></p></li>
         <li><h3>How fast does the chance of collapse fall?</h3><p>For a uniformly chosen <a href="#collapse">rational hypertree</a> in dimension two the chance is <a href="#collapsible">exponentially small in n²</a>. The rate κ lies between 0.054 and 0.099, but its exact value is open.</p></li>
       </ul>
     </details>
@@ -320,93 +318,42 @@
     </article>
     <article id="one-square">
       <figure><div class="plate sea"><img src="../figures/one-square.svg" alt="A square board in a corner after four steps. It doubles each time; the tiles 1, 2, 3 and 4 sit in the middle of new squares."></div><figcaption>The plan: the board doubles at every step, and the smallest unused tile (white) goes into a new square. Not to scale.</figcaption>
-        <div class="plate sea"><img src="../figures/more-tilings.svg" alt="Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms."></div><figcaption>If a polygon has horizontal and vertical edges and whole-number corners, the plane outside it can be tiled once everything is enlarged enough. For an infinite cross no enlargement helps: its four arms are strips.</figcaption></figure>
+        <div class="plate sea"><img src="../figures/connected.svg" alt="The squares of sides 1 to 18 lying together in the middle of larger squares, drawn to scale."></div><figcaption>The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 18.</figcaption>
+        <div class="plate sea"><img src="../figures/more-tilings.svg" alt="Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms."></div><figcaption>If a polygon has horizontal and vertical edges and whole-number corners, the plane outside it can be tiled once everything is enlarged enough. For an infinite cross no enlargement helps: its four arms are strips.</figcaption>
+        <div class="plate sea"><img src="../figures/greedy-colours.svg" alt="A row of four squares with the numbers 1 to 4, six smaller ones hanging below, and a very large square with the number 5 on top."></div><figcaption>Eleven squares lead to colour 5. The squares with colours 1 and 2 come first, then 3, 4 and 5. Only a part of the last square is shown.</figcaption></figure>
       <div id="more-tilings">
-        <h3>One square of each size, and other tilings by different squares</h3>
-        <p class="claim">With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, or exactly half of it.</p>
-        <p class="more">Every tile is used, without gaps or overlaps. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.</p>
-        <p class="more">Take an infinite region bounded by finitely many horizontal and vertical edges with whole-number end points. Enlarged by any large enough whole number, it can be tiled in the same way if no end of it is a strip of constant width. If some end is such a strip, no enlargement helps.</p>
-        <p class="status"><b>Lean</b> checks all eight theorems. The remarks in Sections 4–7 remain outside the formalization.</p>
+        <h3>One square of each size</h3>
+        <p class="claim">With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, half of it, or all of it. The first n tiles can lie close together for every n. But they cannot be connected for every n: that works up to 18 and never up to 19.</p>
+        <p class="more">Frederick and James Henle covered the plane in 2008 and asked about the quarter, the half, the growth and the connected squares. The same method tiles every infinite region with horizontal and vertical edges, once it is enlarged enough, unless one of its ends is a strip.</p>
+        <p class="more">For every large n it also sorts the squares of sides 1 to n into at least two groups, each of at least two squares, so that every group fills a rectangle. And if touching squares are coloured one after another by the simplest rule, every colour can be forced.</p>
+        <p class="status"><b>Lean:</b> all theorems except the two on colours, up to a few additions that Section 15 lists. <b>Written proofs, not in Lean:</b> the two theorems on colours. <b>Open:</b> whether the first n squares can be connected for infinitely many n.</p>
         <p class="links">
-          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/OneSquare.lean" aria-label="Lean snapshot 71e7940: One square of each size, and other tilings by different squares">Lean snapshot 71e7940</a>
-          <a href="https://hexagonmath.org/2612.06348">Earlier work</a>
-          <a href="https://aixiv.online/abs/2612.09369">Earlier aiXiv record</a>
-          <a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size, and other tilings by different squares">Paper (PDF)</a>
-          <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size, and other tilings by different squares">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/one-square-of-each-size" aria-label="Lean code: One square of each size, and other tilings by different squares">Lean code</a>
-          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/MoreTilings.lean" aria-label="Lean code for Theorems 5 to 8">Theorems 5 to 8</a>
-          <a href="https://projectdiderot.com/papers/4faa54ce-d9e2-42f8-8557-bd189431d2f3" aria-label="Diderot: One square of each size, and other tilings by different squares">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar (version 2): One square of each size, and other tilings by different squares">Palomar (version 2)</a>
+          <a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/83eb2f5e2e949df6054a7fa3bba66f0f960b9d20/papers/one-square-of-each-size/one-square-of-each-size.tex" aria-label="Source 83eb2f5: One square of each size">Source 83eb2f5</a>
+          <a href="https://github.com/Sinity/tilings/tree/83eb2f5e2e949df6054a7fa3bba66f0f960b9d20/Check" aria-label="Lean code: One square of each size">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/83eb2f5e2e949df6054a7fa3bba66f0f960b9d20/papers/one-square-of-each-size/programs" aria-label="Exact checks: One square of each size">Exact checks</a>
+          <a href="https://hexagonmath.org/2612.06070" aria-label="Hexagon: One square of each size">Hexagon</a>
+          <a href="https://projectdiderot.com/papers/4faa54ce-d9e2-42f8-8557-bd189431d2f3" aria-label="Diderot: One square of each size">Diderot</a>
+          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar (version 2): One square of each size">Palomar (version 2)</a>
+          <a href="https://aixiv.online/abs/2612.09369" aria-label="Earlier aiXiv record: One square of each size">Earlier aiXiv record</a>
+          <a href="maps/tilings/#grow" aria-label="Try it: One square of each size">Try it</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
-      </div>
-    </article>
-    <article id="two-radii">
-      <figure><div class="plate sea"><img src="../figures/two-radii.svg" alt="Two triangles sharing a diagonal of a cyclic quadrilateral. Their opposite angles sum to 180 degrees."></div><figcaption>If two tiles share a whole side, their opposite angles must add up to 180°.</figcaption></figure>
-      <div>
-        <h3>Two fixed radii in a triangular tiling</h3>
-        <p class="claim">Can pairwise noncongruent triangles tile the plane if they all have the same inradius r and the same circumradius R? If each side meets another full side, this is impossible.</p>
-        <p class="more">Even allowing a corner to fall inside another side, the tiling is impossible for r/R ≥ 381/1000. The proof leaves smaller ratios with such junctions open.</p>
-        <p class="status">Written proof. A separate program verifies four strict inequalities by rational arithmetic. No Lean proof.</p>
-        <p class="links">
-          <a href="papers/two-radii.pdf" aria-label="Paper (PDF): Two fixed radii in a triangular tiling">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/tilings/blob/8b68f6f970fad874cfeb61c9f63290d0a05ff324/papers/two-radii/two-radii.tex" aria-label="Source 8b68f6f: Two fixed radii in a triangular tiling">Source 8b68f6f</a>
-          <a href="https://github.com/Sinity/tilings/blob/8b68f6f970fad874cfeb61c9f63290d0a05ff324/papers/two-radii/angles.py" aria-label="Exact checks: Two fixed radii in a triangular tiling">Exact checks</a>
-        </p>
       </div>
     </article>
     <article id="triangles">
-      <figure><div class="plate sea"><img src="../figures/triangles.svg" alt="A rhombus of 42 equilateral triangles in 21 sizes, two of each size."></div><figcaption>A square of 21 different squares, slanted and cut along the diagonals: every triangle occurs twice.</figcaption></figure>
+      <figure><div class="plate sea"><img src="../figures/triangles.svg" alt="A rhombus of 42 equilateral triangles in 21 sizes, two of each size."></div><figcaption>A square of 21 different squares, slanted and cut along the diagonals: every triangle occurs twice.</figcaption>
+        <div class="plate sea"><img src="../figures/two-radii.svg" alt="Two triangles sharing a diagonal of a cyclic quadrilateral. Their opposite angles sum to 180 degrees."></div><figcaption>If two tiles share a whole side, their opposite angles must add up to 180°.</figcaption></figure>
       <div>
-        <h3>Every triangle twice</h3>
-        <p class="claim">Equilateral triangles can tile the plane so that every side 1, 2, 3, … occurs exactly twice.</p>
-        <p class="more">Using every side just once is impossible, as others had proved. If every side is used and there is a limit on how often a side may occur, then infinitely many sides are repeated. So one triangle of each side and finitely many extra ones never tile the plane.</p>
-        <p class="status"><b>Lean:</b> Theorems 1 to 4, on tilings that exist, and Theorem 7: infinitely many sides are repeated. Theorem 7 also shows that no tiling uses every side 1, 2, 3, … just once.</p>
+        <h3>How different can the triangles of a tiling be?</h3>
+        <p class="claim">Equilateral triangles can tile the plane so that every side 1, 2, 3, … occurs exactly twice. But if every side is used and there is a limit on how often a side may occur, then infinitely many sides are repeated.</p>
+        <p class="more">So one triangle of each side and finitely many extra ones never tile the plane. Something similar holds for triangles that all have the same inradius r and the same circumradius R. If the tiles meet side to side, about a third of them or more have a congruent neighbour. If corners may fall inside other sides and r/R is at least 0.381, about one tile in a hundred or more has a congruent copy.</p>
+        <p class="status"><b>Lean:</b> the theorems on equilateral triangles, if each of them points up or down, but not the explicit list of sides in Theorem 4. <b>Written proof, not in Lean:</b> the short step from other directions to these, and the theorem on two fixed radii, with four inequalities checked in exact arithmetic. <b>Open:</b> smaller r/R when corners may fall inside sides.</p>
         <p class="links">
-          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/Triangles.lean" aria-label="Lean snapshot 71e7940: Every triangle twice">Lean snapshot 71e7940</a>
-          <a href="https://aixiv.online/abs/2612.09341" aria-label="aiXiv: Every triangle twice">aiXiv</a>
-          <a href="papers/triangles.pdf" aria-label="Paper (PDF): Every triangle twice">Paper (PDF)</a>
-          <a href="https://hexagonmath.org/2612.06327" aria-label="Hexagon: Every triangle twice">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/triangles" aria-label="Lean code: Every triangle twice">Lean code</a>
-          <a href="https://projectdiderot.com/papers/87693460-8ee9-47bf-b90f-ff5d50885a06" aria-label="Diderot: Every triangle twice">Diderot</a>
-        </p>
-        <a class="back" href="#guide">↑ Six questions</a>
-      </div>
-    </article>
-    <article id="connected">
-      <figure><div class="plate sea"><img src="../figures/connected.svg" alt="The squares of sides 1 to 18 lying together in the middle of larger squares, drawn to scale."></div><figcaption>The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 18.</figcaption></figure>
-      <div>
-        <h3>The small squares cannot stay together</h3>
-        <p class="claim">Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece, even if touching at a corner counts. There is a tiling in which they form one for every <i>n</i> up to 18.</p>
-        <p class="status"><b>Lean</b> checks both theorems. Lemma 5 and the uniqueness observation for the first 18 squares remain outside the formalization.</p>
-        <p class="links">
-          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConnectedSquares.lean" aria-label="Lean snapshot 71e7940: The small squares cannot stay together">Lean snapshot 71e7940</a>
-          <a href="https://aixiv.online/abs/2612.09239" aria-label="aiXiv: The small squares cannot stay together">aiXiv</a>
-          <a href="papers/connected-squares.pdf" aria-label="Paper (PDF): The small squares cannot stay together">Paper (PDF)</a>
-          <a href="https://hexagonmath.org/2612.06334" aria-label="Hexagon: The small squares cannot stay together">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/connected-squares" aria-label="Lean code: The small squares cannot stay together">Lean code</a>
-          <a href="https://projectdiderot.com/papers/7cafa892-eeb1-494e-ad55-930281f16cb8" aria-label="Diderot: The small squares cannot stay together">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000081&amp;version=1" aria-label="Palomar (version 2): The small squares cannot stay together">Palomar (version 2)</a>
-          <a href="maps/tilings/#grow" aria-label="Try it: The small squares cannot stay together">Try it</a>
-        </p>
-        <a class="back" href="#guide">↑ Six questions</a>
-      </div>
-    </article>
-    <article id="consecutive">
-      <figure><div class="plate sea"><img src="../figures/consecutive.svg" alt="Twenty-five squares with sides 46 to 70 packed closely in a larger square."></div><figcaption>A building block: the squares of sides 46 to 70. In the proof the gaps around them are filled with other squares.</figcaption></figure>
-      <div>
-        <h3>Consecutive squares in disjoint rectangles</h3>
-        <p class="claim">If <i>n</i> is large enough, the squares of sides 1 to <i>n</i> can be sorted into at least two groups, each of at least two squares, so that every group exactly fills a rectangle.</p>
-        <p class="more">The proof does not say how large is enough.</p>
-        <p class="status"><b>Lean</b> checks the theorem. The sketch using two stronger results to reduce the number of layers remains outside the formalization.</p>
-        <p class="links">
-          <a href="https://github.com/Sinity/tilings/blob/71e79401408b01af95056da318a104cb1392c579/Check/ConsecutiveSquares.lean" aria-label="Lean snapshot 71e7940: Consecutive squares in disjoint rectangles">Lean snapshot 71e7940</a>
-          <a href="https://aixiv.online/abs/2612.08344" aria-label="aiXiv: Consecutive squares in disjoint rectangles">aiXiv</a>
-          <a href="papers/consecutive-squares.pdf" aria-label="Paper (PDF): Consecutive squares in disjoint rectangles">Paper (PDF)</a>
-          <a href="https://hexagonmath.org/2612.05604" aria-label="Hexagon: Consecutive squares in disjoint rectangles">Hexagon</a>
-          <a href="https://github.com/Sinity/tilings/tree/71e79401408b01af95056da318a104cb1392c579/papers/consecutive-squares" aria-label="Lean code: Consecutive squares in disjoint rectangles">Lean code</a>
-          <a href="https://projectdiderot.com/papers/32f9df6c-a97f-4053-973f-44a0c1f9383b" aria-label="Diderot: Consecutive squares in disjoint rectangles">Diderot</a>
-          <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000118&amp;version=2" aria-label="Palomar: Consecutive squares in disjoint rectangles">Palomar</a>
+          <a href="papers/triangles.pdf" aria-label="Paper (PDF): How different can the triangles of a tiling be?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/83eb2f5e2e949df6054a7fa3bba66f0f960b9d20/papers/triangles/triangles.tex" aria-label="Source 83eb2f5: How different can the triangles of a tiling be?">Source 83eb2f5</a>
+          <a href="https://github.com/Sinity/tilings/blob/83eb2f5e2e949df6054a7fa3bba66f0f960b9d20/Check/TriangleRepeats.lean" aria-label="Lean code: How different can the triangles of a tiling be?">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/tree/83eb2f5e2e949df6054a7fa3bba66f0f960b9d20/papers/triangles/programs" aria-label="Exact checks: How different can the triangles of a tiling be?">Exact checks</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
@@ -422,20 +369,6 @@
           <a href="papers/odd-squares.pdf" aria-label="Paper (PDF): Odd squares among the even ones">Paper (PDF)</a>
           <a href="https://github.com/Sinity/tilings/blob/9acf1a4bead2f4016bff02da4ab8635725a48d3c/papers/odd-squares/odd-squares.tex" aria-label="Source 9acf1a4: Odd squares among the even ones">Source 9acf1a4</a>
           <a href="https://github.com/Sinity/tilings/blob/9acf1a4bead2f4016bff02da4ab8635725a48d3c/Check/ThreeOddTiles.lean" aria-label="Lean code: Odd squares among the even ones">Lean code</a>
-        </p>
-      </div>
-    </article>
-    <article id="greedy-colours">
-      <figure><div class="plate sea"><img src="../figures/greedy-colours.svg" alt="A row of four squares with the numbers 1 to 4, six smaller ones hanging below, and a very large square with the number 5 on top."></div><figcaption>Eleven squares lead to colour 5. The squares with colours 1 and 2 come first, then 3, 4 and 5. Only a part of the last square is shown.</figcaption></figure>
-      <div>
-        <h3>Greedy colours of touching squares</h3>
-        <p class="claim">Place squares of different sizes one after another, so that each new one touches an earlier one. Give it the smallest of the colours 1, 2, 3, … that no touching square has. Henle and Henle asked for the largest colour that can be forced in this way. There is none, but the number of squares needed grows exponentially with the colour.</p>
-        <p class="more">For h ≥ 3, colour h needs at least 3(4/3)ʰ⁻³ squares, and fewer squares than the Fibonacci number with index h + 2 are enough. One square of each side 1, 2, 3, … can even tile the whole plane in such an order that every colour occurs. With a free choice, four colours would do for any such tiling.</p>
-        <p class="status"><b>Written proofs, not in Lean:</b> both theorems. The tiling uses a lemma on filling rectangles that is in Lean. <b>Open:</b> how fast the smallest number of squares grows. The factor per colour is between 4/3 and about 1.618.</p>
-        <p class="links">
-          <a href="papers/greedy-colours.pdf" aria-label="Paper (PDF): Greedy colours of touching squares">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/tilings/blob/2545f7df7aa587c1226ec4dc777cc93547d1da49/papers/greedy-colours/greedy-colours.tex" aria-label="Source 2545f7d: Greedy colours of touching squares">Source 2545f7d</a>
-          <a href="https://github.com/Sinity/tilings/blob/2545f7df7aa587c1226ec4dc777cc93547d1da49/papers/greedy-colours/squares_check.py" aria-label="Exact checks: Greedy colours of touching squares">Exact checks</a>
         </p>
       </div>
     </article>
@@ -522,32 +455,19 @@
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
-    <article id="words-deletions">
-      <figure><div class="plate ochre"><img src="../figures/words-deletions.svg" alt="A row of nine dots, three of them hollow. Lines lead from the six others to a row below in which three colours appear twice."></div><figcaption>Each colour is a letter, and the three rings are three other letters. In the upper word no block stands twice in a row. Delete the rings, and the block of three does.</figcaption></figure>
+    <article id="edits">
+      <figure><div class="plate ochre"><img src="../figures/words-deletions.svg" alt="A row of nine dots, three of them hollow. Lines lead from the six others to a row below in which three colours appear twice."></div><figcaption>Each colour is a letter, and the three rings are three other letters. In the upper word no block stands twice in a row. Delete the rings, and the block of three does.</figcaption>
+        <div class="plate ochre"><img src="../figures/nonchalant-seeds.svg" alt="The word 2012 with three possible internal insertions marked above its gaps."></div><figcaption>Insert 1, 2 or 0 in the corresponding gap. Each insertion avoids a repeated block.</figcaption></figure>
       <div>
-        <h3>Square-free words that survive deletions</h3>
-        <p class="claim">A word is square-free if no block stands twice in a row. Now someone may delete any one letter, and still no block may repeat. If at every step you are offered five letters, you can always choose one so that the word stays safe for ever. The offers may depend on everything you have written.</p>
-        <p class="more">Against k deletions k + 14 letters per offer are enough, and k + 2 are too few. So each further deletion costs one letter, up to a bounded error. The rule for choosing is fixed in advance. For one deletion Dębski, Grytczuk and Pawlik had shown that seven letters suffice if the offers do not react to you. They conjecture that four do.</p>
-        <p class="status"><b>Lean:</b> Theorems 1 to 5, among them all results above. <b>Written proof, not in Lean:</b> a bound for a fixed alphabet, which uses the proof of Dejean’s conjecture. <b>Open:</b> whether four letters suffice for one deletion.</p>
+        <h3>Deleting and restoring letters in square-free words</h3>
+        <p class="claim">A word is square-free if no block stands twice in a row. Can it stay so when someone deletes any k of its letters? If at least k + 14 letters are offered at every step, whatever they are, one can write for ever and survive all such deletions. With k + 2 letters one cannot.</p>
+        <p class="more">For one deletion five letters are enough. Over three letters no word of length 5 survives an arbitrary deletion, yet there are long words with many chosen letters that can be deleted in any combination. If one then inserts letters again by the simplest rule, the deleted ones come back and the process stops. This refutes a conjecture of Grytczuk, Kordulewski and Pawlik. A shortest counterexample is 2012.</p>
+        <p class="status"><b>Lean:</b> the numbers of offered letters, the counterexample 2012 and a condition under which the insertion process from the empty word cannot stop. <b>Written proof, not in Lean:</b> a bound for a fixed alphabet, and the words with freely deletable letters, which also need finite checks by a program. <b>Open:</b> whether four letters are enough for one deletion, and whether the process from the empty word over three letters ever stops.</p>
         <p class="links">
-          <a href="papers/words-deletions.pdf" aria-label="Paper (PDF): Square-free words that survive deletions">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/be90ec50f4d93bb0eab8dcab3b54a4d2b4b8fd24/papers/deletions/words-with-deletions.tex" aria-label="Source be90ec5: Square-free words that survive deletions">Source be90ec5</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/be90ec50f4d93bb0eab8dcab3b54a4d2b4b8fd24/lean/Check/Deletions.lean" aria-label="Lean code: Square-free words that survive deletions">Lean code</a>
-        </p>
-      </div>
-    </article>
-    <article id="nonchalant-seeds">
-      <figure><div class="plate ochre"><img src="../figures/nonchalant-seeds.svg" alt="The word 2012 with three possible internal insertions marked above its gaps."></div><figcaption>Insert 1, 2 or 0 in the corresponding gap. Each insertion avoids a repeated block.</figcaption></figure>
-      <div>
-        <h3>Many internal extensions can lead to a finite nonchalant sequence</h3>
-        <p class="claim">Start with 2012. Insert 0, 1 or 2 as far to the right as possible without repeating a block twice in a row. Break ties by choosing the smallest letter. Every internal gap works at first, yet after 21 moves no insertion is possible.</p>
-        <p class="more">This refutes Conjecture 11 of Grytczuk, Kordulewski and Pawlik. Starting from the empty word gives 0102 after four steps. Whether that sequence continues forever is open.</p>
-        <p class="status"><b>Lean</b> checks the short counterexample. A written proof with finite checks gives an example at every length from 1739 onward.</p>
-        <p class="links">
-          <a href="papers/nonchalant-seeds.pdf" aria-label="Paper (PDF): Many internal extensions can lead to a finite nonchalant sequence">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/025ca9d941a5d475f8011f5e2abcea783985ec37/papers/nonchalant-seeds/nonchalant-seeds.tex" aria-label="Source 025ca9d: Many internal extensions can lead to a finite nonchalant sequence">Source 025ca9d</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/025ca9d941a5d475f8011f5e2abcea783985ec37/papers/nonchalant-seeds/Endpoint.lean" aria-label="Lean code: Many internal extensions can lead to a finite nonchalant sequence">Lean code</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/025ca9d941a5d475f8011f5e2abcea783985ec37/papers/nonchalant-seeds/check.py" aria-label="Exact checks: Many internal extensions can lead to a finite nonchalant sequence">Exact checks</a>
+          <a href="papers/edits.pdf" aria-label="Paper (PDF): Deleting and restoring letters in square-free words">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/b1529698131ddd0d4b988ac32f7e275d10ea7e83/papers/edits/edits.tex" aria-label="Source b152969: Deleting and restoring letters in square-free words">Source b152969</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/b1529698131ddd0d4b988ac32f7e275d10ea7e83/papers/edits/README.md#what-lean-proves" aria-label="Lean code: Deleting and restoring letters in square-free words">Lean code</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/b1529698131ddd0d4b988ac32f7e275d10ea7e83/papers/edits/programs" aria-label="Exact checks: Deleting and restoring letters in square-free words">Exact checks</a>
         </p>
       </div>
     </article>
@@ -1830,62 +1750,36 @@
         </p>
       </div>
     </article>
-    <article id="twin-free-cliques">
-      <figure><div class="plate sea"><img src="../figures/twin-free-cliques.svg" alt="A path with six vertices, numbered in order."></div><figcaption>The path has five maximal independent sets. A single vertex cannot block all five others.</figcaption></figure>
-      <div>
-        <h3>Maximal independent sets in twin-free graphs with small cliques</h3>
-        <p class="claim">In a triangle-free graph with no isolated vertices and distinct open neighbourhoods, at least ⌈n/2⌉ + 1 maximal independent sets are needed. At even order, equality forces the graph to be bipartite.</p>
-        <p class="more">This proves Conjecture 15 of Cambie and Wagner. The paper also determines the order of the logarithm of the minimum when the forbidden clique has size 4 or 5.</p>
-        <p class="status"><b>Lean:</b> all of Conjecture 15. For cliques of size 4 also the reductions, with two published estimates as hypotheses. <b>Written proofs, not in Lean:</b> the case of size 5 uses recent Ramsey bounds. Sharpness for larger cliques is conditional.</p>
-        <p class="links">
-          <a href="papers/twin-free-cliques.pdf" aria-label="Paper (PDF): Maximal independent sets in twin-free graphs with small cliques">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free-cliques/twin-free-cliques.tex" aria-label="Source 8b63719: Maximal independent sets in twin-free graphs with small cliques">Source 8b63719</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free-cliques/Trace.lean#L1117" aria-label="Lean code: Maximal independent sets in twin-free graphs with small cliques">Lean code</a>
-        </p>
-      </div>
-    </article>
     <article id="twin-free">
-      <figure><div class="plate sea"><img src="../figures/twin-free.svg" alt="A path of four vertices with its two middle vertices marked."></div><figcaption>Every edge touches a marked vertex. The two end edges have no common endpoint, so one mark would never suffice.</figcaption></figure>
+      <figure><div class="plate sea"><img src="../figures/twin-free.svg" alt="A path of four vertices with its two middle vertices marked."></div><figcaption>Every edge touches a marked vertex. The two end edges have no common endpoint, so one mark would never suffice.</figcaption>
+        <div class="plate sky"><img src="../figures/twin-free-cliques.svg" alt="A path with six vertices, numbered in order."></div><figcaption>The path has five maximal independent sets. A single vertex cannot block all five others.</figcaption></figure>
       <div>
-        <h3>Maximal independent sets and vertex covers in twin-free graphs</h3>
-        <p class="claim">Suppose no two vertices have the same set of neighbours. If the graph has k maximal independent sets, how many vertices can it take to touch every edge? The largest possible minimum grows on the order of 2<sup>k/2</sup>.</p>
-        <p class="more">This rules out both proposed bounds in Question 24 of Cambie and Wagner. The paper also treats four classes in Question 23, including the exact maximum of 3k − 3 vertices for incomparability graphs with k ≥ 2.</p>
-        <p class="status"><b>Lean</b> verifies the order of growth in Question 24 and a counterexample on 60 vertices. The results for Question 23 have written proofs. A program checks six examples.</p>
+        <h3>Maximal independent sets in twin-free graphs</h3>
+        <p class="claim">An independent set is maximal if no further vertex can be added. A triangle-free graph with n vertices, none of them isolated and no two with the same neighbours, has at least ⌈n/2⌉ + 1 of them. If n is even and the bound is attained, the graph is bipartite. Cambie and Wagner conjectured both.</p>
+        <p class="more">With triangles allowed the minimum becomes much smaller. We determine the order of its logarithm for graphs without four mutually adjacent vertices, and for graphs without five. We also treat graphs with a fixed number of colours, disjoint boxes, posets and products.</p>
+        <p class="more">In the other direction, a graph without such pairs that has k maximal independent sets may need about 2<sup>k/2</sup> vertices to touch every edge, but not more.</p>
+        <p class="status"><b>Lean:</b> the conjecture for triangle-free graphs and the growth rate 2<sup>k/2</sup>, both completely. With two published estimates as hypotheses also graphs without four mutually adjacent vertices, up to a short written step. <b>Written proof, not in Lean:</b> all other results. The case without five mutually adjacent vertices uses recent preprints on Ramsey numbers.</p>
         <p class="links">
-          <a href="papers/twin-free.pdf" aria-label="Paper (PDF): Maximal independent sets and vertex covers in twin-free graphs">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/3193a5a5f753d1c62235948986af1883a6c32bdf/twin-free/lean/Twin.lean" aria-label="Lean code: Maximal independent sets and vertex covers in twin-free graphs">Lean code</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free/twin-free.tex" aria-label="Source 8b63719: Maximal independent sets and vertex covers in twin-free graphs">Source 8b63719</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free/check.py" aria-label="Exact checks: Maximal independent sets and vertex covers in twin-free graphs">Exact checks</a>
+          <a href="papers/twin-free-graphs.pdf" aria-label="Paper (PDF): Maximal independent sets in twin-free graphs">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/2bcba232e90c8d0bf05c4c33682ce41443ad798c/twin-free-graphs/twin-free-graphs.tex" aria-label="Source 2bcba23: Maximal independent sets in twin-free graphs">Source 2bcba23</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/2bcba232e90c8d0bf05c4c33682ce41443ad798c/twin-free-graphs/README.md#what-is-proved-in-lean" aria-label="Lean code: Maximal independent sets in twin-free graphs">Lean code</a>
+          <a href="https://github.com/Sinity/independent-sets/tree/2bcba232e90c8d0bf05c4c33682ce41443ad798c/twin-free-graphs/programs" aria-label="Exact checks: Maximal independent sets in twin-free graphs">Exact checks</a>
         </p>
       </div>
     </article>
     <article id="fixed-size">
       <figure><div class="plate sea"><img src="../figures/fixed-size.svg" alt=""></div><figcaption>A six-cycle and two triangles. Both graphs have six vertices of degree two. Only the cycle lets you pick three pairwise nonadjacent vertices.</figcaption></figure>
       <div>
-        <h3>Extending independent sets of a fixed size in graphs of maximum degree eight</h3>
-        <p class="claim">Fix the size of an independent set and sample it uniformly. For sufficiently large graphs of maximum degree at most eight, the average number of ways to add a vertex is at least that in the matching union of cliques, at every size where both samples exist. The number of vertices can be arbitrary if the degrees outside the complete components take at most two values and the larger degree D and the smaller degree d satisfy D + 1 ≤ 2(d + 1).</p>
-        <p class="more">The degree counts must satisfy a divisibility condition. For each d the number of degree-d vertices must be a multiple of d + 1. Grouping them into cliques of size d + 1 gives the comparison graph. This is a bounded-degree case of a question of Davies, Sandhu and Tan.</p>
-        <p class="status"><b>Lean:</b> both theorems, the version for graphs with at least 5·10⁹ vertices outside the complete components, and small set sizes for every maximum degree.</p>
+        <h3>Extending independent sets of a fixed size through maximum degree nine</h3>
+        <p class="claim">Compare a graph with a disjoint union of complete graphs that has the same degrees. A random independent set of size k should have at least as many extensions by one vertex in the graph, on average. We prove this for every k when the maximum degree is at most nine and the graph has at least 51,780 vertices, or at least 1,950 vertices outside complete components.</p>
+        <p class="more">No condition on the size is needed if the degrees outside complete components lie between four and nine, or if only two degrees occur there and they are close enough or at most nine. The question is due to Davies, Sandhu and Tan.</p>
+        <p class="status"><b>Lean:</b> maximum degree nine with the slightly larger numbers 54,189 and 2,136, and two degrees whose closed neighbourhoods differ in size at most by a factor of two. <b>Written proof, not in Lean:</b> the better numbers and the other cases, with exact rational checks. <b>Open:</b> below these sizes, cases with at least three different degrees.</p>
         <p class="links">
-          <a href="papers/fixed-size.pdf">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-sets/tree/e94ef9ebac9a4580a9472e56f60f73dfdac75499/fixed-size">Source e94ef9e</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/e94ef9ebac9a4580a9472e56f60f73dfdac75499/fixed-size/FixedSize/Main.lean">Lean e94ef9e</a>
+          <a href="papers/fixed-size-through-nine.pdf" aria-label="Paper (PDF): Extending independent sets of a fixed size through maximum degree nine">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/2bcba232e90c8d0bf05c4c33682ce41443ad798c/fixed-size-through-nine/fixed-size-through-nine.tex" aria-label="Source 2bcba23: Extending independent sets of a fixed size through maximum degree nine">Source 2bcba23</a>
+          <a href="https://github.com/Sinity/independent-sets/blob/2bcba232e90c8d0bf05c4c33682ce41443ad798c/fixed-size-nine/lean/FixedNine/Main.lean" aria-label="Lean code: Extending independent sets of a fixed size through maximum degree nine">Lean code</a>
+          <a href="https://github.com/Sinity/independent-sets/tree/2bcba232e90c8d0bf05c4c33682ce41443ad798c/fixed-size-through-nine/programs" aria-label="Exact checks: Extending independent sets of a fixed size through maximum degree nine">Exact checks</a>
           <a href="https://arxiv.org/pdf/2505.13396v2#page=6">Davies, Sandhu and Tan</a>
-        </p>
-      </div>
-    </article>
-    <article id="fixed-size-nine">
-      <figure><div class="plate sea"><img src="../figures/fixed-size-nine.svg" alt="Three alternating vertices on a hexagon and one vertex in each of two triangles are red."></div><figcaption>Both graphs have the same degrees. In the triangles the red pair cannot grow. On the cycle three vertices fit.</figcaption></figure>
-      <div>
-        <h3>Extending independent sets of a fixed size in graphs of maximum degree nine</h3>
-        <p class="claim">Choose an independent set uniformly among those of a given size. How many vertices could you add? For sufficiently large graphs of maximum degree at most nine, the average is at least as large as in a disjoint union of cliques with the same degrees, whenever that union exists and both samples are possible.</p>
-        <p class="more">Lean proves this from 54 189 vertices on, and also whenever 2136 vertices lie in components that are not cliques. The written proof in the paper needs 750 000 000 there and gives no explicit threshold for the total size.</p>
-        <p class="status"><b>Lean:</b> the whole theorem, with smaller thresholds than the written proof, and every size k ≥ 100 if no component is a clique. <b>Computation:</b> exact local inequalities of the written proof. Smaller graphs remain open.</p>
-        <p class="links">
-          <a href="papers/fixed-size-nine.pdf" aria-label="Paper (PDF): Extending independent sets of a fixed size in graphs of maximum degree nine">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/b631664518c7d5d928d4d4edd68e1cdf2678757d/fixed-size-nine/fixed-size-nine.tex" aria-label="Source b631664: Extending independent sets of a fixed size in graphs of maximum degree nine">Source b631664</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/b631664518c7d5d928d4d4edd68e1cdf2678757d/fixed-size-nine/lean/FixedNine/Main.lean#L410" aria-label="Lean code: Extending independent sets of a fixed size in graphs of maximum degree nine">Lean code</a>
-          <a href="https://github.com/Sinity/independent-sets/blob/b631664518c7d5d928d4d4edd68e1cdf2678757d/fixed-size-nine/check.py" aria-label="Exact checks: Extending independent sets of a fixed size in graphs of maximum degree nine">Exact checks</a>
         </p>
       </div>
     </article>

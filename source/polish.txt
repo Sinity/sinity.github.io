@@ -21,20 +21,20 @@ Interaktywny przewodnik po matematyce dyskretnej. Poznaj przykłady, przeszukaj 
 One tile of each size
 Po jednym kafelku każdej wielkości
 
-One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together. Seven papers.
-Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny, ale małe kwadraty nie mogą trzymać się razem. Siedem prac.
+One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together.
+Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny, ale małe kwadraty nie mogą trzymać się razem.
 
 Squares cut into different squares
 Kwadraty z różnych kwadratów
 
-How many tiles must have an odd side, and what happens when some are taken away. One paper.
-Ile kwadratów musi mieć bok nieparzysty i co się dzieje, gdy kilka z nich usuniemy. Jedna praca.
+How many tiles must have an odd side, and what happens when some are taken away.
+Ile kwadratów musi mieć bok nieparzysty i co się dzieje, gdy kilka z nich usuniemy.
 
 Words without repetitions
 Słowa bez powtórzeń
 
-Someone offers you letters at every step. Which offers leave the fewest words? Five papers.
-W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zostaje najmniej słów? Pięć prac.
+Someone offers you letters at every step. Which offers leave the fewest words?
+W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zostaje najmniej słów?
 
 Choosing and counting
 Wybieranie i zliczanie
@@ -133,7 +133,7 @@ Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z 
 How many triangle sides must be repeated?
 Ile boków trójkątów musi się powtarzać?
 
-Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated, as we have proved in Lean. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.
+Tile the plane with equilateral triangles of whole-number sides so that every side 1, 2, 3, … is used, but none more than <i>M</i> times. Then infinitely many sides are repeated, as we have proved. How many of the sides 1 to <i>N</i> must be repeated? We know only that their number grows without limit. In one tiling every side occurs once or twice, and for infinitely many <i>N</i> at least <i>N</i>/69 of the sides 1 to <i>N</i> occur only once. We do not know whether a fixed share of them can occur only once for every large <i>N</i>.
 Pokrywamy płaszczyznę trójkątami równobocznymi o bokach całkowitych tak, że każda z długości 1, 2, 3, … jest użyta, ale żadna więcej niż <i>M</i> razy. Wtedy nieskończenie wiele długości się powtarza, co udowodniliśmy w Leanie. Ile z długości od 1 do <i>N</i> musi się powtarzać? Wiemy tylko, że ich liczba rośnie nieograniczenie. W jednym z parkietaży każda długość występuje raz lub dwa razy i dla nieskończenie wielu <i>N</i> co najmniej <i>N</i>/69 długości od 1 do <i>N</i> występuje tylko raz. Nie wiemy, czy ustalony ułamek tych długości może występować tylko raz dla każdego dużego <i>N</i>.
 
 Can the small squares come together again and again?
@@ -189,26 +189,11 @@ Kwadratowa plansza w rogu po czterech krokach. Za każdym razem się podwaja; kw
 The plan: the board doubles at every step, and the smallest unused tile (white) goes into a new square. Not to scale.
 Plan: w każdym kroku plansza się podwaja, a najmniejszy nieużyty jeszcze kwadrat (biały) trafia do nowego pola. Bez zachowania skali.
 
-@One square of each size, and other tilings by different squares
-Po jednym kwadracie każdej wielkości i inne parkietaże z różnych kwadratów
-
-With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, or exactly half of it.
-Kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny albo dokładnie jej połowę.
-
-Every tile is used, without gaps or overlaps. Frederick and James Henle had covered the whole plane in this way and asked about the half and the quarter.
-Każdy kwadrat zostaje użyty, nie ma luk ani nakładania się. Frederick i James Henle pokryli wcześniej w ten sposób całą płaszczyznę i zapytali o połowę i ćwierć.
-
-Take an infinite region bounded by finitely many horizontal and vertical edges with whole-number end points. Enlarged by any large enough whole number, it can be tiled in the same way if no end of it is a strip of constant width. If some end is such a strip, no enlargement helps.
-Weźmy nieskończony obszar ograniczony skończenie wieloma krawędziami, poziomymi i pionowymi, o końcach w punktach całkowitych. Jeśli żaden z jego końców nie jest pasem stałej szerokości, to po powiększeniu w dowolnej dostatecznie dużej skali całkowitej da się go pokryć w ten sam sposób. Jeśli któryś koniec jest takim pasem, żadne powiększenie nie pomoże.
-
 Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms.
 Dwa nieskończone obszary: płaszczyzna z dziurą w kształcie litery L i krzyż o czterech nieskończonych ramionach.
 
 If a polygon has horizontal and vertical edges and whole-number corners, the plane outside it can be tiled once everything is enlarged enough. For an infinite cross no enlargement helps: its four arms are strips.
 Jeśli wielokąt ma krawędzie poziome i pionowe oraz wierzchołki w punktach całkowitych, to po dostatecznym powiększeniu całości płaszczyznę na zewnątrz niego można pokryć. Nieskończonemu krzyżowi nie pomoże żadne powiększenie: jego cztery ramiona są pasami.
-
-<b>Lean</b> checks all eight theorems. The remarks in Sections 4–7 remain outside the formalization.
-<b>Lean</b> sprawdza wszystkie osiem twierdzeń. Uwagi w częściach 4–7 pozostają poza formalizacją.
 
 A rhombus of 42 equilateral triangles in 21 sizes, two of each size.
 Romb z 42 trójkątów równobocznych w 21 wielkościach, po dwa każdej wielkości.
@@ -216,47 +201,11 @@ Romb z 42 trójkątów równobocznych w 21 wielkościach, po dwa każdej wielko�
 A square of 21 different squares, slanted and cut along the diagonals: every triangle occurs twice.
 Kwadrat z 21 różnych kwadratów, pochylony i rozcięty wzdłuż przekątnych: każdy trójkąt występuje dwa razy.
 
-@Every triangle twice
-Każdy trójkąt dwa razy
-
-Equilateral triangles can tile the plane so that every side 1, 2, 3, … occurs exactly twice.
-Trójkątami równobocznymi o bokach 1, 2, 3, … można pokryć płaszczyznę tak, że trójkąt każdej wielkości występuje dokładnie dwa razy.
-
-Using every side just once is impossible, as others had proved. If every side is used and there is a limit on how often a side may occur, then infinitely many sides are repeated. So one triangle of each side and finitely many extra ones never tile the plane.
-Nie da się użyć każdej wielkości tylko raz; udowodnili to wcześniej inni. Jeśli użyta jest każda długość boku i istnieje ograniczenie, ile razy może ona wystąpić, to nieskończenie wiele długości się powtarza. Zatem trójkąty wszystkich wielkości, po jednym z każdej, i skończenie wiele dodatkowych nigdy nie pokryją płaszczyzny.
-
-<b>Lean:</b> Theorems 1 to 4, on tilings that exist, and Theorem 7: infinitely many sides are repeated. Theorem 7 also shows that no tiling uses every side 1, 2, 3, … just once.
-<b>Lean:</b> twierdzenia 1–4 o istnieniu parkietaży oraz twierdzenie 7: nieskończenie wiele długości się powtarza. Z twierdzenia 7 wynika też, że nie ma parkietażu, w którym każda z długości 1, 2, 3, … występuje dokładnie raz.
-
 The squares of sides 1 to 18 lying together in the middle of larger squares, drawn to scale.
 Kwadraty o bokach od 1 do 18 leżące razem pośród większych kwadratów, narysowane w skali.
 
 The centre of a tiling in which the squares 1 to <i>n</i> are connected for every <i>n</i> up to 18.
 Środek parkietażu, w którym kwadraty od 1 do <i>n</i> tworzą spójną całość dla każdego <i>n</i> do 18 włącznie.
-
-@The small squares cannot stay together
-Małe kwadraty nie mogą trzymać się razem
-
-Tile the plane with one square of each side 1, 2, 3, … Then for some number <i>n</i> up to 19 the squares 1 to <i>n</i> do not form one connected piece, even if touching at a corner counts. There is a tiling in which they form one for every <i>n</i> up to 18.
-Pokryjmy płaszczyznę kwadratami o bokach 1, 2, 3, …, po jednym każdej wielkości. Wtedy dla pewnej liczby <i>n</i> nie większej niż 19 kwadraty od 1 do <i>n</i> nie tworzą jednej spójnej całości, nawet jeśli za połączenie uznamy styk samymi rogami. Istnieje parkietaż, w którym tworzą ją dla każdego <i>n</i> do 18 włącznie.
-
-<b>Lean</b> checks both theorems. Lemma 5 and the uniqueness observation for the first 18 squares remain outside the formalization.
-<b>Lean</b> sprawdza oba twierdzenia. Lemat 5 i uwaga o jednoznaczności układu pierwszych 18 kwadratów pozostają poza formalizacją.
-
-Twenty-five squares with sides 46 to 70 packed closely in a larger square.
-Dwadzieścia pięć kwadratów o bokach od 46 do 70 ciasno upakowanych w większym kwadracie.
-
-A building block: the squares of sides 46 to 70. In the proof the gaps around them are filled with other squares.
-Element konstrukcji: kwadraty o bokach od 46 do 70. W dowodzie luki wokół nich wypełniają inne kwadraty.
-
-@Consecutive squares in disjoint rectangles
-Kolejne kwadraty w rozłącznych prostokątach
-
-If <i>n</i> is large enough, the squares of sides 1 to <i>n</i> can be sorted into at least two groups, each of at least two squares, so that every group exactly fills a rectangle.
-Jeśli <i>n</i> jest dostatecznie duże, to kwadraty o bokach od 1 do <i>n</i> można podzielić na co najmniej dwie grupy, każda z co najmniej dwóch kwadratów, tak że każda grupa dokładnie wypełnia pewien prostokąt.
-
-The proof does not say how large is enough.
-Dowód nie mówi, od jakiej liczby to się udaje.
 
 <b>Lean:</b> the theorem.
 <b>Lean:</b> twierdzenie.
@@ -469,12 +418,6 @@ Praca (PDF)
 
 Lean code
 Kod w Leanie
-
-Theorems 5 to 8
-Twierdzenia 5–8
-
-Lean code for Theorems 5 to 8
-Kod w Leanie dla twierdzeń 5–8
 
 Homepage
 Strona główna
@@ -723,8 +666,8 @@ Sprawdź warunek
 Where earlier papers went
 Co się stało z wcześniejszymi pracami
 
-<a>More tilings</a> is part of <a>One square of each size</a>. The paper on <a>odd tiles</a> is now part of the <a>gcd paper</a>.
-<a>Więcej parkietaży</a> to część pracy <a>Po jednym kwadracie każdego rozmiaru</a>. Praca o <a>nieparzystych płytkach</a> weszła do <a>pracy o NWD</a>.
+<a>More tilings</a> (<a>Hexagon</a>) is part of <a>One square of each size</a>. The paper on <a>odd tiles</a> is now part of the <a>gcd paper</a>.
+<a>Więcej parkietaży</a> (<a>Hexagon</a>) to część pracy <a>Po jednym kwadracie każdej wielkości</a>. Praca o <a>nieparzystych płytkach</a> weszła do <a>pracy o NWD</a>.
 
 Versions 1–3 covered <a>up to seven rows</a>. Version 4 added <a>maximum degree two</a>. The <a>combined paper</a> gives a table of the old theorem numbers.
 Wersje 1–3 obejmowały <a>do siedmiu wierszy</a>. Wersja 4 dodała <a>maksymalny stopień dwa</a>. <a>Połączona praca</a> zawiera tabelę dawnych numerów twierdzeń.
@@ -762,14 +705,14 @@ Przeczytaj trzeci wiersz od końca. Iloczyn 8 jednakowych liczb daje 43. Każda 
 ↑ Six questions
 ↑ Sześć pytań
 
-Each member must be a subset of an odd number of members, including itself. How many families qualify? Four papers.
-Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, wliczając siebie. Ile rodzin spełnia ten warunek? Cztery prace.
+Each member must be a subset of an odd number of members, including itself. How many families qualify?
+Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, wliczając siebie. Ile rodzin spełnia ten warunek?
 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Twelve papers.
-Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Dwanaście prac.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge?
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź?
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -804,8 +747,8 @@ Linial i Peled
 Rényi entropy
 Entropia Rényiego
 
-How much uncertainty does each new observation add? Nine papers.
-O ile rośnie niepewność z każdą kolejną obserwacją? Dziewięć prac.
+How much uncertainty does each new observation add?
+O ile rośnie niepewność z każdą kolejną obserwacją?
 
 Can a limit survive a failed inequality?
 Czy granica istnieje mimo fałszywej nierówności?
@@ -978,23 +921,8 @@ Davies, Sandhu i Tan
 Lean verifies that each deletion count is positive and the sum of their reciprocals is at most one. It also verifies when equality holds, in terms of the conflict masses between rows and the six counts. The paper identifies these systems as rings.
 W Leanie sprawdzono, że po usunięciu dowolnego wiersza liczba ważona jest dodatnia, a suma odwrotności tych liczb nie przekracza jedności. Sprawdzono też, kiedy zachodzi równość, wyrażoną przez masy konfliktów między wierszami i sześć liczb. W pracy wykazano, że te układy są pierścieniami.
 
-@Extending independent sets of a fixed size in graphs of maximum degree eight
-Rozszerzanie zbiorów niezależnych ustalonego rozmiaru w grafach o stopniu maksymalnym osiem
-
-Fix the size of an independent set and sample it uniformly. For sufficiently large graphs of maximum degree at most eight, the average number of ways to add a vertex is at least that in the matching union of cliques, at every size where both samples exist. The number of vertices can be arbitrary if the degrees outside the complete components take at most two values and the larger degree D and the smaller degree d satisfy D + 1 ≤ 2(d + 1).
-Ustal rozmiar zbioru niezależnego i losuj go jednostajnie. W dostatecznie dużych grafach o stopniu maksymalnym co najwyżej osiem średnia liczba sposobów dodania wierzchołka jest co najmniej taka jak w odpowiadającej im sumie rozłącznej klik, dla każdego rozmiaru, przy którym istnieją obie próby. Liczba wierzchołków może być dowolna, jeśli poza składowymi pełnymi występują co najwyżej dwa stopnie, a większy stopień D i mniejszy d spełniają D + 1 ≤ 2(d + 1).
-
-<b>Lean:</b> both theorems, the version for graphs with at least 5·10⁹ vertices outside the complete components, and small set sizes for every maximum degree.
-<b>Lean:</b> oba twierdzenia, wersja dla grafów o co najmniej 5·10⁹ wierzchołkach poza składowymi pełnymi oraz małe rozmiary zbiorów dla dowolnego stopnia maksymalnego.
-
 A six-cycle and two triangles. Both graphs have six vertices of degree two. Only the cycle lets you pick three pairwise nonadjacent vertices.
 Cykl długości sześć i dwa trójkąty. Oba grafy mają po sześć wierzchołków stopnia dwa. Tylko w cyklu można wybrać trzy parami niesąsiadujące wierzchołki.
-
-The degree counts must satisfy a divisibility condition. For each d the number of degree-d vertices must be a multiple of d + 1. Grouping them into cliques of size d + 1 gives the comparison graph. This is a bounded-degree case of a question of Davies, Sandhu and Tan.
-Liczebności klas stopni muszą spełniać warunek podzielności. Dla każdego d liczba wierzchołków stopnia d musi być wielokrotnością d + 1. Grupując je w kliki rozmiaru d + 1, otrzymujemy graf porównawczy. Jest to przypadek pytania Daviesa, Sandhu i Tana dla ograniczonego stopnia.
-
-Source e94ef9e
-Źródło e94ef9e
 
 Each row has total mass 2 and each label meets conflict mass at most 1. Weight a partial choice by its mass times t per chosen label. The probability of using any given row is always strictly above 1 − 1/√(1 + 4t) exactly for 0 &lt; t ≤ τ, where τ ≈ 3.07087. Lean covers both directions. The choice may skip rows.
 Każdy wiersz ma masę 2, a łączna masa etykiet w konflikcie z daną etykietą wynosi co najwyżej 1. Masę wyboru częściowego mnożymy przez t za każdą wybraną etykietę. Prawdopodobieństwo użycia dowolnego ustalonego wiersza jest zawsze ściśle większe od 1 − 1/√(1 + 4t) dokładnie dla 0 &lt; t ≤ τ, gdzie τ ≈ 3,07087. Lean obejmuje oba kierunki. Wybór może pomijać wiersze.
@@ -1049,9 +977,6 @@ Najmniejsze możliwe w granicy prawdopodobieństwo użycia wskazanego wiersza sp
 
 Source 22abdfe
 Źródło 22abdfe
-
-Lean e94ef9e
-Lean e94ef9e
 
 @The local limit of uniform rational hypertrees
 Lokalna granica jednostajnych hiperdrzew nad ciałem liczb wymiernych
@@ -1473,26 +1398,11 @@ Cztery grupy po cztery kropki w kręgu. Dwie czerwone linie biegną między grup
 Source c6363f9
 Źródło c6363f9
 
-@Square-free words that survive deletions
-Słowa bezkwadratowe odporne na usuwanie liter
-
-A word is square-free if no block stands twice in a row. Now someone may delete any one letter, and still no block may repeat. If at every step you are offered five letters, you can always choose one so that the word stays safe for ever. The offers may depend on everything you have written.
-Słowo jest bezkwadratowe, jeśli żaden blok nie stoi dwa razy z rzędu. Teraz ktoś może usunąć dowolną jedną literę, a blok nadal nie może się powtórzyć. Jeśli w każdym kroku dostajesz do wyboru pięć liter, zawsze możesz wybrać tak, by słowo na zawsze pozostało bezpieczne. Oferty mogą zależeć od wszystkiego, co już napisano.
-
-Against k deletions k + 14 letters per offer are enough, and k + 2 are too few. So each further deletion costs one letter, up to a bounded error. The rule for choosing is fixed in advance. For one deletion Dębski, Grytczuk and Pawlik had shown that seven letters suffice if the offers do not react to you. They conjecture that four do.
-Przeciw k usunięciom wystarcza k + 14 liter w każdej ofercie, a k + 2 to za mało. Każde kolejne usunięcie kosztuje więc jedną literę, z ograniczonym błędem. Reguła wyboru jest ustalona z góry. Dla jednego usunięcia Dębski, Grytczuk i Pawlik pokazali, że wystarcza siedem liter, jeśli oferty nie reagują na wybory. Przypuszczają, że wystarczą cztery.
-
-<b>Lean:</b> Theorems 1 to 5, among them all results above. <b>Written proof, not in Lean:</b> a bound for a fixed alphabet, which uses the proof of Dejean’s conjecture. <b>Open:</b> whether four letters suffice for one deletion.
-<b>Lean:</b> twierdzenia od 1 do 5, w tym wszystkie wyniki powyżej. <b>Dowód na piśmie, nie w Leanie:</b> ograniczenie dla stałego alfabetu, które korzysta z dowodu hipotezy Dejean. <b>Otwarte:</b> czy przy jednym usunięciu wystarczą cztery litery.
-
 Each colour is a letter, and the three rings are three other letters. In the upper word no block stands twice in a row. Delete the rings, and the block of three does.
 Każdy kolor to litera, a trzy kółka to trzy inne litery. W górnym słowie żaden blok nie stoi dwa razy z rzędu. Po usunięciu kółek blok trzech liter już się powtarza.
 
 A row of nine dots, three of them hollow. Lines lead from the six others to a row below in which three colours appear twice.
 Rząd dziewięciu kropek, w tym trzy puste. Od sześciu pozostałych biegną linie do dolnego rzędu, w którym trzy kolory występują dwukrotnie.
-
-Source be90ec5
-Źródło be90ec5
 
 @How many descent sets are odd
 Ile zbiorów spadków jest nieparzystych
@@ -1605,26 +1515,11 @@ Source c376a7b
 Lean code for single degrees
 Kod w Leanie dla poszczególnych stopni
 
-@Greedy colours of touching squares
-Zachłanne kolorowanie stykających się kwadratów
-
-Place squares of different sizes one after another, so that each new one touches an earlier one. Give it the smallest of the colours 1, 2, 3, … that no touching square has. Henle and Henle asked for the largest colour that can be forced in this way. There is none, but the number of squares needed grows exponentially with the colour.
-Układaj kolejno kwadraty różnej wielkości tak, by każdy nowy stykał się z którymś z wcześniejszych. Nadaj mu najmniejszy z kolorów 1, 2, 3, …, którego nie ma żaden stykający się z nim kwadrat. Henle i Henle zapytali, jaki największy kolor można w ten sposób wymusić. Największego nie ma, ale potrzebna liczba kwadratów rośnie wykładniczo wraz z kolorem.
-
-For h ≥ 3, colour h needs at least 3(4/3)ʰ⁻³ squares, and fewer squares than the Fibonacci number with index h + 2 are enough. One square of each side 1, 2, 3, … can even tile the whole plane in such an order that every colour occurs. With a free choice, four colours would do for any such tiling.
-Dla h ≥ 3 kolor h wymaga co najmniej 3(4/3)ʰ⁻³ kwadratów, a wystarcza ich mniej, niż wynosi liczba Fibonacciego o numerze h + 2. Kwadratami o bokach 1, 2, 3, …, po jednym z każdego, można nawet wypełnić całą płaszczyznę w takiej kolejności, że wystąpi każdy kolor. Przy swobodnym wyborze do każdego takiego parkietażu wystarczyłyby cztery kolory.
-
-<b>Written proofs, not in Lean:</b> both theorems. The tiling uses a lemma on filling rectangles that is in Lean. <b>Open:</b> how fast the smallest number of squares grows. The factor per colour is between 4/3 and about 1.618.
-<b>Dowody na piśmie, nie w Leanie:</b> oba twierdzenia. Parkietaż korzysta z lematu o wypełnianiu prostokątów, który jest w Leanie. <b>Otwarte:</b> jak szybko rośnie najmniejsza liczba kwadratów. Mnożnik na każdy kolor leży między 4/3 a około 1,618.
-
 Eleven squares lead to colour 5. The squares with colours 1 and 2 come first, then 3, 4 and 5. Only a part of the last square is shown.
 Jedenaście kwadratów prowadzi do koloru 5. Najpierw kładzie się kwadraty w kolorach 1 i 2, potem 3, 4 i 5. Ostatni kwadrat widać tylko częściowo.
 
 A row of four squares with the numbers 1 to 4, six smaller ones hanging below, and a very large square with the number 5 on top.
 Rząd czterech kwadratów z liczbami od 1 do 4, pod nimi sześć mniejszych, a na górze bardzo duży kwadrat z liczbą 5.
-
-Source 2545f7d
-Źródło 2545f7d
 
 @The exact price of predicting from a few fresh reads
 Dokładna cena przewidywania na podstawie kilku odczytów
@@ -1947,26 +1842,11 @@ Każdy wzorzec kosztuje tyle, ile wynosi jego pojemność. Dla najwyżej czterec
 Source 79928f8
 Źródło 79928f8
 
-@Maximal independent sets and vertex covers in twin-free graphs
-Maksymalne zbiory niezależne i pokrycia wierzchołkowe w grafach bez bliźniaków
-
 A path of four vertices with its two middle vertices marked.
 Ścieżka o czterech wierzchołkach z zaznaczonymi dwoma środkowymi wierzchołkami.
 
 Every edge touches a marked vertex. The two end edges have no common endpoint, so one mark would never suffice.
 Każda krawędź dotyka zaznaczonego wierzchołka. Skrajne krawędzie nie mają wspólnego końca, więc jedno zaznaczenie nie wystarczy.
-
-Suppose no two vertices have the same set of neighbours. If the graph has k maximal independent sets, how many vertices can it take to touch every edge? The largest possible minimum grows on the order of 2<sup>k/2</sup>.
-Załóżmy, że żadne dwa wierzchołki nie mają tego samego zbioru sąsiadów. Ile wierzchołków może być potrzeba, by dotknąć każdej krawędzi, jeśli graf ma k maksymalnych zbiorów niezależnych? Największe możliwe minimum jest rzędu 2<sup>k/2</sup>.
-
-This rules out both proposed bounds in Question 24 of Cambie and Wagner. The paper also treats four classes in Question 23, including the exact maximum of 3k − 3 vertices for incomparability graphs with k ≥ 2.
-Wynik wyklucza oba ograniczenia z pytania 24 Cambie i Wagnera. Praca obejmuje też cztery klasy z pytania 23. Dla grafów nieporównywalności przy k ≥ 2 największa liczba wierzchołków wynosi dokładnie 3k − 3.
-
-<b>Lean</b> verifies the order of growth in Question 24 and a counterexample on 60 vertices. The results for Question 23 have written proofs. A program checks six examples.
-<b>Lean</b> weryfikuje rząd wzrostu w pytaniu 24 i kontrprzykład na 60 wierzchołkach. Wyniki dla pytania 23 mają dowody na piśmie. Program sprawdza sześć przykładów.
-
-Source 8b63719
-Źródło 8b63719
 
 @The remote past of a stationary determinantal process
 Odległa przeszłość stacjonarnego procesu determinantalnego
@@ -2051,27 +1931,6 @@ Pod warunkiem, że zaznaczono zero, kolejne odstępy na prawo od niego są nieza
 
 Source 2012238
 Źródło 2012238
-
-@Extending independent sets of a fixed size in graphs of maximum degree nine
-Rozszerzanie zbiorów niezależnych ustalonej wielkości w grafach o stopniu maksymalnym do dziewięciu
-
-Three alternating vertices on a hexagon and one vertex in each of two triangles are red.
-Na czerwono zaznaczono co drugi wierzchołek sześciokąta i po jednym wierzchołku w każdym z dwóch trójkątów.
-
-Both graphs have the same degrees. In the triangles the red pair cannot grow. On the cycle three vertices fit.
-Oba grafy mają te same stopnie. W trójkątach czerwonej pary nie można powiększyć. Na cyklu mieszczą się trzy wierzchołki.
-
-Choose an independent set uniformly among those of a given size. How many vertices could you add? For sufficiently large graphs of maximum degree at most nine, the average is at least as large as in a disjoint union of cliques with the same degrees, whenever that union exists and both samples are possible.
-Losujemy jednostajnie zbiór niezależny ustalonej wielkości. Ile wierzchołków można do niego dodać pojedynczo? W dostatecznie dużym grafie o stopniu maksymalnym do dziewięciu średnia jest co najmniej tak duża jak w rozłącznej sumie klik o tych samych stopniach, o ile taka suma istnieje i w obu grafach można wylosować taki zbiór.
-
-Lean proves this from 54 189 vertices on, and also whenever 2136 vertices lie in components that are not cliques. The written proof in the paper needs 750 000 000 there and gives no explicit threshold for the total size.
-Lean dowodzi tego od 54 189 wierzchołków, a także zawsze wtedy, gdy 2136 wierzchołków należy do składowych, które nie są klikami. Dowód pisemny w pracy wymaga tam 750 000 000 wierzchołków i nie podaje jawnego progu dla całego grafu.
-
-<b>Lean:</b> the whole theorem, with smaller thresholds than the written proof, and every size k ≥ 100 if no component is a clique. <b>Computation:</b> exact local inequalities of the written proof. Smaller graphs remain open.
-<b>Lean:</b> całe twierdzenie, z niższymi progami niż w dowodzie pisemnym, oraz każda wielkość k ≥ 100, jeśli żadna składowa nie jest kliką. <b>Obliczenia:</b> dokładne sprawdzenie lokalnych nierówności dowodu pisemnego. Mniejsze grafy pozostają otwarte.
-
-Source b631664
-Źródło b631664
 
 @Finite memory under one-dependence and its loss under every merger
 Skończona pamięć procesów jednozależnych i jej utrata przy każdym scaleniu symboli
@@ -2181,47 +2040,20 @@ Source 9e9ae4e
 Lean · IntervalPacking
 Lean · IntervalPacking
 
-@Many internal extensions can lead to a finite nonchalant sequence
-Wiele rozszerzeń wewnętrznych może prowadzić do skończonego ciągu nonszalanckiego
-
 The word 2012 with three possible internal insertions marked above its gaps.
 Słowo 2012 z trzema możliwymi wstawieniami zaznaczonymi nad przerwami między literami.
 
 Insert 1, 2 or 0 in the corresponding gap. Each insertion avoids a repeated block.
 W odpowiednią przerwę wstaw 1, 2 lub 0. Żadne z tych wstawień nie tworzy dwóch jednakowych bloków obok siebie.
 
-Start with 2012. Insert 0, 1 or 2 as far to the right as possible without repeating a block twice in a row. Break ties by choosing the smallest letter. Every internal gap works at first, yet after 21 moves no insertion is possible.
-Zacznij od 2012. Wstawiaj 0, 1 lub 2 jak najdalej na prawo, tak aby żaden blok nie wystąpił dwa razy z rzędu. Przy remisie wybierz najmniejszą literę. Początkowo można wykorzystać każdą wewnętrzną przerwę, ale po 21 ruchach nie można już nic wstawić.
-
-This refutes Conjecture 11 of Grytczuk, Kordulewski and Pawlik. Starting from the empty word gives 0102 after four steps. Whether that sequence continues forever is open.
-Ten przykład obala hipotezę 11 Grytczuka, Kordulewskiego i Pawlika. Z pustego słowa po czterech krokach otrzymujemy 0102. Wciąż nie wiadomo, czy ten ciąg jest nieskończony.
-
-<b>Lean</b> checks the short counterexample. A written proof with finite checks gives an example at every length from 1739 onward.
-<b>Lean</b> sprawdza krótki kontrprzykład. Dowód na piśmie ze skończonymi obliczeniami daje przykład dla każdej długości od 1739 wzwyż.
-
-Source 025ca9d
-Źródło 025ca9d
-
 Lean packing proof
 Dowód upakowania w Leanie
-
-@Maximal independent sets in twin-free graphs with small cliques
-Maksymalne zbiory niezależne w grafach bez bliźniaków z małymi klikami
 
 A path with six vertices, numbered in order.
 Ścieżka o sześciu kolejno ponumerowanych wierzchołkach.
 
 The path has five maximal independent sets. A single vertex cannot block all five others.
 Ścieżka ma pięć maksymalnych zbiorów niezależnych. Jeden wierzchołek nie może zablokować wszystkich pięciu pozostałych.
-
-In a triangle-free graph with no isolated vertices and distinct open neighbourhoods, at least ⌈n/2⌉ + 1 maximal independent sets are needed. At even order, equality forces the graph to be bipartite.
-W grafie bez trójkątów i wierzchołków izolowanych, w którym każde dwa wierzchołki mają różne otwarte sąsiedztwa, jest co najmniej ⌈n/2⌉ + 1 maksymalnych zbiorów niezależnych. Dla parzystej liczby wierzchołków równość wymusza dwudzielność grafu.
-
-This proves Conjecture 15 of Cambie and Wagner. The paper also determines the order of the logarithm of the minimum when the forbidden clique has size 4 or 5.
-To dowodzi hipotezy 15 Cambie i Wagnera. Praca wyznacza też rząd logarytmu minimum, gdy zabroniona klika ma rozmiar 4 lub 5.
-
-<b>Lean:</b> all of Conjecture 15. For cliques of size 4 also the reductions, with two published estimates as hypotheses. <b>Written proofs, not in Lean:</b> the case of size 5 uses recent Ramsey bounds. Sharpness for larger cliques is conditional.
-<b>Lean:</b> cała hipoteza 15. Dla klik rozmiaru 4 także redukcje, przy założeniu dwóch opublikowanych oszacowań. <b>Dowody na piśmie, nie w Leanie:</b> przypadek rozmiaru 5 korzysta z nowych oszacowań liczb Ramseya. Ostrość dla większych klik jest warunkowa.
 
 @The sharp third-side threshold for fractionally balanced tripartite matchings
 Ostry próg dla trzeciej części w ułamkowo zrównoważonych hipergrafach trójdzielnych
@@ -2349,29 +2181,11 @@ Dowody pisemne. Osobne jawne oszacowanie wymaga dostępu do rezolwenty i przestr
 Source c369600
 Źródło c369600
 
-<b>Lean</b> checks the theorem. The sketch using two stronger results to reduce the number of layers remains outside the formalization.
-<b>Lean</b> sprawdza twierdzenie. Szkic wykorzystujący dwa mocniejsze wyniki do zmniejszenia liczby warstw pozostaje poza formalizacją.
-
-@Two fixed radii in a triangular tiling
-Pokrycie płaszczyzny trójkątami o dwóch ustalonych promieniach
-
 Two triangles sharing a diagonal of a cyclic quadrilateral. Their opposite angles sum to 180 degrees.
 Dwa trójkąty mające wspólną przekątną czworokąta wpisanego w okrąg. Ich przeciwległe kąty dają w sumie 180 stopni.
 
 If two tiles share a whole side, their opposite angles must add up to 180°.
 Gdy dwa trójkąty mają wspólny cały bok, suma kątów leżących naprzeciw tego boku musi wynosić 180°.
-
-Can pairwise noncongruent triangles tile the plane if they all have the same inradius r and the same circumradius R? If each side meets another full side, this is impossible.
-Czy można pokryć płaszczyznę parami nieprzystającymi trójkątami, jeśli wszystkie mają ten sam promień r okręgu wpisanego i ten sam promień R okręgu opisanego? Jeśli każdy bok pokrywa się z całym bokiem sąsiada, jest to niemożliwe.
-
-Even allowing a corner to fall inside another side, the tiling is impossible for r/R ≥ 381/1000. The proof leaves smaller ratios with such junctions open.
-Nawet gdy wierzchołek może leżeć wewnątrz boku sąsiedniego trójkąta, pokrycie jest niemożliwe dla r/R ≥ 381/1000. Dla mniejszych ilorazów przypadek z takimi połączeniami pozostaje otwarty.
-
-Written proof. A separate program verifies four strict inequalities by rational arithmetic. No Lean proof.
-Dowód pisemny. Osobny program sprawdza cztery ostre nierówności za pomocą arytmetyki wymiernej. Brak dowodu w Leanie.
-
-Source 8b68f6f
-Źródło 8b68f6f
 
 @How long until the first memory word?
 Jak długie jest najkrótsze słowo pamięci?
@@ -2771,3 +2585,93 @@ Source 8f0ed37
 
 The papers on <a>weak conflicts</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>) and on <a>soft conflicts up to strength 18/25</a> are now together in <a>The ring bound for soft conflicts</a>.
 Prace o <a>słabych konfliktach</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>) i o <a>miękkich konfliktach o sile do 18/25</a> są teraz razem w pracy <a>Oszacowanie przez krąg dla miękkich konfliktów</a>.
+
+Source b152969
+Źródło b152969
+
+Source 83eb2f5
+Źródło 83eb2f5
+
+Source 2bcba23
+Źródło 2bcba23
+
+@Deleting and restoring letters in square-free words
+Usuwanie i przywracanie liter w słowach bezkwadratowych
+
+A word is square-free if no block stands twice in a row. Can it stay so when someone deletes any k of its letters? If at least k + 14 letters are offered at every step, whatever they are, one can write for ever and survive all such deletions. With k + 2 letters one cannot.
+Słowo jest bezkwadratowe, gdy żaden blok nie występuje w nim dwa razy pod rząd. Czy może takie pozostać, gdy ktoś usunie dowolne k liter? Jeśli w każdym kroku do wyboru jest co najmniej k + 14 liter, obojętnie jakich, można pisać bez końca i przetrwać wszystkie takie usunięcia. Przy k + 2 literach się nie da.
+
+For one deletion five letters are enough. Over three letters no word of length 5 survives an arbitrary deletion, yet there are long words with many chosen letters that can be deleted in any combination. If one then inserts letters again by the simplest rule, the deleted ones come back and the process stops. This refutes a conjecture of Grytczuk, Kordulewski and Pawlik. A shortest counterexample is 2012.
+Dla jednego usunięcia wystarczy pięć liter. Nad trzema literami żadne słowo długości 5 nie przetrwa dowolnego usunięcia, a jednak istnieją długie słowa, w których wiele wybranych liter można usuwać w dowolnej kombinacji. Jeśli potem wstawia się litery według najprostszej reguły, wracają właśnie te usunięte i proces się zatrzymuje. To obala hipotezę Grytczuka, Kordulewskiego i Pawlika. Jednym z najkrótszych kontrprzykładów jest 2012.
+
+<b>Lean:</b> the numbers of offered letters, the counterexample 2012 and a condition under which the insertion process from the empty word cannot stop. <b>Written proof, not in Lean:</b> a bound for a fixed alphabet, and the words with freely deletable letters, which also need finite checks by a program. <b>Open:</b> whether four letters are enough for one deletion, and whether the process from the empty word over three letters ever stops.
+<b>Lean:</b> liczby liter do wyboru, kontrprzykład 2012 i warunek, przy którym proces wstawiania zaczęty od pustego słowa nie może się zatrzymać. <b>Dowód na piśmie, nie w Leanie:</b> ograniczenie dla stałego alfabetu oraz słowa z literami, które można swobodnie usuwać, z dodatkowymi skończonymi sprawdzeniami programem. <b>Otwarte:</b> czy cztery litery wystarczą dla jednego usunięcia i czy proces zaczęty od pustego słowa nad trzema literami kiedykolwiek się zatrzyma.
+
+@One square of each size
+Po jednym kwadracie każdej wielkości
+
+With one square tile of each side 1, 2, 3, … you can cover exactly a quarter of the plane, half of it, or all of it. The first n tiles can lie close together for every n. But they cannot be connected for every n: that works up to 18 and never up to 19.
+Mając po jednym kwadratowym kafelku o każdym boku 1, 2, 3, …, można pokryć dokładnie ćwierć płaszczyzny, pół albo całą. Pierwsze n kafelków może przy tym leżeć blisko siebie dla każdego n. Nie mogą jednak dla każdego n tworzyć jednego kawałka: udaje się to do 18, a do 19 nigdy.
+
+Frederick and James Henle covered the plane in 2008 and asked about the quarter, the half, the growth and the connected squares. The same method tiles every infinite region with horizontal and vertical edges, once it is enlarged enough, unless one of its ends is a strip.
+Frederick i James Henle pokryli płaszczyznę w 2008 roku i zapytali o ćwierć, o połowę, o szybkość wzrostu i o kwadraty w jednym kawałku. Ta sama metoda pokrywa każdy nieskończony obszar o poziomych i pionowych brzegach, jeśli dostatecznie go powiększyć i jeśli żaden jego koniec nie jest pasem.
+
+For every large n it also sorts the squares of sides 1 to n into at least two groups, each of at least two squares, so that every group fills a rectangle. And if touching squares are coloured one after another by the simplest rule, every colour can be forced.
+Dla każdego dużego n dzieli też kwadraty o bokach od 1 do n na co najmniej dwie grupy, po co najmniej dwa kwadraty, tak że każda grupa wypełnia prostokąt. A gdy stykające się kwadraty koloruje się po kolei według najprostszej reguły, można wymusić każdy kolor.
+
+<b>Lean:</b> all theorems except the two on colours, up to a few additions that Section 15 lists. <b>Written proofs, not in Lean:</b> the two theorems on colours. <b>Open:</b> whether the first n squares can be connected for infinitely many n.
+<b>Lean:</b> wszystkie twierdzenia poza dwoma o kolorach, z wyjątkiem kilku uzupełnień wymienionych w rozdziale 15. <b>Dowody na piśmie, nie w Leanie:</b> oba twierdzenia o kolorach. <b>Otwarte:</b> czy pierwsze n kwadratów może tworzyć jeden kawałek dla nieskończenie wielu n.
+
+@How different can the triangles of a tiling be?
+Jak różne mogą być trójkąty w pokryciu płaszczyzny?
+
+Equilateral triangles can tile the plane so that every side 1, 2, 3, … occurs exactly twice. But if every side is used and there is a limit on how often a side may occur, then infinitely many sides are repeated.
+Trójkąty równoboczne mogą pokryć płaszczyznę tak, że każdy bok 1, 2, 3, … wystąpi dokładnie dwa razy. Jeśli jednak użyto każdego boku i liczba powtórzeń jednego boku jest ograniczona, to powtarza się nieskończenie wiele boków.
+
+So one triangle of each side and finitely many extra ones never tile the plane. Something similar holds for triangles that all have the same inradius r and the same circumradius R. If the tiles meet side to side, about a third of them or more have a congruent neighbour. If corners may fall inside other sides and r/R is at least 0.381, about one tile in a hundred or more has a congruent copy.
+Zatem po jednym trójkącie o każdym boku i skończenie wiele dodatkowych nigdy nie pokryje płaszczyzny. Podobnie jest z trójkątami o wspólnym promieniu r okręgu wpisanego i wspólnym promieniu R okręgu opisanego. Jeśli stykają się całymi bokami, to co najmniej około jednej trzeciej z nich ma przystającego sąsiada. Jeśli wierzchołki mogą leżeć wewnątrz boków, a r/R wynosi co najmniej 0,381, to co najmniej mniej więcej jeden na sto ma w pokryciu przystającą kopię.
+
+<b>Lean:</b> the theorems on equilateral triangles, if each of them points up or down, but not the explicit list of sides in Theorem 4. <b>Written proof, not in Lean:</b> the short step from other directions to these, and the theorem on two fixed radii, with four inequalities checked in exact arithmetic. <b>Open:</b> smaller r/R when corners may fall inside sides.
+<b>Lean:</b> twierdzenia o trójkątach równobocznych, jeśli każdy z nich jest zwrócony w górę lub w dół, ale bez jawnej listy boków w twierdzeniu 4. <b>Dowód na piśmie, nie w Leanie:</b> krótkie przejście od innych kierunków do tych dwóch oraz twierdzenie o dwóch ustalonych promieniach, z czterema nierównościami sprawdzonymi w arytmetyce dokładnej. <b>Otwarte:</b> mniejsze r/R, gdy wierzchołki mogą leżeć wewnątrz boków.
+
+@Extending independent sets of a fixed size through maximum degree nine
+Rozszerzanie zbiorów niezależnych ustalonej wielkości dla stopni co najwyżej dziewięć
+
+Compare a graph with a disjoint union of complete graphs that has the same degrees. A random independent set of size k should have at least as many extensions by one vertex in the graph, on average. We prove this for every k when the maximum degree is at most nine and the graph has at least 51,780 vertices, or at least 1,950 vertices outside complete components.
+Porównaj graf z rozłączną sumą grafów pełnych o tych samych stopniach. Losowy zbiór niezależny o k elementach powinien mieć w grafie średnio co najmniej tyle samo rozszerzeń o jeden wierzchołek. Dowodzimy tego dla każdego k, gdy maksymalny stopień nie przekracza dziewięciu, a graf ma co najmniej 51~780 wierzchołków lub co najmniej 1~950 wierzchołków poza składowymi pełnymi.
+
+No condition on the size is needed if the degrees outside complete components lie between four and nine, or if only two degrees occur there and they are close enough or at most nine. The question is due to Davies, Sandhu and Tan.
+Żaden warunek na wielkość grafu nie jest potrzebny, gdy stopnie poza składowymi pełnymi leżą między cztery a dziewięć albo gdy występują tam tylko dwa stopnie, dostatecznie bliskie siebie lub nieprzekraczające dziewięciu. Pytanie pochodzi od Daviesa, Sandhu i Tana.
+
+<b>Lean:</b> maximum degree nine with the slightly larger numbers 54,189 and 2,136, and two degrees whose closed neighbourhoods differ in size at most by a factor of two. <b>Written proof, not in Lean:</b> the better numbers and the other cases, with exact rational checks. <b>Open:</b> below these sizes, cases with at least three different degrees.
+<b>Lean:</b> maksymalny stopień dziewięć z nieco większymi liczbami 54~189 i 2~136 oraz dwa stopnie, których domknięte otoczenia różnią się wielkością najwyżej dwukrotnie. <b>Dowód na piśmie, nie w Leanie:</b> lepsze liczby i pozostałe przypadki, z dokładnymi rachunkami wymiernymi. <b>Otwarte:</b> poniżej tych wielkości przypadki z co najmniej trzema różnymi stopniami.
+
+@Maximal independent sets in twin-free graphs
+Maksymalne zbiory niezależne w grafach bez bliźniaków
+
+An independent set is maximal if no further vertex can be added. A triangle-free graph with n vertices, none of them isolated and no two with the same neighbours, has at least ⌈n/2⌉ + 1 of them. If n is even and the bound is attained, the graph is bipartite. Cambie and Wagner conjectured both.
+Zbiór niezależny jest maksymalny, jeśli nie można do niego dołączyć żadnego wierzchołka. Graf bez trójkątów o n wierzchołkach, bez wierzchołków izolowanych i bez dwóch wierzchołków o tych samych sąsiadach ma co najmniej ⌈n/2⌉ + 1 takich zbiorów. Jeśli n jest parzyste i zachodzi równość, graf jest dwudzielny. Obie części były hipotezą Cambiego i Wagnera.
+
+With triangles allowed the minimum becomes much smaller. We determine the order of its logarithm for graphs without four mutually adjacent vertices, and for graphs without five. We also treat graphs with a fixed number of colours, disjoint boxes, posets and products.
+Gdy trójkąty są dozwolone, minimum jest znacznie mniejsze. Wyznaczamy rząd wielkości jego logarytmu dla grafów bez czterech wierzchołków parami sąsiednich oraz dla grafów bez pięciu takich wierzchołków. Rozważamy też grafy o ustalonej liczbie kolorów, grafy rozłączności prostopadłościanów, porządki częściowe i iloczyny.
+
+In the other direction, a graph without such pairs that has k maximal independent sets may need about 2<sup>k/2</sup> vertices to touch every edge, but not more.
+W drugą stronę: graf bez takich par, który ma k maksymalnych zbiorów niezależnych, może wymagać około 2<sup>k/2</sup> wierzchołków do pokrycia wszystkich krawędzi, ale nie więcej.
+
+<b>Lean:</b> the conjecture for triangle-free graphs and the growth rate 2<sup>k/2</sup>, both completely. With two published estimates as hypotheses also graphs without four mutually adjacent vertices, up to a short written step. <b>Written proof, not in Lean:</b> all other results. The case without five mutually adjacent vertices uses recent preprints on Ramsey numbers.
+<b>Lean:</b> hipoteza dla grafów bez trójkątów i tempo wzrostu 2<sup>k/2</sup>, obie w całości. Przy założeniu dwóch opublikowanych oszacowań także grafy bez czterech wierzchołków parami sąsiednich, z krótkim krokiem dowiedzionym pisemnie. <b>Dowód na piśmie, nie w Leanie:</b> wszystkie pozostałe wyniki. Przypadek bez pięciu wierzchołków parami sąsiednich korzysta z niedawnych preprintów o liczbach Ramseya.
+
+Four papers are now together in <a>One square of each size</a>: <a>version 9</a> of that paper, <a>The small squares cannot stay together</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>), <a>Consecutive squares in disjoint rectangles</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>) and <a>Greedy colours of touching squares</a>.
+Cztery prace są teraz razem w pracy <a>Po jednym kwadracie każdej wielkości</a>: jej <a>wersja 9</a>, <a>Małe kwadraty nie mogą trzymać się razem</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>), <a>Kolejne kwadraty w rozłącznych prostokątach</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>) i <a>Zachłanne kolory stykających się kwadratów</a>.
+
+<a>Every triangle twice</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>) and the paper on <a>two fixed radii</a> are now together in <a>How different can the triangles of a tiling be?</a>
+<a>Każdy trójkąt dwa razy</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>) i praca o <a>dwóch ustalonych promieniach</a> są teraz razem w pracy <a>Jak różne mogą być trójkąty w pokryciu płaszczyzny?</a>
+
+The papers on <a>words that survive deletions</a> and on <a>finite nonchalant sequences</a> are now together in <a>Deleting and restoring letters in square-free words</a>.
+Prace o <a>słowach odpornych na usuwanie</a> i o <a>skończonych ciągach nonszalanckich</a> są teraz razem w pracy <a>Usuwanie i przywracanie liter w słowach bezkwadratowych</a>.
+
+The papers on independent sets of a fixed size for <a>maximum degree eight</a> and <a>nine</a> are now together in <a>Extending independent sets of a fixed size through maximum degree nine</a>.
+Prace o zbiorach niezależnych ustalonej wielkości dla <a>maksymalnego stopnia osiem</a> i <a>dziewięć</a> są teraz razem w pracy <a>Rozszerzanie zbiorów niezależnych ustalonej wielkości dla stopni co najwyżej dziewięć</a>.
+
+The papers on twin-free graphs, one on <a>vertex covers</a> and one on <a>small cliques</a>, are now together in <a>Maximal independent sets in twin-free graphs</a>.
+Prace o grafach bez bliźniaków, jedna o <a>pokryciach wierzchołkowych</a>, a druga o <a>małych klikach</a>, są teraz razem w pracy <a>Maksymalne zbiory niezależne w grafach bez bliźniaków</a>.
