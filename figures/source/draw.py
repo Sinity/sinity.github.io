@@ -495,6 +495,64 @@ def odd_powers():
     at = lambda k: (k - 2.5) * 34
     body = [line(at(k), at(0), at(k), at(5), "q", 1.8) for k in range(n)] + [line(at(0), at(k), at(5), at(k), "q", 1.8) for k in range(n)]
     save("odd-powers", OXBLOOD, -118, -118, 236, 236, body + [dot(at(x), -at(y), 10 if (x, y) in S else 4, "c" if (x, y) in S else "a") for x, y in product(range(n), repeat=2)])
+def tangrams():
+    """The word abba, cut twice, and the word abab."""
+    word, pieces, order = "abba", [(0, 2), (2, 3), (3, 4)], [0, 2, 1]
+    new = [i for k in order for i in range(*pieces[k])]; X = "".join(word[i] for i in new); assert X == "abab" and new != [0, 1, 2, 3]
+    col = {"a": "a", "b": "b"}; top = [-66, -28, 21, 70]; low = [-66, -28, 28, 66]
+    cap = lambda x, u, y: f'<rect class="p" x="{f(x - 19)}" y="{f(y - 19)}" width="{f(u - x + 38)}" height="38" rx="19"/>'
+    body = [cap(top[a], top[b - 1], -50) for a, b in pieces] + [cap(low[0], low[1], 50), cap(low[2], low[3], 50)]
+    body += [line(top[i], -50, low[k], 50, "q", 2) for k, i in enumerate(new)]
+    save("tangrams", OCHRE, -118, -118, 236, 236, body + [dot(top[i], -50, 13, col[word[i]]) for i in range(4)] + [dot(low[k], 50, 13, col[X[k]]) for k in range(4)])
+def three_odd_tiles():
+    """The odd squares 3, 5, 11, and the first even squares in the two notched quadrants, as in the paper."""
+    a, b, c, R = 3, 5, 11, 40
+    def spiral(w, h, top):
+        """Squares (u, v, side) around the missing rectangle w x h in the corner."""
+        out = []
+        while min(w, h) < 4 * R:
+            if top: out.append((0, h, w)); h += w
+            else: out.append((w, 0, h)); w += h
+            top = not top
+        return out
+    X = [(u - a, v + b, n) for u, v, n in spiral(c + a, c - b, False)]
+    Y = [(c + b - u - n, c - a - v - n, n) for u, v, n in spiral(c + b, c - a, True)]
+    odd = [(-a, c - a, a), (0, 0, c), (c, 0, b)]; sides = [n for *_, n in X + Y]
+    assert len(set(sides)) == len(sides) and all(n % 2 == 0 for n in sides)
+    for x, y in product(range(-R, R), repeat=2):
+        hit = sum(u <= x < u + n and v <= y < v + n for u, v, n in odd + X + Y)
+        assert hit == (0 if x < -a and y >= c - a or x >= c + b and y < b else 1)
+    x0, y0, W = -21.5, -21.5, 56; body = [f'<rect fill="{SEA["m"]}" opacity=".45" x="{x0}" y="{f(-(y0 + W))}" width="{f(-a - x0)}" height="{f(y0 + W - (c - a))}"/>', f'<rect fill="{SEA["m"]}" opacity=".45" x="{c + b}" y="{-b}" width="{f(x0 + W - c - b)}" height="{f(b - y0)}"/>']
+    body += [sq(u, -v - n, n, "p", .7) for u, v, n in X + Y] + [sq(u, -v - n, n, "c", .7) for u, v, n in odd]
+    body += [num(u + n / 2, -v - n / 2, {3: 1.9, 5: 3.2, 11: 5.5}[n], n, "u") for u, v, n in odd]
+    save("three-odd-tiles", SEA, x0, -(y0 + W), W, W, body)
+def sparse_evens():
+    """A sketch of the chain of odd squares and of the strips; the sides are not to scale."""
+    small, large = [6, 8, 10], [22, 52]; x = y = 0; chain = []; strips = []; far = 200
+    for i in range(3):
+        n = small[i]; chain.append((x, y, n)); up = y + n
+        if i < 2:
+            m = large[i]; chain.append((x + n, y, m)); strips += [(x + n, y + m, x + n - far, y + m), (x + n + m, y, x + n + m, y - far)]
+            x, y = x + n + m, y + m - small[i + 1]
+    assert all(u1 + n1 == u2 for (u1, _, n1), (u2, _, _) in zip(chain, chain[1:]))
+    strips += [(0, small[0], -far, small[0]), (0, 0, 0, -far)]
+    x0, y0, W = -16, -22, 124; body = [line(u, -v, p, -q, "q", 1) for u, v, p, q in strips]
+    save("sparse-evens", SEA, x0, -(y0 + W), W, W, body + [sq(u, -v - n, n, "c" if n in large else "a", .8) for u, v, n in chain])
+def binary():
+    """A nice unicyclic graph: a pentagon with two branches, and one triangle with exactly two edges in it."""
+    at = lambda r, k: (r * math.sin(math.radians(72 * k)), 8 - r * math.cos(math.radians(72 * k)))
+    P = [at(62, k) for k in range(5)] + [at(106, 1), at(106, 3)]; E = {(k, (k + 1) % 5) for k in range(5)} | {(1, 5), (3, 6)}
+    deg = [sum(v in e for e in E) for v in range(7)]; assert len(E) == len(P) == 7 and deg == [2, 3, 2, 3, 2, 1, 1]
+    tri = (0, 1, 5); inside = [e for e in combinations(tri, 2) if e in E or e[::-1] in E]; assert len(inside) == 2
+    body = ['<path class="p" d="M' + "L".join(f"{f(P[v][0])} {f(P[v][1])}" for v in tri) + 'Z"/>', line(*P[0], *P[5], "q", 1.8)]
+    body += [line(*P[u], *P[v], "k", 4) for u, v in sorted(E)]
+    save("binary", SEA, -118, -118, 236, 236, body + [dot(*x, 11, "c" if k < 5 else "a") for k, x in enumerate(P)])
+def cacti():
+    """The complete graph on five groups with one further group on every edge."""
+    P = [(92 * math.sin(math.radians(72 * k)), 8 - 92 * math.cos(math.radians(72 * k))) for k in range(5)]; E = list(combinations(range(5), 2)); k, m = 5, len(E)
+    assert Fraction(k + 5 * m, 2**(m - k + 1)) == Fraction(55, 64)
+    M = [tuple((P[u][i] + P[v][i]) / 2 for i in (0, 1)) for u, v in E]
+    save("cacti", SKY, -118, -118, 236, 236, [line(*P[u], *P[v], "q", 2) for u, v in E] + [dot(*x, 7, "b") for x in M] + [dot(*x, 13, "a") for x in P])
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -750,7 +808,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

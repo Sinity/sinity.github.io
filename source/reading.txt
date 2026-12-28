@@ -214,16 +214,6 @@ Wypisz zbiory niezależne ścieżki o trzech wierzchołkach. Zbiór pusty, trzy 
 Taking the maximum degree at all three vertices gives 3/16. Restoring each local degree raises it to 41/144. The remaining gap to 2/5 is consistent with the missing edge between the endpoints.
 Użycie maksymalnego stopnia dla wszystkich trzech wierzchołków daje 3/16. Przywrócenie lokalnych stopni podnosi ograniczenie do 41/144. Pozostaje odstęp od 2/5, bo pomiędzy końcami brakuje krawędzi.
 
-tangrams
-Why parity is a starting point
-Dlaczego zaczynamy od parzystości
-L = log₂ k &nbsp; · &nbsp; t(k) = L + log₂ L − log₂ log₂ L + O(1)
-L = log₂ k &nbsp; · &nbsp; t(k) = L + log₂ L − log₂ log₂ L + O(1)
-Record the parity of each letter after every prefix, including the empty one. On q letters there are only 2ᵠ possible records. A word of length 2ᵠ already has one prefix too many. Two equal records enclose a block with all counts even.
-Po każdym prefiksie, również pustym, zapisz parzystość liczby wystąpień każdej litery. Dla q liter istnieje tylko 2ᵠ możliwych zapisów. Słowo długości 2ᵠ ma już o jeden prefiks za dużo. Dwa identyczne zapisy wyznaczają blok z samymi parzystymi licznościami.
-Cutting that block down to letters works but wastes cuts. Pairing equal longer blocks first saves enough to rule out a bounded additive correction to log₂ k. The full two-sided estimate has a written upper bound with a very large threshold. Lean covers the negative answer.
-Cięcie bloku na litery działa, ale marnuje cięcia. Wcześniejsze parowanie dłuższych identycznych bloków wyklucza stałą poprawkę do log₂ k. Obustronne oszacowanie korzysta z pisemnego dowodu górnej granicy z bardzo dużym progiem. Lean obejmuje odpowiedź przeczącą.
-
 history-paper
 What one more read buys
 Co daje dodatkowy odczyt
@@ -541,3 +531,53 @@ For each point let x say whether it is picked, and y whether the number of picke
 Dla każdego punktu niech x mówi, czy go wybrano, a y, czy liczba wybranych punktów ściśle nad nim jest nieparzysta. Zabronione jest tylko x = y = 1. Każda dozwolona para spełnia dwa z trzech równań x = 0, y = 0 i x + y = 1. Stąd bierze się 3/2.
 A power of any such order splits into many copies of the subsets of a set, arranged one after another. The known bound applies to each copy, whatever has been picked above it.
 Potęga każdego takiego porządku rozpada się na wiele kopii podzbiorów zbioru, ułożonych jedna za drugą. Do każdej kopii stosuje się znane ograniczenie, niezależnie od tego, co wybrano nad nią.
+
+tangrams
+Why parity is a starting point
+Dlaczego zaczynamy od parzystości
+letters = ⌈ L + log₂ L − log₂ log₂ L + 1 + o(1) ⌉ &nbsp; · &nbsp; L = log₂ k
+litery = ⌈ L + log₂ L − log₂ log₂ L + 1 + o(1) ⌉ &nbsp; · &nbsp; L = log₂ k
+Record the parity of each letter after every prefix, including the empty one. On q letters there are only 2ᵠ possible records. A word of length 2ᵠ already has one prefix too many. Two equal records enclose a block with all counts even.
+Po każdym prefiksie, również pustym, zapisz parzystość liczby wystąpień każdej litery. Dla q liter istnieje tylko 2ᵠ możliwych zapisów. Słowo długości 2ᵠ ma już o jeden prefiks za dużo. Dwa identyczne zapisy wyznaczają blok z samymi parzystymi licznościami.
+Cutting that block down to letters works but wastes cuts. The proof first matches longer pieces with each other, so few letters are left over. In the other direction long words come from Hamilton cycles of a cube. There are so many of them that some choice avoids every tangram with few cuts.
+Cięcie tego bloku na litery działa, ale marnuje cięcia. Dowód najpierw dopasowuje do siebie dłuższe kawałki, więc zostaje niewiele liter. W drugą stronę długie słowa powstają z cykli Hamiltona w kostce. Jest ich tak wiele, że pewien wybór unika wszystkich tangramów o małej liczbie cięć.
+
+three-odd-tiles
+Two rectangles decide
+Decydują dwa prostokąty
+(b − a)/2 × (c + a)/2 &nbsp; · &nbsp; (c − a)/2 × (b + a)/2
+(b − a)/2 × (c + a)/2 &nbsp; · &nbsp; (c − a)/2 × (b + a)/2
+A triple is possible in a rectangle exactly when these two smaller rectangles can be cut into squares with whole-number sides, all different, also between the two. The parity no longer plays a role.
+Trójka jest możliwa w prostokącie dokładnie wtedy, gdy te dwa mniejsze prostokąty można pociąć na kwadraty o całkowitych bokach, wszystkich różnych, także między prostokątami. Parzystość nie gra już roli.
+If the first rectangle is too narrow, there are not enough different squares that fit into it, and this gives the condition on b − a. The harder direction fills two long rectangles at the same time without using any side twice.
+Jeśli pierwszy prostokąt jest zbyt wąski, nie ma dość różnych kwadratów, które się w nim mieszczą, i stąd bierze się warunek na b − a. Trudniejszy kierunek wypełnia dwa długie prostokąty naraz i nie używa żadnego boku dwukrotnie.
+
+sparse-evens
+One list for all rectangles of a size
+Jedna lista dla wszystkich prostokątów danej wielkości
+log₂ x − K &nbsp;≤&nbsp; even squares up to x &nbsp;≤&nbsp; (log x)<sup>3 + ε</sup>
+log₂ x − K &nbsp;≤&nbsp; parzyste kwadraty do x &nbsp;≤&nbsp; (log x)<sup>3 + ε</sup>
+The upper bound holds for every ε &gt; 0 and large x. The strips around the chain are divided into rectangles whose sides roughly double from step to step. Only a few rectangles of each size are needed.
+Ograniczenie górne zachodzi dla każdego ε &gt; 0 i dużych x. Pasy wokół łańcucha dzieli się na prostokąty, których boki z kroku na krok mniej więcej się podwajają. Każdej wielkości potrzeba tylko kilku.
+For each size there is one short list of squares that can fill every rectangle of about this size. It comes from lists for much smaller rectangles: every side is cut into parts that share large common divisors, and dividing by them leaves a small problem.
+Dla każdej wielkości istnieje jedna krótka lista kwadratów, którymi można wypełnić każdy prostokąt zbliżony do niej rozmiarem. Powstaje ona z list dla dużo mniejszych prostokątów: każdy bok dzieli się na części o dużych wspólnych dzielnikach, a po podzieleniu przez nie zostaje mały problem.
+
+binary
+Small cycles and a random matrix
+Małe cykle i losowa macierz
+P(odd torsion) → e<sup>−Λ</sup> · (1 − ½)(1 − ¼)(1 − ⅛) ⋯ = 0.28863… &nbsp; · &nbsp; Λ = 0.000545…
+P(nieparzysta torsja) → e<sup>−Λ</sup> · (1 − ½)(1 − ¼)(1 − ⅛) ⋯ = 0,28863… &nbsp; · &nbsp; Λ = 0,000545…
+A small graph gives a class if every triangle of the hypertree contains an even number of its edges. With probability tending to one, such a small graph is made of pieces with exactly one cycle, and this cycle is odd. If it is a triangle, a branch starts at each of its corners. The number of these pieces has the mean Λ.
+Mały graf daje klasę, jeśli każdy trójkąt hiperdrzewa zawiera parzystą liczbę jego krawędzi. Z prawdopodobieństwem dążącym do jedności taki mały graf składa się z części o dokładnie jednym cyklu, i to nieparzystym. Jeśli jest nim trójkąt, z każdego jego wierzchołka wyrasta odgałęzienie. Liczba tych części ma średnią Λ.
+All other classes are spread over a large share of the edges. Their number behaves as if the hypertree were a random matrix with entries 0 and 1. The proof counts both kinds together, with determinants averaged over all colourings of the edges.
+Wszystkie inne klasy są rozproszone na dużej części krawędzi. Ich liczba zachowuje się tak, jakby hiperdrzewo było losową macierzą o wyrazach 0 i 1. Dowód liczy oba rodzaje razem, za pomocą wyznaczników uśrednionych po wszystkich kolorowaniach krawędzi.
+
+cacti
+Many cycles make the sum small
+Wiele cykli zmniejsza sumę
+Σ 1/Z<sub>r</sub> &nbsp;≤&nbsp; (k + 5m) / 2<sup>m − k + 1</sup>
+Σ 1/Z<sub>r</sub> &nbsp;≤&nbsp; (k + 5m) / 2<sup>m − k + 1</sup>
+This is the bound for a multigraph with k vertices and m edges, after new groups have been placed on all edges. Z<sub>r</sub> is the count that is left without group r. Every further edge doubles the denominator, so the sum soon falls below 1.
+To oszacowanie dla multigrafu o k wierzchołkach i m krawędziach, gdy na wszystkich krawędziach umieszczono nowe grupy. Z<sub>r</sub> to liczba, która zostaje bez grupy r. Każda kolejna krawędź podwaja mianownik, więc suma szybko spada poniżej 1.
+With a single cycle the trees attached to it have to help. Many groups off the cycle or many leaves make the counts large. A program adds exact bounds for fewer than 128 groups off the cycle, and a short estimate covers all larger numbers.
+Przy jednym cyklu muszą pomóc doczepione do niego drzewa. Wiele grup poza cyklem lub wiele liści sprawia, że liczby te są duże. Program dodaje dokładne ograniczenia, gdy poza cyklem leży mniej niż 128 grup, a krótkie oszacowanie obejmuje wszystkie większe liczby.

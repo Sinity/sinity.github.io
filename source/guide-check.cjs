@@ -58,7 +58,7 @@ for(const [url,rec] of Object.entries(index)){
       await get('#matches a').waitFor();
       assert.match(await get('#matches a').getAttribute('href'),/collapse.pdf#page=/);
       await click('#clear');
-      await get('#kind').selectOption('draft');assert.equal(await page.locator('.entries li:visible').count(),8);
+      await get('#kind').selectOption('draft');assert.equal(await page.locator('.entries li:visible').count(),7);
       await click('#clear');await click('.stats a[href="#working"]');
       assert.ok(await get('#working').evaluate(el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().top<innerHeight));
       await click('#dimensions [data-d="6"]');assert.equal(await get('#phase').getAttribute('max'),'63');
@@ -100,7 +100,7 @@ for(const [url,rec] of Object.entries(index)){
     const atlas=await browser.newPage();
     atlas.on('pageerror',e=>errors.push(String(e)));
     await atlas.goto(root+'/math/atlas/#index');
-    assert.equal(await atlas.locator('.entry').count(),Object.keys(index).length-9);
+    assert.equal(await atlas.locator('.entry').count(),Object.keys(index).length-8);
     await atlas.goto(root+'/math/atlas/#sets');await atlas.locator('.option button').last().click({timeout:5000});
     assert.match(await atlas.locator('output').innerText(),/17\/36/);
     assert.deepEqual(errors,[]);

@@ -54,3 +54,8 @@ four-rows                  independent-transversals  paper/four-rows.pdf
 words-deletions            words-from-lists          papers/deletions/words-with-deletions.pdf
 descent-sets               odd-upper-counts          descents/odd-descent-sets.pdf
 odd-powers                 odd-upper-counts          powers/odd-upper-counts-in-powers.pdf
+tangrams                   words-from-lists          papers/tangrams/words-that-avoid-tangrams.pdf
+three-odd-tiles            tilings                   papers/three-odd-tiles/three-odd-tiles.pdf
+sparse-evens               tilings                   papers/sparse-even-squares/sparse-even-squares.pdf
+binary                     hypertrees                binary.pdf
+cacti                      independent-transversals  paper/cacti-and-subdivisions.pdf

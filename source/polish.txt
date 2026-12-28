@@ -21,8 +21,8 @@ Interaktywny przewodnik po matematyce dyskretnej. Poznaj przykłady, przeszukaj 
 One tile of each size
 Po jednym kafelku każdej wielkości
 
-One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together. Four papers.
-Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny, ale małe kwadraty nie mogą trzymać się razem. Cztery prace.
+One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together. Six papers.
+Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny, ale małe kwadraty nie mogą trzymać się razem. Sześć prac.
 
 Squares cut into different squares
 Kwadraty z różnych kwadratów
@@ -33,8 +33,8 @@ Ile kwadratów musi mieć bok nieparzysty i co się dzieje, gdy kilka z nich usu
 Words without repetitions
 Słowa bez powtórzeń
 
-Someone offers you letters at every step. Which offers leave the fewest words? Four papers.
-W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zostaje najmniej słów? Cztery prace.
+Someone offers you letters at every step. Which offers leave the fewest words? Five papers.
+W każdym kroku ktoś podsuwa nam litery do wyboru. Przy jakich listach liter zostaje najmniej słów? Pięć prac.
 
 Choosing and counting
 Wybieranie i zliczanie
@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Forty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Czterdzieści cztery prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Forty-nine papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Czterdzieści dziewięć prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -783,8 +783,8 @@ Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Seven papers.
-Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Siedem prac.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Eight papers.
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Osiem prac.
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -1013,12 +1013,6 @@ Davies, Sandhu i Tan
 
 Lean verifies that each deletion count is positive and the sum of their reciprocals is at most one. It also verifies when equality holds, in terms of the conflict masses between rows and the six counts. The paper identifies these systems as rings.
 W Leanie sprawdzono, że po usunięciu dowolnego wiersza liczba ważona jest dodatnia, a suma odwrotności tych liczb nie przekracza jedności. Sprawdzono też, kiedy zachodzi równość, wyrażoną przez masy konfliktów między wierszami i sześć liczb. W pracy wykazano, że te układy są pierścieniami.
-
-<a>The cost of avoiding tangrams to bounded additive error</a> · <a>TeX</a> · <a>Lean</a>
-<a>Ilu liter potrzeba do unikania tangramów? Oszacowanie z ograniczonym błędem bezwzględnym</a> · <a>TeX</a> · <a>Lean</a>
-
-Cut a word into at most k + 1 pieces and rearrange them into two identical words. How many letters do you need to avoid this pattern in arbitrarily long words? No fixed number of letters beyond log₂ k suffices. Lean verifies this answer to Problem 1 of Dębski and coauthors. The matching upper bound has a written proof.
-Tniemy słowo na co najwyżej k + 1 części i układamy z nich dwa identyczne słowa. Ilu liter potrzeba, by uniknąć tego wzorca w dowolnie długich słowach? Żadna stała liczba dodatkowych liter ponad log₂ k nie wystarczy. W Leanie sprawdzono tę odpowiedź na pytanie 1 z pracy Dębskiego i współautorów. Dowód oszacowania z góry podano w tekście.
 
 @Extending independent sets of a fixed size in graphs of maximum degree eight
 Rozszerzanie zbiorów niezależnych ustalonego rozmiaru w grafach o stopniu maksymalnym osiem
@@ -1607,3 +1601,105 @@ Krata sześć na sześć punktów. Punkt leży nad wszystkimi punktami na lewo i
 
 Thirty-six dots in a square, some of them large and bright.
 Trzydzieści sześć kropek w kwadracie, niektóre duże i jasne.
+
+@Words that avoid tangrams
+Słowa unikające tangramów
+
+Cut a word into pieces and put them together in another order. If this can give the same word twice in a row, the original is a tangram. How many letters do you need for arbitrarily long words in which no block is a tangram with at most k cuts? A little more than log₂ k, and the surplus grows without bound.
+Potnij słowo na kawałki i złóż je w innej kolejności. Jeśli można w ten sposób otrzymać to samo słowo dwa razy z rzędu, wyjściowe słowo jest tangramem. Ilu liter potrzeba, by istniały dowolnie długie słowa, w których żaden blok nie jest tangramem o co najwyżej k cięciach? Trochę więcej niż log₂ k, a nadwyżka rośnie bez ograniczeń.
+
+Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this and gives a formula for large k whose error, before rounding up, tends to zero. For k = 6, 7 and 8 the number is 5 or 6.
+Dębski, Grytczuk, Pawlik, Przybyło i Śleszyńska-Nowak zapytali, czy wystarczy stała nadwyżka. Praca odpowiada na to pytanie i podaje dla dużych k wzór, którego błąd przed zaokrągleniem w górę dąży do zera. Dla k = 6, 7 i 8 liczba ta wynosi 5 lub 6.
+
+<b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound. <b>Written proof, not in Lean:</b> the formula. <b>Computation:</b> part of the proof for k = 6, 7 and 8. <b>Open:</b> which of the two numbers is right for these k.
+<b>Lean:</b> żadna stała nadwyżka nie wystarcza, z nieco słabszym oszacowaniem z dołu. <b>Dowód na piśmie, nie w Leanie:</b> wzór. <b>Obliczenia:</b> część dowodu dla k = 6, 7 i 8. <b>Otwarte:</b> która z dwóch liczb jest właściwa dla tych k.
+
+Each colour is a letter. Two cuts divide the upper word into three pieces. In another order they give the same word of two letters twice.
+Każdy kolor to litera. Dwa cięcia dzielą górne słowo na trzy kawałki. W innej kolejności dają dwa razy to samo słowo z dwóch liter.
+
+Four dots in three capsules above, and lines to four dots in two capsules below.
+U góry cztery kropki w trzech kapsułkach, a od nich linie do czterech kropek w dwóch kapsułkach na dole.
+
+Source a8c0f4d
+Źródło a8c0f4d
+
+@Three odd tiles
+Trzy nieparzyste kwadraty
+
+Take any three different odd numbers. The squares with these sides, together with one square of every even side, tile the whole plane without gaps or overlaps. This answers a question of Berkoff, Henle, McDonough and Wesolowski.
+Weź dowolne trzy różne liczby nieparzyste. Kwadraty o tych bokach wraz z jednym kwadratem o każdym parzystym boku pokrywają całą płaszczyznę bez luk i nakładania się. To odpowiedź na pytanie Berkoffa, Henle’a, McDonough i Wesolowskiego.
+
+A rectangle is more demanding. Three odd squares with sides a &lt; b &lt; c can share one with finitely many different even squares only if (b − a)² is at least 2c. An example is 1, 129 and 131. If (b − a)² is at least a large constant times c, it is always possible. So the exceptions become rare: among odd numbers up to N their share is of the order 1/√N.
+Prostokąt wymaga więcej. Trzy nieparzyste kwadraty o bokach a &lt; b &lt; c mogą go wypełnić razem ze skończenie wieloma różnymi parzystymi tylko wtedy, gdy (b − a)² wynosi co najmniej 2c. Przykładem są 1, 129 i 131. Jeśli (b − a)² jest co najmniej dużą stałą razy c, zawsze się to udaje. Wyjątki są więc rzadkie: wśród liczb nieparzystych do N ich udział jest rzędu 1/√N.
+
+<b>Lean:</b> the tiling of the plane, the condition for rectangles, and a lower bound for the number of exceptions. <b>Written proof, not in Lean:</b> that a large enough gap between a and b always suffices.
+<b>Lean:</b> pokrycie płaszczyzny, warunek dla prostokątów i oszacowanie z dołu liczby wyjątków. <b>Dowód na piśmie, nie w Leanie:</b> że dostatecznie duży odstęp między a i b zawsze wystarcza.
+
+The odd squares 3, 5 and 11 (bright) and the first even squares around them. The remaining even squares fill the two quarter-planes at the upper left and the lower right.
+Nieparzyste kwadraty 3, 5 i 11 (jasne) oraz pierwsze parzyste kwadraty wokół nich. Pozostałe parzyste kwadraty wypełniają dwie ćwiartki: u góry po lewej i u dołu po prawej.
+
+Three bright squares in a row, surrounded by larger and larger squares, with two empty quadrants.
+Trzy jasne kwadraty w rzędzie, otoczone coraz większymi kwadratami, i dwie puste ćwiartki.
+
+Source c9d409f
+Źródło c9d409f
+
+@A sparse supply of even squares
+Oszczędny zapas parzystych kwadratów
+
+Different squares with odd sides never tile the plane without help from even ones. How many even squares must be added? One very thin set works for every infinite set of odd squares. Up to x it has little more than (log x)³ members.
+Same różne kwadraty o nieparzystych bokach nigdy nie pokryją płaszczyzny bez pomocy parzystych. Ile parzystych trzeba dodać? Jeden bardzo rzadki zbiór działa dla każdego nieskończonego zbioru nieparzystych kwadratów. Do x ma on niewiele więcej niż (log x)³ elementów.
+
+The set is fixed before anyone names the odd squares, and every square is used exactly once. More even squares may be added freely. A set that works for all infinite sets of odd squares needs at least about log₂ x members up to x.
+Zbiór jest ustalony, zanim ktokolwiek poda nieparzyste kwadraty, a każdy kwadrat jest użyty dokładnie raz. Można swobodnie dodawać kolejne parzyste. Zbiór, który działa dla wszystkich nieskończonych zbiorów nieparzystych kwadratów, musi mieć do x co najmniej około log₂ x elementów.
+
+<b>Written proof, not in Lean:</b> both theorems. They use a filling lemma that is in Lean. <b>Open:</b> the right order between log x and (log x)³.
+<b>Dowód na piśmie, nie w Leanie:</b> oba twierdzenia. Korzystają z lematu o wypełnianiu, który jest w Leanie. <b>Otwarte:</b> właściwy rząd wielkości między log x a (log x)³.
+
+The odd squares form a chain, small and large in turn (bright, not to scale). The even squares fill the strips above and below it.
+Nieparzyste kwadraty tworzą łańcuch, na przemian małe i duże (jasne, bez zachowania skali). Parzyste kwadraty wypełniają pasy nad nim i pod nim.
+
+A staircase of bright squares, alternately small and large, with horizontal strips above it and vertical strips below it.
+Schody z jasnych kwadratów, na przemian małych i dużych, z poziomymi pasami powyżej i pionowymi poniżej.
+
+@The binary homology of determinantal hypertrees
+Binarne homologie determinantalnych hiperdrzew
+
+Take a random two-dimensional hypertree, weighted by the square of its torsion. How large is its homology modulo 2? In the limit it has two parts: a Poisson number of small odd cycles with branches, and the corank of a large random binary matrix whose shape depends on that number.
+Weź losowe dwuwymiarowe hiperdrzewo, ważone kwadratem jego torsji. Jak duże są jego homologie modulo 2? W granicy mają dwie części: poissonowską liczbę małych nieparzystych cykli z odgałęzieniami oraz korząd dużej losowej macierzy binarnej, której kształt zależy od tej liczby.
+
+For odd primes the homology follows the prediction of Cohen and Lenstra, as Jung proved. For 2 it does not, as Mészáros showed. The paper finds the limit for the dimension and the mean of the Poisson number, 0.000545…, in closed form. A preprint by Z. He, no longer available, had announced a law for the whole 2-primary part. The paper gives an independent proof and claims no priority for the law.
+Dla nieparzystych liczb pierwszych homologie są zgodne z przewidywaniem Cohena i Lenstry, co udowodnił Jung. Dla 2 tak nie jest, co pokazał Mészáros. Praca wyznacza granicę dla wymiaru, a średnią liczby poissonowskiej (0,000545…) podaje jawnym wzorem. Niedostępny już preprint Z. He zapowiadał wcześniej prawo dla całej części 2-pierwszej. Praca daje niezależny dowód i nie rości sobie pierwszeństwa do tego prawa.
+
+<b>Written proof, not in Lean:</b> all theorems. <b>Computation:</b> exact checks of small cases, which are not part of the proof.
+<b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> dokładne sprawdzenie małych przypadków, które nie jest częścią dowodu.
+
+A pentagon with two branches. The shaded triangle contains two of its edges. With positive probability there is a graph of this kind such that every triangle of the random hypertree contains an even number of its edges.
+Pięciokąt z dwoma odgałęzieniami. Zacieniowany trójkąt zawiera dwie jego krawędzie. Z dodatnim prawdopodobieństwem istnieje graf tego rodzaju, którego parzystą liczbę krawędzi zawiera każdy trójkąt losowego hiperdrzewa.
+
+Five dots joined to a pentagon, two further dots attached to it, and a shaded triangle on two of its edges.
+Pięć kropek połączonych w pięciokąt, dwie dalsze kropki doczepione do niego i zacieniowany trójkąt na dwóch jego krawędziach.
+
+Source 4e30954
+Źródło 4e30954
+
+@Deleting a row of a cactus or of a long subdivision
+Usunięcie wiersza w kaktusie lub w długim podziale grafu
+
+Remove one group and count the choices without clashes that are left, divided by d for each remaining group. Take the reciprocal, and add these numbers for all groups. The conjecture says that the sum is never more than 1. It would imply the bound 2dⁿ. The paper proves it for two classes of systems with cycles.
+Usuń jedną grupę i policz pozostałe wybory bez konfliktów, dzieląc przez d za każdą pozostałą grupę. Weź odwrotność i dodaj te liczby dla wszystkich grup. Hipoteza mówi, że suma nigdy nie przekracza 1. Wynikałoby z niej oszacowanie 2dⁿ. Praca dowodzi jej dla dwóch klas układów z cyklami.
+
+Join two groups by an edge if some of their items clash. In the first class this graph is connected with one cycle, and at least 25 groups lie off the cycle or at least 8 are leaves. For the second class take a multigraph without loops whose degrees are all at least 3, with at least 6 more edges than vertices, and place at least one new group on every edge. If several cycles never share an edge, the sum tends to 0 as more groups are added off the cycles.
+Połącz dwie grupy krawędzią, jeśli jakieś ich elementy są w konflikcie. W pierwszej klasie ten graf jest spójny i ma jeden cykl, a co najmniej 25 grup leży poza cyklem lub co najmniej 8 jest liśćmi. Dla drugiej klasy weź multigraf bez pętli, w którym wszystkie stopnie wynoszą co najmniej 3, a krawędzi jest o co najmniej 6 więcej niż wierzchołków, i umieść na każdej krawędzi co najmniej jedną nową grupę. Jeśli kilka cykli nigdy nie ma wspólnej krawędzi, suma dąży do 0, gdy poza cyklami przybywa grup.
+
+<b>Written proof, not in Lean:</b> all theorems. Only the last summation for the second class is in Lean. <b>Computation:</b> an exact check of finitely many cases is part of the proof for the first class. <b>Open:</b> the inequality for all systems, and also for all cacti.
+<b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. W Leanie jest tylko końcowe sumowanie dla drugiej klasy. <b>Obliczenia:</b> dokładne sprawdzenie skończenie wielu przypadków jest częścią dowodu dla pierwszej klasy. <b>Otwarte:</b> nierówność dla wszystkich układów, a także dla wszystkich kaktusów.
+
+Five groups (large), joined in pairs through ten further groups (small). For every system with this graph the sum is at most 55/64.
+Pięć grup (duże kropki) połączonych parami przez dziesięć dalszych grup (małe kropki). Dla każdego układu z tym grafem suma wynosi co najwyżej 55/64.
+
+Five large dots in a pentagon with all ten connections, and a small dot in the middle of each connection.
+Pięć dużych kropek w pięciokącie ze wszystkimi dziesięcioma połączeniami i małą kropką na środku każdego z nich.
+
+Source c376a7b
+Źródło c376a7b

@@ -124,8 +124,8 @@ def make(base,pl):
     if not pl:
         sync_atlas(records,notes)
     working=dict(re.findall('<p id="([^"]+)">(.*?)</p>',getsection('working'),re.S))
-    workinggroups=['words','entropy','choices','codes','codes','codes','codes','codes']
-    assert list(working)==['tangrams','history-paper','weighted-cuts-paper','cycle-covers','hamilton-products','hypercube','hamilton-prediction','hamilton-memory']
+    workinggroups=['entropy','choices','codes','codes','codes','codes','codes']
+    assert list(working)==['history-paper','weighted-cuts-paper','cycle-covers','hamilton-products','hypercube','hamilton-prediction','hamilton-memory']
     for (slug,body),k in zip(working.items(),workinggroups):
         pdf,title=links(body)[0]
         records[slug]=(k,body,title,pdf)
@@ -235,7 +235,7 @@ def make(base,pl):
     lib=''
     for slug,(k,body,title,pdf) in records.items():
         draft=slug in working
-        if slug=='tangrams':lib+=f'<h3 id="working">{L("Working papers","Wersje robocze")}</h3>'
+        if slug=='history-paper':lib+=f'<h3 id="working">{L("Working papers","Wersje robocze")}</h3>'
         primary=body if draft else match(r'<p class="links">(.*?)</p>',body)
         lean=next(((url,t) for url,t in links(primary) if ('Lean' in t and ('github.com' in url or '.lean' in url))),None)
         chip= a(lean[0],'Lean ↗','lean') if lean else ''

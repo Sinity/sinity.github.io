@@ -49,6 +49,30 @@ const catalogue = {
       "context": "For example, the first eleven squares have total area 506, which factors as 22 × 23. Even an exact area match says nothing about whether edges and corners can be made to fit. Partitioning the sizes adds another constraint. No size may be shared between the rectangles."
     },
     {
+      "slug": "three-odd-tiles",
+      "title": "Three odd tiles",
+      "group": "tiles",
+      "claim": "Take any three different odd numbers. The squares with these sides, together with one square of every even side, tile the whole plane without gaps or overlaps. This answers a question of Berkoff, Henle, McDonough and Wesolowski.",
+      "status": "<b>Lean:</b> the tiling of the plane, the condition for rectangles, and a lower bound for the number of exceptions. <b>Written proof, not in Lean:</b> that a large enough gap between a and b always suffices.",
+      "source": "https://github.com/Sinity/tilings/blob/c9d409fdbc01bb7d77bbdbe51a78282b34ecd359/Check/ThreeOddTiles.lean",
+      "lean": true,
+      "pdf": "../papers/three-odd-tiles.pdf",
+      "record": "",
+      "context": "A triple is possible in a rectangle exactly when these two smaller rectangles can be cut into squares with whole-number sides, all different, also between the two. The parity no longer plays a role."
+    },
+    {
+      "slug": "sparse-evens",
+      "title": "A sparse supply of even squares",
+      "group": "tiles",
+      "claim": "Different squares with odd sides never tile the plane without help from even ones. How many even squares must be added? One very thin set works for every infinite set of odd squares. Up to x it has little more than (log x)³ members.",
+      "status": "<b>Written proof, not in Lean:</b> both theorems. They use a filling lemma that is in Lean. <b>Open:</b> the right order between log x and (log x)³.",
+      "source": "https://github.com/Sinity/tilings/blob/c9d409fdbc01bb7d77bbdbe51a78282b34ecd359/papers/sparse-even-squares/sparse-even-squares.tex",
+      "lean": false,
+      "pdf": "../papers/sparse-evens.pdf",
+      "record": "",
+      "context": "The upper bound holds for every ε &gt; 0 and large x. The strips around the chain are divided into rectangles whose sides roughly double from step to step. Only a few rectangles of each size are needed."
+    },
+    {
       "slug": "odd-tiles",
       "title": "Odd tiles and the gcd of a perfect squared square",
       "group": "squared",
@@ -109,6 +133,18 @@ const catalogue = {
       "context": "A square that appears after deletions was already there as two rows of equal letters with a few unused places in between. The writer therefore avoids all such pairs of rows, whoever deletes the letters later."
     },
     {
+      "slug": "tangrams",
+      "title": "Words that avoid tangrams",
+      "group": "words",
+      "claim": "Cut a word into pieces and put them together in another order. If this can give the same word twice in a row, the original is a tangram. How many letters do you need for arbitrarily long words in which no block is a tangram with at most k cuts? A little more than log₂ k, and the surplus grows without bound.",
+      "status": "<b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound. <b>Written proof, not in Lean:</b> the formula. <b>Computation:</b> part of the proof for k = 6, 7 and 8. <b>Open:</b> which of the two numbers is right for these k.",
+      "source": "https://github.com/Sinity/words-from-lists/blob/a8c0f4d5a2ecad4f21a9fdcee6521c93c95b4a9b/lean/Check/Tangrams.lean",
+      "lean": true,
+      "pdf": "../papers/tangrams.pdf",
+      "record": "",
+      "context": "Record the parity of each letter after every prefix, including the empty one. On q letters there are only 2ᵠ possible records. A word of length 2ᵠ already has one prefix too many. Two equal records enclose a block with all counts even."
+    },
+    {
       "slug": "transversals",
       "title": "Counting independent transversals at twice the maximum degree",
       "group": "choices",
@@ -155,6 +191,18 @@ const catalogue = {
       "pdf": "../papers/three-marked-rows.pdf",
       "record": "",
       "context": "Here T is the value of one term. If a term has correction factors in at most two groups, this inequality holds for it. So it would hold for a sum of such terms too."
+    },
+    {
+      "slug": "cacti",
+      "title": "Deleting a row of a cactus or of a long subdivision",
+      "group": "choices",
+      "claim": "Remove one group and count the choices without clashes that are left, divided by d for each remaining group. Take the reciprocal, and add these numbers for all groups. The conjecture says that the sum is never more than 1. It would imply the bound 2dⁿ. The paper proves it for two classes of systems with cycles.",
+      "status": "<b>Written proof, not in Lean:</b> all theorems. Only the last summation for the second class is in Lean. <b>Computation:</b> an exact check of finitely many cases is part of the proof for the first class. <b>Open:</b> the inequality for all systems, and also for all cacti.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/c376a7b1d8713bb94736c58393ed1f796a9d732a/paper/cacti-and-subdivisions.tex",
+      "lean": false,
+      "pdf": "../papers/cacti.pdf",
+      "record": "",
+      "context": "This is the bound for a multigraph with k vertices and m edges, after new groups have been placed on all edges. Z<sub>r</sub> is the count that is left without group r. Every further edge doubles the denominator, so the sum soon falls below 1."
     },
     {
       "slug": "classes",
@@ -431,6 +479,18 @@ const catalogue = {
       "pdf": "../papers/torsion.pdf",
       "record": "",
       "context": "|H| is the size of the group, and both bounds hold up to small errors in the exponent. For triangles D is the number of edges, I is about 0.173 and g about 0.00014. The gap is small, but it is multiplied by D."
+    },
+    {
+      "slug": "binary",
+      "title": "The binary homology of determinantal hypertrees",
+      "group": "hypertrees",
+      "claim": "Take a random two-dimensional hypertree, weighted by the square of its torsion. How large is its homology modulo 2? In the limit it has two parts: a Poisson number of small odd cycles with branches, and the corank of a large random binary matrix whose shape depends on that number.",
+      "status": "<b>Written proof, not in Lean:</b> all theorems. <b>Computation:</b> exact checks of small cases, which are not part of the proof.",
+      "source": "https://github.com/Sinity/hypertrees/blob/4e30954fcf0f563738196ac308373942a99b0b87/binary.tex",
+      "lean": false,
+      "pdf": "../papers/binary.pdf",
+      "record": "",
+      "context": "A small graph gives a class if every triangle of the hypertree contains an even number of its edges. With probability tending to one, such a small graph is made of pieces with exactly one cycle, and this cycle is odd. If it is a triangle, a branch starts at each of its corners. The number of these pieces has the mean Λ."
     },
     {
       "slug": "rates",

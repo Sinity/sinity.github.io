@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Forty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Forty-nine papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -65,7 +65,6 @@
 <main>
   <section id="working"><h2>Working papers</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.75rem 3rem;margin-top:1.5rem">
-    <p id="tangrams"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/tangrams/tangrams.pdf">The cost of avoiding tangrams to bounded additive error</a> · <a href="/math/preprints/tangrams/tangrams.tex">TeX</a> · <a href="/math/preprints/tangrams/Tangrams.lean">Lean</a><br>Cut a word into at most k + 1 pieces and rearrange them into two identical words. How many letters do you need to avoid this pattern in arbitrarily long words? No fixed number of letters beyond log₂ k suffices. Lean verifies this answer to Problem 1 of Dębski and coauthors. The matching upper bound has a written proof.</p>
     <p id="history-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/history/path.pdf">The cost of limited history on a determinantal path</a> · <a href="/math/preprints/history/path.tex">TeX</a><br>How much prediction accuracy does each extra read buy? The answer depends on the structure of the source. The main rate has a written proof.</p>
     <p id="weighted-cuts-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/weighted-cuts/weighted-cuts.pdf">Small cuts in the weighted independent transversal problem</a> · <a href="/math/preprints/weighted-cuts/weighted-cuts.tex">TeX</a><br>A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open.</p>
     <p id="cycle-covers"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/covers/thresholds.pdf">Exact thresholds for cycle covers of Cartesian products</a> · <a href="/math/preprints/covers/thresholds.tex">TeX</a><br>How many factors force disjoint cycles to cover every vertex? This draft treats two definitions of a cycle cover. The proofs have no Lean or human review.</p>
@@ -148,15 +147,19 @@
       <li><a href="#triangles"><span class="plate sea"><img src="../figures/triangles.svg" alt=""></span><span>Every triangle twice</span></a><span class="pdf"><a href="papers/triangles.pdf" aria-label="PDF: Every triangle twice">PDF</a></span></li>
       <li><a href="#connected"><span class="plate sea"><img src="../figures/connected.svg" alt=""></span><span>The small squares cannot stay together</span></a><span class="pdf"><a href="papers/connected-squares.pdf" aria-label="PDF: The small squares cannot stay together">PDF</a></span></li>
       <li><a href="#consecutive"><span class="plate sea"><img src="../figures/consecutive.svg" alt=""></span><span>Consecutive squares in disjoint rectangles</span></a><span class="pdf"><a href="papers/consecutive-squares.pdf" aria-label="PDF: Consecutive squares in disjoint rectangles">PDF</a></span></li>
+      <li><a href="#three-odd-tiles"><span class="plate sea"><img src="../figures/three-odd-tiles.svg" alt=""></span><span>Three odd tiles</span></a><span class="pdf"><a href="papers/three-odd-tiles.pdf" aria-label="PDF: Three odd tiles">PDF</a></span></li>
+      <li><a href="#sparse-evens"><span class="plate sea"><img src="../figures/sparse-evens.svg" alt=""></span><span>A sparse supply of even squares</span></a><span class="pdf"><a href="papers/sparse-evens.pdf" aria-label="PDF: A sparse supply of even squares">PDF</a></span></li>
       <li><a href="#odd-tiles"><span class="plate oxblood"><img src="../figures/odd-tiles.svg" alt=""></span><span>Odd tiles and the gcd of a perfect squared square</span></a><span class="pdf"><a href="papers/tile-gcd.pdf" aria-label="PDF: Odd tiles and the gcd of a perfect squared square">PDF</a></span></li>
       <li><a href="#words-three"><span class="plate ochre"><img src="../figures/words-three.svg" alt=""></span><span>Square-free words from adaptive lists</span></a><span class="pdf"><a href="papers/square-free-lists.pdf" aria-label="PDF: Square-free words from adaptive lists">PDF</a></span></li>
       <li><a href="#words-large"><span class="plate ochre"><img src="../figures/words-large.svg" alt=""></span><span>Square-free words from large lists</span></a><span class="pdf"><a href="papers/square-free-large-lists.pdf" aria-label="PDF: Square-free words from large lists">PDF</a></span></li>
       <li><a href="#words-power"><span class="plate ochre"><img src="../figures/words-power.svg" alt=""></span><span>Power-free words from lists</span></a><span class="pdf"><a href="papers/power-free-lists.pdf" aria-label="PDF: Power-free words from lists">PDF</a></span></li>
       <li><a href="#words-deletions"><span class="plate ochre"><img src="../figures/words-deletions.svg" alt=""></span><span>Square-free words that survive deletions</span></a><span class="pdf"><a href="papers/words-deletions.pdf" aria-label="PDF: Square-free words that survive deletions">PDF</a></span></li>
+      <li><a href="#tangrams"><span class="plate ochre"><img src="../figures/tangrams.svg" alt=""></span><span>Words that avoid tangrams</span></a><span class="pdf"><a href="papers/tangrams.pdf" aria-label="PDF: Words that avoid tangrams">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../figures/transversals.svg" alt=""></span><span>Counting independent transversals at twice the maximum degree</span></a><span class="pdf"><a href="papers/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></span></li>
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
       <li><a href="#four-rows"><span class="plate sky"><img src="../figures/four-rows.svg" alt=""></span><span>Four rows: stability of the ring</span></a><span class="pdf"><a href="papers/four-rows.pdf" aria-label="PDF: Four rows: stability of the ring">PDF</a></span></li>
       <li><a href="#three-marked-rows"><span class="plate sky"><img src="../figures/three-marked-rows.svg" alt=""></span><span>Eight rows need three marked rows</span></a><span class="pdf"><a href="papers/three-marked-rows.pdf" aria-label="PDF: Eight rows need three marked rows">PDF</a></span></li>
+      <li><a href="#cacti"><span class="plate sky"><img src="../figures/cacti.svg" alt=""></span><span>Deleting a row of a cactus or of a long subdivision</span></a><span class="pdf"><a href="papers/cacti.pdf" aria-label="PDF: Deleting a row of a cactus or of a long subdivision">PDF</a></span></li>
       <li><a href="#classes"><span class="plate sky"><img src="../figures/classes.svg" alt=""></span><span>When are there at least 2dⁿ independent transversals?</span></a><span class="pdf"><a href="papers/special-classes.pdf" aria-label="PDF: When are there at least 2dⁿ independent transversals?">PDF</a></span></li>
       <li><a href="#two-inequalities"><span class="plate sky"><img src="../figures/left-out.svg" alt=""></span><span>Two inequalities for counting independent transversals</span></a><span class="pdf"><a href="papers/two-inequalities.pdf" aria-label="PDF: Two inequalities for counting independent transversals">PDF</a></span></li>
       <li><a href="#union"><span class="plate sky"><img src="../figures/union.svg" alt=""></span><span>Independent transversals under a union condition</span></a><span class="pdf"><a href="papers/union-transversals.pdf" aria-label="PDF: Independent transversals under a union condition">PDF</a></span></li>
@@ -180,6 +183,7 @@
       <li><a href="#covers"><span class="plate sea"><img src="../figures/covers.svg" alt=""></span><span>Covers and connected covers in regular linear hypergraphs</span></a><span class="pdf"><a href="papers/covers.pdf" aria-label="PDF: Covers and connected covers in regular linear hypergraphs">PDF</a></span></li>
       <li><a href="#one-out"><span class="plate sea"><img src="../figures/one-out.svg" alt=""></span><span>The permanent of a random 1-out complex</span></a><span class="pdf"><a href="papers/one-out.pdf" aria-label="PDF: The permanent of a random 1-out complex">PDF</a></span></li>
       <li><a href="#torsion"><span class="plate sea"><img src="../figures/torsion.svg" alt=""></span><span>The torsion of uniform hypertrees</span></a><span class="pdf"><a href="papers/torsion.pdf" aria-label="PDF: The torsion of uniform hypertrees">PDF</a></span></li>
+      <li><a href="#binary"><span class="plate sea"><img src="../figures/binary.svg" alt=""></span><span>The binary homology of determinantal hypertrees</span></a><span class="pdf"><a href="papers/binary.pdf" aria-label="PDF: The binary homology of determinantal hypertrees">PDF</a></span></li>
       <li><a href="#rates"><span class="plate sky"><img src="../figures/rates.svg" alt=""></span><span>Rényi entropy rates of stationary determinantal processes</span></a><span class="pdf"><a href="papers/rates.pdf" aria-label="PDF: Rényi entropy rates of stationary determinantal processes">PDF</a></span></li>
       <li><a href="#common-words"><span class="plate sky"><img src="../figures/common-words.svg" alt=""></span><span>Common words along determinantal processes with unequal sampling</span></a><span class="pdf"><a href="papers/common-words.pdf" aria-label="PDF: Common words along determinantal processes with unequal sampling">PDF</a></span></li>
       <li><a href="#entropy-extremes"><span class="plate sky"><img src="../figures/entropy-extremes.svg" alt=""></span><span>Entropy extremes of determinantal processes with a prescribed value distribution</span></a><span class="pdf"><a href="papers/entropy-extremes.pdf" aria-label="PDF: Entropy extremes of determinantal processes with a prescribed value distribution">PDF</a></span></li>
@@ -313,6 +317,33 @@
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
+    <article id="three-odd-tiles">
+      <figure><div class="plate sea"><img src="../figures/three-odd-tiles.svg" alt="Three bright squares in a row, surrounded by larger and larger squares, with two empty quadrants."></div><figcaption>The odd squares 3, 5 and 11 (bright) and the first even squares around them. The remaining even squares fill the two quarter-planes at the upper left and the lower right.</figcaption></figure>
+      <div>
+        <h3>Three odd tiles</h3>
+        <p class="claim">Take any three different odd numbers. The squares with these sides, together with one square of every even side, tile the whole plane without gaps or overlaps. This answers a question of Berkoff, Henle, McDonough and Wesolowski.</p>
+        <p class="more">A rectangle is more demanding. Three odd squares with sides a &lt; b &lt; c can share one with finitely many different even squares only if (b − a)² is at least 2c. An example is 1, 129 and 131. If (b − a)² is at least a large constant times c, it is always possible. So the exceptions become rare: among odd numbers up to N their share is of the order 1/√N.</p>
+        <p class="status"><b>Lean:</b> the tiling of the plane, the condition for rectangles, and a lower bound for the number of exceptions. <b>Written proof, not in Lean:</b> that a large enough gap between a and b always suffices.</p>
+        <p class="links">
+          <a href="papers/three-odd-tiles.pdf" aria-label="Paper (PDF): Three odd tiles">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/c9d409fdbc01bb7d77bbdbe51a78282b34ecd359/papers/three-odd-tiles/three-odd-tiles.tex" aria-label="Source c9d409f: Three odd tiles">Source c9d409f</a>
+          <a href="https://github.com/Sinity/tilings/blob/c9d409fdbc01bb7d77bbdbe51a78282b34ecd359/Check/ThreeOddTiles.lean" aria-label="Lean code: Three odd tiles">Lean code</a>
+        </p>
+      </div>
+    </article>
+    <article id="sparse-evens">
+      <figure><div class="plate sea"><img src="../figures/sparse-evens.svg" alt="A staircase of bright squares, alternately small and large, with horizontal strips above it and vertical strips below it."></div><figcaption>The odd squares form a chain, small and large in turn (bright, not to scale). The even squares fill the strips above and below it.</figcaption></figure>
+      <div>
+        <h3>A sparse supply of even squares</h3>
+        <p class="claim">Different squares with odd sides never tile the plane without help from even ones. How many even squares must be added? One very thin set works for every infinite set of odd squares. Up to x it has little more than (log x)³ members.</p>
+        <p class="more">The set is fixed before anyone names the odd squares, and every square is used exactly once. More even squares may be added freely. A set that works for all infinite sets of odd squares needs at least about log₂ x members up to x.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> both theorems. They use a filling lemma that is in Lean. <b>Open:</b> the right order between log x and (log x)³.</p>
+        <p class="links">
+          <a href="papers/sparse-evens.pdf" aria-label="Paper (PDF): A sparse supply of even squares">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/c9d409fdbc01bb7d77bbdbe51a78282b34ecd359/papers/sparse-even-squares/sparse-even-squares.tex" aria-label="Source c9d409f: A sparse supply of even squares">Source c9d409f</a>
+        </p>
+      </div>
+    </article>
   </section>
 
   <section class="subject" id="squared">
@@ -410,6 +441,21 @@
         </p>
       </div>
     </article>
+    <article id="tangrams">
+      <figure><div class="plate ochre"><img src="../figures/tangrams.svg" alt="Four dots in three capsules above, and lines to four dots in two capsules below."></div><figcaption>Each colour is a letter. Two cuts divide the upper word into three pieces. In another order they give the same word of two letters twice.</figcaption></figure>
+      <div>
+        <h3>Words that avoid tangrams</h3>
+        <p class="claim">Cut a word into pieces and put them together in another order. If this can give the same word twice in a row, the original is a tangram. How many letters do you need for arbitrarily long words in which no block is a tangram with at most k cuts? A little more than log₂ k, and the surplus grows without bound.</p>
+        <p class="more">Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this and gives a formula for large k whose error, before rounding up, tends to zero. For k = 6, 7 and 8 the number is 5 or 6.</p>
+        <p class="status"><b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound. <b>Written proof, not in Lean:</b> the formula. <b>Computation:</b> part of the proof for k = 6, 7 and 8. <b>Open:</b> which of the two numbers is right for these k.</p>
+        <p class="links">
+          <a href="papers/tangrams.pdf" aria-label="Paper (PDF): Words that avoid tangrams">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/a8c0f4d5a2ecad4f21a9fdcee6521c93c95b4a9b/papers/tangrams/words-that-avoid-tangrams.tex" aria-label="Source a8c0f4d: Words that avoid tangrams">Source a8c0f4d</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/a8c0f4d5a2ecad4f21a9fdcee6521c93c95b4a9b/lean/Check/Tangrams.lean" aria-label="Lean code: Words that avoid tangrams">Lean code</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/a8c0f4d5a2ecad4f21a9fdcee6521c93c95b4a9b/computations/tangrams" aria-label="Exact checks: Words that avoid tangrams">Exact checks</a>
+        </p>
+      </div>
+    </article>
   </section>
 
   <section class="subject" id="choices">
@@ -480,6 +526,20 @@
           <a href="papers/three-marked-rows.pdf" aria-label="Paper (PDF): Eight rows need three marked rows">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/7f7698f21233cf6bc42143d6c8eb94a8be49be69/paper/three-marked-rows.tex" aria-label="Source 7f7698f: Eight rows need three marked rows">Source 7f7698f</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/7f7698f21233cf6bc42143d6c8eb94a8be49be69/computations/three-marked-rows" aria-label="Exact checks: Eight rows need three marked rows">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="cacti">
+      <figure><div class="plate sky"><img src="../figures/cacti.svg" alt="Five large dots in a pentagon with all ten connections, and a small dot in the middle of each connection."></div><figcaption>Five groups (large), joined in pairs through ten further groups (small). For every system with this graph the sum is at most 55/64.</figcaption></figure>
+      <div>
+        <h3>Deleting a row of a cactus or of a long subdivision</h3>
+        <p class="claim">Remove one group and count the choices without clashes that are left, divided by d for each remaining group. Take the reciprocal, and add these numbers for all groups. The conjecture says that the sum is never more than 1. It would imply the bound 2dⁿ. The paper proves it for two classes of systems with cycles.</p>
+        <p class="more">Join two groups by an edge if some of their items clash. In the first class this graph is connected with one cycle, and at least 25 groups lie off the cycle or at least 8 are leaves. For the second class take a multigraph without loops whose degrees are all at least 3, with at least 6 more edges than vertices, and place at least one new group on every edge. If several cycles never share an edge, the sum tends to 0 as more groups are added off the cycles.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> all theorems. Only the last summation for the second class is in Lean. <b>Computation:</b> an exact check of finitely many cases is part of the proof for the first class. <b>Open:</b> the inequality for all systems, and also for all cacti.</p>
+        <p class="links">
+          <a href="papers/cacti.pdf" aria-label="Paper (PDF): Deleting a row of a cactus or of a long subdivision">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/c376a7b1d8713bb94736c58393ed1f796a9d732a/paper/cacti-and-subdivisions.tex" aria-label="Source c376a7b: Deleting a row of a cactus or of a long subdivision">Source c376a7b</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/c376a7b1d8713bb94736c58393ed1f796a9d732a/computations/cacti" aria-label="Exact checks: Deleting a row of a cactus or of a long subdivision">Exact checks</a>
         </p>
       </div>
     </article>
@@ -864,6 +924,20 @@
           <a href="papers/torsion.pdf" aria-label="Paper (PDF): The torsion of uniform hypertrees">Paper (PDF)</a>
           <a href="https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/torsion.tex" aria-label="Source af2f338: The torsion of uniform hypertrees">Source af2f338</a>
           <a href="https://github.com/Sinity/hypertrees/tree/af2f338f12a03cec56cb57c690acdd8b18372fa8/computations/torsion" aria-label="Exact checks: The torsion of uniform hypertrees">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="binary">
+      <figure><div class="plate sea"><img src="../figures/binary.svg" alt="Five dots joined to a pentagon, two further dots attached to it, and a shaded triangle on two of its edges."></div><figcaption>A pentagon with two branches. The shaded triangle contains two of its edges. With positive probability there is a graph of this kind such that every triangle of the random hypertree contains an even number of its edges.</figcaption></figure>
+      <div>
+        <h3>The binary homology of determinantal hypertrees</h3>
+        <p class="claim">Take a random two-dimensional hypertree, weighted by the square of its torsion. How large is its homology modulo 2? In the limit it has two parts: a Poisson number of small odd cycles with branches, and the corank of a large random binary matrix whose shape depends on that number.</p>
+        <p class="more">For odd primes the homology follows the prediction of Cohen and Lenstra, as Jung proved. For 2 it does not, as Mészáros showed. The paper finds the limit for the dimension and the mean of the Poisson number, 0.000545…, in closed form. A preprint by Z. He, no longer available, had announced a law for the whole 2-primary part. The paper gives an independent proof and claims no priority for the law.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> all theorems. <b>Computation:</b> exact checks of small cases, which are not part of the proof.</p>
+        <p class="links">
+          <a href="papers/binary.pdf" aria-label="Paper (PDF): The binary homology of determinantal hypertrees">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/4e30954fcf0f563738196ac308373942a99b0b87/binary.tex" aria-label="Source 4e30954: The binary homology of determinantal hypertrees">Source 4e30954</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/4e30954fcf0f563738196ac308373942a99b0b87/computations/binary" aria-label="Exact checks: The binary homology of determinantal hypertrees">Exact checks</a>
         </p>
       </div>
     </article>
