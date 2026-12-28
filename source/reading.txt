@@ -949,3 +949,13 @@ The shortest column sets the score. At width seven the score cannot exceed 12.
 Wynik wyznacza najniższa kolumna. Przy szerokości siedem wynik nie może przekroczyć 12.
 Filled rows stay in place. A square can rest on several smaller ones if their tops are level.
 Pełne rzędy zostają na miejscu. Kwadrat może spoczywać na kilku mniejszych, jeśli ich górne krawędzie są na tej samej wysokości.
+
+pool
+Why redraw the candidates?
+Po co ponownie losować kandydatów?
+12 → 4
+12 → 4
+In this example four points survive. Next time all twelve starting locations are drawn afresh.
+W tym przykładzie zostają cztery punkty. Następnym razem od nowa losujemy wszystkie dwanaście położeń.
+On a fixed finite set every output is confined to that set. Averaging over new candidates is essential to the guarantee.
+Przy ustalonym zbiorze skończonym każdy wynik jest jego podzbiorem. Gwarancja wymaga uśrednienia po nowych zestawach kandydatów.

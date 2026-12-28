@@ -103,3 +103,4 @@ best-reply words-from-lists papers/best-reply/best-reply.pdf
 density determinantal-entropy density/density.pdf
 pairs odd-upper-counts pairs/pairs.pdf
 stacks tilings papers/stacks/stacks.pdf
+pool determinantal-entropy pool/pool.pdf

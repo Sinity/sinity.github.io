@@ -829,6 +829,18 @@ const catalogue = {
       "context": "The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product."
     },
     {
+      "slug": "pool",
+      "title": "One discrete draw for a continuous determinantal process",
+      "group": "entropy",
+      "claim": "Can a discrete draw approximate a continuous point process? Draw independent candidate locations, then select points using the correlation matrix on that sample.",
+      "status": "Written proofs. A separate explicit bound assumes access to the resolvent and the eigenspace at one. No Lean proof.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/c369600103a193bcf2c1c08d6ee234619672cc72/pool/pool.tex",
+      "lean": false,
+      "pdf": "../papers/pool.pdf",
+      "record": "",
+      "context": "In this example four points survive. Next time all twelve starting locations are drawn afresh."
+    },
+    {
       "slug": "density",
       "title": "Density bounds for finitely dependent hard-core processes on the line",
       "group": "entropy",

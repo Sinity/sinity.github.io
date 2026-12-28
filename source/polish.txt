@@ -2489,3 +2489,24 @@ Dowód pisemny i pełne przeszukanie dają ograniczenia górne. Program odtwarza
 
 Source 395f24a
 Źródło 395f24a
+
+@One discrete draw for a continuous determinantal process
+Jedno losowanie dyskretne dla ciągłego procesu determinantalnego
+
+Twelve candidate locations above and four selected points below.
+U góry dwanaście możliwych położeń, na dole cztery wybrane punkty.
+
+The second draw selects a subset of the first sample. The number of selected points may change from trial to trial.
+Drugie losowanie wybiera podzbiór pierwszej próby. Liczba wybranych punktów może się zmieniać z próby na próbę.
+
+Can a discrete draw approximate a continuous point process? Draw independent candidate locations, then select points using the correlation matrix on that sample.
+Czy losowanie dyskretne może przybliżyć ciągły proces punktowy? Najpierw losujemy niezależnie możliwe położenia, a potem wybieramy punkty za pomocą macierzy korelacji tej próby.
+
+For determinantal processes with the stated spectral representation, the averaged law converges in total variation. With a square-integrable diagonal, a correction using five groups gives error O(1/m) for m candidates.
+Dla procesów determinantalnych o opisanej reprezentacji spektralnej uśredniony rozkład jest zbieżny w wariacji całkowitej. Gdy przekątna jest całkowalna z kwadratem, poprawka oparta na pięciu grupach daje błąd O(1/m) dla m kandydatów.
+
+Written proofs. A separate explicit bound assumes access to the resolvent and the eigenspace at one. No Lean proof.
+Dowody pisemne. Osobne jawne oszacowanie wymaga dostępu do rezolwenty i przestrzeni własnej dla wartości jeden. Brak dowodu w Lean.
+
+Source c369600
+Źródło c369600
