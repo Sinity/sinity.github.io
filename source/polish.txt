@@ -2657,3 +2657,24 @@ Po wycentrowaniu i przeskalowaniu liczba rzutów i rozmiar rodziny mają łączn
 
 Source 921d992
 Źródło 921d992
+
+@The dyadic phase of a random permanent
+Faza diadyczna losowego permanentu
+
+Three intervals starting at 1.2, 2.4 and 4.8, each twice as wide as the previous one.
+Trzy przedziały o początkach 1,2, 2,4 i 4,8. Każdy jest dwa razy szerszy od poprzedniego.
+
+Start with the interval from 6/5 to 3/2 and keep doubling both endpoints.
+Zaczynamy od przedziału od 6/5 do 3/2 i za każdym razem podwajamy oba końce.
+
+How often does the permanent of a random zero-one matrix land in one of these intervals? For any fixed interval of positive length strictly inside (1, 2), the fraction stays above a positive constant for all sufficiently large sizes.
+Jak często permanent losowej macierzy zero-jedynkowej trafia do jednego z tych przedziałów? Dla każdego ustalonego przedziału dodatniej długości wewnątrz (1, 2) odsetek ten przekracza pewną dodatnią stałą dla wszystkich dostatecznie dużych rozmiarów.
+
+The fraction does not converge. Its subsequential limits fill an interval, even though the oscillation is extremely small.
+Odsetek ten nie ma granicy. Granice podciągów wypełniają przedział, choć wahania są niezwykle małe.
+
+Written proof. Exact checks cover all matrices of sizes 2 through 4 and selected larger row-size profiles. No Lean proof.
+Dowód pisemny. Dokładne obliczenia obejmują wszystkie macierze o rozmiarach od 2 do 4 oraz wybrane większe układy sum wierszy. Brak dowodu w Leanie.
+
+Source f33eb36
+Źródło f33eb36

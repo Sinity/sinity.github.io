@@ -111,3 +111,4 @@ six-tests independent-transversals lean-five-tests/six-tests.pdf
 euler odd-upper-counts euler/euler.pdf
 digits odd-upper-counts digits/digits.pdf
 fair-coins odd-upper-counts families/families.pdf
+dyadic dense-matchings dyadic/dyadic.pdf

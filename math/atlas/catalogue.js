@@ -625,6 +625,18 @@ const catalogue = {
       "context": "Choose one symbol in each row and column. Each letter and each digit appears twice. Every row and column has three symbols."
     },
     {
+      "slug": "dyadic",
+      "title": "The dyadic phase of a random permanent",
+      "group": "families",
+      "claim": "How often does the permanent of a random zero-one matrix land in one of these intervals? For any fixed interval of positive length strictly inside (1, 2), the fraction stays above a positive constant for all sufficiently large sizes.",
+      "status": "Written proof. Exact checks cover all matrices of sizes 2 through 4 and selected larger row-size profiles. No Lean proof.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/f33eb36cda5571c4c284c3eb623ae1e4077d1d97/dyadic/dyadic.tex",
+      "lean": false,
+      "pdf": "../papers/dyadic.pdf",
+      "record": "",
+      "context": "The permanent counts perfect matchings between rows and columns. A logarithm turns the repeated intervals into equally spaced copies."
+    },
+    {
       "slug": "dense-matchings",
       "title": "The number of perfect matchings in hypergraphs of large minimum degree",
       "group": "families",

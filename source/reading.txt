@@ -1029,3 +1029,13 @@ A forced decision costs no toss.
 Decyzja wymuszona nie wymaga rzutu.
 When the first choice forces the second, both values of an unused coin lead to the same output.
 Gdy pierwszy wybór wymusza drugi, oba wyniki niewykorzystanego rzutu prowadzą do tego samego wyniku końcowego.
+
+dyadic
+Why does doubling matter?
+Dlaczego podwajamy końce?
+log 2
+log 2
+The permanent counts perfect matchings between rows and columns. A logarithm turns the repeated intervals into equally spaced copies.
+Permanent zlicza skojarzenia doskonałe między wierszami i kolumnami. Po zlogarytmowaniu dostajemy kopie przedziału rozmieszczone w równych odstępach.
+The distribution on this scale is nearly normal. Its centre moves relative to the copies, so even a very small periodic variation survives.
+Rozkład w tej skali jest bliski normalnemu. Jego środek przesuwa się względem kopii przedziału, więc nawet bardzo małe wahania okresowe nie zanikają.
