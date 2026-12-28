@@ -621,3 +621,11 @@ Start with n − 1 active edges and activate the others one after another. Every
 Zacznij od n − 1 aktywnych krawędzi i aktywuj kolejno pozostałe. Każda z nich ma losowy próg. Może stać się aktywna, gdy przy dostatecznie wielu trójkątach na tej krawędzi obie pozostałe krawędzie są już aktywne. Szansa, że aktywne staną się wszystkie krawędzie, wyznacza szukaną liczbę.
 Success requires unusual thresholds, and this has a price. For large n the cheapest profile of thresholds and times determines the constant. An explicit profile gives the lower bound for c, and an inequality for all profiles gives the upper one.
 Powodzenie wymaga nietypowych progów, a to ma swoją cenę. Dla dużych n o stałej decyduje najtańszy profil progów i czasów. Jawnie podany profil daje dolne ograniczenie c, a nierówność dla wszystkich profili daje górne.
+
+exchange
+Draw one without exchanges
+Losowanie bez wymian
+time &nbsp;≤&nbsp; exp(C · n<sup>d − 1/4</sup> (log n)<sup>5/4</sup>)
+czas &nbsp;≤&nbsp; exp(C · n<sup>d − 1/4</sup> (log n)<sup>5/4</sup>)
+A second method draws a collapsible hypertree exactly uniformly. It proposes random thresholds from a suitable list of product laws, runs the activation of the edges and rejects failures. Simple rejection takes time exp(C · n<sup>d</sup>). The method is theoretical and has not been programmed.
+Druga metoda losuje hiperdrzewo zapadalne dokładnie jednostajnie. Proponuje losowe progi z odpowiedniej listy rozkładów produktowych, przeprowadza aktywację krawędzi i odrzuca nieudane próby. Zwykłe odrzucanie zajmuje czas exp(C · n<sup>d</sup>). Metoda jest teoretyczna i nie została zaprogramowana.

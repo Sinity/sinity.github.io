@@ -113,7 +113,7 @@ const catalogue = {
       "title": "Square-free words from large lists",
       "group": "words",
       "claim": "The same holds if four letters are offered at every step, or five, or any larger fixed number: the same letters every time leave the fewest words without a repeated block.",
-      "status": "<b>Lean:</b> all three theorems, including one on random letters.",
+      "status": "<b>Lean:</b> all three theorems, including one on random letters. Also a <a href=\"https://github.com/Sinity/words-from-lists/blob/770ea6789cf80c1d4e7c8a7d00cd3cb7c5e935a6/papers/large-lists/first-change.md\">bound for the first list change</a>: if <i>r</i> of <i>q</i> letters are replaced after a constant start, at least 1 + <i>r</i>/(<i>q</i>(<i>q</i> − 1)) times as many words remain.",
       "source": "https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean/Check/LargeLists.lean",
       "lean": true,
       "pdf": "../papers/square-free-large-lists.pdf",
@@ -431,6 +431,18 @@ const catalogue = {
       "pdf": "../papers/collapsible.pdf",
       "record": "",
       "context": "Start with n − 1 active edges and activate the others one after another. Every other edge has a random threshold. It may become active as soon as enough triangles at this edge have their other two edges active. The chance that all edges become active gives the count."
+    },
+    {
+      "slug": "exchange",
+      "title": "Exchange and exact sampling for collapsible hypertrees",
+      "group": "hypertrees",
+      "claim": "Take a collapsible hypertree made of triangles and exchange one triangle at a time, so that it always stays a collapsible hypertree. Can every other one be reached in this way? Yes, for any number of points. Linial and Peled had asked this question.",
+      "status": "<b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.",
+      "source": "https://github.com/Sinity/hypertrees/blob/50dba1564f8f3b00238963521cd8e12023f186ac/exchange.tex",
+      "lean": false,
+      "pdf": "../papers/exchange.pdf",
+      "record": "",
+      "context": "A second method draws a collapsible hypertree exactly uniformly. It proposes random thresholds from a suitable list of product laws, runs the activation of the edges and rejects failures. Simple rejection takes time exp(C · n<sup>d</sup>). The method is theoretical and has not been programmed."
     },
     {
       "slug": "greedy-hypertrees",

@@ -612,6 +612,28 @@ def collapsible():
     bar = lambda y, u, v, c: f'<rect fill="{c}" x="{f(-100 + 230 * u)}" y="{f(y - 19)}" width="{f(230 * (v - u))}" height="38"/>'
     body = [bar(-58, 0, every, "#ffffff"), bar(0, 0, low, "#f3d58a"), bar(0, low, high, "#a99b63"), bar(58, 0, old, "#8fc9bd")]
     save("collapsible", SEA, -118, -118, 236, 236, body)
+def exchange():
+    """All collapsible hypertrees on five points, joined by exchanges of one triangle, by distance from a cone."""
+    from math import atan2, cos, pi, sin
+    F = list(combinations(range(5), 3))
+    def peels(X):
+        X = list(X)
+        while X:
+            free = [t for t in X if any(sum(set(e) <= set(u) for u in X) == 1 for e in combinations(t, 2))]
+            if not free: return False
+            X.remove(free[0])
+        return True
+    V = [frozenset(X) for X in combinations(F, 6) if peels(X)]; cone = frozenset(t for t in F if 0 in t)
+    N = {v: [u for u in V if len(u - v) == 1] for v in V}; ring = {k: [v for v in V if len(v - cone) == k] for k in range(4)}
+    assert len(V) == 125 and sum(map(len, ring.values())) == 125 and all(any(len(u - cone) == k - 1 for u in N[v]) for k in (1, 2, 3) for v in ring[k])
+    at = {cone: (0.0, 0.0)}; radius = {1: 34, 2: 68, 3: 102}
+    for k in (1, 2, 3):
+        def angle(v):
+            q = [at[u] for u in N[v] if len(u - cone) == k - 1]; return atan2(sum(y for _, y in q), sum(x for x, _ in q))
+        order = sorted(ring[k], key=(lambda v: sorted(v - cone)) if k == 1 else (lambda v: (round(angle(v), 6), sorted(v))))
+        for i, v in enumerate(order): a = 2 * pi * i / len(order) - pi / 2 * (k == 1) - pi * (k > 1); at[v] = (radius[k] * cos(a), radius[k] * sin(a))
+    body = [line(*at[u], *at[v], "q", .5, ' opacity=".45"') for u, v in combinations(V, 2) if v in N[u] and len(u - cone) != len(v - cone)]
+    save("exchange", SEA, -118, -118, 236, 236, body + [f'<circle fill="{"#f3d58a" if v == cone else "#ffffff"}" cx="{f(at[v][0])}" cy="{f(at[v][1])}" r="{7 if v == cone else 2.6}"/>' for v in V])
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -867,7 +889,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

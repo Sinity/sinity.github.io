@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Fifty-three papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Fifty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -179,6 +179,7 @@
       <li><a href="#dense-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>The number of perfect matchings in hypergraphs of large minimum degree</span></a><span class="pdf"><a href="papers/dense-matchings.pdf" aria-label="PDF: The number of perfect matchings in hypergraphs of large minimum degree">PDF</a></span></li>
       <li><a href="#collapse"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Counting labelled rational hypertrees and the exponential cost of collapsibility</span></a><span class="pdf"><a href="papers/collapse.pdf" aria-label="PDF: Counting labelled rational hypertrees and the exponential cost of collapsibility">PDF</a></span></li>
       <li><a href="#collapsible"><span class="plate sea"><img src="../figures/collapsible.svg" alt=""></span><span>The number of collapsible hypertrees</span></a><span class="pdf"><a href="papers/collapsible.pdf" aria-label="PDF: The number of collapsible hypertrees">PDF</a></span></li>
+      <li><a href="#exchange"><span class="plate sea"><img src="../figures/exchange.svg" alt=""></span><span>Exchange and exact sampling for collapsible hypertrees</span></a><span class="pdf"><a href="papers/exchange.pdf" aria-label="PDF: Exchange and exact sampling for collapsible hypertrees">PDF</a></span></li>
       <li><a href="#greedy-hypertrees"><span class="plate sea"><img src="../figures/greedy-hypertrees.svg" alt=""></span><span>Greedy collapsible complexes</span></a><span class="pdf"><a href="papers/greedy-hypertrees.pdf" aria-label="PDF: Greedy collapsible complexes">PDF</a></span></li>
       <li><a href="#local-limit"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>The local limit of uniform rational hypertrees</span></a><span class="pdf"><a href="papers/local-limit.pdf" aria-label="PDF: The local limit of uniform rational hypertrees">PDF</a></span></li>
       <li><a href="#simplicial-forests"><span class="plate sea"><img src="../figures/forests.svg" alt=""></span><span>Uniform simplicial forests beyond the homology threshold</span></a><span class="pdf"><a href="papers/forests.pdf" aria-label="PDF: Uniform simplicial forests beyond the homology threshold">PDF</a></span></li>
@@ -415,7 +416,7 @@
       <div>
         <h3>Square-free words from large lists</h3>
         <p class="claim">The same holds if four letters are offered at every step, or five, or any larger fixed number: the same letters every time leave the fewest words without a repeated block.</p>
-        <p class="status"><b>Lean:</b> all three theorems, including one on random letters.</p>
+        <p class="status"><b>Lean:</b> all three theorems, including one on random letters. Also a <a href="https://github.com/Sinity/words-from-lists/blob/770ea6789cf80c1d4e7c8a7d00cd3cb7c5e935a6/papers/large-lists/first-change.md">bound for the first list change</a>: if <i>r</i> of <i>q</i> letters are replaced after a constant start, at least 1 + <i>r</i>/(<i>q</i>(<i>q</i> − 1)) times as many words remain.</p>
         <p class="links">
           <a href="https://github.com/Sinity/words-from-lists/blob/cda7dcfecf42742c2cee1a3d5aa165c82effebea/lean/Check/LargeLists.lean" aria-label="Lean snapshot cda7dcf: Square-free words from large lists">Lean snapshot cda7dcf</a>
           <a href="papers/square-free-large-lists.pdf" aria-label="Paper (PDF): Square-free words from large lists">Paper (PDF)</a>
@@ -872,6 +873,20 @@
           <a href="papers/collapsible.pdf" aria-label="Paper (PDF): The number of collapsible hypertrees">Paper (PDF)</a>
           <a href="https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/collapsible.tex" aria-label="Source 465b609: The number of collapsible hypertrees">Source 465b609</a>
           <a href="https://github.com/Sinity/hypertrees/tree/465b6096e680c9451de671672ea16feb50c0017b/computations/collapsible" aria-label="Exact checks: The number of collapsible hypertrees">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="exchange">
+      <figure><div class="plate sea"><img src="../figures/exchange.svg" alt="A network of dots on three rings around a central dot."></div><figcaption>All 125 collapsible hypertrees on five points. Lines are exchanges of one triangle between neighbouring rings. The cone in the centre is at most three exchanges away.</figcaption></figure>
+      <div>
+        <h3>Exchange and exact sampling for collapsible hypertrees</h3>
+        <p class="claim">Take a collapsible hypertree made of triangles and exchange one triangle at a time, so that it always stays a collapsible hypertree. Can every other one be reached in this way? Yes, for any number of points. Linial and Peled had asked this question.</p>
+        <p class="more">The path to a cone, the hypertree of all triangles at one point, never needs a detour: each exchange brings in one more triangle of the cone. In dimension d the answer is yes up to d + 3 points. For more points and d ≥ 3 it is open, but one connected part contains all collapsible hypertrees up to a factor of lower order.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.</p>
+        <p class="links">
+          <a href="papers/exchange.pdf" aria-label="Paper (PDF): Exchange and exact sampling for collapsible hypertrees">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/50dba1564f8f3b00238963521cd8e12023f186ac/exchange.tex" aria-label="Source 50dba15: Exchange and exact sampling for collapsible hypertrees">Source 50dba15</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/50dba1564f8f3b00238963521cd8e12023f186ac/computations/exchange" aria-label="Exact checks: Exchange and exact sampling for collapsible hypertrees">Exact checks</a>
         </p>
       </div>
     </article>

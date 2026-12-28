@@ -63,3 +63,4 @@ greedy-colours             tilings                   papers/greedy-colours/greed
 fresh-reads                determinantal-entropy     fresh-reads.pdf
 greedy-hypertrees          hypertrees                greedy.pdf
 collapsible                hypertrees                collapsible.pdf
+exchange                   hypertrees                exchange.pdf

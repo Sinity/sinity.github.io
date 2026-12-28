@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Fifty-three papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Pięćdziesiąt trzy prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Fifty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Pięćdziesiąt cztery prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -325,8 +325,8 @@ Słowa bezkwadratowe z dużych list
 The same holds if four letters are offered at every step, or five, or any larger fixed number: the same letters every time leave the fewest words without a repeated block.
 Tak samo jest, gdy w każdym kroku do wyboru są cztery litery albo pięć, albo dowolna większa ustalona liczba: najmniej słów bez powtórzonego bloku zostaje przy stale tych samych literach.
 
-<b>Lean:</b> all three theorems, including one on random letters.
-<b>Lean:</b> wszystkie trzy twierdzenia, w tym jedno o literach losowych.
+<b>Lean:</b> all three theorems, including one on random letters. Also a <a>bound for the first list change</a>: if <i>r</i> of <i>q</i> letters are replaced after a constant start, at least 1 + <i>r</i>/(<i>q</i>(<i>q</i> − 1)) times as many words remain.
+<b>Lean:</b> wszystkie trzy twierdzenia, w tym jedno o literach losowych. Także <a>oszacowanie dla pierwszej zmiany listy</a>: jeśli po stałym początku wymieni się <i>r</i> z <i>q</i> liter, zostaje co najmniej 1 + <i>r</i>/(<i>q</i>(<i>q</i> − 1)) razy tyle słów.
 
 A tree of words over three letters without three equal blocks in a row, drawn outwards from the empty word.
 Drzewo słów nad alfabetem trzyliterowym bez trzech jednakowych bloków z rzędu, narysowane od pustego słowa na zewnątrz.
@@ -783,8 +783,8 @@ Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Ten papers.
-Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Dziesięć prac.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Eleven papers.
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Jedenaście prac.
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -1790,3 +1790,24 @@ Trzy poziome paski. Górny jest najdłuższy, dolny najkrótszy, a środkowy ma 
 
 Source 465b609
 Źródło 465b609
+
+@Exchange and exact sampling for collapsible hypertrees
+Wymiana i dokładne losowanie hiperdrzew zapadalnych
+
+Take a collapsible hypertree made of triangles and exchange one triangle at a time, so that it always stays a collapsible hypertree. Can every other one be reached in this way? Yes, for any number of points. Linial and Peled had asked this question.
+Weź hiperdrzewo zapadalne z trójkątów i wymieniaj po jednym trójkącie tak, aby zawsze pozostawało hiperdrzewem zapadalnym. Czy można w ten sposób dojść do każdego innego? Tak, dla dowolnej liczby punktów. To pytanie zadali Linial i Peled.
+
+The path to a cone, the hypertree of all triangles at one point, never needs a detour: each exchange brings in one more triangle of the cone. In dimension d the answer is yes up to d + 3 points. For more points and d ≥ 3 it is open, but one connected part contains all collapsible hypertrees up to a factor of lower order.
+Droga do stożka, czyli hiperdrzewa ze wszystkich trójkątów przy jednym punkcie, nigdy nie wymaga objazdu: każda wymiana wprowadza kolejny trójkąt stożka. W wymiarze d odpowiedź jest twierdząca do d + 3 punktów. Dla większej liczby punktów i d ≥ 3 pytanie jest otwarte, ale jedna spójna część zawiera wszystkie hiperdrzewa zapadalne z dokładnością do czynnika niższego rzędu.
+
+<b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.
+<b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Otwarte:</b> czy losowe wymiany szybko mieszają. Praca podaje tu tylko słabe oszacowania.
+
+All 125 collapsible hypertrees on five points. Lines are exchanges of one triangle between neighbouring rings. The cone in the centre is at most three exchanges away.
+Wszystkie 125 hiperdrzew zapadalnych na pięciu punktach. Linie to wymiany jednego trójkąta między sąsiednimi pierścieniami. Stożek w środku jest odległy o najwyżej trzy wymiany.
+
+A network of dots on three rings around a central dot.
+Sieć kropek na trzech pierścieniach wokół środkowej kropki.
+
+Source 50dba15
+Źródło 50dba15
