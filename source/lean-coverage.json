@@ -121,6 +121,11 @@
     "sha256": "498051fe9cb0b12f171ae407fe5a8a6351f38a94d9e22f8a16ab3882356f1162",
     "source": "https://github.com/Sinity/independent-transversals/blob/fd4e95632143f5d00fa0fb7d1f92eb4f386111af/lean-five-tests/CheckSix.lean"
   },
+  "three-marked-rows": {
+    "level": "partial",
+    "sha256": "21069579bc35a7348f9754f9cec395742414fe38429b8ab08443b780faf79dd1",
+    "source": "https://github.com/Sinity/independent-transversals/blob/0ed89a03798b183350496255c7c700200ece9988/lean-three-marked-rows/CheckMarks.lean"
+  },
   "twin-free": {
     "level": "partial",
     "sha256": "b7c9c8353c302f72deacfc7f48b6393446cb7d4a3c3689c2d2d80d70ffe81ec7",

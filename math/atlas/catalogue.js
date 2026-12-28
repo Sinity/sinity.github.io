@@ -281,9 +281,9 @@ const catalogue = {
       "title": "Eight rows need three marked rows",
       "group": "choices",
       "claim": "For up to seven groups, a computer found a short certificate for the bound 2dⁿ. It writes the difference as a sum of terms that cannot be negative. Can the same kind of certificate settle eight groups? Not in the same form. Every certificate for eight groups needs a term with correction factors in at least three different groups. Up to seven groups, two were enough.",
-      "status": "<b>Written proof, not in Lean:</b> the need for three groups. <b>Computation:</b> the identity with 19 terms, checked exactly in all 75 cases. <b>Open:</b> the bound for eight groups.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/7f7698f21233cf6bc42143d6c8eb94a8be49be69/paper/three-marked-rows.tex",
-      "lean": false,
+      "status": "<b>Lean</b> proves that short certificates need three marked rows at eight rows, and verifies the general ring formula and the table of lower bounds. The identity with 19 terms was checked by exact computation in 75 cases. This does not settle the general bound for eight rows.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/0ed89a03798b183350496255c7c700200ece9988/lean-three-marked-rows/CheckMarks.lean",
+      "lean": true,
       "pdf": "../papers/three-marked-rows.pdf",
       "record": "",
       "context": "Here T is the value of one term. If a term has correction factors in at most two groups, this inequality holds for it. So it would hold for a sum of such terms too."

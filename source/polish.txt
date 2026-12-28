@@ -1458,8 +1458,8 @@ Dla co najwyżej siedmiu grup komputer znalazł krótki certyfikat dla granicy 2
 This holds even if the certificate only has to prove some positive bound. If every half of a group clashes with at most one other half, three are enough: the paper gives an exact identity with 19 terms. Certificates with larger terms are not excluded.
 Dotyczy to nawet certyfikatów, które mają dowieść jakiejkolwiek dodatniej granicy. Gdy każda połowa grupy wchodzi w konflikt z najwyżej jedną inną połową, trzy wystarczają: praca podaje dokładną tożsamość z 19 składnikami. Certyfikatów z większymi składnikami praca nie wyklucza.
 
-<b>Written proof, not in Lean:</b> the need for three groups. <b>Computation:</b> the identity with 19 terms, checked exactly in all 75 cases. <b>Open:</b> the bound for eight groups.
-<b>Dowód na piśmie, nie w Leanie:</b> konieczność trzech grup. <b>Obliczenia:</b> tożsamość z 19 składnikami, sprawdzona dokładnie we wszystkich 75 przypadkach. <b>Otwarte:</b> granica dla ośmiu grup.
+<b>Lean</b> proves that short certificates need three marked rows at eight rows, and verifies the general ring formula and the table of lower bounds. The identity with 19 terms was checked by exact computation in 75 cases. This does not settle the general bound for eight rows.
+<b>Lean</b> potwierdza, że przy ośmiu rzędach krótki certyfikat wymaga trzech zaznaczonych rzędów. Sprawdza też ogólny wzór dla pierścienia i tabelę dolnych ograniczeń. Tożsamość z 19 składnikami sprawdzono dokładnie w 75 przypadkach. Ogólne oszacowanie dla ośmiu rzędów nie wynika z tego dowodu.
 
 One of the two systems in the proof. Each pair of dots is a group cut into halves, and lines are clashes. Four groups form a ring and four have no clashes. The other system has no clashes at all.
 Jeden z dwóch układów z dowodu. Każda para kropek to grupa podzielona na połowy, a linie to konflikty. Cztery grupy tworzą krąg, a cztery nie mają konfliktów. Drugi układ nie ma żadnych konfliktów.

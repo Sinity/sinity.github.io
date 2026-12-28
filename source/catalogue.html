@@ -678,11 +678,12 @@
         <h3>Eight rows need three marked rows</h3>
         <p class="claim">For up to seven groups, a computer found a short certificate for the bound 2dⁿ. It writes the difference as a sum of terms that cannot be negative. Can the same kind of certificate settle eight groups? Not in the same form. Every certificate for eight groups needs a term with correction factors in at least three different groups. Up to seven groups, two were enough.</p>
         <p class="more">This holds even if the certificate only has to prove some positive bound. If every half of a group clashes with at most one other half, three are enough: the paper gives an exact identity with 19 terms. Certificates with larger terms are not excluded.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the need for three groups. <b>Computation:</b> the identity with 19 terms, checked exactly in all 75 cases. <b>Open:</b> the bound for eight groups.</p>
+        <p class="status"><b>Lean</b> proves that short certificates need three marked rows at eight rows, and verifies the general ring formula and the table of lower bounds. The identity with 19 terms was checked by exact computation in 75 cases. This does not settle the general bound for eight rows.</p>
         <p class="links">
           <a href="papers/three-marked-rows.pdf" aria-label="Paper (PDF): Eight rows need three marked rows">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/7f7698f21233cf6bc42143d6c8eb94a8be49be69/paper/three-marked-rows.tex" aria-label="Source 7f7698f: Eight rows need three marked rows">Source 7f7698f</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/7f7698f21233cf6bc42143d6c8eb94a8be49be69/computations/three-marked-rows" aria-label="Exact checks: Eight rows need three marked rows">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/0ed89a03798b183350496255c7c700200ece9988/lean-three-marked-rows/CheckMarks.lean" aria-label="Lean code: Eight rows need three marked rows">Lean code</a>
         </p>
       </div>
     </article>
