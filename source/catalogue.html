@@ -1003,12 +1003,13 @@
         <h3>Partial independent transversals and the ring</h3>
         <p class="claim">We may now skip rows. Each row has 2d vertices and each vertex has at most d neighbours in other rows. A legal choice of k vertices has weight (t/d)ᵏ. For 0 &lt; t ≤ 4.54 the ring has the smallest total weight. For at least three rows it is the only minimizer up to relabelling.</p>
         <p class="more">The worst possible probability of using one specified row drops from above 0.67 to below 0.19 at an activity near 4.5373. The global comparison survives this drop.</p>
-        <p class="status"><b>Lean</b> verifies both comparisons up to the threshold near 3.07087 and failure of the single-row bound beyond it. A separate proof computes the total and empty-row probability for split rings with at least two rows. Equality cases, the extension to 4.54 and the full single-row formula have written proofs with exact computations.</p>
+        <p class="status"><b>Lean</b> verifies both comparisons through the threshold near 3.07087, failure of the single-row bound beyond it and the split-ring formulas for n ≥ 2. For n ≥ 3 up to that threshold only one ring minimizes the total after removing zero masses. The extension to 4.54 and the full single-row formula have written proofs.</p>
         <p class="links">
           <a href="papers/partial-transversals.pdf">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/22abdfe8c82eab55edeb95f4c7c1cb6780142f11/computations/partial-transversals">Source 22abdfe</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/22abdfe8c82eab55edeb95f4c7c1cb6780142f11/lean-two-inequalities/CheckActivity.lean">Lean 22abdfe</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/c89a926fa5484442863b0a53cbb797f000c3aee1/lean-partial-counts/CheckRing.lean" aria-label="Lean ring formulas: Partial independent transversals and the ring">Lean ring formulas</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/8e8657b1dc13856f77b946ffb6d826122fe0b8ff/lean-partial-counts/CheckTotal.lean">Lean total equality</a>
         </p>
       </div>
     </article>
@@ -1018,13 +1019,14 @@
         <h3>Partial independent transversals of a fixed size</h3>
         <p class="claim">Choose one item in each of k groups and leave the other groups empty. Take all systems of n groups with 2d items in which every item has at most d clashes. The ring allows the fewest such choices without clashes, for every k from 3 to about 0.407 n. For k = 6 this holds for every n.</p>
         <p class="more">Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.</p>
-        <p class="status"><b>Lean</b> verifies the split-ring counts, the bounds and local equality criteria for k = 3 at n ≥ 3 and k = 4 at n ≥ 5, and a general bound under a stricter conflict limit. The component description, full range and general stability results have written proofs.</p>
+        <p class="status"><b>Lean</b> verifies split-ring counts, a general bound under a stricter conflict limit and the bounds with all equality cases for k = 3 at n ≥ 3 and k = 4 at n ≥ 5. Rings of length at least three may occur in both cases. Saturated pairs are allowed only for k = 3. The full range and general stability results have written proofs.</p>
         <p class="links">
           <a href="papers/partial-counts.pdf" aria-label="Paper (PDF): Partial independent transversals of a fixed size">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/3a14a0f50100141ed598bff23ca8614ac587ff3d/lean-partial-counts/ExactRows.lean" aria-label="Lean code: Partial independent transversals of a fixed size">Lean code</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/92b1da5d2afb43d230f39db26673902c7590f08b/paper/partial-counts.tex" aria-label="Source 92b1da5: Partial independent transversals of a fixed size">Source 92b1da5</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/92b1da5d2afb43d230f39db26673902c7590f08b/computations/partial-counts" aria-label="Exact checks: Partial independent transversals of a fixed size">Exact checks</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/6397abe10f4ec0c4092c58cf8b49d4f850e135d3/lean-partial-counts/CheckRing.lean" aria-label="Lean ring formulas: Partial independent transversals of a fixed size">Lean ring formulas</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/8e8657b1dc13856f77b946ffb6d826122fe0b8ff/lean-partial-counts/CheckTotal.lean">Lean components</a>
         </p>
       </div>
     </article>

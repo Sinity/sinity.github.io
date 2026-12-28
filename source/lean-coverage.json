@@ -83,12 +83,12 @@
   "partial-counts": {
     "level": "partial",
     "sha256": "d5e18ebe756b9fc7882680da5673eada3bd152c7773d76c00fe293885e15fe34",
-    "source": "https://github.com/Sinity/independent-transversals/blob/6397abe10f4ec0c4092c58cf8b49d4f850e135d3/lean-partial-counts/CheckRing.lean"
+    "source": "https://github.com/Sinity/independent-transversals/blob/8e8657b1dc13856f77b946ffb6d826122fe0b8ff/lean-partial-counts/CheckTotal.lean"
   },
   "partial-transversals": {
     "level": "partial",
     "sha256": "9ff70f3e0d003dcdf802d76ccbdd16a6469c582b42c15fa9489cd8f0b8785abe",
-    "source": "https://github.com/Sinity/independent-transversals/blob/c89a926fa5484442863b0a53cbb797f000c3aee1/lean-partial-counts/CheckRing.lean"
+    "source": "https://github.com/Sinity/independent-transversals/blob/8e8657b1dc13856f77b946ffb6d826122fe0b8ff/lean-partial-counts/CheckTotal.lean"
   },
   "quasilocality": {
     "level": "partial",

@@ -1092,8 +1092,8 @@ Częściowe transwersale niezależne i pierścień
 We may now skip rows. Each row has 2d vertices and each vertex has at most d neighbours in other rows. A legal choice of k vertices has weight (t/d)ᵏ. For 0 &lt; t ≤ 4.54 the ring has the smallest total weight. For at least three rows it is the only minimizer up to relabelling.
 Można teraz pomijać wiersze. W każdym jest 2d wierzchołków, a każdy wierzchołek ma najwyżej d sąsiadów w innych wierszach. Poprawny wybór k wierzchołków ma wagę (t/d)ᵏ. Dla 0 &lt; t ≤ 4,54 pierścień ma najmniejszą sumę wag. Przy co najmniej trzech wierszach osiąga minimum jako jedyny z dokładnością do zmiany oznaczeń.
 
-<b>Lean</b> verifies both comparisons up to the threshold near 3.07087 and failure of the single-row bound beyond it. A separate proof computes the total and empty-row probability for split rings with at least two rows. Equality cases, the extension to 4.54 and the full single-row formula have written proofs with exact computations.
-<b>Lean</b> potwierdza oba porównania do progu w pobliżu 3,07087 oraz zawodność ograniczenia dla pojedynczego wiersza powyżej tego progu. Osobny dowód wyznacza sumę wag i prawdopodobieństwo pominięcia wiersza w pierścieniach mających co najmniej dwa wiersze podzielone na połówki. Przypadki równości, rozszerzenie do 4,54 i pełny wzór dla jednego wiersza mają dowody pisemne z dokładnymi obliczeniami.
+<b>Lean</b> verifies both comparisons through the threshold near 3.07087, failure of the single-row bound beyond it and the split-ring formulas for n ≥ 2. For n ≥ 3 up to that threshold only one ring minimizes the total after removing zero masses. The extension to 4.54 and the full single-row formula have written proofs.
+<b>Lean</b> potwierdza oba porównania do progu około 3,07087, zawodność ograniczenia dla jednego wiersza powyżej progu i wzory dla pierścieni przy n ≥ 2. Dla n ≥ 3 do tego progu po usunięciu etykiet o zerowej masie sumę wag minimalizuje wyłącznie pojedynczy pierścień. Rozszerzenie do 4,54 i pełny wzór dla jednego wiersza mają dowody na papierze.
 
 A ring of three rows with two vertices each. Dashed lines mark conflicts. The two gold vertices form a legal partial choice.
 Pierścień trzech wierszy po dwa wierzchołki. Przerywane linie oznaczają konflikty. Dwa złote wierzchołki tworzą poprawny wybór częściowy.
@@ -1380,8 +1380,8 @@ Wybierz po jednym elemencie z k grup, a pozostałe grupy zostaw puste. Weź wszy
 Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.
 Do 0,407 n minimum osiągają tylko kręgi, kilka kręgów obok siebie oraz pary grup z pełnymi konfliktami, o ile każda część ma więcej niż k/2 grup. Dowód pokazuje też, o ile większa jest liczba wyborów w układzie, który się od nich różni.
 
-<b>Lean</b> verifies the split-ring counts, the bounds and local equality criteria for k = 3 at n ≥ 3 and k = 4 at n ≥ 5, and a general bound under a stricter conflict limit. The component description, full range and general stability results have written proofs.
-<b>Lean</b> potwierdza liczby wyborów w pierścieniu o dwóch połówkach w każdym rzędzie, oszacowania i lokalne warunki równości dla k = 3 przy n ≥ 3 i k = 4 przy n ≥ 5 oraz ogólne ograniczenie przy ostrzejszym limicie konfliktów. Opis składowych, pełny zakres i ogólne wyniki o stabilności mają dowody pisemne.
+<b>Lean</b> verifies split-ring counts, a general bound under a stricter conflict limit and the bounds with all equality cases for k = 3 at n ≥ 3 and k = 4 at n ≥ 5. Rings of length at least three may occur in both cases. Saturated pairs are allowed only for k = 3. The full range and general stability results have written proofs.
+<b>Lean</b> potwierdza liczby wyborów w pierścieniu, ogólne oszacowanie przy ostrzejszym ograniczeniu konfliktów oraz oszacowania ze wszystkimi przypadkami równości dla k = 3 przy n ≥ 3 i k = 4 przy n ≥ 5. W obu przypadkach mogą wystąpić pierścienie długości co najmniej trzy. Pary nasycone są dozwolone tylko dla k = 3. Pełny zakres i ogólne wyniki o stabilności mają dowody na papierze.
 
 A ring of 30 groups with d = 1. Each bar shows how many choices use exactly k groups, for k from 1 to 30, on a logarithmic scale. For the red bars the ring is proved to be the minimum.
 Krąg 30 grup z d = 1. Każdy słupek pokazuje, ile wyborów używa dokładnie k grup, dla k od 1 do 30, w skali logarytmicznej. Dla czerwonych słupków udowodniono, że krąg daje minimum.
@@ -2678,3 +2678,9 @@ Dowód pisemny. Dokładne obliczenia obejmują wszystkie macierze o rozmiarach o
 
 Source f33eb36
 Źródło f33eb36
+
+Lean total equality
+Lean — równość dla sumy wag
+
+Lean components
+Lean — składowe
