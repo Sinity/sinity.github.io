@@ -781,6 +781,30 @@ const catalogue = {
       "context": "D is the total dependence: how far the process is from independent bits with the same densities. I₂ adds up the information that each pair shares, and s is the sum of the variances of the bits. C is the same constant for all processes."
     },
     {
+      "slug": "remote-past",
+      "title": "The remote past of a stationary determinantal process",
+      "group": "entropy",
+      "claim": "On the line, prediction is continuous at almost every past exactly when the symbol and its complement have positive geometric means. This excludes the two deterministic laws.",
+      "status": "<b>Written proofs, not in Lean:</b> the continuity, entropy and order results. <b>Computation:</b> exact comparisons for 56 finite conditional laws.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/67a587897994e90adbf293949240847b98e05025/remote-past.tex",
+      "lean": false,
+      "pdf": "../papers/remote-past.pdf",
+      "record": "",
+      "context": "Keep the recent bits. Force all earlier bits to be ones, then try all zeros. The two predictions bound what any earlier history can do. For almost every sampled past the bounds meet in the limit precisely under the displayed condition, apart from deterministic laws."
+    },
+    {
+      "slug": "odds",
+      "title": "When is determinantal prediction continuous?",
+      "group": "entropy",
+      "claim": "Hide one bit and observe all the others. In every dimension a polynomial test tells when prediction is continuous almost surely. Two tests on sets of frequencies tell when it is continuous everywhere.",
+      "status": "<b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Computation:</b> exact checks on a 3 × 3 square.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/7f20a97bba877f8ed3e6b7d70d55bf7d9ba96db3/odds.tex",
+      "lean": false,
+      "pdf": "../papers/odds.pdf",
+      "record": "",
+      "context": "Every finite window of the pictured pattern leaves predictions arbitrarily close to zero and others at least 1/64. Yet almost every exterior drawn from the process is a point of continuity."
+    },
+    {
       "slug": "quasilocality",
       "title": "Finite-range determinantal processes on the line are quasi-local",
       "group": "entropy",

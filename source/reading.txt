@@ -769,3 +769,23 @@ Number the path from left to right. The three pairs shown are precisely its maxi
 Ponumeruj ścieżkę od lewej do prawej. Podane trzy pary to wszystkie jej maksymalne zbiory niezależne. Żadna para nie zawiera sąsiadów i do żadnej nie można dodać kolejnego wierzchołka.
 In any graph, two vertices are adjacent exactly when no maximal independent set contains them both. The proof records which sets contain each vertex and counts the possible records.
 W dowolnym grafie dwa wierzchołki są sąsiadami dokładnie wtedy, gdy żaden maksymalny zbiór niezależny nie zawiera ich obu. Dowód polega na zliczaniu możliwych list zbiorów zawierających dany wierzchołek.
+
+remote-past
+Two ways to continue a past
+Dwa skrajne przedłużenia przeszłości
+GM(f) · GM(1 − f) > 0
+GM(f) · GM(1 − f) > 0
+Keep the recent bits. Force all earlier bits to be ones, then try all zeros. The two predictions bound what any earlier history can do. For almost every sampled past the bounds meet in the limit precisely under the displayed condition, apart from deterministic laws.
+Zachowujemy ostatnie bity. Wcześniejsze zastępujemy najpierw samymi jedynkami, potem samymi zerami. Wyniki ograniczają prognozę dla każdej wcześniejszej historii. Dla prawie każdej wylosowanej przeszłości granice są równe dokładnie przy podanym warunku, poza przypadkami deterministycznymi.
+GM is the geometric mean. Both logarithms must have finite integrals. The criterion concerns the usual past on the integer line.
+GM oznacza średnią geometryczną. Całki z obu logarytmów muszą być skończone. Kryterium dotyczy zwykłego porządku na prostej całkowitoliczbowej.
+
+odds
+An exceptional row
+Wyjątkowy wiersz
+f(x,y) = (1 − cos x − cos y)² / 16
+f(x,y) = (1 − cos x − cos y)² / 16
+Every finite window of the pictured pattern leaves predictions arbitrarily close to zero and others at least 1/64. Yet almost every exterior drawn from the process is a point of continuity.
+W każdym skończonym oknie pokazanego wzoru możliwe są prognozy dowolnie bliskie zeru oraz prognozy wynoszące co najmniej 1/64. Mimo to prawie każde otoczenie wylosowane z procesu jest punktem ciągłości.
+For a nondeterministic law, almost sure continuity holds exactly when some nonzero trigonometric polynomial h makes |h|² / (f(1 − f)) integrable. Lyons and Steif gave this same test for the strong full K property.
+Dla procesu niedeterministycznego ciągłość prawie na pewno zachodzi dokładnie wtedy, gdy dla pewnego niezerowego wielomianu trygonometrycznego h funkcja |h|² / (f(1 − f)) jest całkowalna. Lyons i Steif podali ten sam warunek dla własności strong full K.

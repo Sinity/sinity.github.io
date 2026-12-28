@@ -2105,3 +2105,45 @@ Wynik wyklucza oba ograniczenia z pytania 24 Cambie i Wagnera. Praca obejmuje te
 
 Source 4290d7f
 Źródło 4290d7f
+
+@The remote past of a stationary determinantal process
+Odległa przeszłość stacjonarnego procesu determinantalnego
+
+Two histories share their last five bits. The earlier bits are all zeros in one history and all ones in the other.
+Dwie historie mają te same ostatnie pięć bitów. Wcześniej w jednej występują same zera, a w drugiej same jedynki.
+
+How much can the distant past change the prediction of the next bit?
+Jak bardzo odległa przeszłość może zmienić prognozę kolejnego bitu?
+
+On the line, prediction is continuous at almost every past exactly when the symbol and its complement have positive geometric means. This excludes the two deterministic laws.
+Na prostej prognoza jest ciągła dla prawie każdej przeszłości dokładnie wtedy, gdy zarówno symbol, jak i jego dopełnienie mają dodatnie średnie geometryczne. Pomijamy dwa przypadki deterministyczne.
+
+Under this condition the entropy bounds from extreme continuations converge to the entropy rate. In the plane, changing which coordinate comes first can make the influence of a forced remote past disappear.
+Przy tym założeniu oszacowania entropii ze skrajnych przedłużeń zbiegają do tempa entropii. Na płaszczyźnie zmiana kolejności współrzędnych może sprawić, że narzucenie odległej przeszłości przestanie wpływać na prognozę.
+
+<b>Written proofs, not in Lean:</b> the continuity, entropy and order results. <b>Computation:</b> exact comparisons for 56 finite conditional laws.
+<b>Dowody na piśmie, nie w Leanie:</b> wyniki o ciągłości, entropii i porządku. <b>Obliczenia:</b> dokładne porównania dla 56 skończonych rozkładów warunkowych.
+
+Source 67a5878
+Źródło 67a5878
+
+@When is determinantal prediction continuous?
+Kiedy prognoza w procesie determinantalnym jest ciągła?
+
+A square grid of ones with zeros along the middle row and a missing bit at the centre.
+Kwadratowa siatka jedynek z zerami w środkowym wierszu i brakującym bitem w środku.
+
+Even if the pattern extends arbitrarily far, the spread in the prediction stays at least 1/64.
+Nawet gdy wzór sięga dowolnie daleko, rozpiętość prognoz wynosi co najmniej 1/64.
+
+Hide one bit and observe all the others. In every dimension a polynomial test tells when prediction is continuous almost surely. Two tests on sets of frequencies tell when it is continuous everywhere.
+Ukrywamy jeden bit i obserwujemy wszystkie pozostałe. W każdym wymiarze warunek wielomianowy rozstrzyga, kiedy prognoza jest ciągła prawie na pewno. Dwa warunki na zbiory częstości rozstrzygają, kiedy jest ciągła wszędzie.
+
+For smooth symbols on the line the two properties coincide. In the plane even a kernel of range two can give an exception along a single row of zeros.
+Dla gładkich symboli na prostej obie własności są równoważne. Na płaszczyźnie nawet jądro o zasięgu dwóch kroków dopuszcza wyjątek wzdłuż jednego wiersza zer.
+
+<b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Computation:</b> exact checks on a 3 × 3 square.
+<b>Dowody na piśmie, nie w Leanie:</b> oba kryteria i przykłady. <b>Obliczenia:</b> dokładne sprawdzenie na kwadracie 3 × 3.
+
+Source 7f20a97
+Źródło 7f20a97

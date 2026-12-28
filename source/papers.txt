@@ -80,3 +80,5 @@ ordered-laws               independent-transversals  paper/ordered-laws.pdf
 cylinder-packing           independent-transversals  paper/cylinder-packing.pdf
 rotation-race              words-from-lists          papers/rotation/rotation-race.pdf
 twin-free                  independent-sets          twin-free/twin-free.pdf
+remote-past                determinantal-entropy     remote-past.pdf
+odds                       determinantal-entropy     odds.pdf

@@ -208,6 +208,8 @@
       <li><a href="#short-memory"><span class="plate sky"><img src="../figures/short-memory.svg" alt=""></span><span>The price of a short memory for one-dependent bits</span></a><span class="pdf"><a href="papers/short-memory.pdf" aria-label="PDF: The price of a short memory for one-dependent bits">PDF</a></span></li>
       <li><a href="#fresh-reads"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>The exact price of predicting from a few fresh reads</span></a><span class="pdf"><a href="papers/fresh-reads.pdf" aria-label="PDF: The exact price of predicting from a few fresh reads">PDF</a></span></li>
       <li><a href="#pair-information"><span class="plate sky"><img src="../figures/pair-information.svg" alt=""></span><span>Pair information of determinantal processes</span></a><span class="pdf"><a href="papers/pair-information.pdf" aria-label="PDF: Pair information of determinantal processes">PDF</a></span></li>
+      <li><a href="#remote-past"><span class="plate sky"><img src="../figures/remote-past.svg" alt=""></span><span>The remote past of a stationary determinantal process</span></a><span class="pdf"><a href="papers/remote-past.pdf" aria-label="PDF: The remote past of a stationary determinantal process">PDF</a></span></li>
+      <li><a href="#odds"><span class="plate sky"><img src="../figures/odds.svg" alt=""></span><span>When is determinantal prediction continuous?</span></a><span class="pdf"><a href="papers/odds.pdf" aria-label="PDF: When is determinantal prediction continuous?">PDF</a></span></li>
       <li><a href="#quasilocality"><span class="plate sky"><img src="../figures/quasilocality.svg" alt=""></span><span>Finite-range determinantal processes on the line are quasi-local</span></a><span class="pdf"><a href="papers/quasilocality.pdf" aria-label="PDF: Finite-range determinantal processes on the line are quasi-local">PDF</a></span></li>
       <li><a href="#finite-range"><span class="plate sky"><img src="../figures/finite-range.svg" alt=""></span><span>Determinantal processes of finite range forget exponentially fast</span></a><span class="pdf"><a href="papers/finite-range.pdf" aria-label="PDF: Determinantal processes of finite range forget exponentially fast">PDF</a></span></li>
       <li><a href="#variance"><span class="plate sea"><img src="../figures/variance.svg" alt=""></span><span>A degree-sequence lower bound for hard-core variance</span></a><span class="pdf"><a href="papers/hard-core-variance.pdf" aria-label="PDF: A degree-sequence lower bound for hard-core variance">PDF</a></span></li>
@@ -1315,6 +1317,34 @@
         <p class="links">
           <a href="papers/pair-information.pdf" aria-label="Paper (PDF): Pair information of determinantal processes">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/pair-information.tex" aria-label="Source 47919c9: Pair information of determinantal processes">Source 47919c9</a>
+        </p>
+      </div>
+    </article>
+    <article id="remote-past">
+      <figure><div class="plate sky"><img src="../figures/remote-past.svg" alt="Two histories share their last five bits. The earlier bits are all zeros in one history and all ones in the other."></div><figcaption>How much can the distant past change the prediction of the next bit?</figcaption></figure>
+      <div>
+        <h3>The remote past of a stationary determinantal process</h3>
+        <p class="claim">On the line, prediction is continuous at almost every past exactly when the symbol and its complement have positive geometric means. This excludes the two deterministic laws.</p>
+        <p class="more">Under this condition the entropy bounds from extreme continuations converge to the entropy rate. In the plane, changing which coordinate comes first can make the influence of a forced remote past disappear.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> the continuity, entropy and order results. <b>Computation:</b> exact comparisons for 56 finite conditional laws.</p>
+        <p class="links">
+          <a href="papers/remote-past.pdf" aria-label="Paper (PDF): The remote past of a stationary determinantal process">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/67a587897994e90adbf293949240847b98e05025/remote-past.tex" aria-label="Source 67a5878: The remote past of a stationary determinantal process">Source 67a5878</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/67a587897994e90adbf293949240847b98e05025/past_check.py" aria-label="Exact checks: The remote past of a stationary determinantal process">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="odds">
+      <figure><div class="plate sky"><img src="../figures/odds.svg" alt="A square grid of ones with zeros along the middle row and a missing bit at the centre."></div><figcaption>Even if the pattern extends arbitrarily far, the spread in the prediction stays at least 1/64.</figcaption></figure>
+      <div>
+        <h3>When is determinantal prediction continuous?</h3>
+        <p class="claim">Hide one bit and observe all the others. In every dimension a polynomial test tells when prediction is continuous almost surely. Two tests on sets of frequencies tell when it is continuous everywhere.</p>
+        <p class="more">For smooth symbols on the line the two properties coincide. In the plane even a kernel of range two can give an exception along a single row of zeros.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Computation:</b> exact checks on a 3 × 3 square.</p>
+        <p class="links">
+          <a href="papers/odds.pdf" aria-label="Paper (PDF): When is determinantal prediction continuous?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/7f20a97bba877f8ed3e6b7d70d55bf7d9ba96db3/odds.tex" aria-label="Source 7f20a97: When is determinantal prediction continuous?">Source 7f20a97</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/7f20a97bba877f8ed3e6b7d70d55bf7d9ba96db3/odds/plane.py" aria-label="Exact checks: When is determinantal prediction continuous?">Exact checks</a>
         </p>
       </div>
     </article>
