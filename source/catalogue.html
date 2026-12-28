@@ -190,6 +190,9 @@
       <li><a href="#cubes"><span class="plate sea"><img src="../figures/cubes.svg" alt=""></span><span>Uniform cubical trees and the probability of collapse</span></a><span class="pdf"><a href="papers/cubes.pdf" aria-label="PDF: Uniform cubical trees and the probability of collapse">PDF</a></span></li>
       <li><a href="#covers"><span class="plate sea"><img src="../figures/covers.svg" alt=""></span><span>Covers and connected covers in regular linear hypergraphs</span></a><span class="pdf"><a href="papers/covers.pdf" aria-label="PDF: Covers and connected covers in regular linear hypergraphs">PDF</a></span></li>
       <li><a href="#one-out"><span class="plate sea"><img src="../figures/one-out.svg" alt=""></span><span>The permanent of a random 1-out complex</span></a><span class="pdf"><a href="papers/one-out.pdf" aria-label="PDF: The permanent of a random 1-out complex">PDF</a></span></li>
+      <li><a href="#transition"><span class="plate sea"><img src="../figures/transition.svg" alt=""></span><span>Torsion in sparse random complexes on both sides of the transition</span></a><span class="pdf"><a href="papers/transition.pdf" aria-label="PDF: Torsion in sparse random complexes on both sides of the transition">PDF</a></span></li>
+      <li><a href="#finite-groups"><span class="plate sea"><img src="../figures/finite-groups.svg" alt=""></span><span>Finite abelian groups in the homology of sparse random complexes</span></a><span class="pdf"><a href="papers/groups.pdf" aria-label="PDF: Finite abelian groups in the homology of sparse random complexes">PDF</a></span></li>
+      <li><a href="#cocycles"><span class="plate sea"><img src="../figures/cocycles.svg" alt=""></span><span>Cocycles of random 1-out complexes</span></a><span class="pdf"><a href="papers/cocycles.pdf" aria-label="PDF: Cocycles of random 1-out complexes">PDF</a></span></li>
       <li><a href="#torsion"><span class="plate sea"><img src="../figures/torsion.svg" alt=""></span><span>The torsion of uniform hypertrees</span></a><span class="pdf"><a href="papers/torsion.pdf" aria-label="PDF: The torsion of uniform hypertrees">PDF</a></span></li>
       <li><a href="#binary"><span class="plate sea"><img src="../figures/binary.svg" alt=""></span><span>The binary homology of determinantal hypertrees</span></a><span class="pdf"><a href="papers/binary.pdf" aria-label="PDF: The binary homology of determinantal hypertrees">PDF</a></span></li>
       <li><a href="#rates"><span class="plate sky"><img src="../figures/rates.svg" alt=""></span><span>Rényi entropy rates of stationary determinantal processes</span></a><span class="pdf"><a href="papers/rates.pdf" aria-label="PDF: Rényi entropy rates of stationary determinantal processes">PDF</a></span></li>
@@ -1036,6 +1039,48 @@
           <a href="papers/one-out.pdf" aria-label="Paper (PDF): The permanent of a random 1-out complex">Paper (PDF)</a>
           <a href="https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/one-out.tex" aria-label="Source af2f338: The permanent of a random 1-out complex">Source af2f338</a>
           <a href="https://github.com/Sinity/hypertrees/tree/af2f338f12a03cec56cb57c690acdd8b18372fa8/computations/one-out" aria-label="Exact checks: The permanent of a random 1-out complex">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="transition">
+      <figure><div class="plate sea"><img src="../figures/transition.svg" alt="A pentagon with gold sides and a white star formed by its diagonals."></div><figcaption>Take the triangle at each corner. Each gold edge occurs twice and each white one once. The white star is the boundary of the band modulo 2.</figcaption></figure>
+      <div>
+        <h3>Torsion in sparse random complexes on both sides of the transition</h3>
+        <p class="claim">Join every pair of n points and keep each possible triangle independently with probability c/n. Can twice a loop be the boundary of an integer combination of triangles when the loop itself cannot? Below the threshold for large top homology, with high probability no such loop exists, even after deleting any set of triangles.</p>
+        <p class="more">At every fixed c above the threshold, the probability of a direct summand of order 2 stays bounded away from zero. Xu proved the existence of 2-torsion with positive probability for c ≥ 58/5. In dimensions 3 and higher, above the corresponding threshold, a summand of order 2 occurs with high probability.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the bounds on both sides. <b>Open:</b> the behaviour in the critical window.</p>
+        <p class="links">
+          <a href="papers/transition.pdf" aria-label="Paper (PDF): Torsion in sparse random complexes on both sides of the transition">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/49143a72617c1f6f1d915abe1379eaee1896dda2/transition.tex" aria-label="Source 49143a7: Torsion in sparse random complexes on both sides of the transition">Source 49143a7</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/49143a72617c1f6f1d915abe1379eaee1896dda2/computations/transition/check.py" aria-label="Checks and examples: Torsion in sparse random complexes on both sides of the transition">Checks and examples</a>
+        </p>
+      </div>
+    </article>
+    <article id="finite-groups">
+      <figure><div class="plate sea"><img src="../figures/finite-groups.svg" alt="Two strips of four triangles with numbered vertices. Each strip returns to its first vertex."></div><figcaption>Identify equal numbers and add the triangle with vertices 0, 1 and 2. These two strips and the extra triangle give a pattern of 9 triangles on 7 vertices.</figcaption></figure>
+      <div>
+        <h3>Finite abelian groups in the homology of sparse random complexes</h3>
+        <p class="claim">Choose any finite abelian group. In every sufficiently high fixed dimension, a sparse random complex above the homology threshold contains that group as a direct summand of its integral homology with high probability.</p>
+        <p class="more">The group of order 3 illustrates how dimension matters. Dimension 5 suffices for high probability. In dimension 4 the proof gives a positive lower bound on the probability as the number of vertices grows.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> lower bounds on the number of summands or the probability of finding one.</p>
+        <p class="links">
+          <a href="papers/groups.pdf" aria-label="Paper (PDF): Finite abelian groups in the homology of sparse random complexes">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/284f8970dad77cea07b72e0d4abe6e4b442ed011/groups.tex" aria-label="Source 284f897: Finite abelian groups in the homology of sparse random complexes">Source 284f897</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/284f8970dad77cea07b72e0d4abe6e4b442ed011/computations/groups/check.py" aria-label="Checks and examples: Finite abelian groups in the homology of sparse random complexes">Checks and examples</a>
+        </p>
+      </div>
+    </article>
+    <article id="cocycles">
+      <figure><div class="plate sea"><img src="../figures/cocycles.svg" alt="Two triangles share a horizontal edge. Arrows point from the two gold edges into the upper triangle."></div><figcaption>An isolated pair. Both gold edges choose the upper triangle. No other edge chooses it, and neither gold edge lies in any other chosen triangle.</figcaption></figure>
+      <div>
+        <h3>Cocycles of random 1-out complexes</h3>
+        <p class="claim">Each edge on n points picks a triangle containing it, uniformly and independently. How many ways can we mark edges so that every chosen triangle has an even number of marks? The logarithm of the expected count grows linearly in n. This confirms the sharper estimate suggested by Linial and Peled.</p>
+        <p class="more">Marking the edges across any cut always works. Even after accounting for cuts, the number of independent binary choices is typically of order n. Mészáros had proved a subquadratic bound for the logarithm.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the linear bounds and the estimates in higher dimensions. <b>Open:</b> a limiting slope.</p>
+        <p class="links">
+          <a href="papers/cocycles.pdf" aria-label="Paper (PDF): Cocycles of random 1-out complexes">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/45c535f9256bcdbc728a5b0b4b3991f79f24f8bf/cocycles.tex" aria-label="Source 45c535f: Cocycles of random 1-out complexes">Source 45c535f</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/45c535f9256bcdbc728a5b0b4b3991f79f24f8bf/computations/oneout-homology/check.py" aria-label="Checks and examples: Cocycles of random 1-out complexes">Checks and examples</a>
         </p>
       </div>
     </article>

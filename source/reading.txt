@@ -669,3 +669,33 @@ These are the two orders used by one successful strategy. The second group revea
 Oto dwie kolejności używane przez jedną ze skutecznych strategii. Druga grupa zdradza wynik pierwszego rzutu. Obliczenie dla czterech grup pokazuje, że każda skuteczna strategia musi ujawnić ten bit, nawet jeśli korzysta z większej liczby kolejności.
 Join copies of the path end to end. In the complete order, keep only the groups from one copy. We can still read its first toss. Each copy contributes one independent bit, so each doubles the number of orders needed.
 Połączmy kopie ścieżki końcami. W całej kolejności zostawmy tylko grupy z jednej kopii. Nadal można odczytać wynik jej pierwszego rzutu. Każda kopia wnosi jeden niezależny bit, więc podwaja liczbę potrzebnych kolejności.
+
+transition
+Why five triangles help
+Po co nam pięć trójkątów
+2h = 0 &nbsp; · &nbsp; h ≠ 0
+2h = 0 &nbsp; · &nbsp; h ≠ 0
+Suppose the rest of the complex fills the white star modulo 2 and no other triangle uses a gold edge. Subtract that filling from the band, take the boundary over the integers and halve the coefficients. This gives a cycle h.
+Załóżmy, że reszta kompleksu wypełnia białą gwiazdę modulo 2 i żaden inny trójkąt nie zawiera złotej krawędzi. Odejmijmy to wypełnienie od wstęgi, weźmy brzeg nad liczbami całkowitymi i podzielmy współczynniki przez dwa. Otrzymamy cykl h.
+Every triangle has zero or two gold edges. Every boundary therefore has even total coefficient on them. The cycle uses all five with odd coefficients, so its class survives. Twice that class vanishes by construction.
+Każdy trójkąt ma zero lub dwie złote krawędzie. Suma współczynników na tych krawędziach jest więc parzysta dla każdego brzegu. Cykl ma na każdej z pięciu krawędzi nieparzysty współczynnik, więc jego klasa jest niezerowa. Jej dwukrotność znika z konstrukcji.
+
+finite-groups
+A triangle that adds three copies
+Trójkąt, który dodaje trzy kopie
+x + x + x = 0
+x + x + x = 0
+Follow the white zigzag in each strip. A value placed on its first directed edge changes sign at every step. After four triangles it has returned to the original value.
+Prześledźmy biały zygzak na każdym pasku. Wartość przypisana pierwszej skierowanej krawędzi zmienia znak przy każdym kroku. Po czterech trójkątach wraca do wartości początkowej.
+The strips give the three sides of the extra triangle the same value in cyclic order. Its boundary imposes the equation above. Longer systems of equations use repeated addition to obtain other orders.
+Dzięki paskom trzy boki dodatkowego trójkąta, czytane wzdłuż jego obwodu, mają jednakową wartość. Brzeg trójkąta narzuca powyższe równanie. Dłuższe układy równań pozwalają przez wielokrotne dodawanie uzyskać inne rzędy.
+
+cocycles
+One bit from two edges
+Jeden bit z dwóch krawędzi
+0 + 0 = 1 + 1 = 0 &nbsp; (mod 2)
+0 + 0 = 1 + 1 = 0 &nbsp; (mod 2)
+Mark the two gold edges together or leave both blank. Either decision preserves even parity in every chosen triangle. There are typically at least a constant times n isolated pairs.
+Zaznaczmy obie złote krawędzie albo żadną z nich. W obu przypadkach każdy wybrany trójkąt ma parzystą liczbę zaznaczeń. Liczba izolowanych par jest zwykle co najmniej równa pewnej dodatniej stałej razy n.
+Reserve one vertex and use only pairs away from it. These choices do not mark any edge at the reserved vertex. Every nonempty cut does, so distinct choices still count separately after we identify markings that differ by a cut.
+Odłóżmy jeden wierzchołek i użyjmy tylko par z dala od niego. Nie zaznaczymy żadnej krawędzi przy tym wierzchołku. Każdy niepusty przekrój zawiera taką krawędź, więc różne wybory pozostają różne także po utożsamieniu zaznaczeń, które różnią się o przekrój.

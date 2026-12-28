@@ -1892,3 +1892,69 @@ Dla każdej dodatniej liczby całkowitej k istnieje ścieżka o 16k elementach w
 
 <b>Computation:</b> a Python program checks all 2401 states on four groups. <b>Written proofs, not in Lean:</b> the sampling bound and the passage to any number of copies.
 <b>Obliczenia:</b> program w Pythonie sprawdza wszystkie 2401 stanów dla czterech grup. <b>Dowody na piśmie, nie w Leanie:</b> oszacowanie prawdopodobieństwa i przejście do dowolnej liczby kopii.
+
+Source 49143a7
+Źródło 49143a7
+
+@Torsion in sparse random complexes on both sides of the transition
+Torsja w rzadkich kompleksach losowych po obu stronach progu
+
+A pentagon with gold sides and a white star formed by its diagonals.
+Pięciokąt o złotych bokach z białą gwiazdą utworzoną przez przekątne.
+
+Take the triangle at each corner. Each gold edge occurs twice and each white one once. The white star is the boundary of the band modulo 2.
+Weźmy trójkąt przy każdym wierzchołku. Każda złota krawędź występuje dwa razy, a biała raz. Biała gwiazda jest brzegiem wstęgi modulo 2.
+
+Join every pair of n points and keep each possible triangle independently with probability c/n. Can twice a loop be the boundary of an integer combination of triangles when the loop itself cannot? Below the threshold for large top homology, with high probability no such loop exists, even after deleting any set of triangles.
+Połączmy każdą parę spośród n punktów i zachowajmy każdy możliwy trójkąt niezależnie z prawdopodobieństwem c/n. Czy dwukrotność pętli może być brzegiem całkowitej kombinacji trójkątów, choć sama pętla nim nie jest? Poniżej progu, przy którym górna grupa homologii osiąga duży wymiar, z dużym prawdopodobieństwem nie ma takiej pętli, nawet po usunięciu dowolnego zbioru trójkątów.
+
+At every fixed c above the threshold, the probability of a direct summand of order 2 stays bounded away from zero. Xu proved the existence of 2-torsion with positive probability for c ≥ 58/5. In dimensions 3 and higher, above the corresponding threshold, a summand of order 2 occurs with high probability.
+Dla każdego ustalonego c powyżej progu prawdopodobieństwo, że w rozkładzie grupy homologii na sumę prostą pojawi się składnik rzędu 2, jest oddzielone od zera. Xu wykazał, że dla c ≥ 58/5 z dodatnim prawdopodobieństwem występuje 2-torsja. W wymiarach od 3 wzwyż, powyżej odpowiedniego progu, taki składnik rzędu 2 występuje z dużym prawdopodobieństwem.
+
+<b>Written proof, not in Lean:</b> the bounds on both sides. <b>Open:</b> the behaviour in the critical window.
+<b>Dowód na piśmie, nie w Leanie:</b> oszacowania po obu stronach progu. <b>Otwarte:</b> zachowanie w oknie krytycznym.
+
+Source 284f897
+Źródło 284f897
+
+@Finite abelian groups in the homology of sparse random complexes
+Skończone grupy abelowe w homologiach rzadkich kompleksów losowych
+
+Two strips of four triangles with numbered vertices. Each strip returns to its first vertex.
+Dwa paski po cztery trójkąty z ponumerowanymi wierzchołkami. Każdy pasek wraca do pierwszego wierzchołka.
+
+Identify equal numbers and add the triangle with vertices 0, 1 and 2. These two strips and the extra triangle give a pattern of 9 triangles on 7 vertices.
+Utożsammy wierzchołki o tych samych numerach i dodajmy trójkąt o wierzchołkach 0, 1 i 2. Oba paski wraz z dodatkowym trójkątem tworzą układ 9 trójkątów na 7 wierzchołkach.
+
+Choose any finite abelian group. In every sufficiently high fixed dimension, a sparse random complex above the homology threshold contains that group as a direct summand of its integral homology with high probability.
+Wybierzmy dowolną skończoną grupę abelową. W każdym dostatecznie wysokim ustalonym wymiarze, powyżej progu homologicznego, grupa ta z dużym prawdopodobieństwem jest składnikiem sumy prostej w rozkładzie grupy homologii całkowitej rzadkiego kompleksu losowego.
+
+The group of order 3 illustrates how dimension matters. Dimension 5 suffices for high probability. In dimension 4 the proof gives a positive lower bound on the probability as the number of vertices grows.
+Na przykładzie grupy rzędu 3 widać znaczenie wymiaru. Wymiar 5 wystarcza, by uzyskać duże prawdopodobieństwo. W wymiarze 4 dowód daje dodatnie dolne ograniczenie prawdopodobieństwa przy rosnącej liczbie wierzchołków.
+
+<b>Written proof, not in Lean:</b> lower bounds on the number of summands or the probability of finding one.
+<b>Dowód na piśmie, nie w Leanie:</b> dolne ograniczenia liczby składników lub prawdopodobieństwa wystąpienia choć jednego.
+
+Source 45c535f
+Źródło 45c535f
+
+@Cocycles of random 1-out complexes
+Kocykle losowych kompleksów 1-out
+
+Two triangles share a horizontal edge. Arrows point from the two gold edges into the upper triangle.
+Dwa trójkąty mają wspólną poziomą krawędź. Strzałki prowadzą od dwóch złotych krawędzi do wnętrza górnego trójkąta.
+
+An isolated pair. Both gold edges choose the upper triangle. No other edge chooses it, and neither gold edge lies in any other chosen triangle.
+Izolowana para. Obie złote krawędzie wybierają górny trójkąt. Żadna inna krawędź go nie wybiera, a złote krawędzie nie należą do żadnego innego wybranego trójkąta.
+
+Each edge on n points picks a triangle containing it, uniformly and independently. How many ways can we mark edges so that every chosen triangle has an even number of marks? The logarithm of the expected count grows linearly in n. This confirms the sharper estimate suggested by Linial and Peled.
+Każda krawędź na n punktach wybiera niezależnie i jednostajnie jeden z zawierających ją trójkątów. Na ile sposobów można zaznaczyć krawędzie tak, by każdy wybrany trójkąt miał parzystą liczbę zaznaczeń? Logarytm wartości oczekiwanej tej liczby rośnie liniowo względem n. Potwierdza to dokładniejsze oszacowanie zaproponowane przez Liniala i Peleda.
+
+Marking the edges across any cut always works. Even after accounting for cuts, the number of independent binary choices is typically of order n. Mészáros had proved a subquadratic bound for the logarithm.
+Zaznaczenie wszystkich krawędzi przekroju zawsze działa. Nawet po uwzględnieniu przekrojów liczba niezależnych wyborów binarnych jest zwykle rzędu n. Mészáros udowodnił wcześniej podkwadratowe ograniczenie logarytmu.
+
+<b>Written proof, not in Lean:</b> the linear bounds and the estimates in higher dimensions. <b>Open:</b> a limiting slope.
+<b>Dowód na piśmie, nie w Leanie:</b> ograniczenia liniowe i oszacowania w wyższych wymiarach. <b>Otwarte:</b> istnienie granicy po podzieleniu przez n.
+
+Checks and examples
+Testy i przykłady

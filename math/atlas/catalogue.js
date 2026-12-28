@@ -565,6 +565,42 @@ const catalogue = {
       "context": "P is the number of assignments, D the number of edges. L is an average of a logarithm over the spectrum of a random tree, the limit of what one sees around an edge. For triangles the estimate is about 0.19."
     },
     {
+      "slug": "transition",
+      "title": "Torsion in sparse random complexes on both sides of the transition",
+      "group": "hypertrees",
+      "claim": "Join every pair of n points and keep each possible triangle independently with probability c/n. Can twice a loop be the boundary of an integer combination of triangles when the loop itself cannot? Below the threshold for large top homology, with high probability no such loop exists, even after deleting any set of triangles.",
+      "status": "<b>Written proof, not in Lean:</b> the bounds on both sides. <b>Open:</b> the behaviour in the critical window.",
+      "source": "https://github.com/Sinity/hypertrees/blob/49143a72617c1f6f1d915abe1379eaee1896dda2/transition.tex",
+      "lean": false,
+      "pdf": "../papers/transition.pdf",
+      "record": "",
+      "context": "Suppose the rest of the complex fills the white star modulo 2 and no other triangle uses a gold edge. Subtract that filling from the band, take the boundary over the integers and halve the coefficients. This gives a cycle h."
+    },
+    {
+      "slug": "finite-groups",
+      "title": "Finite abelian groups in the homology of sparse random complexes",
+      "group": "hypertrees",
+      "claim": "Choose any finite abelian group. In every sufficiently high fixed dimension, a sparse random complex above the homology threshold contains that group as a direct summand of its integral homology with high probability.",
+      "status": "<b>Written proof, not in Lean:</b> lower bounds on the number of summands or the probability of finding one.",
+      "source": "https://github.com/Sinity/hypertrees/blob/284f8970dad77cea07b72e0d4abe6e4b442ed011/groups.tex",
+      "lean": false,
+      "pdf": "../papers/groups.pdf",
+      "record": "",
+      "context": "Follow the white zigzag in each strip. A value placed on its first directed edge changes sign at every step. After four triangles it has returned to the original value."
+    },
+    {
+      "slug": "cocycles",
+      "title": "Cocycles of random 1-out complexes",
+      "group": "hypertrees",
+      "claim": "Each edge on n points picks a triangle containing it, uniformly and independently. How many ways can we mark edges so that every chosen triangle has an even number of marks? The logarithm of the expected count grows linearly in n. This confirms the sharper estimate suggested by Linial and Peled.",
+      "status": "<b>Written proof, not in Lean:</b> the linear bounds and the estimates in higher dimensions. <b>Open:</b> a limiting slope.",
+      "source": "https://github.com/Sinity/hypertrees/blob/45c535f9256bcdbc728a5b0b4b3991f79f24f8bf/cocycles.tex",
+      "lean": false,
+      "pdf": "../papers/cocycles.pdf",
+      "record": "",
+      "context": "Mark the two gold edges together or leave both blank. Either decision preserves even parity in every chosen triangle. There are typically at least a constant times n isolated pairs."
+    },
+    {
       "slug": "torsion",
       "title": "The torsion of uniform hypertrees",
       "group": "hypertrees",

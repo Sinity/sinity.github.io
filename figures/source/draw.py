@@ -438,6 +438,56 @@ def one_out():
     body = [line(X(i), -62, Y(t), 54, "q", 2.4) for i, o in enumerate(own) for k, t in enumerate(o) if k != pick[i]] + [line(X(i), -62, Y(o[pick[i]]), 54, "k", 6) for i, o in enumerate(own)]
     body += [dot(X(i), -62, 10, "b") for i in range(6)] + [f'<path class="c" d="M{f(Y(t))} 36L{f(Y(t) + 21)} 72L{f(Y(t) - 21)} 72Z"/>' for t in T]
     save("one-out", SEA, -118, -118, 236, 236, body)
+def transition():
+    """Five consecutive triples. An edge on the pentagon occurs twice."""
+    pts = [(96*math.sin(2*math.pi*i/5), 9-96*math.cos(2*math.pi*i/5)) for i in range(5)]
+    faces = [[i, (i+1)%5, (i+2)%5] for i in range(5)]
+    counts = Counter(frozenset(e) for t in faces for e in combinations(t, 2))
+    assert all(counts[frozenset((i, (i+j)%5))] == 3-j for i in range(5) for j in (1, 2))
+    body = ['<path class="p" d="M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in (pts[-1], pts[0], pts[1])) + 'Z"/>']
+    for i, p in enumerate(pts):
+        body.append(line(*p, *pts[(i+2)%5], "k", 3.2))
+        body.append(line(*p, *pts[(i+1)%5], "", 6, ' stroke="#f3d58a"'))
+    body.extend(dot(*p, 9, "c s", 2) for p in pts)
+    save("transition", SEA, -118, -118, 236, 236, body)
+
+def finite_groups():
+    """The two returning strips for 3x=0. Equal numbers identify vertices."""
+    strips = [(1, 0, 3, 4, 2, 1), (0, 1, 5, 6, 2, 0)]
+    faces = {(0, 1, 2)} | {tuple(sorted(w[i:i+3])) for w in strips for i in range(4)}
+    assert len(faces) == 9 and set().union(*faces) == set(range(7))
+    body = []
+    for row, w in enumerate(strips):
+        p = [(36*i-90, 106*row-53+(-1)**i*30) for i in range(6)]
+        for i in range(4):
+            path = 'M' + 'L'.join(f'{x} {y}' for x, y in p[i:i+3]) + 'Z'
+            body.append(f'<path class="p" d="{path}"/>')
+            body.append(line(*p[i], *p[i+2], "q", 2.5))
+        body.extend(line(*x, *y, "k", 4) for x, y in zip(p, p[1:]))
+        for (x, y), v in zip(p, w):
+            body.extend([dot(x, y, 14, "c" if v < 3 else "a"), num(x, y, 24, v, "t")])
+    save("finite-groups", SEA, -118, -118, 236, 236, body)
+
+def cocycles():
+    """Show the two faces at the edge 12 in one possible 1-out complex."""
+    faces = [(0,1,2), (0,3,4), (1,2,3), (1,3,4), (2,3,4)]
+    picks = {e: next(t for t in faces if set(e) <= set(t)) for e in combinations(range(5), 2)}
+    picks[1,2] = (1,2,3)
+    gold = {(0,1), (0,2)}
+    assert set(picks.values()) == set(faces)
+    assert {e for e, t in picks.items() if t == faces[0]} == gold
+    assert all(sum(set(e) <= set(t) for t in faces) == 1 for e in gold)
+    assert [t for t in faces if {1,2} <= set(t)] == [faces[0], faces[2]]
+    p = [(0,-91),(-87,6),(87,6),(20,87)]
+    body = ['<path class="p" d="M0 -91L-87 6L87 6Z"/>', '<path class="g" d="M-87 6L20 87L87 6Z"/>']
+    body += [line(*p[i], *p[3], "q", 3) for i in (1,2)] + [line(*p[1], *p[2], "k", 3.5)]
+    for i in (-1, 1):
+        body += [line(*p[0], *p[1 if i < 0 else 2], "", 7, ' stroke="#f3d58a"'),
+                 line(i*43, -37, i*19, -24, "k", 3.5), line(i*19, -24, i*24, -36, "k", 3.5),
+                 line(i*19, -24, i*32, -22, "k", 3.5)]
+    body += [dot(*pt, 9, "b s" if i < 3 else "a s", 2) for i, pt in enumerate(p)]
+    save("cocycles", SEA, -118, -118, 236, 236, body)
+
 def torsion():
     """The projective plane with six vertices: a hexagon with opposite points identified."""
     at = lambda r, k: (r * math.sin(math.radians(60 * k)), -r * math.cos(math.radians(60 * k))); rim = [at(98, k) for k in range(6)]; mid = [at(46, 2 * i) for i in range(3)]
@@ -952,7 +1002,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)
