@@ -25,6 +25,18 @@ const catalogue = {
       "context": "A strip extending to infinity has infinite area. Deep inside a strip of fixed integer width w, a square can have side at most w. Even using every one of those sizes gives only a finite area. Enlarging the strip changes w, yet the same obstruction remains."
     },
     {
+      "slug": "two-radii",
+      "title": "Two fixed radii in a triangular tiling",
+      "group": "tiles",
+      "claim": "Can pairwise noncongruent triangles tile the plane if they all have the same inradius r and the same circumradius R? If each side meets another full side, this is impossible.",
+      "status": "Written proof. A separate program verifies four strict inequalities by rational arithmetic. No Lean proof.",
+      "source": "https://github.com/Sinity/tilings/blob/8b68f6f970fad874cfeb61c9f63290d0a05ff324/papers/two-radii/two-radii.tex",
+      "lean": false,
+      "pdf": "../papers/two-radii.pdf",
+      "record": "",
+      "context": "Two distinct triangles with these radii cannot have the same angle."
+    },
+    {
       "slug": "triangles",
       "title": "Every triangle twice",
       "group": "tiles",
@@ -557,8 +569,8 @@ const catalogue = {
       "title": "The sharp third-side threshold for fractionally balanced tripartite matchings",
       "group": "families",
       "claim": "Each triple uses one vertex from each of three groups of sizes n, n and k. Give the triples nonnegative weights of positive total so that all vertices within each group carry equal weight.",
-      "status": "<b>Lean</b> checks the threshold arithmetic, the counts under the support bounds and the last two-by-two square. The support reduction, matching theorem and boundary cases have written proofs.",
-      "source": "https://github.com/Sinity/dense-matchings/blob/6f48519519e1fb512b80467e8aaf30a3b2bcbe66/rainbow/Rainbow.lean",
+      "status": "<b>Lean</b> proves the matching theorem, the stronger capacity threshold, sharpness and the guarantee of n − 1 edges at the boundary. The classification of reduced optima and the interval construction in Sections 5 and 6 have written proofs.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/d098bf121d095cdbd551f95fa69a7ed9812e145e/rainbow/Rainbow.lean",
       "lean": true,
       "pdf": "../papers/rainbow.pdf",
       "record": "",

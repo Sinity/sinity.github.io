@@ -145,6 +145,7 @@
     <ul>
       <li><a href="#stacks"><span class="plate sea"><img src="../figures/stacks.svg" alt=""></span><span>Stacking distinct squares in strips of width 1 through 61</span></a><span class="pdf"><a href="papers/stacks.pdf" aria-label="PDF: Stacking distinct squares in strips of width 1 through 61">PDF</a></span></li>
       <li><a href="#one-square"><span class="plate sea"><img src="../figures/one-square.svg" alt=""></span><span>One square of each size, and other tilings by different squares</span></a><span class="pdf"><a href="papers/one-square-of-each-size.pdf" aria-label="PDF: One square of each size, and other tilings by different squares">PDF</a></span></li>
+      <li><a href="#two-radii"><span class="plate sea"><img src="../figures/two-radii.svg" alt=""></span><span>Two fixed radii in a triangular tiling</span></a><span class="pdf"><a href="papers/two-radii.pdf" aria-label="PDF: Two fixed radii in a triangular tiling">PDF</a></span></li>
       <li><a href="#triangles"><span class="plate sea"><img src="../figures/triangles.svg" alt=""></span><span>Every triangle twice</span></a><span class="pdf"><a href="papers/triangles.pdf" aria-label="PDF: Every triangle twice">PDF</a></span></li>
       <li><a href="#connected"><span class="plate sea"><img src="../figures/connected.svg" alt=""></span><span>The small squares cannot stay together</span></a><span class="pdf"><a href="papers/connected-squares.pdf" aria-label="PDF: The small squares cannot stay together">PDF</a></span></li>
       <li><a href="#consecutive"><span class="plate sea"><img src="../figures/consecutive.svg" alt=""></span><span>Consecutive squares in disjoint rectangles</span></a><span class="pdf"><a href="papers/consecutive-squares.pdf" aria-label="PDF: Consecutive squares in disjoint rectangles">PDF</a></span></li>
@@ -310,6 +311,20 @@
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000097&amp;version=1" aria-label="Palomar (version 2): One square of each size, and other tilings by different squares">Palomar (version 2)</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="two-radii">
+      <figure><div class="plate sea"><img src="../figures/two-radii.svg" alt="Two triangles sharing a diagonal of a cyclic quadrilateral. Their opposite angles sum to 180 degrees."></div><figcaption>If two tiles share a whole side, their opposite angles must add up to 180°.</figcaption></figure>
+      <div>
+        <h3>Two fixed radii in a triangular tiling</h3>
+        <p class="claim">Can pairwise noncongruent triangles tile the plane if they all have the same inradius r and the same circumradius R? If each side meets another full side, this is impossible.</p>
+        <p class="more">Even allowing a corner to fall inside another side, the tiling is impossible for r/R ≥ 381/1000. The proof leaves smaller ratios with such junctions open.</p>
+        <p class="status">Written proof. A separate program verifies four strict inequalities by rational arithmetic. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/two-radii.pdf" aria-label="Paper (PDF): Two fixed radii in a triangular tiling">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/8b68f6f970fad874cfeb61c9f63290d0a05ff324/papers/two-radii/two-radii.tex" aria-label="Source 8b68f6f: Two fixed radii in a triangular tiling">Source 8b68f6f</a>
+          <a href="https://github.com/Sinity/tilings/blob/8b68f6f970fad874cfeb61c9f63290d0a05ff324/papers/two-radii/angles.py" aria-label="Exact checks: Two fixed radii in a triangular tiling">Exact checks</a>
+        </p>
       </div>
     </article>
     <article id="triangles">
@@ -1057,11 +1072,11 @@
         <h3>The sharp third-side threshold for fractionally balanced tripartite matchings</h3>
         <p class="claim">Each triple uses one vertex from each of three groups of sizes n, n and k. Give the triples nonnegative weights of positive total so that all vertices within each group carry equal weight.</p>
         <p class="more">For n ≥ 4, more than n(n − 1)/2 vertices in the third group guarantee n disjoint triples. This proves Conjecture 1.10 of Aharoni and coauthors. At the boundary this can fail even with equal weights. For n ≥ 14, version 2 also gives simple regular counterexamples at 2n − 1 colours.</p>
-        <p class="status"><b>Lean</b> checks the threshold arithmetic, the counts under the support bounds and the last two-by-two square. The support reduction, matching theorem and boundary cases have written proofs.</p>
+        <p class="status"><b>Lean</b> proves the matching theorem, the stronger capacity threshold, sharpness and the guarantee of n − 1 edges at the boundary. The classification of reduced optima and the interval construction in Sections 5 and 6 have written proofs.</p>
         <p class="links">
           <a href="papers/rainbow.pdf" aria-label="Paper (PDF): The sharp third-side threshold for fractionally balanced tripartite matchings">Paper (PDF)</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/519e29411f95644b6b9962d547120d1552a323ae/rainbow/rainbow.tex" aria-label="Source 519e294: The sharp third-side threshold for fractionally balanced tripartite matchings">Source 519e294</a>
-          <a href="https://github.com/Sinity/dense-matchings/blob/6f48519519e1fb512b80467e8aaf30a3b2bcbe66/rainbow/Rainbow.lean" aria-label="Lean code: The sharp third-side threshold for fractionally balanced tripartite matchings">Lean code</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/d098bf121d095cdbd551f95fa69a7ed9812e145e/rainbow/Rainbow.lean" aria-label="Lean code: The sharp third-side threshold for fractionally balanced tripartite matchings">Lean code</a>
         </p>
       </div>
     </article>

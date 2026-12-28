@@ -959,3 +959,13 @@ In this example four points survive. Next time all twelve starting locations are
 W tym przykładzie zostają cztery punkty. Następnym razem od nowa losujemy wszystkie dwanaście położeń.
 On a fixed finite set every output is confined to that set. Averaging over new candidates is essential to the guarantee.
 Przy ustalonym zbiorze skończonym każdy wynik jest jego podzbiorem. Gwarancja wymaga uśrednienia po nowych zestawach kandydatów.
+
+two-radii
+Why does a shared side matter?
+Co wynika ze wspólnego boku?
+180°
+180°
+Two distinct triangles with these radii cannot have the same angle.
+Dwa nieprzystające trójkąty o tych promieniach nie mogą mieć jednakowego kąta.
+The sine law gives two possible angles opposite the side. The two partners must use different ones.
+Z twierdzenia sinusów wynikają dwie możliwości dla kąta naprzeciw wspólnego boku. Każdy z trójkątów musi wybrać inną.

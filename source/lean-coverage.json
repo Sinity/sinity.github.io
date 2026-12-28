@@ -72,7 +72,7 @@
   "rainbow": {
     "level": "partial",
     "sha256": "60b90d0a4781f5c5e6b34298574be0f683a0edfd9a2e71e7384da1faef6ce5aa",
-    "source": "https://github.com/Sinity/dense-matchings/blob/6f48519519e1fb512b80467e8aaf30a3b2bcbe66/rainbow/Rainbow.lean"
+    "source": "https://github.com/Sinity/dense-matchings/blob/d098bf121d095cdbd551f95fa69a7ed9812e145e/rainbow/Rainbow.lean"
   },
   "remote-past": {
     "level": "partial",

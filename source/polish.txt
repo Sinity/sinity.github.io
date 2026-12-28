@@ -2379,8 +2379,8 @@ Każda trójka zawiera po jednym wierzchołku z grup o rozmiarach n, n i k. Tró
 For n ≥ 4, more than n(n − 1)/2 vertices in the third group guarantee n disjoint triples. This proves Conjecture 1.10 of Aharoni and coauthors. At the boundary this can fail even with equal weights. For n ≥ 14, version 2 also gives simple regular counterexamples at 2n − 1 colours.
 Dla n ≥ 4 więcej niż n(n − 1)/2 wierzchołków w trzeciej grupie gwarantuje n rozłącznych trójek. To dowodzi hipotezy 1.10 Aharoniego i współautorów. Na granicy może ich zabraknąć nawet przy jednakowych wagach. Dla n ≥ 14 wersja 2 podaje też proste regularne hipergrafy stanowiące kontrprzykłady dla 2n − 1 kolorów.
 
-<b>Lean</b> checks the threshold arithmetic, the counts under the support bounds and the last two-by-two square. The support reduction, matching theorem and boundary cases have written proofs.
-<b>Lean</b> sprawdza rachunek dla progu, liczebności przy założonych ograniczeniach nośnika i końcowy kwadrat dwa na dwa. Redukcja nośnika, twierdzenie o skojarzeniu i przypadki graniczne mają dowody na piśmie.
+<b>Lean</b> proves the matching theorem, the stronger capacity threshold, sharpness and the guarantee of n − 1 edges at the boundary. The classification of reduced optima and the interval construction in Sections 5 and 6 have written proofs.
+<b>Lean</b> potwierdza twierdzenie o skojarzeniu, mocniejszy próg dla ograniczonych wag kolorów, ostrość progu i gwarancję n − 1 krawędzi na granicy. Klasyfikacja zredukowanych rozwiązań optymalnych i konstrukcja dla przedziału w częściach 5 i 6 mają dowody pisemne.
 
 Source 519e294
 Źródło 519e294
@@ -2513,3 +2513,24 @@ Source c369600
 
 <b>Lean</b> checks the theorem. The sketch using two stronger results to reduce the number of layers remains outside the formalization.
 <b>Lean</b> sprawdza twierdzenie. Szkic wykorzystujący dwa mocniejsze wyniki do zmniejszenia liczby warstw pozostaje poza formalizacją.
+
+@Two fixed radii in a triangular tiling
+Pokrycie płaszczyzny trójkątami o dwóch ustalonych promieniach
+
+Two triangles sharing a diagonal of a cyclic quadrilateral. Their opposite angles sum to 180 degrees.
+Dwa trójkąty mające wspólną przekątną czworokąta wpisanego w okrąg. Ich przeciwległe kąty dają w sumie 180 stopni.
+
+If two tiles share a whole side, their opposite angles must add up to 180°.
+Gdy dwa trójkąty mają wspólny cały bok, suma kątów leżących naprzeciw tego boku musi wynosić 180°.
+
+Can pairwise noncongruent triangles tile the plane if they all have the same inradius r and the same circumradius R? If each side meets another full side, this is impossible.
+Czy można pokryć płaszczyznę parami nieprzystającymi trójkątami, jeśli wszystkie mają ten sam promień r okręgu wpisanego i ten sam promień R okręgu opisanego? Jeśli każdy bok pokrywa się z całym bokiem sąsiada, jest to niemożliwe.
+
+Even allowing a corner to fall inside another side, the tiling is impossible for r/R ≥ 381/1000. The proof leaves smaller ratios with such junctions open.
+Nawet gdy wierzchołek może leżeć wewnątrz boku sąsiedniego trójkąta, pokrycie jest niemożliwe dla r/R ≥ 381/1000. Dla mniejszych ilorazów przypadek z takimi połączeniami pozostaje otwarty.
+
+Written proof. A separate program verifies four strict inequalities by rational arithmetic. No Lean proof.
+Dowód pisemny. Osobny program sprawdza cztery ostre nierówności za pomocą arytmetyki wymiernej. Brak dowodu w Leanie.
+
+Source 8b68f6f
+Źródło 8b68f6f
