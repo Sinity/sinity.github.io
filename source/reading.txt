@@ -139,14 +139,8 @@ This is the total weight of the ring if each group has total weight 2. At u = 0 
 To łączna waga kręgu, gdy każda grupa ma łączną wagę 2. Dla u = 0 wynosi 2ⁿ, bo konflikty nic nie kosztują. Dla u = 1 wynosi 2, po jednym na każdy kierunek obiegu. Twierdzenie mówi, że dla u do 0,72 żaden układ nie ma mniejszej wagi.
 The proof removes the groups one at a time and follows how the total weight changes. A computer checks the final inequality with exact interval arithmetic, in small steps of u.
 Dowód usuwa grupy po jednej i śledzi zmiany łącznej wagi. Końcową nierówność sprawdza komputer w dokładnej arytmetyce przedziałowej, małymi krokami po u.
-
-soft
-A dial for the cost of a clash
-Jak wycenić konflikt
-Z(u) = Σ<sub>choices</sub> (1 − u)<sup>clashes</sup>
-Z(u) = Σ<sub>wybory</sub> (1 − u)<sup>konflikty</sup>
-At zero every complete selection contributes one. At one only conflict-free selections contribute. In between, a choice with three clashes contributes the cube of the penalty factor. The Lean theorem covers an interval near zero, and a newer written proof reaches 0.72. Continuing all the way to one would settle the conjecture.
-Przy zerze każdy pełny wybór wnosi jeden. Przy jedynce liczą się tylko wybory bez konfliktu. Pomiędzy tymi wartościami wybór z trzema konfliktami wnosi sześcian współczynnika kary. Twierdzenie w Leanie obejmuje przedział blisko zera, a nowszy dowód na piśmie sięga 0,72. Dojście aż do jedynki rozstrzygnęłoby hipotezę.
+Lean covers an interval near zero, and the written proof reaches 0.72. Continuing all the way to one would settle the conjecture.
+Lean obejmuje przedział blisko zera, a dowód na piśmie sięga 0,72. Dojście aż do jedynki rozstrzygnęłoby hipotezę.
 
 one-half
 The bound at each label

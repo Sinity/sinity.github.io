@@ -64,11 +64,6 @@
     "level": "component",
     "evidence": "Lean checks the final sum for subdivisions given the partition, the deletion estimates and the budget bound. The proofs of those inputs and the cactus results are written. Computation covers finitely many cases for the first class. The inequality remains open for all cacti and for general systems."
   },
-  "soft": {
-    "sha256": "cf18493815f23aa31943b6a27849a598cd9aa12015914ed19910356de3ec063b",
-    "level": "main-proved",
-    "evidence": "Lean: both theorems. Open: in general, every u above 18/25, the conjecture included."
-  },
   "helper-bounds": {
     "sha256": "38cdc7dd4b6410c60ab8dc52852699c8b70849fae91aa4f5f24adf59bdba0874",
     "level": "main-proved",
@@ -303,5 +298,10 @@
     "sha256": "e57745c32096712db377a8dcf0a8a90c3074548b57e518c64783ab82b145cf31",
     "level": "main-proved",
     "evidence": "Lean: equal steps, claw-free graphs, the corrected bound, the size, the mean, the partition function and the two largest sizes, with all cases of equality. Written proof, not in Lean: the exact ratio two, with an integer interval computation, and matchings with one edge missing."
+  },
+  "soft-ring": {
+    "sha256": "52c7ce51eb7d0d6cab02153c7ff2811c1276a98a991652c4a2584f070c0cd8f9",
+    "level": "component",
+    "evidence": "Lean: the bound and its case of equality for u up to 1/220, a stability estimate for u up to 1/100, and every u up to 1 if each empty group counts with a weight of at least ud/2. Written proof, not in Lean: the bound up to 18/25 without empty groups, and smaller weights for larger u. Computation: an exact interval computation is part of that proof. Open: every u above 18/25 without empty groups, the conjecture included."
   }
 }

@@ -338,27 +338,15 @@ const catalogue = {
     },
     {
       "slug": "soft-ring",
-      "title": "The ring bound for soft conflicts up to strength 18/25",
+      "title": "The ring bound for soft conflicts",
       "group": "choices",
-      "claim": "Every clash multiplies the weight of a choice by 1 − u instead of being forbidden. For every u up to 0.72 the total weight of all choices is smallest for the ring, and only for the ring. The earlier paper reached 1/220.",
-      "status": "<b>Lean:</b> every u up to 1, if each empty group counts with a weight of at least ud/2. <b>Written proof, not in Lean:</b> the bound up to 18/25 without empty groups, and smaller weights for larger u. <b>Computation:</b> an exact interval computation is part of that proof. <b>Open:</b> every u above 18/25 without empty groups, the conjecture included.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/e0b65af9f77245c17891ba664005955e59d15632/lean-soft-conflicts/CheckEmptyRows.lean",
+      "claim": "Every clash multiplies the weight of a choice by 1 − u instead of being forbidden. For every u above 0 and up to 0.72 the total weight of all choices is smallest for the ring, and only for the ring.",
+      "status": "<b>Lean:</b> the bound and its case of equality for u up to 1/220, a stability estimate for u up to 1/100, and every u up to 1 if each empty group counts with a weight of at least ud/2. <b>Written proof, not in Lean:</b> the bound up to 18/25 without empty groups, and smaller weights for larger u. <b>Computation:</b> an exact interval computation is part of that proof. <b>Open:</b> every u above 18/25 without empty groups, the conjecture included.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/8f0ed37e5bd42a47abf09400ac9a73da42b2f2c1/lean-soft-conflicts",
       "lean": true,
       "pdf": "../papers/soft-ring.pdf",
       "record": "",
       "context": "This is the total weight of the ring if each group has total weight 2. At u = 0 it is 2ⁿ, since clashes cost nothing. At u = 1 it is 2, one for each direction around the ring. The theorem says that no other system has a smaller total for u up to 0.72."
-    },
-    {
-      "slug": "soft",
-      "title": "Independent transversals with soft conflicts: the ring bound for weak conflicts",
-      "group": "choices",
-      "claim": "This paper is about weak clashes only. It does not prove the conjecture that there are always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes. A clash is not forbidden here: every clash multiplies the weight of a choice by 1&nbsp;−&nbsp;<i>u</i>. If <i>u</i> is above 0 and at most 1/220, the total weight of all choices is smallest for the ring, and only for the ring.",
-      "status": "<b>Lean:</b> both theorems. <b>Open:</b> in general, every <i>u</i> above 18/25, the conjecture included.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-soft-conflicts",
-      "lean": true,
-      "pdf": "../papers/soft-conflicts.pdf",
-      "record": "https://hexagonmath.org/2612.06847",
-      "context": "At zero every complete selection contributes one. At one only conflict-free selections contribute. In between, a choice with three clashes contributes the cube of the penalty factor. The Lean theorem covers an interval near zero, and a newer written proof reaches 0.72. Continuing all the way to one would settle the conjecture."
     },
     {
       "slug": "one-half",
