@@ -1458,8 +1458,8 @@ Dla co najwyżej siedmiu grup komputer znalazł krótki certyfikat dla granicy 2
 This holds even if the certificate only has to prove some positive bound. If every half of a group clashes with at most one other half, three are enough: the paper gives an exact identity with 19 terms. Certificates with larger terms are not excluded.
 Dotyczy to nawet certyfikatów, które mają dowieść jakiejkolwiek dodatniej granicy. Gdy każda połowa grupy wchodzi w konflikt z najwyżej jedną inną połową, trzy wystarczają: praca podaje dokładną tożsamość z 19 składnikami. Certyfikatów z większymi składnikami praca nie wyklucza.
 
-<b>Lean</b> proves that short certificates need three marked rows at eight rows, and verifies the general ring formula and the table of lower bounds. The identity with 19 terms was checked by exact computation in 75 cases. This does not settle the general bound for eight rows.
-<b>Lean</b> potwierdza, że przy ośmiu rzędach krótki certyfikat wymaga trzech zaznaczonych rzędów. Sprawdza też ogólny wzór dla pierścienia i tabelę dolnych ograniczeń. Tożsamość z 19 składnikami sprawdzono dokładnie w 75 przypadkach. Ogólne oszacowanie dla ośmiu rzędów nie wynika z tego dowodu.
+<b>Lean</b> proves the obstruction at eight rows, the general ring formula and the 19-term identity under the restriction on clashes. The general bound for eight rows remains open.
+<b>Lean</b> dowodzi konieczności trzech zaznaczonych wierszy przy ośmiu wierszach, ogólnego wzoru dla pierścienia i tożsamości z 19 składnikami przy podanym ograniczeniu konfliktów. Ogólne oszacowanie dla ośmiu wierszy pozostaje otwarte.
 
 One of the two systems in the proof. Each pair of dots is a group cut into halves, and lines are clashes. Four groups form a ring and four have no clashes. The other system has no clashes at all.
 Jeden z dwóch układów z dowodu. Każda para kropek to grupa podzielona na połowy, a linie to konflikty. Cztery grupy tworzą krąg, a cztery nie mają konfliktów. Drugi układ nie ma żadnych konfliktów.
@@ -2463,8 +2463,8 @@ Czy można z góry zadać spadki permutacji i jej odwrotności? O istnieniu taki
 The missing fraction divided by n(3/4)ⁿ tends to 8/9. This answers Conjecture 5.1 and the asymptotic question in Conjecture 3.8 of Jandhyala.
 Odsetek brakujących par podzielony przez n(3/4)ⁿ dąży do 8/9. To rozstrzyga hipotezę 5.1 i pytanie asymptotyczne z hipotezy 3.8 Jandhyali.
 
-<b>Lean</b> proves necessity for permutations, the failure criterion, disjointness of the two failures and the common shape directly from the cuts under the dominance condition. Sufficiency and the asymptotic estimate have written proofs.
-<b>Lean</b> potwierdza konieczność warunku dla permutacji, kryterium jego niespełnienia i rozłączność przypadków niepowodzenia w obu orientacjach. Z warunku dominacji dla zadanych cięć wyprowadza wspólny kształt. Wystarczalność warunku i oszacowanie asymptotyczne mają dowody pisemne.
+<b>Lean</b> proves both conjectures for permutations and their inverses. It verifies the criterion in both directions and bounds the normalized missing fraction between 2/27 and 8 for all sufficiently large n. The limit 8/9 and the sharper expansion have written proofs.
+<b>Lean</b> dowodzi obu hipotez dla permutacji i ich odwrotności. Sprawdza oba kierunki kryterium oraz ogranicza unormowany odsetek brakujących par od dołu przez 2/27 i od góry przez 8 dla dostatecznie dużych n. Granica 8/9 i dokładniejsze rozwinięcie mają dowody pisemne.
 
 Source 74df2e0
 Źródło 74df2e0
@@ -2750,3 +2750,72 @@ Source f9e409d
 
 Sharp.lean
 Sharp.lean
+
+@Counting perfect matchings without a three-by-three biclique
+Liczba skojarzeń doskonałych w grafach bez K₃,₃
+
+Three vertices on each side with all nine edges across.
+Po obu stronach są trzy wierzchołki. Łączy je dziewięć krawędzi.
+
+These nine edges are forbidden together, even if other edges are present.
+Tych dziewięć krawędzi nie może wystąpić razem, nawet jeśli są też inne krawędzie.
+
+How many ways can we pair all 2n vertices along edges without allowing a copy of K₃,₃? The nth root of the maximum is asymptotic to (2n)^(2/3)/e.
+Na ile sposobów można połączyć w pary wszystkie 2n wierzchołków wzdłuż krawędzi grafu bez K₃,₃? Pierwiastek stopnia n z maksymalnej liczby skojarzeń jest asymptotycznie równy (2n)^(2/3)/e.
+
+We count matchings across many balanced cuts of one graph. Counting only one cut would lose a factor of two in the leading constant.
+Zliczamy skojarzenia przechodzące przez wiele równych podziałów jednego grafu. Jeden podział dałby dwukrotnie mniejszą stałą.
+
+Written proof. Exact checks cover all graphs of even order through six and the construction at five primes. No Lean proof.
+Dowód pisemny. Sprawdziliśmy wszystkie grafy o parzystej liczbie wierzchołków do sześciu oraz konstrukcję dla pięciu liczb pierwszych. Brak dowodu w Leanie.
+
+Source d70ae0c
+Źródło d70ae0c
+
+@Where a lattice triangulation loses faces
+Kiedy triangulacja kratowa ma mniej ścian
+
+A triangle cut into four triangles by joining the side midpoints.
+Trójkąt podzielony na cztery trójkąty przez połączenie środków boków.
+
+The three new vertices raise the edge count from three to nine.
+Po dodaniu trzech wierzchołków liczba krawędzi rośnie z trzech do dziewięciu.
+
+A unimodular triangulation maximizes every face count. Once a lattice triangulation falls short in one dimension, it falls short in every higher dimension too.
+Triangulacja unimodularna maksymalizuje liczbę ścian każdego wymiaru. Jeśli triangulacja kratowa ma mniej ścian pewnego wymiaru, to ma ich mniej także w każdym wyższym wymiarze.
+
+A direct proof using the Betke–McMullen decomposition answers the question for every positive integer dilate of a standard simplex.
+Bezpośredni dowód oparty na rozkładzie Betkego i McMullena daje odpowiedź dla każdej dodatniej całkowitej wielokrotności standardowego sympleksu.
+
+Expository note. Three exact counts agree on 29 examples through dimension five. No Lean proof.
+Nota objaśniająca. Trzy sposoby liczenia dają zgodne wyniki w 29 przykładach do wymiaru piątego. Brak dowodu w Leanie.
+
+Source 64a0d99
+Źródło 64a0d99
+
+@Why even totals win in two rows
+Dlaczego w dwóch wierszach częściej wypada suma parzysta
+
+Two chords with alternating endpoints intersect inside a circle.
+Dwie cięciwy o naprzemiennych końcach przecinają się wewnątrz koła.
+
+A crossing means an odd number of descents between the columns.
+Przecięcie oznacza nieparzystą liczbę spadków między kolumnami.
+
+Fill two rows with the numbers from 1 to 2N. Compare each entry with both entries in the next column. More fillings have an even number of descents than an odd number.
+Wpisz liczby od 1 do 2N w dwa wiersze. Porównaj każdy wpis z oboma wpisami w następnej kolumnie. Więcej układów ma parzystą liczbę spadków niż nieparzystą.
+
+Random chords give the generating function for the difference. A ranking algorithm pairs every odd filling with a different even one.
+Losowe cięciwy dają funkcję tworzącą różnicy. Algorytm oparty na numerowaniu przypisuje każdemu nieparzystemu układowi inny układ parzysty.
+
+Written proof. Direct counts through four columns, rank counts through twelve and series checks through forty. No Lean proof.
+Dowód pisemny. Zliczanie bezpośrednie do czterech kolumn, według rang do dwunastu i sprawdzenie szeregu do czterdziestu. Brak dowodu w Leanie.
+
+Source 9fd7045
+Źródło 9fd7045
+
+Criterion.lean
+Criterion.lean
+
+Deficit.lean
+Deficit.lean

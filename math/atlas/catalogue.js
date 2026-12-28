@@ -1,6 +1,18 @@
 const catalogue = {
   "papers": [
     {
+      "slug": "faces",
+      "title": "Where a lattice triangulation loses faces",
+      "group": "tiles",
+      "claim": "A unimodular triangulation maximizes every face count. Once a lattice triangulation falls short in one dimension, it falls short in every higher dimension too.",
+      "status": "Expository note. Three exact counts agree on 29 examples through dimension five. No Lean proof.",
+      "source": "https://github.com/Sinity/tilings/blob/64a0d994211320b6e434aa57e1eff6ed2ae225a3/papers/faces/faces.tex",
+      "lean": false,
+      "pdf": "../papers/faces.pdf",
+      "record": "",
+      "context": "Every largest simplex in the triangulation has the smallest possible volume for a lattice simplex of dimension n."
+    },
+    {
       "slug": "stacks",
       "title": "Stacking distinct squares in strips of width 1 through 61",
       "group": "tiles",
@@ -281,8 +293,8 @@ const catalogue = {
       "title": "Eight rows need three marked rows",
       "group": "choices",
       "claim": "For up to seven groups, a computer found a short certificate for the bound 2dⁿ. It writes the difference as a sum of terms that cannot be negative. Can the same kind of certificate settle eight groups? Not in the same form. Every certificate for eight groups needs a term with correction factors in at least three different groups. Up to seven groups, two were enough.",
-      "status": "<b>Lean</b> proves that short certificates need three marked rows at eight rows, and verifies the general ring formula and the table of lower bounds. The identity with 19 terms was checked by exact computation in 75 cases. This does not settle the general bound for eight rows.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/0ed89a03798b183350496255c7c700200ece9988/lean-three-marked-rows/CheckMarks.lean",
+      "status": "<b>Lean</b> proves the obstruction at eight rows, the general ring formula and the 19-term identity under the restriction on clashes. The general bound for eight rows remains open.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/98311fdd44b7761c3bca377e0a40574a9ba3c67b/lean-three-marked-rows/CheckMarks.lean",
       "lean": true,
       "pdf": "../papers/three-marked-rows.pdf",
       "record": "",
@@ -577,11 +589,23 @@ const catalogue = {
       "context": "At a primitive fourth root of unity, opposite residues cancel in pairs."
     },
     {
+      "slug": "columns",
+      "title": "Why even totals win in two rows",
+      "group": "families",
+      "claim": "Fill two rows with the numbers from 1 to 2N. Compare each entry with both entries in the next column. More fillings have an even number of descents than an odd number.",
+      "status": "Written proof. Direct counts through four columns, rank counts through twelve and series checks through forty. No Lean proof.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/9fd70452d0d90169516cecfb0b4bd1f2130f30a9/columns/columns.tex",
+      "lean": false,
+      "pdf": "../papers/columns.pdf",
+      "record": "",
+      "context": "Of the six ways to choose the two numbers on the left, just two give alternating endpoints. They are the pairs 1, 3 and 2, 4."
+    },
+    {
       "slug": "pairs",
       "title": "Which pairs of descent sets occur?",
       "group": "families",
       "claim": "Can we prescribe the drops of both a permutation and its inverse? A single comparison of sorted run lengths decides whether such a permutation exists.",
-      "status": "<b>Lean</b> proves necessity for permutations, the failure criterion, disjointness of the two failures and the common shape directly from the cuts under the dominance condition. Sufficiency and the asymptotic estimate have written proofs.",
+      "status": "<b>Lean</b> proves both conjectures for permutations and their inverses. It verifies the criterion in both directions and bounds the normalized missing fraction between 2/27 and 8 for all sufficiently large n. The limit 8/9 and the sharper expansion have written proofs.",
       "source": "https://github.com/Sinity/odd-upper-counts/blob/063cf5a49afb2193e22798644e4d12c6c3f33aa3/pairs/Prefix.lean",
       "lean": true,
       "pdf": "../papers/pairs.pdf",
@@ -623,6 +647,18 @@ const catalogue = {
       "pdf": "../papers/rainbow.pdf",
       "record": "",
       "context": "Choose one symbol in each row and column. Each letter and each digit appears twice. Every row and column has three symbols."
+    },
+    {
+      "slug": "biclique",
+      "title": "Counting perfect matchings without a three-by-three biclique",
+      "group": "families",
+      "claim": "How many ways can we pair all 2n vertices along edges without allowing a copy of K₃,₃? The nth root of the maximum is asymptotic to (2n)^(2/3)/e.",
+      "status": "Written proof. Exact checks cover all graphs of even order through six and the construction at five primes. No Lean proof.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/d70ae0c2decfd4933ed5618147202afe5ea38545/biclique/biclique.tex",
+      "lean": false,
+      "pdf": "../papers/biclique.pdf",
+      "record": "",
+      "context": "Put one endpoint of each pair on the left. The other goes on the right. Every choice splits the vertices equally."
     },
     {
       "slug": "isolated",

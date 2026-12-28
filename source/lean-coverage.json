@@ -78,7 +78,7 @@
   "pairs": {
     "level": "partial",
     "sha256": "883512f3294909787a7673a6ef6bbbb92a819ae271a49e6e54821f61c0f1f653",
-    "source": "https://github.com/Sinity/odd-upper-counts/blob/063cf5a49afb2193e22798644e4d12c6c3f33aa3/pairs/Prefix.lean"
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/15958d430836cfab50a13138cf4380f658d94fad/pairs/Criterion.lean"
   },
   "partial-counts": {
     "level": "partial",
@@ -129,7 +129,7 @@
   "three-marked-rows": {
     "level": "partial",
     "sha256": "21069579bc35a7348f9754f9cec395742414fe38429b8ab08443b780faf79dd1",
-    "source": "https://github.com/Sinity/independent-transversals/blob/0ed89a03798b183350496255c7c700200ece9988/lean-three-marked-rows/CheckMarks.lean"
+    "source": "https://github.com/Sinity/independent-transversals/blob/98311fdd44b7761c3bca377e0a40574a9ba3c67b/lean-three-marked-rows/CheckMarks.lean"
   },
   "twin-free": {
     "level": "partial",

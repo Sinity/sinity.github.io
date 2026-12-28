@@ -1069,3 +1069,33 @@ Fix all but two selected points. Evaluate their remaining pair density at five c
 Ustalamy wszystkie wybrane punkty oprócz dwóch. Dla każdej z dwóch współrzędnych wybieramy pięć wartości i obliczamy gęstość pary.
 A scalar kernel would force this matrix to have rank at most four. The proof finds choices for which all five rows are independent.
 Istnienie skalarnego jądra wymuszałoby rząd macierzy co najwyżej cztery. W dowodzie znajdujemy wartości, dla których wszystkie pięć wierszy jest liniowo niezależnych.
+
+biclique
+How often does one matching get counted?
+Ile razy liczymy jedno skojarzenie?
+2ⁿ
+2ⁿ
+Put one endpoint of each pair on the left. The other goes on the right. Every choice splits the vertices equally.
+Z każdej pary umieszczamy jeden koniec po lewej stronie, a drugi po prawej. Każdy wybór dzieli wierzchołki po równo.
+Each of the n pairs offers two independent choices. Dividing by their product removes exactly the repeated counts.
+Każda z n par daje dwa niezależne wybory. Po podzieleniu przez 2ⁿ każde skojarzenie liczymy dokładnie raz.
+
+faces
+What does unimodular mean here?
+Co tu znaczy unimodularna?
+1/n!
+1/n!
+Every largest simplex in the triangulation has the smallest possible volume for a lattice simplex of dimension n.
+Każdy pełnowymiarowy sympleks triangulacji ma najmniejszą możliwą objętość wśród sympleksów kratowych wymiaru n.
+The determinant of its edge vectors is a nonzero integer. Dividing its absolute value by n! gives the volume.
+Wyznacznik wektorów krawędzi jest niezerową liczbą całkowitą. Jego wartość bezwzględna podzielona przez n! daje objętość.
+
+columns
+What happens with two columns?
+Co się dzieje dla dwóch kolumn?
+16 − 8
+16 − 8
+Of the six ways to choose the two numbers on the left, just two give alternating endpoints. They are the pairs 1, 3 and 2, 4.
+Spośród sześciu sposobów wyboru dwóch liczb po lewej tylko dwa dają naprzemienne końce. To pary 1, 3 oraz 2, 4.
+Each choice allows four orders within the columns. Thus eight fillings have an odd total and sixteen have an even total.
+Każdy wybór pozwala na cztery uporządkowania wewnątrz kolumn. Osiem układów daje więc sumę nieparzystą, a szesnaście parzystą.

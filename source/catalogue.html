@@ -143,6 +143,7 @@
     <h2 id="all">All papers</h2>
     <p>The proof links point to fixed repository snapshots. Lean checks formal statements. An aiXiv entry can describe an earlier version, even when its Hexagon address matches. Index matches as of 25 December 2026.</p>
     <ul>
+      <li><a href="#faces"><span class="plate sea"><img src="../figures/faces.svg" alt=""></span><span>Where a lattice triangulation loses faces</span></a><span class="pdf"><a href="papers/faces.pdf" aria-label="PDF: Where a lattice triangulation loses faces">PDF</a></span></li>
       <li><a href="#stacks"><span class="plate sea"><img src="../figures/stacks.svg" alt=""></span><span>Stacking distinct squares in strips of width 1 through 61</span></a><span class="pdf"><a href="papers/stacks.pdf" aria-label="PDF: Stacking distinct squares in strips of width 1 through 61">PDF</a></span></li>
       <li><a href="#one-square"><span class="plate sea"><img src="../figures/one-square.svg" alt=""></span><span>One square of each size, and other tilings by different squares</span></a><span class="pdf"><a href="papers/one-square-of-each-size.pdf" aria-label="PDF: One square of each size, and other tilings by different squares">PDF</a></span></li>
       <li><a href="#two-radii"><span class="plate sea"><img src="../figures/two-radii.svg" alt=""></span><span>Two fixed radii in a triangular tiling</span></a><span class="pdf"><a href="papers/two-radii.pdf" aria-label="PDF: Two fixed radii in a triangular tiling">PDF</a></span></li>
@@ -191,10 +192,12 @@
       <li><a href="#fair-coins"><span class="plate sea"><img src="../figures/fair-coins.svg" alt=""></span><span>Fair coins for families with odd upper counts</span></a><span class="pdf"><a href="papers/fair-coins.pdf" aria-label="PDF: Fair coins for families with odd upper counts">PDF</a></span></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting set families with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-counts.pdf" aria-label="PDF: Counting set families with odd upper counts">PDF</a></span></li>
       <li><a href="#digits"><span class="plate sea"><img src="../figures/digits.svg" alt=""></span><span>Two cyclotomic factors of the fourteenth descent set polynomial</span></a><span class="pdf"><a href="papers/digits.pdf" aria-label="PDF: Two cyclotomic factors of the fourteenth descent set polynomial">PDF</a></span></li>
+      <li><a href="#columns"><span class="plate sea"><img src="../figures/columns.svg" alt=""></span><span>Why even totals win in two rows</span></a><span class="pdf"><a href="papers/columns.pdf" aria-label="PDF: Why even totals win in two rows">PDF</a></span></li>
       <li><a href="#pairs"><span class="plate sea"><img src="../figures/pairs.svg" alt=""></span><span>Which pairs of descent sets occur?</span></a><span class="pdf"><a href="papers/pairs.pdf" aria-label="PDF: Which pairs of descent sets occur?">PDF</a></span></li>
       <li><a href="#descent-sets"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How many descent sets are odd</span></a><span class="pdf"><a href="papers/descent-sets.pdf" aria-label="PDF: How many descent sets are odd">PDF</a></span></li>
       <li><a href="#odd-powers"><span class="plate oxblood"><img src="../figures/odd-powers.svg" alt=""></span><span>Odd upper counts in powers of a poset</span></a><span class="pdf"><a href="papers/odd-powers.pdf" aria-label="PDF: Odd upper counts in powers of a poset">PDF</a></span></li>
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
+      <li><a href="#biclique"><span class="plate sea"><img src="../figures/biclique.svg" alt=""></span><span>Counting perfect matchings without a three-by-three biclique</span></a><span class="pdf"><a href="papers/biclique.pdf" aria-label="PDF: Counting perfect matchings without a three-by-three biclique">PDF</a></span></li>
       <li><a href="#isolated"><span class="plate sea"><img src="../figures/isolated.svg" alt=""></span><span>Perfect matchings that share no edges</span></a><span class="pdf"><a href="papers/isolated.pdf" aria-label="PDF: Perfect matchings that share no edges">PDF</a></span></li>
       <li><a href="#few"><span class="plate sea"><img src="../figures/few.svg" alt=""></span><span>Few perfect matchings under an edge cap</span></a><span class="pdf"><a href="papers/few.pdf" aria-label="PDF: Few perfect matchings under an edge cap">PDF</a></span></li>
       <li><a href="#dyadic"><span class="plate sea"><img src="../figures/dyadic.svg" alt=""></span><span>The dyadic phase of a random permanent</span></a><span class="pdf"><a href="papers/dyadic.pdf" aria-label="PDF: The dyadic phase of a random permanent">PDF</a></span></li>
@@ -287,6 +290,20 @@
 
   <section class="subject" id="tiles">
     <div class="head" style="--c:var(--sea)"><h2>One tile of each size</h2><p>Squares or triangles with sides 1, 2, 3 and so on, laid without gaps or overlaps.</p><p class="tomap"><a href="maps/tilings/">Research map: what is known, tried and false</a></p></div>
+    <article id="faces">
+      <figure><div class="plate sea"><img src="../figures/faces.svg" alt="A triangle cut into four triangles by joining the side midpoints."></div><figcaption>The three new vertices raise the edge count from three to nine.</figcaption></figure>
+      <div>
+        <h3>Where a lattice triangulation loses faces</h3>
+        <p class="claim">A unimodular triangulation maximizes every face count. Once a lattice triangulation falls short in one dimension, it falls short in every higher dimension too.</p>
+        <p class="more">A direct proof using the Betke–McMullen decomposition answers the question for every positive integer dilate of a standard simplex.</p>
+        <p class="status">Expository note. Three exact counts agree on 29 examples through dimension five. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/faces.pdf" aria-label="Paper (PDF): Where a lattice triangulation loses faces">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/64a0d994211320b6e434aa57e1eff6ed2ae225a3/papers/faces/faces.tex" aria-label="Source 64a0d99: Where a lattice triangulation loses faces">Source 64a0d99</a>
+          <a href="https://github.com/Sinity/tilings/blob/64a0d994211320b6e434aa57e1eff6ed2ae225a3/papers/faces/check.py" aria-label="Exact checks: Where a lattice triangulation loses faces">Exact checks</a>
+        </p>
+      </div>
+    </article>
     <article id="stacks">
       <figure><div class="plate sea"><img src="../figures/stacks.svg" alt="Six squares fill a strip of width seven up to the dashed line."></div><figcaption>The left five columns reach 16. The other two stop at 12, so 12 rows are complete.</figcaption></figure>
       <div>
@@ -683,12 +700,12 @@
         <h3>Eight rows need three marked rows</h3>
         <p class="claim">For up to seven groups, a computer found a short certificate for the bound 2dⁿ. It writes the difference as a sum of terms that cannot be negative. Can the same kind of certificate settle eight groups? Not in the same form. Every certificate for eight groups needs a term with correction factors in at least three different groups. Up to seven groups, two were enough.</p>
         <p class="more">This holds even if the certificate only has to prove some positive bound. If every half of a group clashes with at most one other half, three are enough: the paper gives an exact identity with 19 terms. Certificates with larger terms are not excluded.</p>
-        <p class="status"><b>Lean</b> proves that short certificates need three marked rows at eight rows, and verifies the general ring formula and the table of lower bounds. The identity with 19 terms was checked by exact computation in 75 cases. This does not settle the general bound for eight rows.</p>
+        <p class="status"><b>Lean</b> proves the obstruction at eight rows, the general ring formula and the 19-term identity under the restriction on clashes. The general bound for eight rows remains open.</p>
         <p class="links">
           <a href="papers/three-marked-rows.pdf" aria-label="Paper (PDF): Eight rows need three marked rows">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/7f7698f21233cf6bc42143d6c8eb94a8be49be69/paper/three-marked-rows.tex" aria-label="Source 7f7698f: Eight rows need three marked rows">Source 7f7698f</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/7f7698f21233cf6bc42143d6c8eb94a8be49be69/computations/three-marked-rows" aria-label="Exact checks: Eight rows need three marked rows">Exact checks</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/0ed89a03798b183350496255c7c700200ece9988/lean-three-marked-rows/CheckMarks.lean" aria-label="Lean code: Eight rows need three marked rows">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/98311fdd44b7761c3bca377e0a40574a9ba3c67b/lean-three-marked-rows/CheckMarks.lean" aria-label="Lean code: Eight rows need three marked rows">Lean code</a>
         </p>
       </div>
     </article>
@@ -1098,17 +1115,33 @@
         </p>
       </div>
     </article>
+    <article id="columns">
+      <figure><div class="plate sea"><img src="../figures/columns.svg" alt="Two chords with alternating endpoints intersect inside a circle."></div><figcaption>A crossing means an odd number of descents between the columns.</figcaption></figure>
+      <div>
+        <h3>Why even totals win in two rows</h3>
+        <p class="claim">Fill two rows with the numbers from 1 to 2N. Compare each entry with both entries in the next column. More fillings have an even number of descents than an odd number.</p>
+        <p class="more">Random chords give the generating function for the difference. A ranking algorithm pairs every odd filling with a different even one.</p>
+        <p class="status">Written proof. Direct counts through four columns, rank counts through twelve and series checks through forty. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/columns.pdf" aria-label="Paper (PDF): Why even totals win in two rows">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/9fd70452d0d90169516cecfb0b4bd1f2130f30a9/columns/columns.tex" aria-label="Source 9fd7045: Why even totals win in two rows">Source 9fd7045</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/9fd70452d0d90169516cecfb0b4bd1f2130f30a9/columns/check.py" aria-label="Exact checks: Why even totals win in two rows">Exact checks</a>
+        </p>
+      </div>
+    </article>
     <article id="pairs">
       <figure><div class="plate sea"><img src="../figures/pairs.svg" alt="The permutation 231 and its inverse 312, with drops marked."></div><figcaption>In 231 the drop comes second. In the inverse permutation 312 it comes first.</figcaption></figure>
       <div>
         <h3>Which pairs of descent sets occur?</h3>
         <p class="claim">Can we prescribe the drops of both a permutation and its inverse? A single comparison of sorted run lengths decides whether such a permutation exists.</p>
         <p class="more">The missing fraction divided by n(3/4)ⁿ tends to 8/9. This answers Conjecture 5.1 and the asymptotic question in Conjecture 3.8 of Jandhyala.</p>
-        <p class="status"><b>Lean</b> proves necessity for permutations, the failure criterion, disjointness of the two failures and the common shape directly from the cuts under the dominance condition. Sufficiency and the asymptotic estimate have written proofs.</p>
+        <p class="status"><b>Lean</b> proves both conjectures for permutations and their inverses. It verifies the criterion in both directions and bounds the normalized missing fraction between 2/27 and 8 for all sufficiently large n. The limit 8/9 and the sharper expansion have written proofs.</p>
         <p class="links">
           <a href="papers/pairs.pdf" aria-label="Paper (PDF): Which pairs of descent sets occur?">Paper (PDF)</a>
           <a href="https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/pairs.tex" aria-label="Source 74df2e0: Which pairs of descent sets occur?">Source 74df2e0</a>
           <a href="https://github.com/Sinity/odd-upper-counts/blob/063cf5a49afb2193e22798644e4d12c6c3f33aa3/pairs/Prefix.lean" aria-label="Lean code: Which pairs of descent sets occur?">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/15958d430836cfab50a13138cf4380f658d94fad/pairs/Criterion.lean" aria-label="Criterion.lean: Which pairs of descent sets occur?">Criterion.lean</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/15958d430836cfab50a13138cf4380f658d94fad/pairs/Deficit.lean" aria-label="Deficit.lean: Which pairs of descent sets occur?">Deficit.lean</a>
         </p>
       </div>
     </article>
@@ -1151,6 +1184,20 @@
           <a href="papers/rainbow.pdf" aria-label="Paper (PDF): The sharp third-side threshold for fractionally balanced tripartite matchings">Paper (PDF)</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/519e29411f95644b6b9962d547120d1552a323ae/rainbow/rainbow.tex" aria-label="Source 519e294: The sharp third-side threshold for fractionally balanced tripartite matchings">Source 519e294</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/d098bf121d095cdbd551f95fa69a7ed9812e145e/rainbow/Rainbow.lean" aria-label="Lean code: The sharp third-side threshold for fractionally balanced tripartite matchings">Lean code</a>
+        </p>
+      </div>
+    </article>
+    <article id="biclique">
+      <figure><div class="plate sea"><img src="../figures/biclique.svg" alt="Three vertices on each side with all nine edges across."></div><figcaption>These nine edges are forbidden together, even if other edges are present.</figcaption></figure>
+      <div>
+        <h3>Counting perfect matchings without a three-by-three biclique</h3>
+        <p class="claim">How many ways can we pair all 2n vertices along edges without allowing a copy of K₃,₃? The nth root of the maximum is asymptotic to (2n)^(2/3)/e.</p>
+        <p class="more">We count matchings across many balanced cuts of one graph. Counting only one cut would lose a factor of two in the leading constant.</p>
+        <p class="status">Written proof. Exact checks cover all graphs of even order through six and the construction at five primes. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/biclique.pdf" aria-label="Paper (PDF): Counting perfect matchings without a three-by-three biclique">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/d70ae0c2decfd4933ed5618147202afe5ea38545/biclique/biclique.tex" aria-label="Source d70ae0c: Counting perfect matchings without a three-by-three biclique">Source d70ae0c</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/d70ae0c2decfd4933ed5618147202afe5ea38545/biclique/check.py" aria-label="Exact checks: Counting perfect matchings without a three-by-three biclique">Exact checks</a>
         </p>
       </div>
     </article>

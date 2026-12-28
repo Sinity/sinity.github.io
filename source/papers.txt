@@ -115,3 +115,6 @@ dyadic dense-matchings dyadic/dyadic.pdf
 few dense-matchings few/few.pdf
 isolated dense-matchings isolated/isolated.pdf
 extraction determinantal-entropy extraction/extraction.pdf
+biclique dense-matchings biclique/biclique.pdf
+faces tilings papers/faces/faces.pdf
+columns odd-upper-counts columns/columns.pdf
