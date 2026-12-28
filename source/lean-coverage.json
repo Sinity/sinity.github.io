@@ -105,6 +105,11 @@
     "sha256": "6158ec32f83d49a938682a013cbe794ddd18a5b51b9a787dfed1b211b38f2f50",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/SpectralSeparation.lean"
   },
+  "races": {
+    "level": "partial",
+    "sha256": "f0c27c6b600c030a25b9a2d528ccae4bf2687e16489935d5299dd7ccd25d2e33",
+    "source": "https://github.com/Sinity/words-from-lists/tree/3550bdcd9c1ed33f94a5c53908e5625fcfb969d3/papers/races/programs/lean"
+  },
   "rainbow": {
     "level": "partial",
     "sha256": "60b90d0a4781f5c5e6b34298574be0f683a0edfd9a2e71e7384da1faef6ce5aa",
@@ -119,11 +124,6 @@
     "level": "partial",
     "sha256": "8407fc0d78cf0a24a946fecc472b1b15594bae8fad88baad9cadff16d7429d9c",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean"
-  },
-  "rotation-race": {
-    "level": "partial",
-    "sha256": "cbbffe8803986ba91d3ebbfdb7758659a40005e920f91bd0853685ddb6436415",
-    "source": "https://github.com/Sinity/words-from-lists/blob/535092b7163da6b6429d81d64cb606a27a89e315/papers/rotation/Rotation.lean"
   },
   "six-tests": {
     "audit": "math/audits/six-tests.html",

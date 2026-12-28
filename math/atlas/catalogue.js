@@ -193,28 +193,16 @@ const catalogue = {
       "context": "Appending 0 or 1 works. Appending 2 would repeat the last letter. The rightmost gap wins, then the smaller letter wins."
     },
     {
-      "slug": "best-reply",
-      "title": "The best reply in the permutation Penney game",
+      "slug": "races",
+      "title": "Races between order patterns",
       "group": "words",
-      "claim": "Two players wait for their chosen order patterns in a stream of independent observations from the same continuous distribution. For every opening pattern of length at least 3 there is a unique reply with the greatest chance of winning.",
-      "status": "<b>Computation:</b> exact integer comparisons settle the finite cases. A written proof handles the remaining lengths. No Lean verification.",
-      "source": "https://github.com/Sinity/words-from-lists/blob/b703515b6bf0cd019376b497b4c4cf0d6248d13b/papers/best-reply/best-reply.tex",
-      "lean": false,
-      "pdf": "../papers/best-reply.pdf",
+      "claim": "Two players wait for order patterns in a stream of random numbers. To every pattern of length at least 4 the best reply is to move its last entry to the front, except for two patterns, or four if the length is odd.",
+      "status": "<b>Written proofs, not in Lean:</b> both theorems, with exact computations for short patterns. <b>Lean:</b> steps of both proofs, among them the advantage at time k + 1, the overlaps one step apart and the final comparisons from given bounds.",
+      "source": "https://github.com/Sinity/words-from-lists/tree/3550bdcd9c1ed33f94a5c53908e5625fcfb969d3/papers/races/programs/lean",
+      "lean": true,
+      "pdf": "../papers/races.pdf",
       "record": "",
       "context": "The last three ranks of the reply increase, just like the first three of the opening pattern. Both can occur in five observations, with the reply first."
-    },
-    {
-      "slug": "rotation-race",
-      "title": "Rotation at every stopping time in permutation Penney games",
-      "group": "words",
-      "claim": "Look for a given order pattern of length k ≥ 3 in successive windows of independent samples from the same continuous distribution. Race it against the pattern formed by moving the last rank to the front. The rotation wins more often even if we know exactly when the race ended, provided it ran past the first window.",
-      "status": "<b>Lean</b> checks the tie at time k, strict advantage at k + 1 for k ≥ 3 and at k + 2 for k ≥ 11, and a sufficient condition for later times. The probability argument, full range and asymptotic estimate have written proofs with exact checks.",
-      "source": "https://github.com/Sinity/words-from-lists/blob/535092b7163da6b6429d81d64cb606a27a89e315/papers/rotation/Rotation.lean",
-      "lean": true,
-      "pdf": "../papers/rotation-race.pdf",
-      "record": "",
-      "context": "Read 4, 1, 2, 3. The first window has order 312 and misses both targets. The next has order 123. The rotation wins at time four."
     },
     {
       "slug": "tangrams",

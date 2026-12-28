@@ -750,16 +750,6 @@ W obu wyjątkowych układach rodzina o koszcie 62 pokrywa każde dopuszczalne s�
 A whole cover at that price would have to count each of the 31 packed words exactly once. The certificates show that some other legal word must then be missed.
 Przy takim koszcie pokrycie całymi wzorcami musiałoby liczyć każde z 31 upakowanych słów dokładnie raz. Certyfikaty pokazują, że wtedy pominiemy jakieś inne dopuszczalne słowo.
 
-rotation-race
-Which window ends the race?
-Które okno kończy wyścig?
-231 → 123
-231 → 123
-Read 4, 1, 2, 3. The first window has order 312 and misses both targets. The next has order 123. The rotation wins at time four.
-Czytamy 4, 1, 2, 3. Pierwsze okno ma porządek 312 i nie trafia w żaden z celów. Drugie ma porządek 123. Rotacja wygrywa w czwartej chwili.
-Among races ending at any fixed time after the first window, the smallest winning probability of the rotation over starting patterns is 1/2 + 1/(4k) + O(k⁻²), uniformly in that time as k grows.
-Wśród wyścigów zakończonych w ustalonej chwili po pierwszym oknie najmniejsze po wzorcach początkowych prawdopodobieństwo wygranej rotacji wynosi 1/2 + 1/(4k) + O(k⁻²). Przy rosnącym k oszacowanie jest jednostajne względem tej chwili.
-
 twin-free
 Three ways to stop adding vertices
 Trzy sposoby na zbiór maksymalny
@@ -910,7 +900,7 @@ Przyznaj każdemu bokowi kwadratu jeden punkt. Są dwa skojarzenia doskonałe i 
 In other graphs, some near-perfect matchings cannot be completed. The proof counts those too, by tracing the choices that produced them.
 W innych grafach pewnych skojarzeń prawie doskonałych nie da się uzupełnić. Dowód uwzględnia je, odtwarzając wybory, które do nich prowadzą.
 
-best-reply
+races
 Why the reply starts one place earlier
 Dlaczego odpowiedź zaczyna się o jedno miejsce wcześniej
 2134 → 2341
@@ -919,6 +909,8 @@ The last three ranks of the reply increase, just like the first three of the ope
 Trzy ostatnie rangi odpowiedzi rosną, tak jak trzy pierwsze rangi wzorca początkowego. Oba wzorce mogą wystąpić w pięciu obserwacjach, a odpowiedź pojawi się pierwsza.
 A long overlap gives an advantage. Shorter overlaps can still decide which of several replies is best.
 Długie nakładanie się wzorców daje przewagę. Krótsze części wspólne mogą jednak rozstrzygnąć, która odpowiedź jest najlepsza.
+Moving the last rank to the front is called rotation. Among races ending at any fixed time after the first window, the smallest winning probability of the rotation over starting patterns is 1/2 + 1/(4k) + O(k⁻²), uniformly in that time as k grows.
+Przeniesienie ostatniej rangi na początek nazywamy rotacją. Wśród wyścigów zakończonych w ustalonej chwili po pierwszym oknie najmniejsze po wzorcach początkowych prawdopodobieństwo wygranej rotacji wynosi 1/2 + 1/(4k) + O(k⁻²). Przy rosnącym k oszacowanie jest jednostajne względem tej chwili.
 
 density
 A gap of two or three

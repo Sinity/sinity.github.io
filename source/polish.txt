@@ -750,6 +750,9 @@ Wersje 1–3 obejmowały <a>do siedmiu wierszy</a>. Wersja 4 dodała <a>maksymal
 <a>Rows without conflicts</a> and <a>Sets of rows</a> are now together in <a>Clear rows</a>.
 <a>Wiersze bez konfliktów</a> i <a>Zbiory wierszy</a> łączy teraz praca <a>Wolne wiersze</a>.
 
+The papers on <a>the best reply</a> and <a>the rotation race</a> in the permutation Penney game are now together in <a>Races between order patterns</a>.
+Prace o <a>najlepszej odpowiedzi</a> i o <a>wyścigu rotacji</a> w permutacyjnej grze Penneya są teraz razem w pracy <a>Wyścigi wzorców porządkowych</a>.
+
 The <a>general counting paper</a> gives a tenth of the degree as the base. Version 7 of <a>Avoiding conflicts</a> improves it to a ninth, with 18 in place of 20 in the probability bound.
 <a>Ogólna praca o zliczaniu</a> daje jako podstawę jedną dziesiątą stopnia. Wersja 7 pracy <a>Unikanie konfliktów</a> poprawia ją do jednej dziewiątej, z 18 zamiast 20 w oszacowaniu prawdopodobieństwa.
 
@@ -2061,27 +2064,6 @@ Każdy wzorzec kosztuje tyle, ile wynosi jego pojemność. Dla najwyżej czterec
 Source 79928f8
 Źródło 79928f8
 
-@Rotation at every stopping time in permutation Penney games
-Rotacja dla każdej chwili zakończenia permutacyjnej gry Penneya
-
-The ranks 2, 3, 1 turn into 1, 2, 3 by moving the last rank to the front.
-Przeniesienie ostatniej rangi na początek zmienia ciąg 2, 3, 1 w ciąg 1, 2, 3.
-
-A rise followed by a drop below the starting value races against three increasing observations.
-Wzrost, po którym następuje spadek poniżej wartości początkowej, ściga się z trzema rosnącymi obserwacjami.
-
-Look for a given order pattern of length k ≥ 3 in successive windows of independent samples from the same continuous distribution. Race it against the pattern formed by moving the last rank to the front. The rotation wins more often even if we know exactly when the race ended, provided it ran past the first window.
-W kolejnych oknach niezależnych próbek z tego samego rozkładu ciągłego szukamy zadanego porządku długości k ≥ 3. Rywalem jest wzorzec z ostatnią rangą przeniesioną na początek. Rotacja wygrywa częściej nawet przy znanej chwili zakończenia wyścigu, o ile wyścig trwał dłużej niż pierwsze okno.
-
-In the first window the two patterns are equally likely. The result for every later time answers Question 7.1 of Choudhury.
-W pierwszym oknie oba wzorce są równie prawdopodobne. Wynik dla każdej późniejszej chwili odpowiada na pytanie 7.1 Choudhury’ego.
-
-<b>Lean</b> checks the tie at time k, strict advantage at k + 1 for k ≥ 3 and at k + 2 for k ≥ 11, and a sufficient condition for later times. The probability argument, full range and asymptotic estimate have written proofs with exact checks.
-<b>Lean</b> sprawdza remis w chwili k, ścisłą przewagę w chwili k + 1 dla k ≥ 3 i w chwili k + 2 dla k ≥ 11 oraz warunek wystarczający dla późniejszych chwil. Argument probabilistyczny, pełny zakres i oszacowanie asymptotyczne mają dowody na piśmie z dokładnymi obliczeniami.
-
-Source f0d4217
-Źródło f0d4217
-
 @Maximal independent sets and vertex covers in twin-free graphs
 Maksymalne zbiory niezależne i pokrycia wierzchołkowe w grafach bez bliźniaków
 
@@ -2400,8 +2382,8 @@ Jeśli jest P skojarzeń doskonałych, a maksymalny stopień wynosi D ≥ 1, sum
 Source d368953
 Źródło d368953
 
-@The best reply in the permutation Penney game
-Najlepsza odpowiedź w grze Penneya dla permutacji
+@Races between order patterns
+Wyścigi wzorców porządkowych
 
 Two patterns of four ranks, one above the other.
 Dwa wzorce po cztery rangi, jeden nad drugim.
@@ -2409,17 +2391,17 @@ Dwa wzorce po cztery rangi, jeden nad drugim.
 Against 2341 the best reply is 2134. Moving the last rank to the front gives 1234 instead.
 Na 2341 najlepiej odpowiedzieć 2134. Przeniesienie ostatniej rangi na początek daje 1234.
 
-Two players wait for their chosen order patterns in a stream of independent observations from the same continuous distribution. For every opening pattern of length at least 3 there is a unique reply with the greatest chance of winning.
-Dwaj gracze czekają na wybrane wzorce porządku w ciągu niezależnych obserwacji z tego samego rozkładu ciągłego. Dla każdego wzorca początkowego długości co najmniej 3 istnieje dokładnie jedna odpowiedź dająca największą szansę wygranej.
+Two players wait for order patterns in a stream of random numbers. To every pattern of length at least 4 the best reply is to move its last entry to the front, except for two patterns, or four if the length is odd.
+Dwóch graczy czeka na swoje wzorce porządkowe w ciągu liczb losowych. Na każdy wzorzec długości co najmniej 4 najlepiej odpowiedzieć przeniesieniem jego ostatniego wyrazu na początek. Wyjątkiem są dwa wzorce, a przy nieparzystej długości cztery.
 
-From length 6 onward, moving the last rank to the front works except for two patterns at each even length and four at each odd length. The comparison averages over all stopping times.
-Od długości 6 przeniesienie ostatniej rangi na początek działa z wyjątkiem dwóch wzorców każdej długości parzystej i czterech każdej długości nieparzystej. Porównanie uwzględnia wszystkie chwile zakończenia gry.
+This reply wins more often than it loses even if we know exactly when the race ended, provided it ran past the first window. For long patterns the exceptions are those against which this advantage is smallest. The paper answers questions of Elizalde and Lin and of Choudhury.
+Ta odpowiedź częściej wygrywa, niż przegrywa, nawet gdy dokładnie wiemy, kiedy wyścig się skończył, o ile trwał dłużej niż pierwsze okno. Dla długich wzorców wyjątkami są te, przy których ta przewaga jest najmniejsza. Praca odpowiada na pytania Elizaldego i Lin oraz Choudhury’ego.
 
-<b>Computation:</b> exact integer comparisons settle the finite cases. A written proof handles the remaining lengths. No Lean verification.
-<b>Obliczenia:</b> dokładne porównania na liczbach całkowitych rozstrzygają skończoną listę przypadków. Pozostałe długości obejmuje dowód na piśmie. Brak weryfikacji w Leanie.
+<b>Written proofs, not in Lean:</b> both theorems, with exact computations for short patterns. <b>Lean:</b> steps of both proofs, among them the advantage at time k + 1, the overlaps one step apart and the final comparisons from given bounds.
+<b>Dowody na piśmie, nie w Leanie:</b> oba twierdzenia, z dokładnymi obliczeniami dla krótkich wzorców. <b>Lean:</b> kroki obu dowodów, między innymi przewaga w chwili k + 1, nakładanie się wzorców z przesunięciem o jeden i końcowe porównania przy danych oszacowaniach.
 
-Source b703515
-Źródło b703515
+Source 3550bdc
+Źródło 3550bdc
 
 @Density bounds for finitely dependent hard-core processes on the line
 Oszacowania gęstości procesów z wykluczeniem i skończonym zasięgiem zależności na prostej
