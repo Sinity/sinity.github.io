@@ -2147,3 +2147,24 @@ Dla gładkich symboli na prostej obie własności są równoważne. Na płaszczy
 
 Source 7f20a97
 Źródło 7f20a97
+
+@A sharp cut-rank bound for determinantal prediction
+Ostre oszacowanie prognoz w procesie determinantalnym za pomocą rzędu przekroju
+
+A cycle with four solid edges labelled 1/2, 1/4, 1/8 and 1/16, and a dashed fifth edge.
+Cykl z czterema ciągłymi krawędziami oznaczonymi kolejno 1/2, 1/4, 1/8 i 1/16 oraz piątą, przerywaną krawędzią.
+
+How much can the dashed edge change four predictions?
+Jak bardzo przerywana krawędź może zmienić cztery prognozy?
+
+Hide one bit at a time. For each hole, change everything outside the window and measure the range of predictions. How large can the sum of the average ranges be?
+Ukrywamy po jednym bicie. Dla każdej luki zmieniamy wszystko poza oknem i mierzymy rozpiętość prognoz. Jak duża może być suma średnich rozpiętości?
+
+Three numbers give the sharp answer for a thinned determinantal process. They are the window size, the retention probability and the rank of the matrix connecting the window to the outside.
+Dla przerzedzonego procesu determinantalnego dokładną granicę wyznaczają trzy liczby. Są to rozmiar okna, prawdopodobieństwo zachowania jedynki i rząd macierzy łączącej okno z otoczeniem.
+
+<b>Written proofs, not in Lean:</b> the bounds and limiting examples for unequal retention probabilities. <b>Computation:</b> exact checks on finite samples and cycles.
+<b>Dowody na piśmie, nie w Leanie:</b> oszacowania i przykłady graniczne dla różnych prawdopodobieństw zachowania jedynek. <b>Obliczenia:</b> dokładne sprawdzenie na skończonych próbach i cyklach.
+
+Source c915b07
+Źródło c915b07

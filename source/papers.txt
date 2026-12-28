@@ -82,3 +82,4 @@ rotation-race              words-from-lists          papers/rotation/rotation-ra
 twin-free                  independent-sets          twin-free/twin-free.pdf
 remote-past                determinantal-entropy     remote-past.pdf
 odds                       determinantal-entropy     odds.pdf
+separators                 determinantal-entropy     separators.pdf

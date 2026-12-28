@@ -789,3 +789,13 @@ Every finite window of the pictured pattern leaves predictions arbitrarily close
 W każdym skończonym oknie pokazanego wzoru możliwe są prognozy dowolnie bliskie zeru oraz prognozy wynoszące co najmniej 1/64. Mimo to prawie każde otoczenie wylosowane z procesu jest punktem ciągłości.
 For a nondeterministic law, almost sure continuity holds exactly when some nonzero trigonometric polynomial h makes |h|² / (f(1 − f)) integrable. Lyons and Steif gave this same test for the strong full K property.
 Dla procesu niedeterministycznego ciągłość prawie na pewno zachodzi dokładnie wtedy, gdy dla pewnego niezerowego wielomianu trygonometrycznego h funkcja |h|² / (f(1 − f)) jest całkowalna. Lyons i Steif podali ten sam warunek dla własności strong full K.
+
+separators
+One edge outside the window
+Jedna krawędź poza oknem
+1/2 + 1/4 + 1/8 + 1/16 = 15/16
+1/2 + 1/4 + 1/8 + 1/16 = 15/16
+Take a weighted spanning tree of the five-edge cycle. Keep each tree edge with probability 1/2. For each of the four solid edges in turn, hide it and compare predictions with the dashed edge present and absent. The sum of the four mean differences can approach 15/16.
+Losujemy drzewo rozpinające ważonego cyklu o pięciu krawędziach. Każdą krawędź drzewa zachowujemy z prawdopodobieństwem 1/2. Ukrywamy kolejno każdą z czterech krawędzi ciągłych i porównujemy prognozy przy obecności i braku krawędzi przerywanej. Suma czterech średnich różnic może być dowolnie bliska 15/16.
+The dashed edge is almost always missing near the optimum. Even a very unlikely observation can determine one end of the prediction range.
+Blisko optimum przerywanej krawędzi prawie zawsze brakuje. Nawet bardzo mało prawdopodobna obserwacja może wyznaczać jeden z krańców przedziału prognoz.

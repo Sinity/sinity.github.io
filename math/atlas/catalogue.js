@@ -805,6 +805,18 @@ const catalogue = {
       "context": "Every finite window of the pictured pattern leaves predictions arbitrarily close to zero and others at least 1/64. Yet almost every exterior drawn from the process is a point of continuity."
     },
     {
+      "slug": "separators",
+      "title": "A sharp cut-rank bound for determinantal prediction",
+      "group": "entropy",
+      "claim": "Hide one bit at a time. For each hole, change everything outside the window and measure the range of predictions. How large can the sum of the average ranges be?",
+      "status": "<b>Written proofs, not in Lean:</b> the bounds and limiting examples for unequal retention probabilities. <b>Computation:</b> exact checks on finite samples and cycles.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/c915b07190b6d91da7eaa2b69d4e21368fb49da7/separators.tex",
+      "lean": false,
+      "pdf": "../papers/separators.pdf",
+      "record": "",
+      "context": "Take a weighted spanning tree of the five-edge cycle. Keep each tree edge with probability 1/2. For each of the four solid edges in turn, hide it and compare predictions with the dashed edge present and absent. The sum of the four mean differences can approach 15/16."
+    },
+    {
       "slug": "quasilocality",
       "title": "Finite-range determinantal processes on the line are quasi-local",
       "group": "entropy",
