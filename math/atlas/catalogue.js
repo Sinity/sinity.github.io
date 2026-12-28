@@ -437,12 +437,24 @@ const catalogue = {
       "title": "Exchange and exact sampling for collapsible hypertrees",
       "group": "hypertrees",
       "claim": "Take a collapsible hypertree made of triangles and exchange one triangle at a time, so that it always stays a collapsible hypertree. Can every other one be reached in this way? Yes, for any number of points. Linial and Peled had asked this question.",
-      "status": "<b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.",
-      "source": "https://github.com/Sinity/hypertrees/blob/50dba1564f8f3b00238963521cd8e12023f186ac/exchange.tex",
-      "lean": false,
+      "status": "<b>Lean:</b> for triangles, every collapsible hypertree can be reached. <b>Written proof, not in Lean:</b> the shortest paths and all other theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.",
+      "source": "https://github.com/Sinity/hypertrees/tree/04bf9610997c7f7995aef7ada623e7e1dcaedbaf/lean",
+      "lean": true,
       "pdf": "../papers/exchange.pdf",
       "record": "",
       "context": "A second method draws a collapsible hypertree exactly uniformly. It proposes random thresholds from a suitable list of product laws, runs the activation of the edges and rejects failures. Simple rejection takes time exp(C · n<sup>d</sup>). The method is theoretical and has not been programmed."
+    },
+    {
+      "slug": "bases",
+      "title": "Entropy bounds for the number of bases",
+      "group": "hypertrees",
+      "claim": "Hypertrees on n points all have the same number of faces. How many sets of this size are hypertrees? If the dimension grows in proportion to n, the logarithm of their number is almost that of all sets of this size. The relative error is at most a constant times n<sup>−1/89</sup> log n.",
+      "status": "<b>Written proof, not in Lean:</b> all theorems. A second bound works for every matroid and gives a weaker estimate for hypertrees over every field.",
+      "source": "https://github.com/Sinity/hypertrees/blob/04bf9610997c7f7995aef7ada623e7e1dcaedbaf/bases.tex",
+      "lean": false,
+      "pdf": "../papers/bases.pdf",
+      "record": "",
+      "context": "Here B is the number of bases among the sets of r out of M elements. A random basis is drawn one element at a time from a projection matrix. At the start all elements are equally likely."
     },
     {
       "slug": "greedy-hypertrees",

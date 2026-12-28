@@ -634,6 +634,25 @@ def exchange():
         for i, v in enumerate(order): a = 2 * pi * i / len(order) - pi / 2 * (k == 1) - pi * (k > 1); at[v] = (radius[k] * cos(a), radius[k] * sin(a))
     body = [line(*at[u], *at[v], "q", .5, ' opacity=".45"') for u, v in combinations(V, 2) if v in N[u] and len(u - cone) != len(v - cone)]
     save("exchange", SEA, -118, -118, 236, 236, body + [f'<circle fill="{"#f3d58a" if v == cone else "#ffffff"}" cx="{f(at[v][0])}" cy="{f(at[v][1])}" r="{7 if v == cone else 2.6}"/>' for v in V])
+def bases():
+    """Twenty-two positions of a 6 x 7 matrix that determine a generic matrix of rank two up to finitely many."""
+    a, b, d, P = 6, 7, 2, 1000003; r = d * (a + b - d); draw = random.Random(11)
+    U = [[draw.randrange(1, P) for _ in range(d)] for _ in range(a)]; V = [[draw.randrange(1, P) for _ in range(d)] for _ in range(b)]
+    def rank(E):
+        rows = [[V[j][q] if i == u else 0 for u in range(a) for q in range(d)] + [U[i][q] if j == v else 0 for v in range(b) for q in range(d)] for i, j in E]; n = 0
+        for c in range(d * (a + b)):
+            k = next((k for k in range(n, len(rows)) if rows[k][c]), None)
+            if k is None: continue
+            rows[n], rows[k] = rows[k], rows[n]; inv = pow(rows[n][c], -1, P)
+            for m in range(n + 1, len(rows)):
+                if rows[m][c]:
+                    q = rows[m][c] * inv % P; rows[m] = [(x - q * y) % P for x, y in zip(rows[m], rows[n])]
+            n += 1
+        return n
+    cells = [(i, j) for i in range(a) for j in range(b)]; assert (r, rank(cells)) == (22, 22)
+    while rank(E := draw.sample(cells, r)) < r: pass
+    body = [f'<rect fill="{"#f3d58a" if c in E else "#8fc9bd"}"{"" if c in E else chr(32) + "opacity=" + chr(34) + ".35" + chr(34)} x="{f(-98 + 28 * c[1])}" y="{f(-84 + 28 * c[0])}" width="25" height="25"/>' for c in cells]
+    save("bases", SEA, -118, -118, 236, 236, body)
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -889,7 +908,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

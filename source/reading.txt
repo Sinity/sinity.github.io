@@ -629,3 +629,13 @@ time &nbsp;≤&nbsp; exp(C · n<sup>d − 1/4</sup> (log n)<sup>5/4</sup>)
 czas &nbsp;≤&nbsp; exp(C · n<sup>d − 1/4</sup> (log n)<sup>5/4</sup>)
 A second method draws a collapsible hypertree exactly uniformly. It proposes random thresholds from a suitable list of product laws, runs the activation of the edges and rejects failures. Simple rejection takes time exp(C · n<sup>d</sup>). The method is theoretical and has not been programmed.
 Druga metoda losuje hiperdrzewo zapadalne dokładnie jednostajnie. Proponuje losowe progi z odpowiedniej listy rozkładów produktowych, przeprowadza aktywację krawędzi i odrzuca nieudane próby. Zwykłe odrzucanie zajmuje czas exp(C · n<sup>d</sup>). Metoda jest teoretyczna i nie została zaprogramowana.
+
+bases
+Choose a basis step by step
+Wybieraj bazę krok po kroku
+log B &nbsp;≥&nbsp; log <i>C</i>(M, r) − small error
+log B &nbsp;≥&nbsp; log <i>C</i>(M, r) − mały błąd
+Here B is the number of bases among the sets of r out of M elements. A random basis is drawn one element at a time from a projection matrix. At the start all elements are equally likely.
+B oznacza tu liczbę baz wśród zbiorów r spośród M elementów. Losową bazę wybieramy element po elemencie za pomocą macierzy rzutu. Na początku wszystkie elementy są jednakowo prawdopodobne.
+Every choice changes the matrix. The proof shows that the probabilities stay nearly equal for most of the steps, as long as the entries off the diagonal are small at the start. So the choice has almost as much entropy as a free one.
+Każdy wybór zmienia macierz. Dowód pokazuje, że przez większość kroków prawdopodobieństwa pozostają prawie równe, jeśli na początku wyrazy poza przekątną są małe. Wybór ma więc prawie tyle entropii co wybór swobodny.

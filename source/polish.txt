@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Fifty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Pięćdziesiąt cztery prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Fifty-five papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Pięćdziesiąt pięć prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -783,8 +783,8 @@ Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Eleven papers.
-Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Jedenaście prac.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Twelve papers.
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Dwanaście prac.
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -1058,6 +1058,9 @@ Source 4430e5b
 
 Exact checks
 Dokładne obliczenia
+
+Numerical checks
+Obliczenia numeryczne
 
 Lean 031d167
 Lean 031d167
@@ -1800,8 +1803,8 @@ Weź hiperdrzewo zapadalne z trójkątów i wymieniaj po jednym trójkącie tak,
 The path to a cone, the hypertree of all triangles at one point, never needs a detour: each exchange brings in one more triangle of the cone. In dimension d the answer is yes up to d + 3 points. For more points and d ≥ 3 it is open, but one connected part contains all collapsible hypertrees up to a factor of lower order.
 Droga do stożka, czyli hiperdrzewa ze wszystkich trójkątów przy jednym punkcie, nigdy nie wymaga objazdu: każda wymiana wprowadza kolejny trójkąt stożka. W wymiarze d odpowiedź jest twierdząca do d + 3 punktów. Dla większej liczby punktów i d ≥ 3 pytanie jest otwarte, ale jedna spójna część zawiera wszystkie hiperdrzewa zapadalne z dokładnością do czynnika niższego rzędu.
 
-<b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.
-<b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Otwarte:</b> czy losowe wymiany szybko mieszają. Praca podaje tu tylko słabe oszacowania.
+<b>Lean:</b> for triangles, every collapsible hypertree can be reached. <b>Written proof, not in Lean:</b> the shortest paths and all other theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.
+<b>Lean:</b> dla trójkątów można dojść do każdego hiperdrzewa zapadalnego. <b>Dowód na piśmie, nie w Leanie:</b> najkrótsze drogi i wszystkie pozostałe twierdzenia. <b>Otwarte:</b> czy losowe wymiany szybko mieszają. Praca podaje tu tylko słabe oszacowania.
 
 All 125 collapsible hypertrees on five points. Lines are exchanges of one triangle between neighbouring rings. The cone in the centre is at most three exchanges away.
 Wszystkie 125 hiperdrzew zapadalnych na pięciu punktach. Linie to wymiany jednego trójkąta między sąsiednimi pierścieniami. Stożek w środku jest odległy o najwyżej trzy wymiany.
@@ -1809,5 +1812,23 @@ Wszystkie 125 hiperdrzew zapadalnych na pięciu punktach. Linie to wymiany jedne
 A network of dots on three rings around a central dot.
 Sieć kropek na trzech pierścieniach wokół środkowej kropki.
 
-Source 50dba15
-Źródło 50dba15
+Source 04bf961
+Źródło 04bf961
+
+@Entropy bounds for the number of bases
+Oszacowania entropijne liczby baz
+
+Hypertrees on n points all have the same number of faces. How many sets of this size are hypertrees? If the dimension grows in proportion to n, the logarithm of their number is almost that of all sets of this size. The relative error is at most a constant times n<sup>−1/89</sup> log n.
+Wszystkie hiperdrzewa na n punktach mają tyle samo ścian. Ile zbiorów tej wielkości jest hiperdrzewami? Jeśli wymiar rośnie proporcjonalnie do n, logarytm ich liczby jest prawie taki jak dla wszystkich zbiorów tej wielkości. Błąd względny wynosi najwyżej stałą razy n<sup>−1/89</sup> log n.
+
+The same bound applies to incomplete matrices. A large matrix of rank d is known only in some places. Which sets of places, as small as possible, leave only finitely many completions? Counted on the logarithmic scale, their number is again almost that of all sets of this size. This does not say that a random set has this property.
+To samo oszacowanie stosuje się do niepełnych macierzy. Dużą macierz rzędu d znamy tylko w niektórych miejscach. Które zbiory miejsc, możliwie najmniejsze, pozostawiają tylko skończenie wiele uzupełnień? W skali logarytmicznej jest ich znów prawie tyle, co wszystkich zbiorów tej wielkości. Nie znaczy to, że losowy zbiór ma tę własność.
+
+<b>Written proof, not in Lean:</b> all theorems. A second bound works for every matroid and gives a weaker estimate for hypertrees over every field.
+<b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. Drugie oszacowanie działa dla każdego matroidu i daje słabszy wynik dla hiperdrzew nad dowolnym ciałem.
+
+A matrix of rank two with six rows and seven columns. The 22 bright entries leave only finitely many completions.
+Macierz rzędu dwa o sześciu wierszach i siedmiu kolumnach. Jasne wyrazy, a jest ich 22, dopuszczają tylko skończenie wiele uzupełnień.
+
+A grid of squares, about half of them bright.
+Siatka kwadratów, około połowa z nich jest jasna.

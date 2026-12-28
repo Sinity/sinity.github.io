@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Fifty-four papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Fifty-five papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -180,6 +180,7 @@
       <li><a href="#collapse"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Counting labelled rational hypertrees and the exponential cost of collapsibility</span></a><span class="pdf"><a href="papers/collapse.pdf" aria-label="PDF: Counting labelled rational hypertrees and the exponential cost of collapsibility">PDF</a></span></li>
       <li><a href="#collapsible"><span class="plate sea"><img src="../figures/collapsible.svg" alt=""></span><span>The number of collapsible hypertrees</span></a><span class="pdf"><a href="papers/collapsible.pdf" aria-label="PDF: The number of collapsible hypertrees">PDF</a></span></li>
       <li><a href="#exchange"><span class="plate sea"><img src="../figures/exchange.svg" alt=""></span><span>Exchange and exact sampling for collapsible hypertrees</span></a><span class="pdf"><a href="papers/exchange.pdf" aria-label="PDF: Exchange and exact sampling for collapsible hypertrees">PDF</a></span></li>
+      <li><a href="#bases"><span class="plate sea"><img src="../figures/bases.svg" alt=""></span><span>Entropy bounds for the number of bases</span></a><span class="pdf"><a href="papers/bases.pdf" aria-label="PDF: Entropy bounds for the number of bases">PDF</a></span></li>
       <li><a href="#greedy-hypertrees"><span class="plate sea"><img src="../figures/greedy-hypertrees.svg" alt=""></span><span>Greedy collapsible complexes</span></a><span class="pdf"><a href="papers/greedy-hypertrees.pdf" aria-label="PDF: Greedy collapsible complexes">PDF</a></span></li>
       <li><a href="#local-limit"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>The local limit of uniform rational hypertrees</span></a><span class="pdf"><a href="papers/local-limit.pdf" aria-label="PDF: The local limit of uniform rational hypertrees">PDF</a></span></li>
       <li><a href="#simplicial-forests"><span class="plate sea"><img src="../figures/forests.svg" alt=""></span><span>Uniform simplicial forests beyond the homology threshold</span></a><span class="pdf"><a href="papers/forests.pdf" aria-label="PDF: Uniform simplicial forests beyond the homology threshold">PDF</a></span></li>
@@ -882,11 +883,26 @@
         <h3>Exchange and exact sampling for collapsible hypertrees</h3>
         <p class="claim">Take a collapsible hypertree made of triangles and exchange one triangle at a time, so that it always stays a collapsible hypertree. Can every other one be reached in this way? Yes, for any number of points. Linial and Peled had asked this question.</p>
         <p class="more">The path to a cone, the hypertree of all triangles at one point, never needs a detour: each exchange brings in one more triangle of the cone. In dimension d the answer is yes up to d + 3 points. For more points and d ≥ 3 it is open, but one connected part contains all collapsible hypertrees up to a factor of lower order.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.</p>
+        <p class="status"><b>Lean:</b> for triangles, every collapsible hypertree can be reached. <b>Written proof, not in Lean:</b> the shortest paths and all other theorems. <b>Open:</b> whether random exchanges mix quickly. The paper has only weak bounds for this.</p>
         <p class="links">
           <a href="papers/exchange.pdf" aria-label="Paper (PDF): Exchange and exact sampling for collapsible hypertrees">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/50dba1564f8f3b00238963521cd8e12023f186ac/exchange.tex" aria-label="Source 50dba15: Exchange and exact sampling for collapsible hypertrees">Source 50dba15</a>
-          <a href="https://github.com/Sinity/hypertrees/tree/50dba1564f8f3b00238963521cd8e12023f186ac/computations/exchange" aria-label="Exact checks: Exchange and exact sampling for collapsible hypertrees">Exact checks</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/04bf9610997c7f7995aef7ada623e7e1dcaedbaf/exchange.tex" aria-label="Source 04bf961: Exchange and exact sampling for collapsible hypertrees">Source 04bf961</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/04bf9610997c7f7995aef7ada623e7e1dcaedbaf/computations/exchange" aria-label="Exact checks: Exchange and exact sampling for collapsible hypertrees">Exact checks</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/04bf9610997c7f7995aef7ada623e7e1dcaedbaf/lean" aria-label="Lean code: Exchange and exact sampling for collapsible hypertrees">Lean code</a>
+        </p>
+      </div>
+    </article>
+    <article id="bases">
+      <figure><div class="plate sea"><img src="../figures/bases.svg" alt="A grid of squares, about half of them bright."></div><figcaption>A matrix of rank two with six rows and seven columns. The 22 bright entries leave only finitely many completions.</figcaption></figure>
+      <div>
+        <h3>Entropy bounds for the number of bases</h3>
+        <p class="claim">Hypertrees on n points all have the same number of faces. How many sets of this size are hypertrees? If the dimension grows in proportion to n, the logarithm of their number is almost that of all sets of this size. The relative error is at most a constant times n<sup>−1/89</sup> log n.</p>
+        <p class="more">The same bound applies to incomplete matrices. A large matrix of rank d is known only in some places. Which sets of places, as small as possible, leave only finitely many completions? Counted on the logarithmic scale, their number is again almost that of all sets of this size. This does not say that a random set has this property.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> all theorems. A second bound works for every matroid and gives a weaker estimate for hypertrees over every field.</p>
+        <p class="links">
+          <a href="papers/bases.pdf" aria-label="Paper (PDF): Entropy bounds for the number of bases">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/04bf9610997c7f7995aef7ada623e7e1dcaedbaf/bases.tex" aria-label="Source 04bf961: Entropy bounds for the number of bases">Source 04bf961</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/04bf9610997c7f7995aef7ada623e7e1dcaedbaf/computations/bases" aria-label="Numerical checks: Entropy bounds for the number of bases">Numerical checks</a>
         </p>
       </div>
     </article>
