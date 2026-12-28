@@ -21,8 +21,8 @@ Interaktywny przewodnik po matematyce dyskretnej. Poznaj przykłady, przeszukaj 
 One tile of each size
 Po jednym kafelku każdej wielkości
 
-One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together. Six papers.
-Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny, ale małe kwadraty nie mogą trzymać się razem. Sześć prac.
+One square of each size can cover exactly a quarter of the plane, but the small squares cannot stay together. Seven papers.
+Biorąc po jednym kwadracie każdej wielkości, można pokryć dokładnie ćwierć płaszczyzny, ale małe kwadraty nie mogą trzymać się razem. Siedem prac.
 
 Squares cut into different squares
 Kwadraty z różnych kwadratów
@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Forty-nine papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Czterdzieści dziewięć prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Fifty-two papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Pięćdziesiąt dwie prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -783,8 +783,8 @@ Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Eight papers.
-Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Osiem prac.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Nine papers.
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Dziewięć prac.
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -819,8 +819,8 @@ Linial i Peled
 Rényi entropy
 Entropia Rényiego
 
-How much uncertainty does each new observation add? Eight papers.
-O ile rośnie niepewność z każdą kolejną obserwacją? Osiem prac.
+How much uncertainty does each new observation add? Nine papers.
+O ile rośnie niepewność z każdą kolejną obserwacją? Dziewięć prac.
 
 Can a limit survive a failed inequality?
 Czy granica istnieje mimo fałszywej nierówności?
@@ -930,11 +930,11 @@ Prace w wersji roboczej
 How much prediction accuracy does each extra read buy? The answer depends on the structure of the source. The main rate has a written proof.
 O ile poprawia się prognoza po każdym dodatkowym odczycie? Zależy to od struktury źródła. Główny wynik ma dowód pisemny.
 
-<a>Small cuts in the weighted independent transversal problem</a> · <a>TeX</a>
-<a>Małe przekroje w problemie ważonych transwersal niezależnych</a> · <a>TeX</a>
+<a>Small cuts in the weighted independent transversal problem</a> · <a>TeX</a> · <a>Follow-up (PDF)</a>
+<a>Małe przekroje w problemie ważonych transwersal niezależnych</a> · <a>TeX</a> · <a>Ciąg dalszy (PDF)</a>
 
-A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open.
-W najmniejszym kontrprzykładzie do hipotezy ważonej każdy przekrój musi zawierać wiele konfliktów. W dowodzie pozostaje otwarty jeden przypadek graniczny.
+A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open. The follow-up of 28 December shows that this case needs many further groups with many conflicts among them, but does not exclude it.
+W najmniejszym kontrprzykładzie do hipotezy ważonej każdy przekrój musi zawierać wiele konfliktów. W dowodzie pozostaje otwarty jeden przypadek graniczny. Ciąg dalszy z 28 grudnia pokazuje, że ten przypadek wymaga wielu dalszych grup z wieloma konfliktami między nimi, ale go nie wyklucza.
 
 <a>The second deletion inequality on five weighted rows</a> · <a>Lean</a>
 <a>Druga nierówność po usunięciu wiersza w układzie pięciu wierszy z wagami</a> · <a>Lean</a>
@@ -1134,8 +1134,8 @@ Dla n wierszy po 2d wierzchołków i co najwyżej d sąsiadów każdego wierzcho
 For a given degree the base is larger: above 5.29 for d = 10 and above 218.8 for d = 1000. At load one half independent variables avoid all conflicts with probability at least 12.91⁻ⁿ. Another question is how rarely two independent samples can be made to agree, and whether the ring is the hardest case. The paper confirms this for systems made from pairs of rows by splitting rows.
 Dla konkretnego stopnia podstawa jest większa: ponad 5,29 dla d = 10 i ponad 218,8 dla d = 1000. Przy obciążeniu jedna druga niezależne zmienne unikają wszystkich konfliktów z prawdopodobieństwem co najmniej 12,91⁻ⁿ. Inne pytanie brzmi: jak rzadko mogą się zgadzać dwie niezależne próbki i czy pierścień jest najtrudniejszym przypadkiem. Praca potwierdza to dla układów powstających z par wierszy przez dzielenie wierszy.
 
-<b>Lean:</b> the count with divisor 6.5 for every component, Theorem 2, which is the main inequality behind it, and parts of a supplement on two independent samples. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.
-<b>Lean:</b> ograniczenie z dzielnikiem 6,5 dla każdej składowej, twierdzenie 2, czyli jego główna nierówność, i części dodatku o dwóch niezależnych próbkach. <b>Dowody na piśmie, nie w Leanie:</b> ograniczenie z dzielnikiem 6,455 i pozostałe nowe wyniki. <b>Obliczenia:</b> kroki numeryczne i przykład z pięcioma wierszami korzystają z dokładnej arytmetyki.
+<b>Lean:</b> for every component the count with divisor 6.5, and larger bases for single degrees (5.02 for d = 10 and 34 for d = 100). Also Theorem 2, which is the main inequality behind them, and parts of a supplement on two independent samples. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.
+<b>Lean:</b> dla każdej składowej ograniczenie z dzielnikiem 6,5 oraz większe podstawy dla poszczególnych stopni (5,02 dla d = 10 i 34 dla d = 100). Także twierdzenie 2, czyli ich główna nierówność, i części dodatku o dwóch niezależnych próbkach. <b>Dowody na piśmie, nie w Leanie:</b> ograniczenie z dzielnikiem 6,455 i pozostałe nowe wyniki. <b>Obliczenia:</b> kroki numeryczne i przykład z pięcioma wierszami korzystają z dokładnej arytmetyki.
 
 The proven base divided by d, for d = 10, 50, 100 and 1000. Dark bars show the previous paper, red bars the new one. The conjecture asks for a base of at least d.
 Udowodniona podstawa podzielona przez d, dla d = 10, 50, 100 i 1000. Ciemne słupki to poprzednia praca, czerwone to nowa. Według hipotezy podstawa wynosi co najmniej d.
@@ -1611,8 +1611,8 @@ Potnij słowo na kawałki i złóż je w innej kolejności. Jeśli można w ten 
 Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this and gives a formula for large k whose error, before rounding up, tends to zero. For k = 6, 7 and 8 the number is 5 or 6.
 Dębski, Grytczuk, Pawlik, Przybyło i Śleszyńska-Nowak zapytali, czy wystarczy stała nadwyżka. Praca odpowiada na to pytanie i podaje dla dużych k wzór, którego błąd przed zaokrągleniem w górę dąży do zera. Dla k = 6, 7 i 8 liczba ta wynosi 5 lub 6.
 
-<b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound. <b>Written proof, not in Lean:</b> the formula. <b>Computation:</b> part of the proof for k = 6, 7 and 8. <b>Open:</b> which of the two numbers is right for these k.
-<b>Lean:</b> żadna stała nadwyżka nie wystarcza, z nieco słabszym oszacowaniem z dołu. <b>Dowód na piśmie, nie w Leanie:</b> wzór. <b>Obliczenia:</b> część dowodu dla k = 6, 7 i 8. <b>Otwarte:</b> która z dwóch liczb jest właściwa dla tych k.
+<b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound, and four letters are not enough for k ≥ 6. <b>Written proof, not in Lean:</b> the formula, and six letters for k = 6, 7 and 8. <b>Computation:</b> part of the proof for these k. <b>Open:</b> whether five letters are enough for them.
+<b>Lean:</b> żadna stała nadwyżka nie wystarcza (z nieco słabszym dolnym ograniczeniem), a dla k ≥ 6 cztery litery to za mało. <b>Dowód na piśmie, nie w Leanie:</b> wzór oraz sześć liter dla k = 6, 7 i 8. <b>Obliczenia:</b> część dowodu dla tych k. <b>Otwarte:</b> czy wystarcza dla nich pięć liter.
 
 Each colour is a letter. Two cuts divide the upper word into three pieces. In another order they give the same word of two letters twice.
 Każdy kolor to litera. Dwa cięcia dzielą górne słowo na trzy kawałki. W innej kolejności dają dwa razy to samo słowo z dwóch liter.
@@ -1620,8 +1620,8 @@ Każdy kolor to litera. Dwa cięcia dzielą górne słowo na trzy kawałki. W in
 Four dots in three capsules above, and lines to four dots in two capsules below.
 U góry cztery kropki w trzech kapsułkach, a od nich linie do czterech kropek w dwóch kapsułkach na dole.
 
-Source a8c0f4d
-Źródło a8c0f4d
+Source 3faf937
+Źródło 3faf937
 
 @Three odd tiles
 Trzy nieparzyste kwadraty
@@ -1703,3 +1703,69 @@ Pięć dużych kropek w pięciokącie ze wszystkimi dziesięcioma połączeniami
 
 Source c376a7b
 Źródło c376a7b
+
+Lean code for single degrees
+Kod w Leanie dla poszczególnych stopni
+
+@Greedy colours of touching squares
+Zachłanne kolorowanie stykających się kwadratów
+
+Place squares of different sizes one after another, so that each new one touches an earlier one. Give it the smallest of the colours 1, 2, 3, … that no touching square has. Henle and Henle asked for the largest colour that can be forced in this way. There is none, but the number of squares needed grows exponentially with the colour.
+Układaj kolejno kwadraty różnej wielkości tak, by każdy nowy stykał się z którymś z wcześniejszych. Nadaj mu najmniejszy z kolorów 1, 2, 3, …, którego nie ma żaden stykający się z nim kwadrat. Henle i Henle zapytali, jaki największy kolor można w ten sposób wymusić. Największego nie ma, ale potrzebna liczba kwadratów rośnie wykładniczo wraz z kolorem.
+
+For h ≥ 3, colour h needs at least 3(4/3)ʰ⁻³ squares, and fewer squares than the Fibonacci number with index h + 2 are enough. One square of each side 1, 2, 3, … can even tile the whole plane in such an order that every colour occurs. With a free choice, four colours would do for any such tiling.
+Dla h ≥ 3 kolor h wymaga co najmniej 3(4/3)ʰ⁻³ kwadratów, a wystarcza ich mniej, niż wynosi liczba Fibonacciego o numerze h + 2. Kwadratami o bokach 1, 2, 3, …, po jednym z każdego, można nawet wypełnić całą płaszczyznę w takiej kolejności, że wystąpi każdy kolor. Przy swobodnym wyborze do każdego takiego parkietażu wystarczyłyby cztery kolory.
+
+<b>Written proofs, not in Lean:</b> both theorems. The tiling uses a lemma on filling rectangles that is in Lean. <b>Open:</b> how fast the smallest number of squares grows. The factor per colour is between 4/3 and about 1.618.
+<b>Dowody na piśmie, nie w Leanie:</b> oba twierdzenia. Parkietaż korzysta z lematu o wypełnianiu prostokątów, który jest w Leanie. <b>Otwarte:</b> jak szybko rośnie najmniejsza liczba kwadratów. Mnożnik na każdy kolor leży między 4/3 a około 1,618.
+
+Eleven squares lead to colour 5. The squares with colours 1 and 2 come first, then 3, 4 and 5. Only a part of the last square is shown.
+Jedenaście kwadratów prowadzi do koloru 5. Najpierw kładzie się kwadraty w kolorach 1 i 2, potem 3, 4 i 5. Ostatni kwadrat widać tylko częściowo.
+
+A row of four squares with the numbers 1 to 4, six smaller ones hanging below, and a very large square with the number 5 on top.
+Rząd czterech kwadratów z liczbami od 1 do 4, pod nimi sześć mniejszych, a na górze bardzo duży kwadrat z liczbą 5.
+
+Source 2545f7d
+Źródło 2545f7d
+
+@The exact price of predicting from a few fresh reads
+Dokładna cena przewidywania na podstawie kilku odczytów
+
+A predictor knows the law of a random word but keeps no memory. Before each guess it may look up a few earlier symbols. How much does it lose in total compared with one that sees the whole past? The paper gives the exact largest loss for words in which the two sides of every single symbol are independent.
+Przewidujący zna rozkład losowego słowa, ale niczego nie pamięta. Przed każdym typowaniem może odczytać kilka wcześniejszych symboli. Ile łącznie traci w porównaniu z kimś, kto widzi całą przeszłość? Praca podaje dokładną największą stratę dla słów, w których obie strony każdego pojedynczego symbolu są niezależne.
+
+With w reads before each guess, n symbols and q letters, it is ⌊n/(w + 2)⌋ · log₂ q bits. The number of reads and the weight of the loss may also change from place to place. If instead at most h ≤ log₂ q bits of information cross each cut between neighbours, the largest loss is h · ⌊(n − 1)/(w + 1)⌋.
+Przy w odczytach przed każdym typowaniem, n symbolach i q literach wynosi ona ⌊n/(w + 2)⌋ · log₂ q bitów. Liczba odczytów i waga straty mogą się też zmieniać od miejsca do miejsca. Jeśli zamiast tego przez każde cięcie między sąsiadami przechodzi najwyżej h ≤ log₂ q bitów informacji, największa strata wynosi h · ⌊(n − 1)/(w + 1)⌋.
+
+<b>Lean:</b> the exact value for bits, with the same number of reads before every guess. <b>Written proofs, not in Lean:</b> the general case and the other two theorems.
+<b>Lean:</b> dokładna wartość dla bitów, przy tej samej liczbie odczytów przed każdym typowaniem. <b>Dowody na piśmie, nie w Leanie:</b> przypadek ogólny i dwa pozostałe twierdzenia.
+
+A worst case for twelve bits, read line by line, with two reads before each guess. Each line contains an even number of ones, so the first three bits determine the red one. Two of them (yellow) say nothing about it.
+Najgorszy przypadek dla dwunastu bitów, czytanych wiersz po wierszu, przy dwóch odczytach przed każdym typowaniem. W każdym wierszu liczba jedynek jest parzysta, więc pierwsze trzy bity wyznaczają czerwony. Dwa z nich (żółte) nic o nim nie mówią.
+
+Three rows of four dots. In every row two dots are yellow, one is empty and the last one is red.
+Trzy rzędy po cztery kropki. W każdym rzędzie dwie kropki są żółte, jedna pusta, a ostatnia czerwona.
+
+Source 65260b7
+Źródło 65260b7
+
+@Greedy collapsible complexes
+Zachłannie budowane kompleksy zapadalne
+
+Go through all triangles on n points in random order. Accept a triangle if the accepted ones can still be taken apart, by always removing one that has an edge of its own. Linial and Peled asked how many triangles are accepted in the end. Almost the maximum of (n − 1)(n − 2)/2, whatever the order is.
+Przejrzyj w losowej kolejności wszystkie trójkąty na n punktach. Przyjmij trójkąt, jeśli przyjęte trójkąty nadal można rozebrać, za każdym razem usuwając taki, który ma krawędź tylko dla siebie. Linial i Peled zapytali, ile trójkątów zostanie w końcu przyjętych. Prawie maksimum, czyli (n − 1)(n − 2)/2, bez względu na kolejność.
+
+The loss is always a vanishing share of n². For some orders it still exceeds every fixed power of n below n². In dimension three and higher some orders lose a fixed share of the maximum. For a random order in these dimensions the paper gives a lower bound, in dimension three about 0.8377 of the maximum.
+Strata stanowi zawsze znikomą część n². Dla niektórych kolejności przekracza jednak każdą ustaloną potęgę n mniejszą niż n². W wymiarze trzy i wyższych niektóre kolejności tracą stały ułamek maksimum. Dla losowej kolejności w tych wymiarach praca podaje dolne ograniczenie, w wymiarze trzy około 0,8377 maksimum.
+
+<b>Lean:</b> the answer for triangles, for every order. <b>Written proofs, not in Lean:</b> the other theorems. <b>Open:</b> whether a random order also loses a fixed share in dimension three or higher.
+<b>Lean:</b> odpowiedź dla trójkątów, przy każdej kolejności. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe twierdzenia. <b>Otwarte:</b> czy w wymiarze trzy lub wyższym także losowa kolejność traci stały ułamek.
+
+One random order of all 1140 triangles on 20 points. The curve counts the accepted ones from left to right. The dashed line is the maximum of 171.
+Jedna losowa kolejność wszystkich 1140 trójkątów na 20 punktach. Krzywa zlicza od lewej do prawej przyjęte trójkąty. Linia przerywana to maksimum 171.
+
+A curve that rises steeply and then flattens just below a dashed line.
+Krzywa, która stromo rośnie, a potem wypłaszcza się tuż pod linią przerywaną.
+
+Source 8ea1984
+Źródło 8ea1984

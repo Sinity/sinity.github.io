@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Forty-nine papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Fifty-two papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -66,7 +66,7 @@
   <section id="working"><h2>Working papers</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.75rem 3rem;margin-top:1.5rem">
     <p id="history-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/history/path.pdf">The cost of limited history on a determinantal path</a> · <a href="/math/preprints/history/path.tex">TeX</a><br>How much prediction accuracy does each extra read buy? The answer depends on the structure of the source. The main rate has a written proof.</p>
-    <p id="weighted-cuts-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/weighted-cuts/weighted-cuts.pdf">Small cuts in the weighted independent transversal problem</a> · <a href="/math/preprints/weighted-cuts/weighted-cuts.tex">TeX</a><br>A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open.</p>
+    <p id="weighted-cuts-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/weighted-cuts/weighted-cuts.pdf">Small cuts in the weighted independent transversal problem</a> · <a href="/math/preprints/weighted-cuts/weighted-cuts.tex">TeX</a> · <a href="https://github.com/Sinity/independent-transversals/blob/2b1342e62bf477dd0e72a8b981278e78169fddcc/paper/star-cut.pdf">Follow-up (PDF)</a><br>A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open. The follow-up of 28 December shows that this case needs many further groups with many conflicts among them, but does not exclude it.</p>
     <p id="cycle-covers"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/covers/thresholds.pdf">Exact thresholds for cycle covers of Cartesian products</a> · <a href="/math/preprints/covers/thresholds.tex">TeX</a><br>How many factors force disjoint cycles to cover every vertex? This draft treats two definitions of a cycle cover. The proofs have no Lean or human review.</p>
     <p id="hamilton-products"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/products/hamilton-products.pdf">How many factors make a Cartesian product Hamiltonian?</a> · <a href="/math/preprints/products/hamilton-products.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/blob/822edaa35e44914705dea130555bc8f92fc2e993/products/StarProduct.lean">Lean</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/822edaa35e44914705dea130555bc8f92fc2e993/products">Source 822edaa</a><br>Combine connected graphs with 2 to m vertices each into a Cartesian product. If every factor is bipartite with parts of different sizes, no Hamilton cycle exists. Otherwise one exists as soon as there are enough factors. In the worst case the number needed is ½ m log m + (log 2) m + o(m), with natural logarithms. The exact number is open. Lean verifies the inequality behind the lower bound. The upper bound is a written proof without human review.</p>
     <p id="hypercube"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/hypercube/hamilton-cubes.pdf">Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a href="/math/preprints/hypercube/hamilton-cubes.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/2cb6a3297085bdd0dead50356924561c16a6d178/cube">Source 2cb6a32</a><br>How many ways are there to visit all words of d bits by flipping one bit at a time and return to the start? Written as a power with one factor per word, the factor lies between (d − 0.2105)/e and d/e + O(d<sup>−1/10</sup>) for all large d. This answers problem P12 of Mütze’s survey, which had asked for the leading multiplier. The proof is written and has no Lean or human review. The constant uses a short exact computation.</p>
@@ -149,6 +149,7 @@
       <li><a href="#consecutive"><span class="plate sea"><img src="../figures/consecutive.svg" alt=""></span><span>Consecutive squares in disjoint rectangles</span></a><span class="pdf"><a href="papers/consecutive-squares.pdf" aria-label="PDF: Consecutive squares in disjoint rectangles">PDF</a></span></li>
       <li><a href="#three-odd-tiles"><span class="plate sea"><img src="../figures/three-odd-tiles.svg" alt=""></span><span>Three odd tiles</span></a><span class="pdf"><a href="papers/three-odd-tiles.pdf" aria-label="PDF: Three odd tiles">PDF</a></span></li>
       <li><a href="#sparse-evens"><span class="plate sea"><img src="../figures/sparse-evens.svg" alt=""></span><span>A sparse supply of even squares</span></a><span class="pdf"><a href="papers/sparse-evens.pdf" aria-label="PDF: A sparse supply of even squares">PDF</a></span></li>
+      <li><a href="#greedy-colours"><span class="plate sea"><img src="../figures/greedy-colours.svg" alt=""></span><span>Greedy colours of touching squares</span></a><span class="pdf"><a href="papers/greedy-colours.pdf" aria-label="PDF: Greedy colours of touching squares">PDF</a></span></li>
       <li><a href="#odd-tiles"><span class="plate oxblood"><img src="../figures/odd-tiles.svg" alt=""></span><span>Odd tiles and the gcd of a perfect squared square</span></a><span class="pdf"><a href="papers/tile-gcd.pdf" aria-label="PDF: Odd tiles and the gcd of a perfect squared square">PDF</a></span></li>
       <li><a href="#words-three"><span class="plate ochre"><img src="../figures/words-three.svg" alt=""></span><span>Square-free words from adaptive lists</span></a><span class="pdf"><a href="papers/square-free-lists.pdf" aria-label="PDF: Square-free words from adaptive lists">PDF</a></span></li>
       <li><a href="#words-large"><span class="plate ochre"><img src="../figures/words-large.svg" alt=""></span><span>Square-free words from large lists</span></a><span class="pdf"><a href="papers/square-free-large-lists.pdf" aria-label="PDF: Square-free words from large lists">PDF</a></span></li>
@@ -177,6 +178,7 @@
       <li><a href="#odd-powers"><span class="plate oxblood"><img src="../figures/odd-powers.svg" alt=""></span><span>Odd upper counts in powers of a poset</span></a><span class="pdf"><a href="papers/odd-powers.pdf" aria-label="PDF: Odd upper counts in powers of a poset">PDF</a></span></li>
       <li><a href="#dense-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>The number of perfect matchings in hypergraphs of large minimum degree</span></a><span class="pdf"><a href="papers/dense-matchings.pdf" aria-label="PDF: The number of perfect matchings in hypergraphs of large minimum degree">PDF</a></span></li>
       <li><a href="#collapse"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Counting labelled rational hypertrees and the exponential cost of collapsibility</span></a><span class="pdf"><a href="papers/collapse.pdf" aria-label="PDF: Counting labelled rational hypertrees and the exponential cost of collapsibility">PDF</a></span></li>
+      <li><a href="#greedy-hypertrees"><span class="plate sea"><img src="../figures/greedy-hypertrees.svg" alt=""></span><span>Greedy collapsible complexes</span></a><span class="pdf"><a href="papers/greedy-hypertrees.pdf" aria-label="PDF: Greedy collapsible complexes">PDF</a></span></li>
       <li><a href="#local-limit"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>The local limit of uniform rational hypertrees</span></a><span class="pdf"><a href="papers/local-limit.pdf" aria-label="PDF: The local limit of uniform rational hypertrees">PDF</a></span></li>
       <li><a href="#simplicial-forests"><span class="plate sea"><img src="../figures/forests.svg" alt=""></span><span>Uniform simplicial forests beyond the homology threshold</span></a><span class="pdf"><a href="papers/forests.pdf" aria-label="PDF: Uniform simplicial forests beyond the homology threshold">PDF</a></span></li>
       <li><a href="#cubes"><span class="plate sea"><img src="../figures/cubes.svg" alt=""></span><span>Uniform cubical trees and the probability of collapse</span></a><span class="pdf"><a href="papers/cubes.pdf" aria-label="PDF: Uniform cubical trees and the probability of collapse">PDF</a></span></li>
@@ -190,6 +192,7 @@
       <li><a href="#sine-variance"><span class="plate sky"><img src="../figures/sine-variance.svg" alt=""></span><span>The discrete sine process maximizes entropy among processes with the same count variances</span></a><span class="pdf"><a href="papers/sine-variance.pdf" aria-label="PDF: The discrete sine process maximizes entropy among processes with the same count variances">PDF</a></span></li>
       <li><a href="#random-sampling"><span class="plate sky"><img src="../figures/random-sampling.svg" alt=""></span><span>Random exponentials at critical density and the words of a determinantal process</span></a><span class="pdf"><a href="papers/random-sampling.pdf" aria-label="PDF: Random exponentials at critical density and the words of a determinantal process">PDF</a></span></li>
       <li><a href="#short-memory"><span class="plate sky"><img src="../figures/short-memory.svg" alt=""></span><span>The price of a short memory for one-dependent bits</span></a><span class="pdf"><a href="papers/short-memory.pdf" aria-label="PDF: The price of a short memory for one-dependent bits">PDF</a></span></li>
+      <li><a href="#fresh-reads"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>The exact price of predicting from a few fresh reads</span></a><span class="pdf"><a href="papers/fresh-reads.pdf" aria-label="PDF: The exact price of predicting from a few fresh reads">PDF</a></span></li>
       <li><a href="#pair-information"><span class="plate sky"><img src="../figures/pair-information.svg" alt=""></span><span>Pair information of determinantal processes</span></a><span class="pdf"><a href="papers/pair-information.pdf" aria-label="PDF: Pair information of determinantal processes">PDF</a></span></li>
       <li><a href="#finite-range"><span class="plate sky"><img src="../figures/finite-range.svg" alt=""></span><span>Determinantal processes of finite range forget exponentially fast</span></a><span class="pdf"><a href="papers/finite-range.pdf" aria-label="PDF: Determinantal processes of finite range forget exponentially fast">PDF</a></span></li>
       <li><a href="#variance"><span class="plate sea"><img src="../figures/variance.svg" alt=""></span><span>A degree-sequence lower bound for hard-core variance</span></a><span class="pdf"><a href="papers/hard-core-variance.pdf" aria-label="PDF: A degree-sequence lower bound for hard-core variance">PDF</a></span></li>
@@ -344,6 +347,20 @@
         </p>
       </div>
     </article>
+    <article id="greedy-colours">
+      <figure><div class="plate sea"><img src="../figures/greedy-colours.svg" alt="A row of four squares with the numbers 1 to 4, six smaller ones hanging below, and a very large square with the number 5 on top."></div><figcaption>Eleven squares lead to colour 5. The squares with colours 1 and 2 come first, then 3, 4 and 5. Only a part of the last square is shown.</figcaption></figure>
+      <div>
+        <h3>Greedy colours of touching squares</h3>
+        <p class="claim">Place squares of different sizes one after another, so that each new one touches an earlier one. Give it the smallest of the colours 1, 2, 3, … that no touching square has. Henle and Henle asked for the largest colour that can be forced in this way. There is none, but the number of squares needed grows exponentially with the colour.</p>
+        <p class="more">For h ≥ 3, colour h needs at least 3(4/3)ʰ⁻³ squares, and fewer squares than the Fibonacci number with index h + 2 are enough. One square of each side 1, 2, 3, … can even tile the whole plane in such an order that every colour occurs. With a free choice, four colours would do for any such tiling.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> both theorems. The tiling uses a lemma on filling rectangles that is in Lean. <b>Open:</b> how fast the smallest number of squares grows. The factor per colour is between 4/3 and about 1.618.</p>
+        <p class="links">
+          <a href="papers/greedy-colours.pdf" aria-label="Paper (PDF): Greedy colours of touching squares">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/2545f7df7aa587c1226ec4dc777cc93547d1da49/papers/greedy-colours/greedy-colours.tex" aria-label="Source 2545f7d: Greedy colours of touching squares">Source 2545f7d</a>
+          <a href="https://github.com/Sinity/tilings/blob/2545f7df7aa587c1226ec4dc777cc93547d1da49/papers/greedy-colours/squares_check.py" aria-label="Exact checks: Greedy colours of touching squares">Exact checks</a>
+        </p>
+      </div>
+    </article>
   </section>
 
   <section class="subject" id="squared">
@@ -447,12 +464,12 @@
         <h3>Words that avoid tangrams</h3>
         <p class="claim">Cut a word into pieces and put them together in another order. If this can give the same word twice in a row, the original is a tangram. How many letters do you need for arbitrarily long words in which no block is a tangram with at most k cuts? A little more than log₂ k, and the surplus grows without bound.</p>
         <p class="more">Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this and gives a formula for large k whose error, before rounding up, tends to zero. For k = 6, 7 and 8 the number is 5 or 6.</p>
-        <p class="status"><b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound. <b>Written proof, not in Lean:</b> the formula. <b>Computation:</b> part of the proof for k = 6, 7 and 8. <b>Open:</b> which of the two numbers is right for these k.</p>
+        <p class="status"><b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound, and four letters are not enough for k ≥ 6. <b>Written proof, not in Lean:</b> the formula, and six letters for k = 6, 7 and 8. <b>Computation:</b> part of the proof for these k. <b>Open:</b> whether five letters are enough for them.</p>
         <p class="links">
           <a href="papers/tangrams.pdf" aria-label="Paper (PDF): Words that avoid tangrams">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/a8c0f4d5a2ecad4f21a9fdcee6521c93c95b4a9b/papers/tangrams/words-that-avoid-tangrams.tex" aria-label="Source a8c0f4d: Words that avoid tangrams">Source a8c0f4d</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/a8c0f4d5a2ecad4f21a9fdcee6521c93c95b4a9b/lean/Check/Tangrams.lean" aria-label="Lean code: Words that avoid tangrams">Lean code</a>
-          <a href="https://github.com/Sinity/words-from-lists/tree/a8c0f4d5a2ecad4f21a9fdcee6521c93c95b4a9b/computations/tangrams" aria-label="Exact checks: Words that avoid tangrams">Exact checks</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/3faf93703556ad297563a0c78575280ca1488b3d/papers/tangrams/words-that-avoid-tangrams.tex" aria-label="Source 3faf937: Words that avoid tangrams">Source 3faf937</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/3faf93703556ad297563a0c78575280ca1488b3d/lean/Check/Tangrams.lean" aria-label="Lean code: Words that avoid tangrams">Lean code</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/3faf93703556ad297563a0c78575280ca1488b3d/computations/tangrams" aria-label="Exact checks: Words that avoid tangrams">Exact checks</a>
         </p>
       </div>
     </article>
@@ -694,10 +711,11 @@
         <h3>Minimizing agreements between independent transversals</h3>
         <p class="claim">With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/6.455)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row. The previous paper had 7.629 in place of 6.455.</p>
         <p class="more">For a given degree the base is larger: above 5.29 for d = 10 and above 218.8 for d = 1000. At load one half independent variables avoid all conflicts with probability at least 12.91⁻ⁿ. Another question is how rarely two independent samples can be made to agree, and whether the ring is the hardest case. The paper confirms this for systems made from pairs of rows by splitting rows.</p>
-        <p class="status"><b>Lean:</b> the count with divisor 6.5 for every component, Theorem 2, which is the main inequality behind it, and parts of a supplement on two independent samples. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.</p>
+        <p class="status"><b>Lean:</b> for every component the count with divisor 6.5, and larger bases for single degrees (5.02 for d = 10 and 34 for d = 100). Also Theorem 2, which is the main inequality behind them, and parts of a supplement on two independent samples. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.</p>
         <p class="links">
           <a href="papers/energy-transversals.pdf" aria-label="Paper (PDF): Minimizing agreements between independent transversals">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/4430e5b722a72ebd9abc08197ed40e009f5e3bf4/CheckMore.lean" aria-label="Lean code: Minimizing agreements between independent transversals">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/e47cc2d70e06a78709a7da2529c88069cfae41fc/CheckDegree.lean" aria-label="Lean code for single degrees: Minimizing agreements between independent transversals">Lean code for single degrees</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/a56c65468d916a8bc092efad6e597bb3b3f42e8b/lean-energy" aria-label="Supplement with Lean: Minimizing agreements between independent transversals">Supplement with Lean</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/326a3e2c0faec0eade6562438687ba3b1aaf492c/paper/energy-transversals.tex" aria-label="Source 326a3e2: Minimizing agreements between independent transversals">Source 326a3e2</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/326a3e2c0faec0eade6562438687ba3b1aaf492c/computations/energy-transversals" aria-label="Exact checks: Minimizing agreements between independent transversals">Exact checks</a>
@@ -840,6 +858,21 @@
           <a href="https://arxiv.org/abs/1801.02423v1" aria-label="Linial and Peled: Counting labelled rational hypertrees and the exponential cost of collapsibility">Linial and Peled</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="greedy-hypertrees">
+      <figure><div class="plate sea"><img src="../figures/greedy-hypertrees.svg" alt="A curve that rises steeply and then flattens just below a dashed line."></div><figcaption>One random order of all 1140 triangles on 20 points. The curve counts the accepted ones from left to right. The dashed line is the maximum of 171.</figcaption></figure>
+      <div>
+        <h3>Greedy collapsible complexes</h3>
+        <p class="claim">Go through all triangles on n points in random order. Accept a triangle if the accepted ones can still be taken apart, by always removing one that has an edge of its own. Linial and Peled asked how many triangles are accepted in the end. Almost the maximum of (n − 1)(n − 2)/2, whatever the order is.</p>
+        <p class="more">The loss is always a vanishing share of n². For some orders it still exceeds every fixed power of n below n². In dimension three and higher some orders lose a fixed share of the maximum. For a random order in these dimensions the paper gives a lower bound, in dimension three about 0.8377 of the maximum.</p>
+        <p class="status"><b>Lean:</b> the answer for triangles, for every order. <b>Written proofs, not in Lean:</b> the other theorems. <b>Open:</b> whether a random order also loses a fixed share in dimension three or higher.</p>
+        <p class="links">
+          <a href="papers/greedy-hypertrees.pdf" aria-label="Paper (PDF): Greedy collapsible complexes">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/8ea19842279f0037e5aba2bc95613c62f21d6430/greedy.tex" aria-label="Source 8ea1984: Greedy collapsible complexes">Source 8ea1984</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/8ea19842279f0037e5aba2bc95613c62f21d6430/lean" aria-label="Lean code: Greedy collapsible complexes">Lean code</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/8ea19842279f0037e5aba2bc95613c62f21d6430/computations/greedy" aria-label="Exact checks: Greedy collapsible complexes">Exact checks</a>
+        </p>
       </div>
     </article>
     <article id="local-limit">
@@ -1036,6 +1069,21 @@
           <a href="papers/short-memory.pdf" aria-label="Paper (PDF): The price of a short memory for one-dependent bits">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/short-memory.tex" aria-label="Source ade1868: The price of a short memory for one-dependent bits">Source ade1868</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/enclose.py" aria-label="Exact checks: The price of a short memory for one-dependent bits">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="fresh-reads">
+      <figure><div class="plate sky"><img src="../figures/fresh-reads.svg" alt="Three rows of four dots. In every row two dots are yellow, one is empty and the last one is red."></div><figcaption>A worst case for twelve bits, read line by line, with two reads before each guess. Each line contains an even number of ones, so the first three bits determine the red one. Two of them (yellow) say nothing about it.</figcaption></figure>
+      <div>
+        <h3>The exact price of predicting from a few fresh reads</h3>
+        <p class="claim">A predictor knows the law of a random word but keeps no memory. Before each guess it may look up a few earlier symbols. How much does it lose in total compared with one that sees the whole past? The paper gives the exact largest loss for words in which the two sides of every single symbol are independent.</p>
+        <p class="more">With w reads before each guess, n symbols and q letters, it is ⌊n/(w + 2)⌋ · log₂ q bits. The number of reads and the weight of the loss may also change from place to place. If instead at most h ≤ log₂ q bits of information cross each cut between neighbours, the largest loss is h · ⌊(n − 1)/(w + 1)⌋.</p>
+        <p class="status"><b>Lean:</b> the exact value for bits, with the same number of reads before every guess. <b>Written proofs, not in Lean:</b> the general case and the other two theorems.</p>
+        <p class="links">
+          <a href="papers/fresh-reads.pdf" aria-label="Paper (PDF): The exact price of predicting from a few fresh reads">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/fresh-reads.tex" aria-label="Source 65260b7: The exact price of predicting from a few fresh reads">Source 65260b7</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/FreshReads.lean" aria-label="Lean code: The exact price of predicting from a few fresh reads">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/reads_check.py" aria-label="Exact checks: The exact price of predicting from a few fresh reads">Exact checks</a>
         </p>
       </div>
     </article>

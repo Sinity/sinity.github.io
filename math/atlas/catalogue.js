@@ -73,6 +73,18 @@ const catalogue = {
       "context": "The upper bound holds for every ε &gt; 0 and large x. The strips around the chain are divided into rectangles whose sides roughly double from step to step. Only a few rectangles of each size are needed."
     },
     {
+      "slug": "greedy-colours",
+      "title": "Greedy colours of touching squares",
+      "group": "tiles",
+      "claim": "Place squares of different sizes one after another, so that each new one touches an earlier one. Give it the smallest of the colours 1, 2, 3, … that no touching square has. Henle and Henle asked for the largest colour that can be forced in this way. There is none, but the number of squares needed grows exponentially with the colour.",
+      "status": "<b>Written proofs, not in Lean:</b> both theorems. The tiling uses a lemma on filling rectangles that is in Lean. <b>Open:</b> how fast the smallest number of squares grows. The factor per colour is between 4/3 and about 1.618.",
+      "source": "https://github.com/Sinity/tilings/blob/2545f7df7aa587c1226ec4dc777cc93547d1da49/papers/greedy-colours/greedy-colours.tex",
+      "lean": false,
+      "pdf": "../papers/greedy-colours.pdf",
+      "record": "",
+      "context": "A square gets colour h if it touches squares of all smaller colours. They stand side by side in a row, and a shorter row with i − 2 squares hangs below square number i. The sizes of these patterns add up like the Fibonacci numbers."
+    },
+    {
       "slug": "odd-tiles",
       "title": "Odd tiles and the gcd of a perfect squared square",
       "group": "squared",
@@ -137,8 +149,8 @@ const catalogue = {
       "title": "Words that avoid tangrams",
       "group": "words",
       "claim": "Cut a word into pieces and put them together in another order. If this can give the same word twice in a row, the original is a tangram. How many letters do you need for arbitrarily long words in which no block is a tangram with at most k cuts? A little more than log₂ k, and the surplus grows without bound.",
-      "status": "<b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound. <b>Written proof, not in Lean:</b> the formula. <b>Computation:</b> part of the proof for k = 6, 7 and 8. <b>Open:</b> which of the two numbers is right for these k.",
-      "source": "https://github.com/Sinity/words-from-lists/blob/a8c0f4d5a2ecad4f21a9fdcee6521c93c95b4a9b/lean/Check/Tangrams.lean",
+      "status": "<b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound, and four letters are not enough for k ≥ 6. <b>Written proof, not in Lean:</b> the formula, and six letters for k = 6, 7 and 8. <b>Computation:</b> part of the proof for these k. <b>Open:</b> whether five letters are enough for them.",
+      "source": "https://github.com/Sinity/words-from-lists/blob/3faf93703556ad297563a0c78575280ca1488b3d/lean/Check/Tangrams.lean",
       "lean": true,
       "pdf": "../papers/tangrams.pdf",
       "record": "",
@@ -305,7 +317,7 @@ const catalogue = {
       "title": "Minimizing agreements between independent transversals",
       "group": "choices",
       "claim": "With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/6.455)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row. The previous paper had 7.629 in place of 6.455.",
-      "status": "<b>Lean:</b> the count with divisor 6.5 for every component, Theorem 2, which is the main inequality behind it, and parts of a supplement on two independent samples. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.",
+      "status": "<b>Lean:</b> for every component the count with divisor 6.5, and larger bases for single degrees (5.02 for d = 10 and 34 for d = 100). Also Theorem 2, which is the main inequality behind them, and parts of a supplement on two independent samples. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.",
       "source": "https://github.com/Sinity/independent-transversals/blob/4430e5b722a72ebd9abc08197ed40e009f5e3bf4/CheckMore.lean",
       "lean": true,
       "pdf": "../papers/energy-transversals.pdf",
@@ -407,6 +419,18 @@ const catalogue = {
       "pdf": "../papers/collapse.pdf",
       "record": "",
       "context": "For fixed dimension d ≥ 2 and sufficiently many vertices, a positive constant c<sub>d</sub> works. Here T counts all labelled rational hypertrees and C counts the collapsible ones. Each hypertree has s top faces. The scale of the exponent is therefore quadratic in n for triangles."
+    },
+    {
+      "slug": "greedy-hypertrees",
+      "title": "Greedy collapsible complexes",
+      "group": "hypertrees",
+      "claim": "Go through all triangles on n points in random order. Accept a triangle if the accepted ones can still be taken apart, by always removing one that has an edge of its own. Linial and Peled asked how many triangles are accepted in the end. Almost the maximum of (n − 1)(n − 2)/2, whatever the order is.",
+      "status": "<b>Lean:</b> the answer for triangles, for every order. <b>Written proofs, not in Lean:</b> the other theorems. <b>Open:</b> whether a random order also loses a fixed share in dimension three or higher.",
+      "source": "https://github.com/Sinity/hypertrees/tree/8ea19842279f0037e5aba2bc95613c62f21d6430/lean",
+      "lean": true,
+      "pdf": "../papers/greedy-hypertrees.pdf",
+      "record": "",
+      "context": "Build the accepted triangles in the reverse order of taking them apart. A step loses something if it uses more than one new edge. The proof follows small classes of edges and shows that a large loss leads to many special triangles without a common edge, which have an order in time."
     },
     {
       "slug": "local-limit",
@@ -563,6 +587,18 @@ const catalogue = {
       "pdf": "../papers/short-memory.pdf",
       "record": "",
       "context": "The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product."
+    },
+    {
+      "slug": "fresh-reads",
+      "title": "The exact price of predicting from a few fresh reads",
+      "group": "entropy",
+      "claim": "A predictor knows the law of a random word but keeps no memory. Before each guess it may look up a few earlier symbols. How much does it lose in total compared with one that sees the whole past? The paper gives the exact largest loss for words in which the two sides of every single symbol are independent.",
+      "status": "<b>Lean:</b> the exact value for bits, with the same number of reads before every guess. <b>Written proofs, not in Lean:</b> the general case and the other two theorems.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/FreshReads.lean",
+      "lean": true,
+      "pdf": "../papers/fresh-reads.pdf",
+      "record": "",
+      "context": "A guess that may use w reads owns the interval of w + 2 symbols that ends with it. Suppose that it loses something. Then this loss can be charged to all symbols of the interval, and no symbol ever pays more than its own entropy. Disjoint intervals therefore give the largest total."
     },
     {
       "slug": "pair-information",

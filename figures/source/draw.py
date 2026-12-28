@@ -553,6 +553,52 @@ def cacti():
     assert Fraction(k + 5 * m, 2**(m - k + 1)) == Fraction(55, 64)
     M = [tuple((P[u][i] + P[v][i]) / 2 for i in (0, 1)) for u, v in E]
     save("cacti", SKY, -118, -118, 236, 236, [line(*P[u], *P[v], "q", 2) for u, v in E] + [dot(*x, 7, "b") for x in M] + [dot(*x, 13, "a") for x in P])
+def greedy_colours():
+    """Eleven squares placed in this order; the greedy rule gives the last one colour 5."""
+    T = [(-228, 0, 60), (-168, 0, 58), (-110, 57, 7), (-103, 57, 33), (-70, 56, 16), (-54, 71, 17), (-37, 54, 19), (-18, 54, 18), (-110, 0, 56), (-54, 0, 54), (-223, -229, 229)]
+    def meet(p, q):
+        (x, y, s), (u, v, t) = p, q; a = min(x + s, u + t) - max(x, u); b = min(y + s, v + t) - max(y, v)
+        assert min(a, b) <= 0; return min(a, b) == 0 and max(a, b) > 0
+    col = []
+    for i, p in enumerate(T): near = {col[j] for j in range(i) if meet(p, T[j])}; assert near or not i; col.append(next(c for c in range(1, 9) if c not in near))
+    assert col == [1, 2, 1, 2, 1, 2, 1, 2, 3, 4, 5]
+    body = [f'<rect class="s" fill="#eab0a0" x="-223" y="-229" width="229" height="229" stroke-width="2"/>', num(-109, -76, 60, 5, "u")]
+    for (x, y, s), c in zip(T[:-1], col): body += [sq(x, y, s, " abpc"[c], 2)] + ([num(x + s / 2, y + s / 2, max(s * .42, 10), c, ON[" abpc"[c]])] if s > 7 else [])
+    save("greedy-colours", SEA, -234, -148, 246, 246, body)
+def fresh_reads():
+    """Twelve bits in three groups of four with even sums; two reads before each guess."""
+    n, w = 12, 2; assert n // (w + 2) == 3; X = lambda k: (k - 1.5) * 50; body = []
+    for r in range(3):
+        y = (r - 1) * 68; body.append(f'<rect class="p" x="-103" y="{f(y - 25)}" width="206" height="50" rx="25"/>'); miss = (0, 2, 1)[r]
+        for k in range(4):
+            if k == miss: body.append(f'<circle fill="none" stroke="{INK}" cx="{f(X(k))}" cy="{f(y)}" r="12" stroke-width="2.4"/>')
+            else: body.append(f'<circle fill="#e0aa3e" cx="{f(X(k))}" cy="{f(y)}" r="13"/>' if k < 3 else dot(X(k), y, 13, "b"))
+    save("fresh-reads", SKY, -118, -118, 236, 236, body)
+def greedy_hypertrees():
+    """One run of the process on 20 points: accept a triangle if the family can still be taken apart."""
+    n = 20; T = list(combinations(range(n), 3)); random.Random(4).shuffle(T); F, count = [], [0]
+    def peels(G):
+        at = {}
+        for t in G:
+            for e in combinations(t, 2): at.setdefault(e, set()).add(t)
+        todo = [e for e in at if len(at[e]) == 1]; left = len(G)
+        while todo:
+            e = todo.pop()
+            if len(at[e]) != 1: continue
+            t, = at[e]; left -= 1
+            for g in combinations(t, 2):
+                at[g].discard(t)
+                if len(at[g]) == 1: todo.append(g)
+        return left == 0
+    for t in T:
+        if peels(F + [t]): F.append(t)
+        count.append(len(F))
+    top = (n - 1) * (n - 2) // 2; assert (len(T), top) == (1140, 171) and .9 * top < len(F) <= top
+    X, Y = (lambda i: -96 + 192 * i / len(T)), (lambda k: 88 - 160 * k / top)
+    jumps = [i for i in range(1, len(T) + 1) if count[i] > count[i - 1]]
+    path = f"M{f(X(0))} {f(Y(0))}" + "".join(f"L{f(X(i))} {f(Y(count[i]))}" for i in jumps) + f"H{f(X(len(T)))}"
+    body = [line(X(0), Y(0), X(len(T)), Y(0), "k", 2.4), line(X(0), Y(top), X(len(T)), Y(top), "q", 2.4, ' stroke-dasharray="7 7"')]
+    save("greedy-hypertrees", SEA, -118, -118, 236, 236, body + [f'<path fill="none" stroke="#f3d58a" d="{path}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>']); return len(F)
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -808,7 +854,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, greedy_colours, fresh_reads, greedy_hypertrees, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

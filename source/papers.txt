@@ -59,3 +59,6 @@ three-odd-tiles            tilings                   papers/three-odd-tiles/thre
 sparse-evens               tilings                   papers/sparse-even-squares/sparse-even-squares.pdf
 binary                     hypertrees                binary.pdf
 cacti                      independent-transversals  paper/cacti-and-subdivisions.pdf
+greedy-colours             tilings                   papers/greedy-colours/greedy-colours.pdf
+fresh-reads                determinantal-entropy     fresh-reads.pdf
+greedy-hypertrees          hypertrees                greedy.pdf
