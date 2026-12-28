@@ -2468,3 +2468,24 @@ Odsetek brakujących par podzielony przez n(3/4)ⁿ dąży do 8/9. To rozstrzyga
 
 Source 74df2e0
 Źródło 74df2e0
+
+@Stacking distinct squares in strips of width 1 through 61
+Układanie różnych kwadratów w pasach o szerokości od 1 do 61
+
+Six squares fill a strip of width seven up to the dashed line.
+Sześć kwadratów wypełnia pas o szerokości siedem aż do przerywanej linii.
+
+The left five columns reach 16. The other two stop at 12, so 12 rows are complete.
+Pięć kolumn po lewej osiąga wysokość 16. Pozostałe dwie kończą się na 12, więc pełnych rzędów jest 12.
+
+How many full rows can you build using each square size at most once? Every square needs support along its whole base.
+Ile pełnych rzędów można ułożyć, używając każdego rozmiaru kwadratu najwyżej raz? Każdy kwadrat wymaga podparcia wzdłuż całej podstawy.
+
+The 61 conjectured heights in OEIS A350417 are exact. A gap between higher columns gives a smaller instance of the same stacking problem.
+Wszystkie 61 przypuszczalnych wysokości w OEIS A350417 to wartości optymalne. Zagłębienie między wyższymi kolumnami daje ten sam problem w mniejszej skali.
+
+A written proof and exhaustive search give the upper bounds. The code replays a construction at every width. No Lean proof.
+Dowód pisemny i pełne przeszukanie dają ograniczenia górne. Program odtwarza konstrukcję dla każdej szerokości. Brak dowodu w Lean.
+
+Source 395f24a
+Źródło 395f24a

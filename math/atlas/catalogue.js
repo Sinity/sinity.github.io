@@ -1,6 +1,18 @@
 const catalogue = {
   "papers": [
     {
+      "slug": "stacks",
+      "title": "Stacking distinct squares in strips of width 1 through 61",
+      "group": "tiles",
+      "claim": "How many full rows can you build using each square size at most once? Every square needs support along its whole base.",
+      "status": "A written proof and exhaustive search give the upper bounds. The code replays a construction at every width. No Lean proof.",
+      "source": "https://github.com/Sinity/tilings/blob/395f24ad5c52cccddfc2e3c0447dfdbd9f032051/papers/stacks/stacks.tex",
+      "lean": false,
+      "pdf": "../papers/stacks.pdf",
+      "record": "",
+      "context": "The shortest column sets the score. At width seven the score cannot exceed 12."
+    },
+    {
       "slug": "one-square",
       "title": "One square of each size, and other tilings by different squares",
       "group": "tiles",

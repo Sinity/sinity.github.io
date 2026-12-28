@@ -939,3 +939,13 @@ The number 1 is in position 3, the number 2 in position 1 and the number 3 in po
 Liczba 1 jest na pozycji 3, liczba 2 na pozycji 1, a liczba 3 na pozycji 2. Odczytanie tych pozycji daje permutację odwrotną.
 A drop is a position where the next number is smaller. Each pair of sets counts once, however many permutations realize it.
 Spadek to pozycja, po której następuje mniejsza liczba. Każdą parę zbiorów liczymy raz, niezależnie od tego, ile permutacji ją realizuje.
+
+stacks
+Count the rows that reach both walls
+Policz rzędy sięgające obu ścian
+16, 16, 16, 16, 16, 12, 12
+16, 16, 16, 16, 16, 12, 12
+The shortest column sets the score. At width seven the score cannot exceed 12.
+Wynik wyznacza najniższa kolumna. Przy szerokości siedem wynik nie może przekroczyć 12.
+Filled rows stay in place. A square can rest on several smaller ones if their tops are level.
+Pełne rzędy zostają na miejscu. Kwadrat może spoczywać na kilku mniejszych, jeśli ich górne krawędzie są na tej samej wysokości.

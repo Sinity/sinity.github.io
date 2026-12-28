@@ -143,6 +143,7 @@
     <h2 id="all">All papers</h2>
     <p>The proof links point to fixed repository snapshots. Lean checks formal statements. An aiXiv entry can describe an earlier version, even when its Hexagon address matches. Index matches as of 25 December 2026.</p>
     <ul>
+      <li><a href="#stacks"><span class="plate sea"><img src="../figures/stacks.svg" alt=""></span><span>Stacking distinct squares in strips of width 1 through 61</span></a><span class="pdf"><a href="papers/stacks.pdf" aria-label="PDF: Stacking distinct squares in strips of width 1 through 61">PDF</a></span></li>
       <li><a href="#one-square"><span class="plate sea"><img src="../figures/one-square.svg" alt=""></span><span>One square of each size, and other tilings by different squares</span></a><span class="pdf"><a href="papers/one-square-of-each-size.pdf" aria-label="PDF: One square of each size, and other tilings by different squares">PDF</a></span></li>
       <li><a href="#triangles"><span class="plate sea"><img src="../figures/triangles.svg" alt=""></span><span>Every triangle twice</span></a><span class="pdf"><a href="papers/triangles.pdf" aria-label="PDF: Every triangle twice">PDF</a></span></li>
       <li><a href="#connected"><span class="plate sea"><img src="../figures/connected.svg" alt=""></span><span>The small squares cannot stay together</span></a><span class="pdf"><a href="papers/connected-squares.pdf" aria-label="PDF: The small squares cannot stay together">PDF</a></span></li>
@@ -274,6 +275,19 @@
 
   <section class="subject" id="tiles">
     <div class="head" style="--c:var(--sea)"><h2>One tile of each size</h2><p>Squares or triangles with sides 1, 2, 3 and so on, laid without gaps or overlaps.</p><p class="tomap"><a href="maps/tilings/">Research map: what is known, tried and false</a></p></div>
+    <article id="stacks">
+      <figure><div class="plate sea"><img src="../figures/stacks.svg" alt="Six squares fill a strip of width seven up to the dashed line."></div><figcaption>The left five columns reach 16. The other two stop at 12, so 12 rows are complete.</figcaption></figure>
+      <div>
+        <h3>Stacking distinct squares in strips of width 1 through 61</h3>
+        <p class="claim">How many full rows can you build using each square size at most once? Every square needs support along its whole base.</p>
+        <p class="more">The 61 conjectured heights in OEIS A350417 are exact. A gap between higher columns gives a smaller instance of the same stacking problem.</p>
+        <p class="status">A written proof and exhaustive search give the upper bounds. The code replays a construction at every width. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/stacks.pdf" aria-label="Paper (PDF): Stacking distinct squares in strips of width 1 through 61">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/395f24ad5c52cccddfc2e3c0447dfdbd9f032051/papers/stacks/stacks.tex" aria-label="Source 395f24a: Stacking distinct squares in strips of width 1 through 61">Source 395f24a</a>
+        </p>
+      </div>
+    </article>
     <article id="one-square">
       <figure><div class="plate sea"><img src="../figures/one-square.svg" alt="A square board in a corner after four steps. It doubles each time; the tiles 1, 2, 3 and 4 sit in the middle of new squares."></div><figcaption>The plan: the board doubles at every step, and the smallest unused tile (white) goes into a new square. Not to scale.</figcaption>
         <div class="plate sea"><img src="../figures/more-tilings.svg" alt="Two infinite regions: the plane with an L-shaped hole, and a cross with four infinite arms."></div><figcaption>If a polygon has horizontal and vertical edges and whole-number corners, the plane outside it can be tiled once everything is enlarged enough. For an infinite cross no enlargement helps: its four arms are strips.</figcaption></figure>
