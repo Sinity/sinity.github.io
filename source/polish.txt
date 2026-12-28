@@ -1143,8 +1143,8 @@ Udowodniona podstawa podzielona przez d, dla d = 10, 50, 100 i 1000. Ciemne słu
 Four pairs of bars, falling from about one half at d = 10 to about one fifth at d = 1000. The red bar is higher in every pair.
 Cztery pary słupków, malejące od około jednej drugiej przy d = 10 do około jednej piątej przy d = 1000. Czerwony słupek jest wyższy w każdej parze.
 
-Source 2cf2ae0
-Źródło 2cf2ae0
+Source 326a3e2
+Źródło 326a3e2
 
 @The ring bound for soft conflicts up to strength 18/25
 Oszacowanie przez krąg dla konfliktów o sile do 18/25
