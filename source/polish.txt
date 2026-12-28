@@ -1695,8 +1695,8 @@ Usuń jedną grupę i policz pozostałe wybory bez konfliktów, dzieląc przez d
 Join two groups by an edge if some of their items clash. In the first class this graph is connected with one cycle, and at least 25 groups lie off the cycle or at least 8 are leaves. For the second class take a multigraph without loops whose degrees are all at least 3, with at least 6 more edges than vertices, and place at least one new group on every edge. If several cycles never share an edge, the sum tends to 0 as more groups are added off the cycles.
 Połącz dwie grupy krawędzią, jeśli jakieś ich elementy są w konflikcie. W pierwszej klasie ten graf jest spójny i ma jeden cykl, a co najmniej 25 grup leży poza cyklem lub co najmniej 8 jest liśćmi. Dla drugiej klasy weź multigraf bez pętli, w którym wszystkie stopnie wynoszą co najmniej 3, a krawędzi jest o co najmniej 6 więcej niż wierzchołków, i umieść na każdej krawędzi co najmniej jedną nową grupę. Jeśli kilka cykli nigdy nie ma wspólnej krawędzi, suma dąży do 0, gdy poza cyklami przybywa grup.
 
-<b>Written proof, not in Lean:</b> all theorems. Only the last summation for the second class is in Lean. <b>Computation:</b> an exact check of finitely many cases is part of the proof for the first class. <b>Open:</b> the inequality for all systems, and also for all cacti.
-<b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. W Leanie jest tylko końcowe sumowanie dla drugiej klasy. <b>Obliczenia:</b> dokładne sprawdzenie skończenie wielu przypadków jest częścią dowodu dla pierwszej klasy. <b>Otwarte:</b> nierówność dla wszystkich układów, a także dla wszystkich kaktusów.
+<b>Lean</b> checks the final sum for subdivisions given the partition, the deletion estimates and the budget bound. The proofs of those inputs and the cactus results are written. <b>Computation</b> covers finitely many cases for the first class. The inequality remains open for all cacti and for general systems.
+<b>Lean</b> sprawdza końcową sumę dla grafów z podzielonymi krawędziami przy zadanym rozbiciu, oszacowaniach po usunięciu grupy i ograniczeniu budżetu. Dowody tych założeń i wyników dla kaktusów są na piśmie. <b>Obliczenia</b> obejmują skończenie wiele przypadków dla pierwszej klasy. Nierówność pozostaje otwarta dla wszystkich kaktusów i dla dowolnych układów.
 
 Five groups (large), joined in pairs through ten further groups (small). For every system with this graph the sum is at most 55/64.
 Pięć grup (duże kropki) połączonych parami przez dziesięć dalszych grup (małe kropki). Dla każdego układu z tym grafem suma wynosi co najwyżej 55/64.
@@ -1740,8 +1740,8 @@ Przewidujący zna rozkład losowego słowa, ale niczego nie pamięta. Przed każ
 With w reads before each guess, n symbols and q letters, it is ⌊n/(w + 2)⌋ · log₂ q bits. The number of reads and the weight of the loss may also change from place to place. If instead at most h ≤ log₂ q bits of information cross each cut between neighbours, the largest loss is h · ⌊(n − 1)/(w + 1)⌋.
 Przy w odczytach przed każdym typowaniem, n symbolach i q literach wynosi ona ⌊n/(w + 2)⌋ · log₂ q bitów. Liczba odczytów i waga straty mogą się też zmieniać od miejsca do miejsca. Jeśli zamiast tego przez każde cięcie między sąsiadami przechodzi najwyżej h ≤ log₂ q bitów informacji, największa strata wynosi h · ⌊(n − 1)/(w + 1)⌋.
 
-<b>Lean:</b> the exact value for bits, with the same number of reads before every guess. <b>Written proofs, not in Lean:</b> the general case and the other two theorems.
-<b>Lean:</b> dokładna wartość dla bitów, przy tej samej liczbie odczytów przed każdym typowaniem. <b>Dowody na piśmie, nie w Leanie:</b> przypadek ogólny i dwa pozostałe twierdzenia.
+<b>Lean</b> checks the exact value for bits with the same number of reads before each guess, and the interval packing lemma. The general case and the other two theorems have written proofs.
+<b>Lean</b> sprawdza dokładną wartość dla bitów przy tej samej liczbie odczytów przed każdą próbą oraz lemat o pakowaniu przedziałów. Przypadek ogólny i dwa pozostałe twierdzenia mają dowody na piśmie.
 
 A worst case for twelve bits, read line by line, with two reads before each guess. Each line contains an even number of ones, so the first three bits determine the red one. Two of them (yellow) say nothing about it.
 Najgorszy przypadek dla dwunastu bitów, czytanych wiersz po wierszu, przy dwóch odczytach przed każdym typowaniem. W każdym wierszu liczba jedynek jest parzysta, więc pierwsze trzy bity wyznaczają czerwony. Dwa z nich (żółte) nic o nim nie mówią.
@@ -1782,8 +1782,8 @@ Hiperdrzewo z trójkątów jest zapadalne, jeśli można je rozebrać, za każdy
 Linial and Peled had asked for a better lower bound for this number. Theirs gave c ≥ 0.606. The new bounds also say how rare collapsible hypertrees are among all: the probability is exp(−κn²/2) up to smaller terms in the exponent, with κ between 0.054 and 0.099. A constant of this kind exists in every dimension.
 Linial i Peled pytali o lepsze dolne ograniczenie tej liczby. Ich wynik dawał c ≥ 0,606. Nowe ograniczenia mówią też, jak rzadkie są hiperdrzewa zapadalne wśród wszystkich: prawdopodobieństwo wynosi exp(−κn²/2) z dokładnością do mniejszych wyrazów w wykładniku, gdzie κ leży między 0,054 a 0,099. Taka stała istnieje w każdym wymiarze.
 
-<b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> the exact constant. The paper describes it as the solution of an optimization problem.
-<b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Otwarte:</b> dokładna wartość stałej. Praca opisuje ją jako rozwiązanie pewnego zadania optymalizacyjnego.
+<b>Lean</b> checks the code count for fixed roots and the resulting counting bound. The probability argument and asymptotic estimates have written proofs. The exact constant is open. The paper describes it by an optimization problem.
+<b>Lean</b> sprawdza liczbę kodów przy ustalonych korzeniach i wynikające z niej ograniczenie liczby obiektów. Argument probabilistyczny i oszacowania asymptotyczne mają dowody na piśmie. Dokładna wartość stałej pozostaje nieznana. Praca opisuje ją za pomocą zadania optymalizacyjnego.
 
 The constant c as a length. Top: all hypertrees. Middle: collapsible ones, where the exact value lies in the dark end. Bottom: the earlier lower bound for collapsible ones.
 Stała c jako długość. U góry wszystkie hiperdrzewa. Pośrodku zapadalne, a dokładna wartość leży w ciemnym końcu. Na dole wcześniejsze dolne ograniczenie dla zapadalnych.
@@ -2315,3 +2315,6 @@ Iloczyn jest dolnym oszacowaniem prawdopodobieństwa uniknięcia wszystkich konf
 
 Source 9e9ae4e
 Źródło 9e9ae4e
+
+Lean · IntervalPacking
+Lean · IntervalPacking

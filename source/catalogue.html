@@ -607,11 +607,12 @@
         <h3>Deleting a row of a cactus or of a long subdivision</h3>
         <p class="claim">Remove one group and count the choices without clashes that are left, divided by d for each remaining group. Take the reciprocal, and add these numbers for all groups. The conjecture says that the sum is never more than 1. It would imply the bound 2dⁿ. The paper proves it for two classes of systems with cycles.</p>
         <p class="more">Join two groups by an edge if some of their items clash. In the first class this graph is connected with one cycle, and at least 25 groups lie off the cycle or at least 8 are leaves. For the second class take a multigraph without loops whose degrees are all at least 3, with at least 6 more edges than vertices, and place at least one new group on every edge. If several cycles never share an edge, the sum tends to 0 as more groups are added off the cycles.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> all theorems. Only the last summation for the second class is in Lean. <b>Computation:</b> an exact check of finitely many cases is part of the proof for the first class. <b>Open:</b> the inequality for all systems, and also for all cacti.</p>
+        <p class="status"><b>Lean</b> checks the final sum for subdivisions given the partition, the deletion estimates and the budget bound. The proofs of those inputs and the cactus results are written. <b>Computation</b> covers finitely many cases for the first class. The inequality remains open for all cacti and for general systems.</p>
         <p class="links">
           <a href="papers/cacti.pdf" aria-label="Paper (PDF): Deleting a row of a cactus or of a long subdivision">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/c376a7b1d8713bb94736c58393ed1f796a9d732a/paper/cacti-and-subdivisions.tex" aria-label="Source c376a7b: Deleting a row of a cactus or of a long subdivision">Source c376a7b</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/c376a7b1d8713bb94736c58393ed1f796a9d732a/computations/cacti" aria-label="Exact checks: Deleting a row of a cactus or of a long subdivision">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/c376a7b1d8713bb94736c58393ed1f796a9d732a/lean-two-inequalities/Chains.lean#L163" aria-label="Lean code: Deleting a row of a cactus or of a long subdivision">Lean code</a>
         </p>
       </div>
     </article>
@@ -1023,11 +1024,12 @@
         <h3>The number of collapsible hypertrees</h3>
         <p class="claim">A hypertree made of triangles is collapsible if it can be taken apart by always removing a triangle that has an edge of its own. How many collapsible hypertrees are there on n points? The number grows like cn to the power n²/2, with a constant c between 0.762 and 0.797. For all hypertrees this constant is about 0.841.</p>
         <p class="more">Linial and Peled had asked for a better lower bound for this number. Theirs gave c ≥ 0.606. The new bounds also say how rare collapsible hypertrees are among all: the probability is exp(−κn²/2) up to smaller terms in the exponent, with κ between 0.054 and 0.099. A constant of this kind exists in every dimension.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> the exact constant. The paper describes it as the solution of an optimization problem.</p>
+        <p class="status"><b>Lean</b> checks the code count for fixed roots and the resulting counting bound. The probability argument and asymptotic estimates have written proofs. The exact constant is open. The paper describes it by an optimization problem.</p>
         <p class="links">
           <a href="papers/collapsible.pdf" aria-label="Paper (PDF): The number of collapsible hypertrees">Paper (PDF)</a>
           <a href="https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/collapsible.tex" aria-label="Source 465b609: The number of collapsible hypertrees">Source 465b609</a>
           <a href="https://github.com/Sinity/hypertrees/tree/465b6096e680c9451de671672ea16feb50c0017b/computations/collapsible" aria-label="Exact checks: The number of collapsible hypertrees">Exact checks</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/lean/Codes.lean#L546" aria-label="Lean code: The number of collapsible hypertrees">Lean code</a>
         </p>
       </div>
     </article>
@@ -1349,12 +1351,13 @@
         <h3>The exact price of predicting from a few fresh reads</h3>
         <p class="claim">A predictor knows the law of a random word but keeps no memory. Before each guess it may look up a few earlier symbols. How much does it lose in total compared with one that sees the whole past? The paper gives the exact largest loss for words in which the two sides of every single symbol are independent.</p>
         <p class="more">With w reads before each guess, n symbols and q letters, it is ⌊n/(w + 2)⌋ · log₂ q bits. The number of reads and the weight of the loss may also change from place to place. If instead at most h ≤ log₂ q bits of information cross each cut between neighbours, the largest loss is h · ⌊(n − 1)/(w + 1)⌋.</p>
-        <p class="status"><b>Lean:</b> the exact value for bits, with the same number of reads before every guess. <b>Written proofs, not in Lean:</b> the general case and the other two theorems.</p>
+        <p class="status"><b>Lean</b> checks the exact value for bits with the same number of reads before each guess, and the interval packing lemma. The general case and the other two theorems have written proofs.</p>
         <p class="links">
           <a href="papers/fresh-reads.pdf" aria-label="Paper (PDF): The exact price of predicting from a few fresh reads">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/fresh-reads.tex" aria-label="Source 65260b7: The exact price of predicting from a few fresh reads">Source 65260b7</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/FreshReads.lean" aria-label="Lean code: The exact price of predicting from a few fresh reads">Lean code</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/reads_check.py" aria-label="Exact checks: The exact price of predicting from a few fresh reads">Exact checks</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/IntervalPacking.lean#L74" aria-label="Lean · IntervalPacking: The exact price of predicting from a few fresh reads">Lean · IntervalPacking</a>
         </p>
       </div>
     </article>
