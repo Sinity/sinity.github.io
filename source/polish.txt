@@ -2376,14 +2376,14 @@ Ostatni wiersz musi wybrać literę. Ostatnia kolumna wymusza wtedy drugi egzemp
 Each triple uses one vertex from each of three groups of sizes n, n and k. Give the triples nonnegative weights of positive total so that all vertices within each group carry equal weight.
 Każda trójka zawiera po jednym wierzchołku z grup o rozmiarach n, n i k. Trójkom przypisujemy nieujemne wagi o dodatniej sumie tak, by w obrębie każdej grupy wszystkie wierzchołki miały jednakową sumę wag.
 
-For n ≥ 4, more than n(n − 1)/2 vertices in the third group guarantee n disjoint triples. This proves Conjecture 1.10 of Aharoni and coauthors. At the boundary this can fail even with equal weights.
-Dla n ≥ 4 więcej niż n(n − 1)/2 wierzchołków w trzeciej grupie gwarantuje n rozłącznych trójek. To dowodzi hipotezy 1.10 Aharoniego i współautorów. Na granicy może ich zabraknąć nawet przy jednakowych wagach.
+For n ≥ 4, more than n(n − 1)/2 vertices in the third group guarantee n disjoint triples. This proves Conjecture 1.10 of Aharoni and coauthors. At the boundary this can fail even with equal weights. For n ≥ 14, version 2 also gives simple regular counterexamples at 2n − 1 colours.
+Dla n ≥ 4 więcej niż n(n − 1)/2 wierzchołków w trzeciej grupie gwarantuje n rozłącznych trójek. To dowodzi hipotezy 1.10 Aharoniego i współautorów. Na granicy może ich zabraknąć nawet przy jednakowych wagach. Dla n ≥ 14 wersja 2 podaje też proste regularne hipergrafy stanowiące kontrprzykłady dla 2n − 1 kolorów.
 
 <b>Lean</b> checks the threshold arithmetic, the counts under the support bounds and the last two-by-two square. The support reduction, matching theorem and boundary cases have written proofs.
 <b>Lean</b> sprawdza rachunek dla progu, liczebności przy założonych ograniczeniach nośnika i końcowy kwadrat dwa na dwa. Redukcja nośnika, twierdzenie o skojarzeniu i przypadki graniczne mają dowody na piśmie.
 
-Source 5ceec28
-Źródło 5ceec28
+Source 519e294
+Źródło 519e294
 
 @Score deficits of near-perfect matchings
 Deficyty punktowe skojarzeń prawie doskonałych
