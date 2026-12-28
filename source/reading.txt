@@ -729,3 +729,43 @@ Take the symbol (1 + cos θ)/2. Observe n bits on either side of the hole. When 
 Weźmy symbol (1 + cos θ)/2. Obserwujemy po n bitów z każdej strony luki. Jeśli widzimy same jedynki, największą różnicę w granicy uzyskamy, porównując dwa długie ciągi zer po obu stronach z dwoma ciągami jedynek. Dla n = 3 różnica wynosi 1/7.
 Theorem 7 gives continuity in any dimension when the symbol and its complement approach zero like positive powers of distance at finitely many isolated points and stay bounded away from zero elsewhere. The exponential estimate concerns finite range on the line.
 Twierdzenie 7 daje ciągłość w dowolnym wymiarze, gdy symbol i jego dopełnienie zbliżają się do zera jak dodatnie potęgi odległości w skończenie wielu izolowanych punktach, a poza ich otoczeniami są oddzielone od zera. Oszacowanie wykładnicze dotyczy skończonego zasięgu na prostej.
+
+ordered-laws
+Why the star gets too much
+Skąd nadmiar szans na gwiazdkę
+3/4 × 1/2 = 3/8
+3/4 × 1/2 = 3/8
+The first group gives a number three times in four. On each such history the cap forces a fair choice between the two remaining items. The second star already exceeds its target of 1/4.
+W pierwszej grupie liczba wypada w trzech przypadkach na cztery. Po każdym takim wyniku limit wymusza równy podział między dwa pozostałe elementy. Szansa na drugą gwiazdkę już przekracza docelowe 1/4.
+Remove just the conflict from 0 to 1. For first choices 0, 1, 2 and star, draw fairly from the pairs 01, 1★, 2★ and 02. Each second item appears twice.
+Usuń tylko konflikt od 0 do 1. Po wyborze 0, 1, 2 lub gwiazdki losuj z równymi szansami odpowiednio z par 01, 1★, 2★ i 02. Każdy element drugiej grupy występuje dwa razy.
+
+cylinder-packing
+Why half a pattern matters
+Co daje połowa wzorca
+62 / 2 = 31
+62 / 2 = 31
+In each exception a collection costing 62 covers every legal word at least twice. Take half of every pattern and the cost drops to 31.
+W obu wyjątkowych układach rodzina o koszcie 62 pokrywa każde dopuszczalne słowo co najmniej dwa razy. Gdy weźmiemy po połowie każdego wzorca, koszt spadnie do 31.
+A whole cover at that price would have to count each of the 31 packed words exactly once. The certificates show that some other legal word must then be missed.
+Przy takim koszcie pokrycie całymi wzorcami musiałoby liczyć każde z 31 upakowanych słów dokładnie raz. Certyfikaty pokazują, że wtedy pominiemy jakieś inne dopuszczalne słowo.
+
+rotation-race
+Which window ends the race?
+Które okno kończy wyścig?
+231 → 123
+231 → 123
+Read 4, 1, 2, 3. The first window has order 312 and misses both targets. The next has order 123. The rotation wins at time four.
+Czytamy 4, 1, 2, 3. Pierwsze okno ma porządek 312 i nie trafia w żaden z celów. Drugie ma porządek 123. Rotacja wygrywa w czwartej chwili.
+Among races ending at any fixed time after the first window, the smallest winning probability of the rotation over starting patterns is 1/2 + 1/(4k) + O(k⁻²), uniformly in that time as k grows.
+Wśród wyścigów zakończonych w ustalonej chwili po pierwszym oknie najmniejsze po wzorcach początkowych prawdopodobieństwo wygranej rotacji wynosi 1/2 + 1/(4k) + O(k⁻²). Przy rosnącym k oszacowanie jest jednostajne względem tej chwili.
+
+twin-free
+Three ways to stop adding vertices
+Trzy sposoby na zbiór maksymalny
+{1, 3} · {1, 4} · {2, 4}
+{1, 3} · {1, 4} · {2, 4}
+Number the path from left to right. The three pairs shown are precisely its maximal independent sets. Each avoids adjacent vertices and leaves no room to add another vertex.
+Ponumeruj ścieżkę od lewej do prawej. Podane trzy pary to wszystkie jej maksymalne zbiory niezależne. Żadna para nie zawiera sąsiadów i do żadnej nie można dodać kolejnego wierzchołka.
+In any graph, two vertices are adjacent exactly when no maximal independent set contains them both. The proof records which sets contain each vertex and counts the possible records.
+W dowolnym grafie dwa wierzchołki są sąsiadami dokładnie wtedy, gdy żaden maksymalny zbiór niezależny nie zawiera ich obu. Dowód polega na zliczaniu możliwych list zbiorów zawierających dany wierzchołek.

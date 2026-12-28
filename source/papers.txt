@@ -76,3 +76,7 @@ helper-bounds              independent-transversals   paper/helper-bounds.pdf
 
 forest-laws                independent-transversals   paper/forest-laws.pdf
 quasilocality              determinantal-entropy     quasilocality.pdf
+ordered-laws               independent-transversals  paper/ordered-laws.pdf
+cylinder-packing           independent-transversals  paper/cylinder-packing.pdf
+rotation-race              words-from-lists          papers/rotation/rotation-race.pdf
+twin-free                  independent-sets          twin-free/twin-free.pdf

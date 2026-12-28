@@ -2021,3 +2021,87 @@ Source 5c2caaa
 
 Checks with gaps
 Obliczenia z lukami
+
+@Sampling independent transversals in a prescribed order
+Losowanie transwersal niezależnych w ustalonej kolejności
+
+Six red edges join unequal numbers in two rows of four. Each star is isolated.
+Sześć czerwonych krawędzi łączy różne liczby w dwóch rzędach po cztery elementy. Obie gwiazdki są izolowane.
+
+After a number, only the matching number and the star remain. Splitting evenly would give the second star probability at least 3/8.
+Po wybraniu liczby pozostają tylko ta sama liczba i gwiazdka. Przy równym podziale druga gwiazdka miałaby prawdopodobieństwo co najmniej 3/8.
+
+Choose one of four items per group in order, with at most two conflicts per item. Suppose every legal history rules out at most two options and each triple in the next group has at most five conflicts with earlier groups. Then all items can have equal chances, with no chance above 1/2 even given the earlier choices.
+W każdej kolejnej grupie wybieramy jeden z czterech elementów. Każdy element ma najwyżej dwa konflikty. Jeżeli każdy dopuszczalny ciąg wcześniejszych wyborów wyklucza najwyżej dwie opcje, a każda trójka w następnej grupie ma najwyżej pięć konfliktów z poprzednimi grupami, można zapewnić równe szanse wszystkim elementom. Nawet po poznaniu wcześniejszych wyborów żadna szansa nie przekracza 1/2.
+
+Six conflicts can defeat the rule. Even without this two-group example, a failed order can require arbitrarily many groups before the failure becomes visible.
+Przy sześciu konfliktach reguła może zawieść. Nawet po wykluczeniu tego przykładu z dwiema grupami wykrycie przeszkody może wymagać dowolnie wielu grup.
+
+<b>Written proof, not in Lean:</b> the extension and the infinite families. <b>Lean:</b> the two-group example and one deletion. <b>Computation:</b> exact checks of the finite cases used in the proof.
+<b>Dowód na piśmie, nie w Leanie:</b> przedłużanie rozkładu i rodziny nieskończone. <b>Lean:</b> przykład z dwiema grupami i usunięcie jednej krawędzi. <b>Obliczenia:</b> dokładne sprawdzenie przypadków skończonych użytych w dowodzie.
+
+Source 5cc6448
+Źródło 5cc6448
+
+@Packing and covering independent transversals by cylinders
+Pakowanie i pokrywanie transwersal niezależnych cylindrami
+
+Two grids with 32 places each. The first has one empty place and the second is full.
+Dwie siatki po 32 pola. W pierwszej jedno pole jest puste, druga jest pełna.
+
+The largest packing uses 31 words. Covering all legal words with whole patterns costs 32.
+Największe pakowanie zawiera 31 słów. Pokrycie wszystkich dopuszczalnych słów całymi wzorcami kosztuje 32.
+
+A pattern fixes some choices and leaves the rest free. With four items per group and at most two conflicts per item, a pattern with j free groups can hold at most 2<sup>j</sup> selected words. Through four groups, allowing fractions of words never increases the largest packing.
+Wzorzec ustala część wyborów, a pozostałe pozostawia dowolne. Przy czterech elementach w grupie i najwyżej dwóch konfliktach na element wzorzec z j wolnymi grupami może pomieścić do 2<sup>j</sup> wybranych słów. Dla najwyżej czterech grup dopuszczenie ułamków słów nigdy nie powiększa optymalnego pakowania.
+
+Charge each pattern its capacity. Exactly two types through four groups need fractional patterns to cover all legal words at the packing cost. The extra cost of whole patterns can grow without bound even when the groups are connected.
+Każdy wzorzec kosztuje tyle, ile wynosi jego pojemność. Dla najwyżej czterech grup dokładnie dwa typy wymagają ułamków wzorców, aby pokryć wszystkie dopuszczalne słowa kosztem równym wielkości pakowania. Dopłata za całe wzorce może rosnąć bez ograniczeń nawet dla spójnego układu grup.
+
+<b>Computation:</b> exact classification through four groups. <b>Written proof, not in Lean:</b> products and extensions. <b>Lean:</b> the cost calculation given the slice bounds.
+<b>Obliczenia:</b> dokładna klasyfikacja dla najwyżej czterech grup. <b>Dowód na piśmie, nie w Leanie:</b> iloczyny i rozszerzenia. <b>Lean:</b> rachunek kosztów przy założeniu oszacowań dla przekrojów.
+
+Source 79928f8
+Źródło 79928f8
+
+@Rotation at every stopping time in permutation Penney games
+Rotacja dla każdej chwili zakończenia permutacyjnej gry Penneya
+
+The ranks 2, 3, 1 turn into 1, 2, 3 by moving the last rank to the front.
+Przeniesienie ostatniej rangi na początek zmienia ciąg 2, 3, 1 w ciąg 1, 2, 3.
+
+A rise followed by a drop below the starting value races against three increasing observations.
+Wzrost, po którym następuje spadek poniżej wartości początkowej, ściga się z trzema rosnącymi obserwacjami.
+
+Look for a given order pattern of length k ≥ 3 in successive windows of independent samples from the same continuous distribution. Race it against the pattern formed by moving the last rank to the front. The rotation wins more often even if we know exactly when the race ended, provided it ran past the first window.
+W kolejnych oknach niezależnych próbek z tego samego rozkładu ciągłego szukamy zadanego porządku długości k ≥ 3. Rywalem jest wzorzec z ostatnią rangą przeniesioną na początek. Rotacja wygrywa częściej nawet przy znanej chwili zakończenia wyścigu, o ile wyścig trwał dłużej niż pierwsze okno.
+
+In the first window the two patterns are equally likely. The result for every later time answers Question 7.1 of Choudhury.
+W pierwszym oknie oba wzorce są równie prawdopodobne. Wynik dla każdej późniejszej chwili odpowiada na pytanie 7.1 Choudhury’ego.
+
+<b>Written proof, not in Lean:</b> the comparison at each stopping time and the asymptotic advantage. <b>Computation:</b> integer certificates for lengths 3 to 7.
+<b>Dowód na piśmie, nie w Leanie:</b> porównanie dla każdej chwili zakończenia i przewaga asymptotyczna. <b>Obliczenia:</b> certyfikaty całkowitoliczbowe dla długości od 3 do 7.
+
+Source f0d4217
+Źródło f0d4217
+
+@Maximal independent sets and vertex covers in twin-free graphs
+Maksymalne zbiory niezależne i pokrycia wierzchołkowe w grafach bez bliźniaków
+
+A path of four vertices with its two middle vertices marked.
+Ścieżka o czterech wierzchołkach z zaznaczonymi dwoma środkowymi wierzchołkami.
+
+Every edge touches a marked vertex. The two end edges have no common endpoint, so one mark would never suffice.
+Każda krawędź dotyka zaznaczonego wierzchołka. Skrajne krawędzie nie mają wspólnego końca, więc jedno zaznaczenie nie wystarczy.
+
+Suppose no two vertices have the same set of neighbours. If the graph has k maximal independent sets, how many vertices can it take to touch every edge? The largest possible minimum grows on the order of 2<sup>k/2</sup>.
+Załóżmy, że żadne dwa wierzchołki nie mają tego samego zbioru sąsiadów. Ile wierzchołków może być potrzeba, by dotknąć każdej krawędzi, jeśli graf ma k maksymalnych zbiorów niezależnych? Największe możliwe minimum jest rzędu 2<sup>k/2</sup>.
+
+This rules out both proposed bounds in Question 24 of Cambie and Wagner. The paper also treats four classes in Question 23, including the exact maximum of 3k − 3 vertices for incomparability graphs with k ≥ 2.
+Wynik wyklucza oba ograniczenia z pytania 24 Cambie i Wagnera. Praca obejmuje też cztery klasy z pytania 23. Dla grafów nieporównywalności przy k ≥ 2 największa liczba wierzchołków wynosi dokładnie 3k − 3.
+
+<b>Written proof, not in Lean:</b> all bounds and constructions. <b>Computation:</b> six examples by exact enumeration.
+<b>Dowód na piśmie, nie w Leanie:</b> wszystkie oszacowania i konstrukcje. <b>Obliczenia:</b> pełne przeliczenie sześciu przykładów.
+
+Source 4290d7f
+Źródło 4290d7f

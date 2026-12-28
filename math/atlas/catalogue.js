@@ -145,6 +145,18 @@ const catalogue = {
       "context": "A square that appears after deletions was already there as two rows of equal letters with a few unused places in between. The writer therefore avoids all such pairs of rows, whoever deletes the letters later."
     },
     {
+      "slug": "rotation-race",
+      "title": "Rotation at every stopping time in permutation Penney games",
+      "group": "words",
+      "claim": "Look for a given order pattern of length k ≥ 3 in successive windows of independent samples from the same continuous distribution. Race it against the pattern formed by moving the last rank to the front. The rotation wins more often even if we know exactly when the race ended, provided it ran past the first window.",
+      "status": "<b>Written proof, not in Lean:</b> the comparison at each stopping time and the asymptotic advantage. <b>Computation:</b> integer certificates for lengths 3 to 7.",
+      "source": "https://github.com/Sinity/words-from-lists/blob/f0d4217acac63ef7760892e527b3a28936297c57/papers/rotation/rotation-race.tex",
+      "lean": false,
+      "pdf": "../papers/rotation-race.pdf",
+      "record": "",
+      "context": "Read 4, 1, 2, 3. The first window has order 312 and misses both targets. The next has order 123. The rotation wins at time four."
+    },
+    {
       "slug": "tangrams",
       "title": "Words that avoid tangrams",
       "group": "words",
@@ -383,6 +395,30 @@ const catalogue = {
       "pdf": "../papers/row-orders.pdf",
       "record": "",
       "context": "These are the two orders used by one successful strategy. The second group reveals the result of the first toss. The four-group calculation shows that every successful strategy has to reveal that bit, even if it uses more orders."
+    },
+    {
+      "slug": "ordered-laws",
+      "title": "Sampling independent transversals in a prescribed order",
+      "group": "choices",
+      "claim": "Choose one of four items per group in order, with at most two conflicts per item. Suppose every legal history rules out at most two options and each triple in the next group has at most five conflicts with earlier groups. Then all items can have equal chances, with no chance above 1/2 even given the earlier choices.",
+      "status": "<b>Written proof, not in Lean:</b> the extension and the infinite families. <b>Lean:</b> the two-group example and one deletion. <b>Computation:</b> exact checks of the finite cases used in the proof.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/5cc64488884f7f83a232463a132c871ebefe01b7/lean-energy/OrderedLaws",
+      "lean": true,
+      "pdf": "../papers/ordered-laws.pdf",
+      "record": "",
+      "context": "The first group gives a number three times in four. On each such history the cap forces a fair choice between the two remaining items. The second star already exceeds its target of 1/4."
+    },
+    {
+      "slug": "cylinder-packing",
+      "title": "Packing and covering independent transversals by cylinders",
+      "group": "choices",
+      "claim": "A pattern fixes some choices and leaves the rest free. With four items per group and at most two conflicts per item, a pattern with j free groups can hold at most 2<sup>j</sup> selected words. Through four groups, allowing fractions of words never increases the largest packing.",
+      "status": "<b>Computation:</b> exact classification through four groups. <b>Written proof, not in Lean:</b> products and extensions. <b>Lean:</b> the cost calculation given the slice bounds.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/79928f84e3368bfa0f0cfa4269962a79724dc9a4/lean-energy/CylinderPacking",
+      "lean": true,
+      "pdf": "../papers/cylinder-packing.pdf",
+      "record": "",
+      "context": "In each exception a collection costing 62 covers every legal word at least twice. Take half of every pattern and the cost drops to 31."
     },
     {
       "slug": "more-transversals",
@@ -779,6 +815,18 @@ const catalogue = {
       "pdf": "../papers/hard-core-variance.pdf",
       "record": "",
       "context": "List the independent sets of a three-vertex path. The empty set, three singletons and the two endpoints have sizes 0, 1, 1, 1 and 2. At unit activity these are equiprobable. The exact variance comes directly from those five numbers."
+    },
+    {
+      "slug": "twin-free",
+      "title": "Maximal independent sets and vertex covers in twin-free graphs",
+      "group": "independent-sets",
+      "claim": "Suppose no two vertices have the same set of neighbours. If the graph has k maximal independent sets, how many vertices can it take to touch every edge? The largest possible minimum grows on the order of 2<sup>k/2</sup>.",
+      "status": "<b>Written proof, not in Lean:</b> all bounds and constructions. <b>Computation:</b> six examples by exact enumeration.",
+      "source": "https://github.com/Sinity/independent-sets/blob/4290d7fbd933d10a53c51948a45d9671e2132c71/twin-free/twin-free.tex",
+      "lean": false,
+      "pdf": "../papers/twin-free.pdf",
+      "record": "",
+      "context": "Number the path from left to right. The three pairs shown are precisely its maximal independent sets. Each avoids adjacent vertices and leaves no room to add another vertex."
     },
     {
       "slug": "fixed-size",
