@@ -2600,3 +2600,60 @@ Lean obejmuje tożsamości ważone, oba skończone przeglądy, ostrość i minim
 
 Source fd4e956
 Źródło fd4e956
+
+@Euler parity of induced subcomplexes
+Parzystość charakterystyki Eulera podkompleksów indukowanych
+
+Three filled triangles in a chain. Each adjacent pair shares a single vertex.
+Łańcuch trzech wypełnionych trójkątów. Każde dwa sąsiednie trójkąty mają jeden wspólny wierzchołek.
+
+Exactly 64 of the 128 vertex subsets give odd Euler characteristic.
+Dokładnie 64 ze 128 podzbiorów wierzchołków dają nieparzystą charakterystykę Eulera.
+
+Choose a subset of vertices uniformly and keep every face it contains. When is the Euler characteristic equally likely to be odd or even?
+Losujemy jednostajnie podzbiór wierzchołków i zachowujemy wszystkie zawarte w nim ściany. Kiedy charakterystyka Eulera jest równie często parzysta jak nieparzysta?
+
+For a loose chain of triangles this happens exactly when the length is a multiple of 3. For a loose cycle it never happens.
+W luźnym łańcuchu trójkątów zachodzi to dokładnie wtedy, gdy jego długość jest wielokrotnością 3. W luźnym cyklu nie zachodzi nigdy.
+
+<b>Lean</b> verifies the signed sums for chains and cycles of all lengths in the stated ranges. The connection to Euler characteristic and the general criteria have written proofs.
+<b>Lean</b> sprawdza sumy ze znakami dla łańcuchów i cykli wszystkich długości z podanych zakresów. Związek z charakterystyką Eulera i kryteria ogólne mają dowody pisemne.
+
+@Two cyclotomic factors of the fourteenth descent set polynomial
+Dwa czynniki cyklotomiczne czternastego wielomianu zbiorów spadków
+
+Four equal bars of height 256 for residues 0 through 3.
+Cztery równe słupki o wysokości 256 dla reszt od 0 do 3.
+
+At length 14 each residue modulo 4 occurs on 256 of the 1024 active masks.
+Dla długości 14 każda reszta modulo 4 występuje dla 256 spośród 1024 masek aktywnych pozycji.
+
+Suppose the binary expansion of n has exactly three ones. Then Φ₄ divides the descent set polynomial exactly for n = 14 · 2ʰ with h a nonnegative integer.
+Załóżmy, że w zapisie dwójkowym n występują dokładnie trzy jedynki. Wtedy Φ₄ dzieli wielomian zbiorów spadków dokładnie dla n = 14 · 2ʰ, gdzie h jest nieujemną liczbą całkowitą.
+
+Every such length also gives the factor Φ₂₈. The proof reduces the calculation modulo 4 to eight cases.
+Dla każdej takiej długości występuje też czynnik Φ₂₈. Dowód sprowadza rachunki modulo 4 do ośmiu przypadków.
+
+<b>Lean</b> verifies the recurrence calculation and all four counts at length 14. The permutation interpretation, the other seven cases and the general classification have written proofs.
+<b>Lean</b> sprawdza obliczenia rekurencyjne i wszystkie cztery liczności dla długości 14. Interpretacja przez permutacje, pozostałych siedem przypadków i ogólna klasyfikacja mają dowody pisemne.
+
+@Fair coins for families with odd upper counts
+Uczciwe monety a rodziny o nieparzystych liczbach nadzbiorów
+
+A tree with three leaves of probabilities one quarter, one quarter and one half.
+Drzewo z trzema liśćmi o prawdopodobieństwach jednej czwartej, jednej czwartej i jednej drugiej.
+
+In a two-step example, accepting the first choice rules out the second. The shorter branch carries half the probability.
+W przykładzie dwuetapowym przyjęcie pierwszej opcji wyklucza drugą. Na krótszą gałąź przypada połowa prawdopodobieństwa.
+
+Visit proper subsets from largest to smallest. Toss a fair coin to decide membership whenever the number of already chosen strict supersets is even. Otherwise skip the set.
+Przeglądamy podzbiory właściwe od największych do najmniejszych. Gdy liczba wybranych już ścisłych nadzbiorów jest parzysta, o włączeniu zbioru decyduje rzut uczciwą monetą. W przeciwnym razie pomijamy zbiór.
+
+The number of tosses and the family size have a joint normal limit after centering and scaling. The total variation distance from uniform sampling tends to 1.
+Po wycentrowaniu i przeskalowaniu liczba rzutów i rozmiar rodziny mają łączny rozkład graniczny normalny. Odległość w wahaniu całkowitym od rozkładu jednostajnego dąży do 1.
+
+<b>Lean</b> counts the coin strings giving each output for a general decision rule. The subset interpretation and limit theorems have written proofs.
+<b>Lean</b> zlicza ciągi rzutów dające każdy wynik dla ogólnej reguły wyboru. Interpretacja dla podzbiorów i twierdzenia graniczne mają dowody pisemne.
+
+Source 921d992
+Źródło 921d992

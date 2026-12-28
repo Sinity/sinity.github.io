@@ -34,6 +34,21 @@
     "sha256": "6259e4f7a689c069c172e255c05e13eca8e6283661664742681b25c6dee57837",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/521982403cf245af9ec087522a2035c8bf76e11f/density/Density.lean"
   },
+  "digits": {
+    "level": "partial",
+    "sha256": "bb4c38957896a5d9013557e6040d8fa3bae017324e65674ccb8145e6a76af59d",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/Histogram.lean"
+  },
+  "euler": {
+    "level": "partial",
+    "sha256": "987521e34fadbbe2c8f3316db4d0bafd8f5ac8c52b63d874f986d1213d9aa3ee",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/Triangles.lean"
+  },
+  "fair-coins": {
+    "level": "partial",
+    "sha256": "d19bdad28c238fd8026ad2a82d3c5ae147a6fa1d58b5e79e4a55da65cc389e56",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/families/Coins.lean"
+  },
   "five-tests": {
     "audit": "math/audits/five-tests.html",
     "level": "complete",

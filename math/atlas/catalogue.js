@@ -541,6 +541,18 @@ const catalogue = {
       "context": "Going around the ring you meet 2n halves of d items. Two neighbouring halves belong to the same group or clash, so you cannot use both. The formula counts the ways to pick k halves with no two next to each other. For n = 3, k = 3 and d = 1 it gives 2."
     },
     {
+      "slug": "fair-coins",
+      "title": "Fair coins for families with odd upper counts",
+      "group": "families",
+      "claim": "Visit proper subsets from largest to smallest. Toss a fair coin to decide membership whenever the number of already chosen strict supersets is even. Otherwise skip the set.",
+      "status": "<b>Lean</b> counts the coin strings giving each output for a general decision rule. The subset interpretation and limit theorems have written proofs.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/families/Coins.lean",
+      "lean": true,
+      "pdf": "../papers/fair-coins.pdf",
+      "record": "",
+      "context": "A forced decision costs no toss."
+    },
+    {
       "slug": "odd-counts",
       "title": "Counting set families with odd upper counts",
       "group": "families",
@@ -551,6 +563,18 @@ const catalogue = {
       "pdf": "../papers/odd-upper-counts.pdf",
       "record": "https://hexagonmath.org/2612.05298",
       "context": "Each of the 2ⁿ subsets can be present or absent. Without the rule there are two choices per subset. With the oddness rule the effective number of choices tends to one and a half. This is a geometric average. It does not assert that the decisions are independent."
+    },
+    {
+      "slug": "digits",
+      "title": "Two cyclotomic factors of the fourteenth descent set polynomial",
+      "group": "families",
+      "claim": "Suppose the binary expansion of n has exactly three ones. Then Φ₄ divides the descent set polynomial exactly for n = 14 · 2ʰ with h a nonnegative integer.",
+      "status": "<b>Lean</b> verifies the recurrence calculation and all four counts at length 14. The permutation interpretation, the other seven cases and the general classification have written proofs.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/Histogram.lean",
+      "lean": true,
+      "pdf": "../papers/digits.pdf",
+      "record": "",
+      "context": "At a primitive fourth root of unity, opposite residues cancel in pairs."
     },
     {
       "slug": "pairs",
@@ -611,6 +635,18 @@ const catalogue = {
       "pdf": "../papers/dense-matchings.pdf",
       "record": "",
       "context": "Nine points can be split into three blocks of three in 280 ways. If each block is allowed with probability 2/3, the expected number of allowed splittings is 280 · (2/3)³, about 83. The theorem says that for many points no list with the degree condition falls far below this expectation, measured per point."
+    },
+    {
+      "slug": "euler",
+      "title": "Euler parity of induced subcomplexes",
+      "group": "hypertrees",
+      "claim": "Choose a subset of vertices uniformly and keep every face it contains. When is the Euler characteristic equally likely to be odd or even?",
+      "status": "<b>Lean</b> verifies the signed sums for chains and cycles of all lengths in the stated ranges. The connection to Euler characteristic and the general criteria have written proofs.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/Triangles.lean",
+      "lean": true,
+      "pdf": "../papers/euler.pdf",
+      "record": "",
+      "context": "In the open chain the two end vertices can be chosen independently."
     },
     {
       "slug": "collapse",

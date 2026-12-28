@@ -108,3 +108,6 @@ two-radii tilings papers/two-radii/two-radii.pdf
 five-tests independent-transversals lean-five-tests/five-tests.pdf
 memory words-from-lists papers/memory/memory.pdf
 six-tests independent-transversals lean-five-tests/six-tests.pdf
+euler odd-upper-counts euler/euler.pdf
+digits odd-upper-counts digits/digits.pdf
+fair-coins odd-upper-counts families/families.pdf

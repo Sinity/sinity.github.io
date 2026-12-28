@@ -999,3 +999,33 @@ The old examples have no four-cliques.
 W poprzednich przykładach nie ma klik czterowierzchołkowych.
 Their inequalities put no restriction on the coefficient of the four-clique count. The new example supplies the missing condition.
 Ich nierówności nie ograniczają współczynnika przy liczbie klik czterowierzchołkowych. Nowy przykład dostarcza brakującego warunku.
+
+euler
+What changes when the chain closes?
+Co się zmienia po zamknięciu łańcucha?
+3
+3
+In the open chain the two end vertices can be chosen independently.
+W otwartym łańcuchu oba skrajne wierzchołki można wybrać niezależnie.
+Closing the chain identifies those vertices. Only terms with matching end states now contribute.
+Zamknięcie łańcucha utożsamia te wierzchołki. Liczą się już tylko składniki o zgodnych stanach na końcach.
+
+digits
+Why do the four bars matter?
+Dlaczego ważne są cztery słupki?
+1 + i − 1 − i = 0
+1 + i − 1 − i = 0
+At a primitive fourth root of unity, opposite residues cancel in pairs.
+Dla pierwotnego pierwiastka czwartego stopnia z jedności przeciwległe reszty znoszą się parami.
+Equal counts give cancellation here. To rule out other lengths one must also check the other seven cases.
+Tutaj równe liczności dają takie skracanie. Aby wykluczyć inne długości, trzeba też sprawdzić pozostałych siedem przypadków.
+
+fair-coins
+Do fair choices give a uniform family?
+Czy uczciwe rzuty dają rozkład jednostajny na rodzinach?
+½
+½
+A forced decision costs no toss.
+Decyzja wymuszona nie wymaga rzutu.
+When the first choice forces the second, both values of an unused coin lead to the same output.
+Gdy pierwszy wybór wymusza drugi, oba wyniki niewykorzystanego rzutu prowadzą do tego samego wyniku końcowego.

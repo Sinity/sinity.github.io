@@ -188,12 +188,15 @@
       <li><a href="#more-transversals"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>More independent transversals</span></a><span class="pdf"><a href="papers/more-transversals.pdf" aria-label="PDF: More independent transversals">PDF</a></span></li>
       <li><a href="#partial-transversals"><span class="plate sea"><img src="../figures/partial-ring.svg" alt=""></span><span>Partial independent transversals and the ring</span></a><span class="pdf"><a href="papers/partial-transversals.pdf" aria-label="PDF: Partial independent transversals and the ring">PDF</a></span></li>
       <li><a href="#partial-counts"><span class="plate sky"><img src="../figures/partial-counts.svg" alt=""></span><span>Partial independent transversals of a fixed size</span></a><span class="pdf"><a href="papers/partial-counts.pdf" aria-label="PDF: Partial independent transversals of a fixed size">PDF</a></span></li>
+      <li><a href="#fair-coins"><span class="plate sea"><img src="../figures/fair-coins.svg" alt=""></span><span>Fair coins for families with odd upper counts</span></a><span class="pdf"><a href="papers/fair-coins.pdf" aria-label="PDF: Fair coins for families with odd upper counts">PDF</a></span></li>
       <li><a href="#odd-counts"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting set families with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-counts.pdf" aria-label="PDF: Counting set families with odd upper counts">PDF</a></span></li>
+      <li><a href="#digits"><span class="plate sea"><img src="../figures/digits.svg" alt=""></span><span>Two cyclotomic factors of the fourteenth descent set polynomial</span></a><span class="pdf"><a href="papers/digits.pdf" aria-label="PDF: Two cyclotomic factors of the fourteenth descent set polynomial">PDF</a></span></li>
       <li><a href="#pairs"><span class="plate sea"><img src="../figures/pairs.svg" alt=""></span><span>Which pairs of descent sets occur?</span></a><span class="pdf"><a href="papers/pairs.pdf" aria-label="PDF: Which pairs of descent sets occur?">PDF</a></span></li>
       <li><a href="#descent-sets"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How many descent sets are odd</span></a><span class="pdf"><a href="papers/descent-sets.pdf" aria-label="PDF: How many descent sets are odd">PDF</a></span></li>
       <li><a href="#odd-powers"><span class="plate oxblood"><img src="../figures/odd-powers.svg" alt=""></span><span>Odd upper counts in powers of a poset</span></a><span class="pdf"><a href="papers/odd-powers.pdf" aria-label="PDF: Odd upper counts in powers of a poset">PDF</a></span></li>
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
       <li><a href="#dense-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>The number of perfect matchings in hypergraphs of large minimum degree</span></a><span class="pdf"><a href="papers/dense-matchings.pdf" aria-label="PDF: The number of perfect matchings in hypergraphs of large minimum degree">PDF</a></span></li>
+      <li><a href="#euler"><span class="plate sea"><img src="../figures/euler.svg" alt=""></span><span>Euler parity of induced subcomplexes</span></a><span class="pdf"><a href="papers/euler.pdf" aria-label="PDF: Euler parity of induced subcomplexes">PDF</a></span></li>
       <li><a href="#collapse"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Counting labelled rational hypertrees and the exponential cost of collapsibility</span></a><span class="pdf"><a href="papers/collapse.pdf" aria-label="PDF: Counting labelled rational hypertrees and the exponential cost of collapsibility">PDF</a></span></li>
       <li><a href="#collapsible"><span class="plate sea"><img src="../figures/collapsible.svg" alt=""></span><span>The number of collapsible hypertrees</span></a><span class="pdf"><a href="papers/collapsible.pdf" aria-label="PDF: The number of collapsible hypertrees">PDF</a></span></li>
       <li><a href="#exchange"><span class="plate sea"><img src="../figures/exchange.svg" alt=""></span><span>Exchange and exact sampling for collapsible hypertrees</span></a><span class="pdf"><a href="papers/exchange.pdf" aria-label="PDF: Exchange and exact sampling for collapsible hypertrees">PDF</a></span></li>
@@ -1037,6 +1040,21 @@
       </table>
       <p>Read the third row backwards. Which number gives 43 as the product of 8 identical factors? About 1.6. The theorem says this factor tends to 1.5. The four rows alone cannot tell us that.</p>
       <p class="tomap"><a href="#family">Try the test</a></p></div>
+    <article id="fair-coins">
+      <figure><div class="plate sea"><img src="../figures/fair-coins.svg" alt="A tree with three leaves of probabilities one quarter, one quarter and one half."></div><figcaption>In a two-step example, accepting the first choice rules out the second. The shorter branch carries half the probability.</figcaption></figure>
+      <div>
+        <h3>Fair coins for families with odd upper counts</h3>
+        <p class="claim">Visit proper subsets from largest to smallest. Toss a fair coin to decide membership whenever the number of already chosen strict supersets is even. Otherwise skip the set.</p>
+        <p class="more">The number of tosses and the family size have a joint normal limit after centering and scaling. The total variation distance from uniform sampling tends to 1.</p>
+        <p class="status"><b>Lean</b> counts the coin strings giving each output for a general decision rule. The subset interpretation and limit theorems have written proofs.</p>
+        <p class="links">
+          <a href="papers/fair-coins.pdf" aria-label="Paper (PDF): Fair coins for families with odd upper counts">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/families/families.tex" aria-label="Source 921d992: Fair coins for families with odd upper counts">Source 921d992</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/families/Coins.lean" aria-label="Lean code: Fair coins for families with odd upper counts">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/families/check.py" aria-label="Exact checks: Fair coins for families with odd upper counts">Exact checks</a>
+        </p>
+      </div>
+    </article>
     <article id="odd-counts">
       <figure><div class="plate sky"><img src="../figures/odd-counts.svg" alt="The sixteen subsets of a four-element set as a diagram; nine are marked, with the counts 1, 3, 5 and 9."></div><figcaption>Nine subsets of a set of four, and for each the number of members that contain it. All nine numbers are odd.</figcaption></figure>
       <div>
@@ -1055,6 +1073,21 @@
         </p>
         <p id="frontier">What remains? The limit gives the leading term of the logarithm. How large is the error after subtracting it?</p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="digits">
+      <figure><div class="plate sea"><img src="../figures/digits.svg" alt="Four equal bars of height 256 for residues 0 through 3."></div><figcaption>At length 14 each residue modulo 4 occurs on 256 of the 1024 active masks.</figcaption></figure>
+      <div>
+        <h3>Two cyclotomic factors of the fourteenth descent set polynomial</h3>
+        <p class="claim">Suppose the binary expansion of n has exactly three ones. Then Φ₄ divides the descent set polynomial exactly for n = 14 · 2ʰ with h a nonnegative integer.</p>
+        <p class="more">Every such length also gives the factor Φ₂₈. The proof reduces the calculation modulo 4 to eight cases.</p>
+        <p class="status"><b>Lean</b> verifies the recurrence calculation and all four counts at length 14. The permutation interpretation, the other seven cases and the general classification have written proofs.</p>
+        <p class="links">
+          <a href="papers/digits.pdf" aria-label="Paper (PDF): Two cyclotomic factors of the fourteenth descent set polynomial">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/digits.tex" aria-label="Source 921d992: Two cyclotomic factors of the fourteenth descent set polynomial">Source 921d992</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/Histogram.lean" aria-label="Lean code: Two cyclotomic factors of the fourteenth descent set polynomial">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/check.py" aria-label="Exact checks: Two cyclotomic factors of the fourteenth descent set polynomial">Exact checks</a>
+        </p>
       </div>
     </article>
     <article id="pairs">
@@ -1132,6 +1165,21 @@
 
   <section class="subject" id="hypertrees">
     <div class="head" style="--c:var(--sea)"><h2>Rational hypertrees</h2><p>Join every pair of labelled vertices. Fill in just enough triangles for their oriented boundaries to form a basis of the cycle space over the rational numbers. This gives a two-dimensional hypertree. Now remove any edge that belongs to just one triangle, along with that triangle. Can you remove all the triangles?</p></div>
+    <article id="euler">
+      <figure><div class="plate sea"><img src="../figures/euler.svg" alt="Three filled triangles in a chain. Each adjacent pair shares a single vertex."></div><figcaption>Exactly 64 of the 128 vertex subsets give odd Euler characteristic.</figcaption></figure>
+      <div>
+        <h3>Euler parity of induced subcomplexes</h3>
+        <p class="claim">Choose a subset of vertices uniformly and keep every face it contains. When is the Euler characteristic equally likely to be odd or even?</p>
+        <p class="more">For a loose chain of triangles this happens exactly when the length is a multiple of 3. For a loose cycle it never happens.</p>
+        <p class="status"><b>Lean</b> verifies the signed sums for chains and cycles of all lengths in the stated ranges. The connection to Euler characteristic and the general criteria have written proofs.</p>
+        <p class="links">
+          <a href="papers/euler.pdf" aria-label="Paper (PDF): Euler parity of induced subcomplexes">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/euler.tex" aria-label="Source 921d992: Euler parity of induced subcomplexes">Source 921d992</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/Triangles.lean" aria-label="Lean code: Euler parity of induced subcomplexes">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/check.py" aria-label="Exact checks: Euler parity of induced subcomplexes">Exact checks</a>
+        </p>
+      </div>
+    </article>
     <article id="collapse">
       <figure><div class="plate sea"><img src="../figures/collapse.svg" alt="Three triangles meet at a central vertex. The bottom triangle is gold."></div><figcaption>Start with the bottom edge. Only the gold triangle uses it. Its other two edges then become free.</figcaption></figure>
       <div>
