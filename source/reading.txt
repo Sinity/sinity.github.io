@@ -859,3 +859,13 @@ Suppose every set of one, two, three, four or five sites has cut rank one, two, 
 Załóżmy, że dla każdego zbioru o liczbie miejsc od jednego do pięciu rząd przekroju wynosi odpowiednio jeden, dwa, trzy, dwa lub jeden. Każdy punkt zachowujemy niezależnie z prawdopodobieństwem 1/2.
 A minimal dependence through the extra column can use at most three other columns. Three are possible. They give three powers of the retention probability, so the sharp bound is 7/8.
 Minimalna zależność obejmująca dodatkową kolumnę może zawierać co najwyżej trzy inne kolumny. Trzy są możliwe. Dają trzy kolejne potęgi prawdopodobieństwa zachowania punktu, więc ostra granica wynosi 7/8.
+
+unequal-cycle-links
+A square with unequal risks
+Kwadrat z różnymi prawdopodobieństwami konfliktu
+2 × 21/32 − (21/32)² = 903/1024
+2 × 21/32 − (21/32)² = 903/1024
+In the square, each diagonal joins a site with red probability 1/4 to one with probability 1/8. Both ends avoid red with probability 21/32.
+Na każdej przekątnej kwadratu prawdopodobieństwo czerwieni wynosi 1/4 na jednym końcu i 1/8 na drugim. Z prawdopodobieństwem 21/32 żaden z końców nie jest czerwony.
+No conflict means at least one diagonal has no red. Subtract the overlap once. Each red site sees a red neighbour with probability 11/32, so the product bound is (117/128 × 245/256)², about 0.765.
+Konfliktu nie ma, gdy co najmniej jedna przekątna jest bez czerwieni. Część wspólną odejmujemy raz. Każde czerwone pole ma czerwonego sąsiada z prawdopodobieństwem 11/32, więc dolne oszacowanie wynosi (117/128 × 245/256)², czyli około 0,765.

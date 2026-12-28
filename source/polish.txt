@@ -2294,3 +2294,24 @@ Zastępujemy otoczenie jedną dodatkową kolumną. Wśród macierzy o zadanych r
 
 Source ce88849
 Źródło ce88849
+
+@A product bound for conflicts on a cycle
+Oszacowanie iloczynowe dla konfliktów na cyklu
+
+Four sites around a square. The probabilities of red are 1/4, 1/4, 1/8 and 1/8 in cyclic order.
+Cztery miejsca na kwadracie. Prawdopodobieństwa koloru czerwonego wynoszą kolejno 1/4, 1/4, 1/8 i 1/8.
+
+Two adjacent reds make a conflict.
+Dwa sąsiednie czerwone pola dają konflikt.
+
+Choose one label independently in each row around a cycle. For each row, find the chance of avoiding a conflict with both neighbours. Multiply these chances.
+W każdym wierszu na cyklu niezależnie losujemy jedną etykietę. Dla każdego wiersza obliczamy prawdopodobieństwo uniknięcia konfliktu z oboma sąsiadami. Mnożymy te prawdopodobieństwa.
+
+The product bounds the probability of avoiding every conflict from below if each label forbids total neighbour mass at most 1/2 and each link has conflict probability at most 12/49. The links may differ.
+Iloczyn jest dolnym oszacowaniem prawdopodobieństwa uniknięcia wszystkich konfliktów, gdy każda etykieta wyklucza u sąsiadów łączną masę co najwyżej 1/2, a na każdej krawędzi prawdopodobieństwo konfliktu nie przekracza 12/49. Krawędzie mogą się różnić.
+
+<b>Lean</b> proves the product bound from inequalities for rows and paths. A written argument derives those inequalities from the random choices.
+<b>Lean</b> dowodzi oszacowania iloczynowego na podstawie nierówności dla wierszy i ścieżek. Dowód na piśmie wyprowadza te nierówności z reguł losowania.
+
+Source 9e9ae4e
+Źródło 9e9ae4e

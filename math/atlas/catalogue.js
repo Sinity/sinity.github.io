@@ -421,6 +421,18 @@ const catalogue = {
       "context": "In each exception a collection costing 62 covers every legal word at least twice. Take half of every pattern and the cost drops to 31."
     },
     {
+      "slug": "unequal-cycle-links",
+      "title": "A product bound for conflicts on a cycle",
+      "group": "choices",
+      "claim": "Choose one label independently in each row around a cycle. For each row, find the chance of avoiding a conflict with both neighbours. Multiply these chances.",
+      "status": "<b>Lean</b> proves the product bound from inequalities for rows and paths. A written argument derives those inequalities from the random choices.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/9e9ae4ece6969ed56944e2e09d23b1cada9febfb/lean-unequal-cycle-links",
+      "lean": true,
+      "pdf": "../papers/unequal-cycle-links.pdf",
+      "record": "",
+      "context": "In the square, each diagonal joins a site with red probability 1/4 to one with probability 1/8. Both ends avoid red with probability 21/32."
+    },
+    {
       "slug": "more-transversals",
       "title": "More independent transversals",
       "group": "choices",

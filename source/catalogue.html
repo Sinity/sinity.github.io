@@ -178,6 +178,7 @@
       <li><a href="#row-orders"><span class="plate sky"><img src="../figures/row-orders.svg" alt=""></span><span>When the next row depends on a coin</span></a><span class="pdf"><a href="papers/row-orders.pdf" aria-label="PDF: When the next row depends on a coin">PDF</a></span></li>
       <li><a href="#ordered-laws"><span class="plate sky"><img src="../figures/ordered-laws.svg" alt=""></span><span>Sampling independent transversals in a prescribed order</span></a><span class="pdf"><a href="papers/ordered-laws.pdf" aria-label="PDF: Sampling independent transversals in a prescribed order">PDF</a></span></li>
       <li><a href="#cylinder-packing"><span class="plate sky"><img src="../figures/cylinder-packing.svg" alt=""></span><span>Packing and covering independent transversals by cylinders</span></a><span class="pdf"><a href="papers/cylinder-packing.pdf" aria-label="PDF: Packing and covering independent transversals by cylinders">PDF</a></span></li>
+      <li><a href="#unequal-cycle-links"><span class="plate sky"><img src="../figures/unequal-cycle-links.svg" alt=""></span><span>A product bound for conflicts on a cycle</span></a><span class="pdf"><a href="papers/unequal-cycle-links.pdf" aria-label="PDF: A product bound for conflicts on a cycle">PDF</a></span></li>
       <li><a href="#more-transversals"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>More independent transversals</span></a><span class="pdf"><a href="papers/more-transversals.pdf" aria-label="PDF: More independent transversals">PDF</a></span></li>
       <li><a href="#partial-transversals"><span class="plate sea"><img src="../figures/partial-ring.svg" alt=""></span><span>Partial independent transversals and the ring</span></a><span class="pdf"><a href="papers/partial-transversals.pdf" aria-label="PDF: Partial independent transversals and the ring">PDF</a></span></li>
       <li><a href="#partial-counts"><span class="plate sky"><img src="../figures/partial-counts.svg" alt=""></span><span>Partial independent transversals of a fixed size</span></a><span class="pdf"><a href="papers/partial-counts.pdf" aria-label="PDF: Partial independent transversals of a fixed size">PDF</a></span></li>
@@ -861,6 +862,20 @@
           <a href="https://github.com/Sinity/independent-transversals/blob/79928f84e3368bfa0f0cfa4269962a79724dc9a4/paper/cylinder-packing.tex" aria-label="Source 79928f8: Packing and covering independent transversals by cylinders">Source 79928f8</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/79928f84e3368bfa0f0cfa4269962a79724dc9a4/computations/cylinder-packing" aria-label="Exact checks: Packing and covering independent transversals by cylinders">Exact checks</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/79928f84e3368bfa0f0cfa4269962a79724dc9a4/lean-energy/CylinderPacking" aria-label="Lean code: Packing and covering independent transversals by cylinders">Lean code</a>
+        </p>
+      </div>
+    </article>
+    <article id="unequal-cycle-links">
+      <figure><div class="plate sky"><img src="../figures/unequal-cycle-links.svg" alt="Four sites around a square. The probabilities of red are 1/4, 1/4, 1/8 and 1/8 in cyclic order."></div><figcaption>Two adjacent reds make a conflict.</figcaption></figure>
+      <div>
+        <h3>A product bound for conflicts on a cycle</h3>
+        <p class="claim">Choose one label independently in each row around a cycle. For each row, find the chance of avoiding a conflict with both neighbours. Multiply these chances.</p>
+        <p class="more">The product bounds the probability of avoiding every conflict from below if each label forbids total neighbour mass at most 1/2 and each link has conflict probability at most 12/49. The links may differ.</p>
+        <p class="status"><b>Lean</b> proves the product bound from inequalities for rows and paths. A written argument derives those inequalities from the random choices.</p>
+        <p class="links">
+          <a href="papers/unequal-cycle-links.pdf" aria-label="Paper (PDF): A product bound for conflicts on a cycle">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/9e9ae4ece6969ed56944e2e09d23b1cada9febfb/paper/unequal-cycle-links.tex" aria-label="Source 9e9ae4e: A product bound for conflicts on a cycle">Source 9e9ae4e</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/9e9ae4ece6969ed56944e2e09d23b1cada9febfb/lean-unequal-cycle-links" aria-label="Lean code: A product bound for conflicts on a cycle">Lean code</a>
         </p>
       </div>
     </article>
