@@ -1049,3 +1049,13 @@ At a cap of n log n edges, the expected number of isolated vertices tends to two
 Gdy limit wynosi n log n krawędzi, oczekiwana liczba izolowanych wierzchołków dąży do dwóch. Odsetek grafów z małą liczbą skojarzeń doskonałych dąży do 1 − exp(−2).
 Allowing another n edges divides the limiting mean by e. The proof also shows why graphs with no isolated vertices rarely have just a handful of perfect matchings in this range.
 Zwiększenie limitu o n krawędzi dzieli graniczną średnią przez e. Dowód wyjaśnia też, dlaczego w tym zakresie grafy bez izolowanych wierzchołków rzadko mają zaledwie kilka skojarzeń doskonałych.
+
+isolated
+Why is a list of disjoint matchings insufficient?
+Dlaczego sama lista rozłącznych skojarzeń nie wystarcza?
+k!
+k!
+Take all k cyclic shifts of a perfect matching between two sets of k points. They share no edge, but together they form the complete bipartite graph, with k! perfect matchings.
+Weźmy wszystkie k cyklicznych przesunięć skojarzenia doskonałego między dwoma zbiorami po k punktów. Nie mają wspólnych krawędzi, ale razem tworzą pełny graf dwudzielny, który ma k! skojarzeń doskonałych.
+The construction discards every partition that shares a block with another survivor. No mixture of the remaining blocks can give an extra matching.
+W konstrukcji odrzucamy każdy podział, który ma wspólny blok z innym podziałem po filtrowaniu. Z pozostałych bloków nie da się ułożyć dodatkowego skojarzenia.

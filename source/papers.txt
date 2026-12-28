@@ -113,3 +113,4 @@ digits odd-upper-counts digits/digits.pdf
 fair-coins odd-upper-counts families/families.pdf
 dyadic dense-matchings dyadic/dyadic.pdf
 few dense-matchings few/few.pdf
+isolated dense-matchings isolated/isolated.pdf

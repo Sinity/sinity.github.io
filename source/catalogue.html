@@ -195,6 +195,7 @@
       <li><a href="#descent-sets"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How many descent sets are odd</span></a><span class="pdf"><a href="papers/descent-sets.pdf" aria-label="PDF: How many descent sets are odd">PDF</a></span></li>
       <li><a href="#odd-powers"><span class="plate oxblood"><img src="../figures/odd-powers.svg" alt=""></span><span>Odd upper counts in powers of a poset</span></a><span class="pdf"><a href="papers/odd-powers.pdf" aria-label="PDF: Odd upper counts in powers of a poset">PDF</a></span></li>
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
+      <li><a href="#isolated"><span class="plate sea"><img src="../figures/isolated.svg" alt=""></span><span>Perfect matchings that share no edges</span></a><span class="pdf"><a href="papers/isolated.pdf" aria-label="PDF: Perfect matchings that share no edges">PDF</a></span></li>
       <li><a href="#few"><span class="plate sea"><img src="../figures/few.svg" alt=""></span><span>Few perfect matchings under an edge cap</span></a><span class="pdf"><a href="papers/few.pdf" aria-label="PDF: Few perfect matchings under an edge cap">PDF</a></span></li>
       <li><a href="#dyadic"><span class="plate sea"><img src="../figures/dyadic.svg" alt=""></span><span>The dyadic phase of a random permanent</span></a><span class="pdf"><a href="papers/dyadic.pdf" aria-label="PDF: The dyadic phase of a random permanent">PDF</a></span></li>
       <li><a href="#dense-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>The number of perfect matchings in hypergraphs of large minimum degree</span></a><span class="pdf"><a href="papers/dense-matchings.pdf" aria-label="PDF: The number of perfect matchings in hypergraphs of large minimum degree">PDF</a></span></li>
@@ -1148,6 +1149,20 @@
           <a href="papers/rainbow.pdf" aria-label="Paper (PDF): The sharp third-side threshold for fractionally balanced tripartite matchings">Paper (PDF)</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/519e29411f95644b6b9962d547120d1552a323ae/rainbow/rainbow.tex" aria-label="Source 519e294: The sharp third-side threshold for fractionally balanced tripartite matchings">Source 519e294</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/d098bf121d095cdbd551f95fa69a7ed9812e145e/rainbow/Rainbow.lean" aria-label="Lean code: The sharp third-side threshold for fractionally balanced tripartite matchings">Lean code</a>
+        </p>
+      </div>
+    </article>
+    <article id="isolated">
+      <figure><div class="plate sea"><img src="../figures/isolated.svg" alt="A hexagon with alternating green and orange edges."></div><figcaption>The cycle has two perfect matchings. Choosing one edge forces the other two.</figcaption></figure>
+      <div>
+        <h3>Perfect matchings that share no edges</h3>
+        <p class="claim">How many perfect matchings can a hypergraph have if each edge belongs to at most one? With k edges of size r per matching, we determine the exponential rate for each fixed k ≥ 3.</p>
+        <p class="more">For r − 1 ≥ 32 log(2k), the construction comes within a factor exp(O(√r log k)) of the bound obtained by counting edges through one vertex. The exact maximum remains open in general.</p>
+        <p class="status">Written proof. Exact checks cover 120 small filters and 36 instances of the collision bound. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/isolated.pdf" aria-label="Paper (PDF): Perfect matchings that share no edges">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/e14a8609ceba8084d04617a89e01d0c94ad1c761/isolated/isolated.tex" aria-label="Source e14a860: Perfect matchings that share no edges">Source e14a860</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/e14a8609ceba8084d04617a89e01d0c94ad1c761/isolated/check.py" aria-label="Exact checks: Perfect matchings that share no edges">Exact checks</a>
         </p>
       </div>
     </article>

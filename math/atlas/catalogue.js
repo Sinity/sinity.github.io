@@ -625,6 +625,18 @@ const catalogue = {
       "context": "Choose one symbol in each row and column. Each letter and each digit appears twice. Every row and column has three symbols."
     },
     {
+      "slug": "isolated",
+      "title": "Perfect matchings that share no edges",
+      "group": "families",
+      "claim": "How many perfect matchings can a hypergraph have if each edge belongs to at most one? With k edges of size r per matching, we determine the exponential rate for each fixed k ≥ 3.",
+      "status": "Written proof. Exact checks cover 120 small filters and 36 instances of the collision bound. No Lean proof.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/e14a8609ceba8084d04617a89e01d0c94ad1c761/isolated/isolated.tex",
+      "lean": false,
+      "pdf": "../papers/isolated.pdf",
+      "record": "",
+      "context": "Take all k cyclic shifts of a perfect matching between two sets of k points. They share no edge, but together they form the complete bipartite graph, with k! perfect matchings."
+    },
+    {
       "slug": "few",
       "title": "Few perfect matchings under an edge cap",
       "group": "families",

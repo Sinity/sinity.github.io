@@ -2705,3 +2705,24 @@ Dowód pisemny. Dokładne obliczenia obejmują wszystkie grafy do n = 4 dla α =
 
 Source 6ff4e62
 Źródło 6ff4e62
+
+@Perfect matchings that share no edges
+Skojarzenia doskonałe bez wspólnych krawędzi
+
+A hexagon with alternating green and orange edges.
+Sześciokąt o krawędziach na przemian zielonych i pomarańczowych.
+
+The cycle has two perfect matchings. Choosing one edge forces the other two.
+Cykl ma dwa skojarzenia doskonałe. Wybór jednej krawędzi wymusza pozostałe dwie.
+
+How many perfect matchings can a hypergraph have if each edge belongs to at most one? With k edges of size r per matching, we determine the exponential rate for each fixed k ≥ 3.
+Ile skojarzeń doskonałych może mieć hipergraf, jeśli każda krawędź należy do co najwyżej jednego z nich? Dla skojarzeń złożonych z k krawędzi rozmiaru r wyznaczamy wykładnicze tempo wzrostu przy każdym ustalonym k ≥ 3.
+
+For r − 1 ≥ 32 log(2k), the construction comes within a factor exp(O(√r log k)) of the bound obtained by counting edges through one vertex. The exact maximum remains open in general.
+Dla r − 1 ≥ 32 log(2k) oszacowanie z góry uzyskane przez zliczenie krawędzi przez jeden wierzchołek przewyższa wynik konstrukcji co najwyżej o czynnik exp(O(√r log k)). Ogólne pytanie o dokładne maksimum pozostaje otwarte.
+
+Written proof. Exact checks cover 120 small filters and 36 instances of the collision bound. No Lean proof.
+Dowód pisemny. Dokładne obliczenia obejmują 120 małych przykładów filtrowania i 36 przypadków oszacowania prawdopodobieństwa kolizji. Brak dowodu w Leanie.
+
+Source e14a860
+Źródło e14a860
