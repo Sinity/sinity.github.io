@@ -885,11 +885,11 @@ Eksperyment z entropią
 <b>Working paper · 27 December 2026</b>
 <b>Wersja robocza · 27 grudnia 2026</b>
 
-<a>Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a>TeX</a> · <a>Source 2cb6a32</a>
-<a>Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a>TeX</a> · <a>Źródło 2cb6a32</a>
+<a>Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a>TeX</a> · <a>Source 2cb6a32</a> · <a>Lean</a>
+<a>Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a>TeX</a> · <a>Źródło 2cb6a32</a> · <a>Lean</a>
 
-How many ways are there to visit all words of d bits by flipping one bit at a time and return to the start? Written as a power with one factor per word, the factor lies between (d − 0.2105)/e and d/e + O(d<sup>−1/10</sup>) for all large d. This answers problem P12 of Mütze’s survey, which had asked for the leading multiplier. The proof is written and has no Lean or human review. The constant uses a short exact computation.
-Na ile sposobów można odwiedzić wszystkie słowa złożone z d bitów, zmieniając po jednym bicie, i wrócić na początek? Jeśli zapisać tę liczbę jako potęgę z jednym czynnikiem na słowo, czynnik leży między (d − 0,2105)/e a d/e + O(d<sup>−1/10</sup>) dla wszystkich dużych d. To odpowiedź na problem P12 z przeglądu Mützego, który pytał o główny mnożnik. Dowód jest na piśmie, bez formalizacji w Leanie i bez recenzji człowieka. Stała korzysta z krótkiego dokładnego rachunku.
+How many ways are there to visit all words of d bits by flipping one bit at a time and return to the start? Written as a power with one factor per word, the factor lies between (d − 0.2105)/e and d/e + O(d<sup>−1/10</sup>) for all large d. This answers problem P12 of Mütze’s survey, which had asked for the leading multiplier. Lean checks the finite switching count given a construction and enough matchings. The asymptotic proof is written, without human review. The constant uses a short exact computation.
+Na ile sposobów można odwiedzić wszystkie słowa złożone z d bitów, zmieniając po jednym bicie, i wrócić na początek? Jeśli zapisać tę liczbę jako potęgę z jednym czynnikiem na słowo, czynnik leży między (d − 0,2105)/e a d/e + O(d<sup>−1/10</sup>) dla wszystkich dużych d. To odpowiedź na problem P12 z przeglądu Mützego, który pytał o główny mnożnik. Lean sprawdza skończony rachunek zamian przy założeniu konstrukcji i dostatecznej liczby skojarzeń. Dowód asymptotyczny jest na piśmie, bez recenzji człowieka. Stała korzysta z krótkiego dokładnego rachunku.
 
 Palomar records for <a>one square of each size</a>, <a>the small squares</a>, <a>additions to version 7 on odd tiles</a> and <a>the earlier large-list paper</a>. Registry versions and paper versions are numbered separately.
 Wpisy w rejestrze Palomar dotyczą <a>kwadratów każdego rozmiaru</a>, <a>małych kwadratów</a>, <a>uzupełnień do wersji 7 o nieparzystych płytkach</a> i <a>wcześniejszej pracy o dużych listach</a>. Wersje wpisów i prac mają osobną numerację.
@@ -1227,8 +1227,8 @@ Weź kwadraty kostki w n wymiarach. Drzewo kwadratowe zachowuje wszystkie krawę
 Can you fold up a random tree by removing squares at free edges? The chance tends to zero. For faces of dimension three or more it is exponentially small. For squares it falls more slowly than that.
 Czy losowe drzewo można złożyć, usuwając kwadraty przy wolnych krawędziach? Szansa dąży do zera. Dla ścian wymiaru trzy i wyższego jest wykładniczo mała. Dla kwadratów maleje wolniej.
 
-<b>Lean:</b> three finite steps, namely the extension inequality, a count that bounds torsion, and the example of twenty squares in dimension five. <b>Written proof, not in Lean:</b> the results themselves. <b>Open:</b> how fast the chance falls for squares.
-<b>Lean:</b> trzy skończone kroki: nierówność o uzupełnianiu, zliczanie dające ograniczenie torsji i przykład dwudziestu kwadratów w wymiarze pięć. <b>Dowód na piśmie, nie w Leanie:</b> same wyniki. <b>Otwarte:</b> jak szybko maleje ta szansa dla kwadratów.
+<b>Lean</b> checks the extension inequality, the reverse count, the twenty squares and a bound on ranks given explicit packing estimates. The passage to torsion and the asymptotic results have written proofs. How fast the chance falls for squares remains open.
+<b>Lean</b> sprawdza nierówność dla rozszerzeń, liczenie wstecz, układ dwudziestu kwadratów i oszacowanie rzędów macierzy przy jawnych założeniach o upakowaniu. Przejście do torsji i wyniki asymptotyczne mają dowody na piśmie. Tempo spadku prawdopodobieństwa dla kwadratów pozostaje nieznane.
 
 Five of the six faces of a cube, seen through the open side. They form a tree. The sixth face would close the surface.
 Pięć z sześciu ścian sześcianu, widzianych przez otwartą stronę. Tworzą drzewo. Szósta ściana zamknęłaby powierzchnię.
@@ -1338,8 +1338,8 @@ Masz listę dozwolonych bloków po k punktów. Skojarzenie doskonałe dzieli wsz
 For blocks of three points and d = 1 the condition is p ≥ 2/3. If d divides k and p lies strictly above the cutoff, the bound is due to Gvozdić. New here are all other d, the cutoff itself and a larger count when the list as a whole is denser.
 Dla bloków po trzy punkty i d = 1 warunek brzmi p ≥ 2/3. Jeśli d dzieli k, a p leży ściśle powyżej progu, oszacowanie pochodzi od Gvozdicia. Nowe są pozostałe d, sam próg i większa liczba skojarzeń, gdy cała lista jest gęstsza.
 
-<b>Written proof, not in Lean:</b> the whole result, which builds on cited theorems. <b>Open:</b> densities below the cutoff.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik, oparty na cytowanych twierdzeniach. <b>Otwarte:</b> gęstości poniżej progu.
+<b>Lean</b> checks the coupling lemma on finite sets. The count at and above the cutoff has a written proof using cited theorems. Densities below the cutoff remain open.
+<b>Lean</b> sprawdza lemat o sprzężeniu na zbiorach skończonych. Dowód oszacowania na progu i powyżej niego jest na piśmie i korzysta z cytowanych twierdzeń. Pytanie o gęstości poniżej progu pozostaje otwarte.
 
 Twelve points split into four blocks of three. Every point lies in exactly one block.
 Dwanaście punktów podzielonych na cztery bloki po trzy. Każdy punkt należy do dokładnie jednego bloku.
@@ -1380,8 +1380,8 @@ Wybierz po jednym elemencie z k grup, a pozostałe grupy zostaw puste. Weź wszy
 Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.
 Do 0,407 n minimum osiągają tylko kręgi, kilka kręgów obok siebie oraz pary grup z pełnymi konfliktami, o ile każda część ma więcej niż k/2 grup. Dowód pokazuje też, o ile większa jest liczba wyborów w układzie, który się od nich różni.
 
-<b>Written proof, not in Lean:</b> all results. <b>Computation:</b> exact certificates are part of the proof. <b>Open:</b> k close to n, and with it the conjecture on full choices.
-<b>Dowód na piśmie, nie w Leanie:</b> wszystkie wyniki. <b>Obliczenia:</b> częścią dowodu są dokładne certyfikaty. <b>Otwarte:</b> k bliskie n, a z nim hipoteza o pełnych wyborach.
+<b>Lean</b> verifies the lower bound for k = 3 and for general k under a stricter bound on conflicts. The full range, equality and stability have written proofs with exact certificates. The case of k close to n remains open.
+<b>Lean</b> sprawdza dolne oszacowanie dla k = 3 i dla ogólnego k przy silniejszym ograniczeniu konfliktów. Pełny zakres, równość i stabilność mają dowody na piśmie z dokładnymi certyfikatami. Przypadek k bliskiego n pozostaje otwarty.
 
 A ring of 30 groups with d = 1. Each bar shows how many choices use exactly k groups, for k from 1 to 30, on a logarithmic scale. For the red bars the ring is proved to be the minimum.
 Krąg 30 grup z d = 1. Każdy słupek pokazuje, ile wyborów używa dokładnie k grup, dla k od 1 do 30, w skali logarytmicznej. Dla czerwonych słupków udowodniono, że krąg daje minimum.
@@ -1575,8 +1575,8 @@ Zapisz liczby od 1 do n w dowolnej kolejności i zaznacz miejsca, po których na
 Chebikin, Ehrenborg, Pylyavskyy and Readdy had shown that the share depends only on this number of ones. Richard Stanley asked for a formula or a recurrence. The paper gives two exact procedures and a new value, for seven ones. A short formula is not known.
 Chebikin, Ehrenborg, Pylyavskyy i Readdy pokazali, że udział zależy tylko od tej liczby jedynek. Richard Stanley zapytał o wzór albo rekurencję. Praca podaje dwie dokładne procedury i nową wartość, dla siedmiu jedynek. Krótkiego wzoru nie znamy.
 
-<b>Written proof, not in Lean:</b> the limit and the two procedures. <b>Computation:</b> the exact values. The one for seven ones comes from a single program.
-<b>Dowód na piśmie, nie w Leanie:</b> granica i obie procedury. <b>Obliczenia:</b> dokładne wartości. Ta dla siedmiu jedynek pochodzi z jednego programu.
+<b>Lean</b> checks the recurrence for every length, the reduction to the number of one bits and the identity that removes one rank. The limit and the two fast procedures have written proofs. The value for seven ones comes from a single program.
+<b>Lean</b> sprawdza rekurencję dla każdej długości, redukcję do liczby jedynek i tożsamość usuwającą jeden poziom. Granica i dwie szybkie metody mają dowody na piśmie. Wynik dla siedmiu jedynek pochodzi z jednego programu.
 
 The 64 possible sets of marks for n = 7, one square each. Bright squares have an odd number of orders. Seven has three ones in binary, and here the share is exactly one half.
 64 możliwe zbiory zaznaczeń dla n = 7, każdy jako jedno pole. Jasne pola mają nieparzystą liczbę kolejności. Siedem ma w zapisie dwójkowym trzy jedynki, a udział wynosi tu dokładnie połowę.
@@ -2079,8 +2079,8 @@ W kolejnych oknach niezależnych próbek z tego samego rozkładu ciągłego szuk
 In the first window the two patterns are equally likely. The result for every later time answers Question 7.1 of Choudhury.
 W pierwszym oknie oba wzorce są równie prawdopodobne. Wynik dla każdej późniejszej chwili odpowiada na pytanie 7.1 Choudhury’ego.
 
-<b>Written proof, not in Lean:</b> the comparison at each stopping time and the asymptotic advantage. <b>Computation:</b> integer certificates for lengths 3 to 7.
-<b>Dowód na piśmie, nie w Leanie:</b> porównanie dla każdej chwili zakończenia i przewaga asymptotyczna. <b>Obliczenia:</b> certyfikaty całkowitoliczbowe dla długości od 3 do 7.
+<b>Lean</b> checks the tie at time k, strict advantage at k + 1 for k ≥ 3 and at k + 2 for k ≥ 11, and a sufficient condition for later times. The probability argument, full range and asymptotic estimate have written proofs with exact checks.
+<b>Lean</b> sprawdza remis w chwili k, ścisłą przewagę w chwili k + 1 dla k ≥ 3 i w chwili k + 2 dla k ≥ 11 oraz warunek wystarczający dla późniejszych chwil. Argument probabilistyczny, pełny zakres i oszacowanie asymptotyczne mają dowody na piśmie z dokładnymi obliczeniami.
 
 Source f0d4217
 Źródło f0d4217
@@ -2100,8 +2100,8 @@ Załóżmy, że żadne dwa wierzchołki nie mają tego samego zbioru sąsiadów.
 This rules out both proposed bounds in Question 24 of Cambie and Wagner. The paper also treats four classes in Question 23, including the exact maximum of 3k − 3 vertices for incomparability graphs with k ≥ 2.
 Wynik wyklucza oba ograniczenia z pytania 24 Cambie i Wagnera. Praca obejmuje też cztery klasy z pytania 23. Dla grafów nieporównywalności przy k ≥ 2 największa liczba wierzchołków wynosi dokładnie 3k − 3.
 
-<b>Written proof, not in Lean:</b> all bounds and constructions. <b>Computation:</b> six examples by exact enumeration.
-<b>Dowód na piśmie, nie w Leanie:</b> wszystkie oszacowania i konstrukcje. <b>Obliczenia:</b> pełne przeliczenie sześciu przykładów.
+<b>Lean</b> verifies the order of growth in Question 24 and a counterexample on 60 vertices. The results for Question 23 have written proofs. A program checks six examples.
+<b>Lean</b> weryfikuje rząd wzrostu w pytaniu 24 i kontrprzykład na 60 wierzchołkach. Wyniki dla pytania 23 mają dowody na piśmie. Program sprawdza sześć przykładów.
 
 Source 4290d7f
 Źródło 4290d7f
@@ -2121,8 +2121,8 @@ Na prostej prognoza jest ciągła dla prawie każdej przeszłości dokładnie wt
 Under this condition the entropy bounds from extreme continuations converge to the entropy rate. In the plane, changing which coordinate comes first can make the influence of a forced remote past disappear.
 Przy tym założeniu oszacowania entropii ze skrajnych przedłużeń zbiegają do tempa entropii. Na płaszczyźnie zmiana kolejności współrzędnych może sprawić, że narzucenie odległej przeszłości przestanie wpływać na prognozę.
 
-<b>Written proofs, not in Lean:</b> the continuity, entropy and order results. <b>Computation:</b> exact comparisons for 56 finite conditional laws.
-<b>Dowody na piśmie, nie w Leanie:</b> wyniki o ciągłości, entropii i porządku. <b>Obliczenia:</b> dokładne porównania dla 56 skończonych rozkładów warunkowych.
+<b>Lean</b> bounds the mean gap between predictions and proves it tends to zero under assumptions on the forecasts and run probabilities. The process assumptions, continuity criterion, entropy and order results have written proofs. Exact checks cover 56 finite conditional laws.
+<b>Lean</b> ogranicza średnią różnicę między prognozami i dowodzi jej zbieżności do zera przy założeniach o prognozach i prawdopodobieństwach serii. Założenia dla procesu, kryterium ciągłości oraz wyniki o entropii i kolejności mają dowody na piśmie. Dokładne obliczenia obejmują 56 skończonych rozkładów warunkowych.
 
 Source 67a5878
 Źródło 67a5878
@@ -2318,3 +2318,27 @@ Source 9e9ae4e
 
 Lean · IntervalPacking
 Lean · IntervalPacking
+
+@Many internal extensions can lead to a finite nonchalant sequence
+Wiele rozszerzeń wewnętrznych może prowadzić do skończonego ciągu nonszalanckiego
+
+The word 2012 with three possible internal insertions marked above its gaps.
+Słowo 2012 z trzema możliwymi wstawieniami zaznaczonymi nad przerwami między literami.
+
+Insert 1, 2 or 0 in the corresponding gap. Each insertion avoids a repeated block.
+W odpowiednią przerwę wstaw 1, 2 lub 0. Żadne z tych wstawień nie tworzy dwóch jednakowych bloków obok siebie.
+
+Start with 2012. Insert 0, 1 or 2 as far to the right as possible without repeating a block twice in a row. Break ties by choosing the smallest letter. Every internal gap works at first, yet after 21 moves no insertion is possible.
+Zacznij od 2012. Wstawiaj 0, 1 lub 2 jak najdalej na prawo, tak aby żaden blok nie wystąpił dwa razy z rzędu. Przy remisie wybierz najmniejszą literę. Początkowo można wykorzystać każdą wewnętrzną przerwę, ale po 21 ruchach nie można już nic wstawić.
+
+This refutes Conjecture 11 of Grytczuk, Kordulewski and Pawlik. Starting from the empty word gives 0102 after four steps. Whether that sequence continues forever is open.
+Ten przykład obala hipotezę 11 Grytczuka, Kordulewskiego i Pawlika. Z pustego słowa po czterech krokach otrzymujemy 0102. Wciąż nie wiadomo, czy ten ciąg jest nieskończony.
+
+<b>Lean</b> checks the short counterexample. A written proof with finite checks gives an example at every length from 1739 onward.
+<b>Lean</b> sprawdza krótki kontrprzykład. Dowód na piśmie ze skończonymi obliczeniami daje przykład dla każdej długości od 1739 wzwyż.
+
+Source 025ca9d
+Źródło 025ca9d
+
+Lean packing proof
+Dowód upakowania w Leanie

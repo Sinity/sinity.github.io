@@ -94,3 +94,5 @@ bandwidth-scale            determinantal-entropy     bandwidth-scale.pdf
 port-circuits              determinantal-entropy     port-circuits.pdf
 
 unequal-cycle-links        independent-transversals  paper/unequal-cycle-links.pdf
+
+nonchalant-seeds           words-from-lists          papers/nonchalant-seeds/nonchalant-seeds.pdf

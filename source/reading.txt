@@ -869,3 +869,13 @@ In the square, each diagonal joins a site with red probability 1/4 to one with p
 Na każdej przekątnej kwadratu prawdopodobieństwo czerwieni wynosi 1/4 na jednym końcu i 1/8 na drugim. Z prawdopodobieństwem 21/32 żaden z końców nie jest czerwony.
 No conflict means at least one diagonal has no red. Subtract the overlap once. Each red site sees a red neighbour with probability 11/32, so the product bound is (117/128 × 245/256)², about 0.765.
 Konfliktu nie ma, gdy co najmniej jedna przekątna jest bez czerwieni. Część wspólną odejmujemy raz. Każde czerwone pole ma czerwonego sąsiada z prawdopodobieństwem 11/32, więc dolne oszacowanie wynosi (117/128 × 245/256)², czyli około 0,765.
+
+nonchalant-seeds
+Why does the first move go to the end?
+Dlaczego pierwszy ruch wypada na końcu?
+2012 → 20120
+2012 → 20120
+Appending 0 or 1 works. Appending 2 would repeat the last letter. The rightmost gap wins, then the smaller letter wins.
+Można dopisać 0 lub 1. Cyfra 2 powtórzyłaby ostatnią literę. Wygrywa skrajna prawa przerwa, a potem mniejsza litera.
+The longer examples have blocks with one letter removed. In some examples every legal insertion restores a missing letter. Whichever repair comes first, the same word ends the process.
+W dłuższych przykładach niektórym blokom brakuje po jednej literze. Czasem każde dozwolone wstawienie przywraca brakującą literę. Niezależnie od kolejności napraw na końcu otrzymujemy to samo słowo.
