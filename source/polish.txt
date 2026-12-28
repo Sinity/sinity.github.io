@@ -2142,8 +2142,8 @@ Ukrywamy jeden bit i obserwujemy wszystkie pozostałe. W każdym wymiarze warune
 For smooth symbols on the line the two properties coincide. In the plane even a kernel of range two can give an exception along a single row of zeros.
 Dla gładkich symboli na prostej obie własności są równoważne. Na płaszczyźnie nawet jądro o zasięgu dwóch kroków dopuszcza wyjątek wzdłuż jednego wiersza zer.
 
-<b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Computation:</b> exact checks on a 3 × 3 square.
-<b>Dowody na piśmie, nie w Leanie:</b> oba kryteria i przykłady. <b>Obliczenia:</b> dokładne sprawdzenie na kwadracie 3 × 3.
+<b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Lean:</b> parts of the dimension, trace and conditional probability arguments under explicit hypotheses. <b>Computation:</b> exact checks on a 3 × 3 square.
+<b>Dowody na piśmie, nie w Leanie:</b> oba kryteria i przykłady. <b>Lean:</b> część argumentów o wymiarze, śladzie i prawdopodobieństwie warunkowym przy jawnych założeniach. <b>Obliczenia:</b> dokładne sprawdzenie na kwadracie 3 × 3.
 
 Source 7f20a97
 Źródło 7f20a97

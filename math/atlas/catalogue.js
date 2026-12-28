@@ -797,9 +797,9 @@ const catalogue = {
       "title": "When is determinantal prediction continuous?",
       "group": "entropy",
       "claim": "Hide one bit and observe all the others. In every dimension a polynomial test tells when prediction is continuous almost surely. Two tests on sets of frequencies tell when it is continuous everywhere.",
-      "status": "<b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Computation:</b> exact checks on a 3 × 3 square.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/7f20a97bba877f8ed3e6b7d70d55bf7d9ba96db3/odds.tex",
-      "lean": false,
+      "status": "<b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Lean:</b> parts of the dimension, trace and conditional probability arguments under explicit hypotheses. <b>Computation:</b> exact checks on a 3 × 3 square.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/d260136dd2ec11188b32b4d5bb73d18cf20cdcd2/odds/AlmostEndpoints.lean",
+      "lean": true,
       "pdf": "../papers/odds.pdf",
       "record": "",
       "context": "Every finite window of the pictured pattern leaves predictions arbitrarily close to zero and others at least 1/64. Yet almost every exterior drawn from the process is a point of continuity."
