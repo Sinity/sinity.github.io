@@ -68,7 +68,7 @@
   "partial-counts": {
     "level": "partial",
     "sha256": "d5e18ebe756b9fc7882680da5673eada3bd152c7773d76c00fe293885e15fe34",
-    "source": "https://github.com/Sinity/independent-transversals/blob/c89a926fa5484442863b0a53cbb797f000c3aee1/lean-partial-counts/CheckRing.lean"
+    "source": "https://github.com/Sinity/independent-transversals/blob/6397abe10f4ec0c4092c58cf8b49d4f850e135d3/lean-partial-counts/CheckRing.lean"
   },
   "partial-transversals": {
     "level": "partial",
@@ -99,6 +99,12 @@
     "level": "partial",
     "sha256": "cbbffe8803986ba91d3ebbfdb7758659a40005e920f91bd0853685ddb6436415",
     "source": "https://github.com/Sinity/words-from-lists/blob/535092b7163da6b6429d81d64cb606a27a89e315/papers/rotation/Rotation.lean"
+  },
+  "six-tests": {
+    "audit": "math/audits/six-tests.html",
+    "level": "complete",
+    "sha256": "498051fe9cb0b12f171ae407fe5a8a6351f38a94d9e22f8a16ab3882356f1162",
+    "source": "https://github.com/Sinity/independent-transversals/blob/fd4e95632143f5d00fa0fb7d1f92eb4f386111af/lean-five-tests/CheckSix.lean"
   },
   "twin-free": {
     "level": "partial",

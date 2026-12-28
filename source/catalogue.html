@@ -163,6 +163,7 @@
       <li><a href="#tangrams"><span class="plate ochre"><img src="../figures/tangrams.svg" alt=""></span><span>Words that avoid tangrams</span></a><span class="pdf"><a href="papers/tangrams.pdf" aria-label="PDF: Words that avoid tangrams">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../figures/transversals.svg" alt=""></span><span>Counting independent transversals at twice the maximum degree</span></a><span class="pdf"><a href="papers/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></span></li>
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
+      <li><a href="#six-tests"><span class="plate sea"><img src="../figures/six-tests.svg" alt=""></span><span>A sixth test for weighted choices in four rows</span></a><span class="pdf"><a href="papers/six-tests.pdf" aria-label="PDF: A sixth test for weighted choices in four rows">PDF</a></span></li>
       <li><a href="#five-tests"><span class="plate sea"><img src="../figures/five-tests.svg" alt=""></span><span>Five tests for counting independent choices in four rows</span></a><span class="pdf"><a href="papers/five-tests.pdf" aria-label="PDF: Five tests for counting independent choices in four rows">PDF</a></span></li>
       <li><a href="#four-rows"><span class="plate sky"><img src="../figures/four-rows.svg" alt=""></span><span>Four rows: stability of the ring</span></a><span class="pdf"><a href="papers/four-rows.pdf" aria-label="PDF: Four rows: stability of the ring">PDF</a></span></li>
       <li><a href="#three-marked-rows"><span class="plate sky"><img src="../figures/three-marked-rows.svg" alt=""></span><span>Eight rows need three marked rows</span></a><span class="pdf"><a href="papers/three-marked-rows.pdf" aria-label="PDF: Eight rows need three marked rows">PDF</a></span></li>
@@ -625,6 +626,20 @@
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
+    <article id="six-tests">
+      <figure><div class="plate sea"><img src="../figures/six-tests.svg" alt="Six disjoint groups of four vertices, each with all six edges."></div><figcaption>The sixth test has six cliques. Each clique contains one label of mass 1/3 from each row.</figcaption></figure>
+      <div>
+        <h3>A sixth test for weighted choices in four rows</h3>
+        <p class="claim">Allow two kinds of labels in four rows of mass two. Labels of mass 1/2 have at most two conflicts each. Labels of mass 1/3 form disjoint four-cliques. There are no conflicts between the two kinds.</p>
+        <p class="more">Five tests miss an invalid bound. Adding the system of six cliques decides the whole six-parameter family. When both kinds occur, the corrected bound has an additional sharp margin of 5/24.</p>
+        <p class="status">Lean covers the weighted identities, both finite searches, sharpness and minimality for the specified class.</p>
+        <p class="links">
+          <a href="papers/six-tests.pdf" aria-label="Paper (PDF): A sixth test for weighted choices in four rows">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/fd4e95632143f5d00fa0fb7d1f92eb4f386111af/lean-five-tests/six-tests.tex" aria-label="Source fd4e956: A sixth test for weighted choices in four rows">Source fd4e956</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/fd4e95632143f5d00fa0fb7d1f92eb4f386111af/lean-five-tests/CheckSix.lean" aria-label="Lean code: A sixth test for weighted choices in four rows">Lean code</a>
+        </p>
+      </div>
+    </article>
     <article id="five-tests">
       <figure><div class="plate sea"><img src="../figures/five-tests.svg" alt="Three disjoint squares on pairs of rows 02, 03 and 23, with four isolated vertices in row 1."></div><figcaption>The fifth graph tests the coefficient of missing edges. The numbers identify the rows.</figcaption></figure>
       <div>
@@ -998,13 +1013,13 @@
         <h3>Partial independent transversals of a fixed size</h3>
         <p class="claim">Choose one item in each of k groups and leave the other groups empty. Take all systems of n groups with 2d items in which every item has at most d clashes. The ring allows the fewest such choices without clashes, for every k from 3 to about 0.407 n. For k = 6 this holds for every n.</p>
         <p class="more">Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.</p>
-        <p class="status"><b>Lean</b> verifies the exact split-ring count, the lower bound for k = 3 and the general lower bound under a stricter conflict limit. The full range, equality and stability have written proofs with exact certificates. The case of k close to n remains open.</p>
+        <p class="status"><b>Lean</b> verifies the split-ring counts, the bounds and local equality criteria for k = 3 at n ≥ 3 and k = 4 at n ≥ 5, and a general bound under a stricter conflict limit. The component description, full range and general stability results have written proofs.</p>
         <p class="links">
           <a href="papers/partial-counts.pdf" aria-label="Paper (PDF): Partial independent transversals of a fixed size">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/3a14a0f50100141ed598bff23ca8614ac587ff3d/lean-partial-counts/ExactRows.lean" aria-label="Lean code: Partial independent transversals of a fixed size">Lean code</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/92b1da5d2afb43d230f39db26673902c7590f08b/paper/partial-counts.tex" aria-label="Source 92b1da5: Partial independent transversals of a fixed size">Source 92b1da5</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/92b1da5d2afb43d230f39db26673902c7590f08b/computations/partial-counts" aria-label="Exact checks: Partial independent transversals of a fixed size">Exact checks</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/c89a926fa5484442863b0a53cbb797f000c3aee1/lean-partial-counts/CheckRing.lean" aria-label="Lean ring formulas: Partial independent transversals of a fixed size">Lean ring formulas</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/6397abe10f4ec0c4092c58cf8b49d4f850e135d3/lean-partial-counts/CheckRing.lean" aria-label="Lean ring formulas: Partial independent transversals of a fixed size">Lean ring formulas</a>
         </p>
       </div>
     </article>

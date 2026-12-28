@@ -241,6 +241,18 @@ const catalogue = {
       "context": "The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis."
     },
     {
+      "slug": "six-tests",
+      "title": "A sixth test for weighted choices in four rows",
+      "group": "choices",
+      "claim": "Allow two kinds of labels in four rows of mass two. Labels of mass 1/2 have at most two conflicts each. Labels of mass 1/3 form disjoint four-cliques. There are no conflicts between the two kinds.",
+      "status": "Lean covers the weighted identities, both finite searches, sharpness and minimality for the specified class.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/fd4e95632143f5d00fa0fb7d1f92eb4f386111af/lean-five-tests/CheckSix.lean",
+      "lean": true,
+      "pdf": "../papers/six-tests.pdf",
+      "record": "",
+      "context": "The old examples have no four-cliques."
+    },
+    {
       "slug": "five-tests",
       "title": "Five tests for counting independent choices in four rows",
       "group": "choices",
@@ -521,7 +533,7 @@ const catalogue = {
       "title": "Partial independent transversals of a fixed size",
       "group": "choices",
       "claim": "Choose one item in each of k groups and leave the other groups empty. Take all systems of n groups with 2d items in which every item has at most d clashes. The ring allows the fewest such choices without clashes, for every k from 3 to about 0.407 n. For k = 6 this holds for every n.",
-      "status": "<b>Lean</b> verifies the exact split-ring count, the lower bound for k = 3 and the general lower bound under a stricter conflict limit. The full range, equality and stability have written proofs with exact certificates. The case of k close to n remains open.",
+      "status": "<b>Lean</b> verifies the split-ring counts, the bounds and local equality criteria for k = 3 at n ≥ 3 and k = 4 at n ≥ 5, and a general bound under a stricter conflict limit. The component description, full range and general stability results have written proofs.",
       "source": "https://github.com/Sinity/independent-transversals/blob/3a14a0f50100141ed598bff23ca8614ac587ff3d/lean-partial-counts/ExactRows.lean",
       "lean": true,
       "pdf": "../papers/partial-counts.pdf",

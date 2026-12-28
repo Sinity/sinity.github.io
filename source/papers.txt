@@ -107,3 +107,4 @@ pool determinantal-entropy pool/pool.pdf
 two-radii tilings papers/two-radii/two-radii.pdf
 five-tests independent-transversals lean-five-tests/five-tests.pdf
 memory words-from-lists papers/memory/memory.pdf
+six-tests independent-transversals lean-five-tests/six-tests.pdf

@@ -989,3 +989,13 @@ For this example, read backwards until the entire pattern is visible.
 W tym przykładzie czytamy od końca, aż zobaczymy cały wzorzec.
 Every additional letter to the left then leaves the prediction unchanged. A string of A’s alone never suffices.
 Kolejne litery po lewej stronie już nie zmieniają prognozy. Same litery A nigdy nie wystarczą.
+
+six-tests
+Why add a sixth graph?
+Po co dodawać szósty graf?
+5 → 6
+5 → 6
+The old examples have no four-cliques.
+W poprzednich przykładach nie ma klik czterowierzchołkowych.
+Their inequalities put no restriction on the coefficient of the four-clique count. The new example supplies the missing condition.
+Ich nierówności nie ograniczają współczynnika przy liczbie klik czterowierzchołkowych. Nowy przykład dostarcza brakującego warunku.

@@ -1380,8 +1380,8 @@ Wybierz po jednym elemencie z k grup, a pozostałe grupy zostaw puste. Weź wszy
 Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.
 Do 0,407 n minimum osiągają tylko kręgi, kilka kręgów obok siebie oraz pary grup z pełnymi konfliktami, o ile każda część ma więcej niż k/2 grup. Dowód pokazuje też, o ile większa jest liczba wyborów w układzie, który się od nich różni.
 
-<b>Lean</b> verifies the exact split-ring count, the lower bound for k = 3 and the general lower bound under a stricter conflict limit. The full range, equality and stability have written proofs with exact certificates. The case of k close to n remains open.
-<b>Lean</b> potwierdza dokładną liczbę wyborów w pierścieniu o dwóch połówkach w każdym rzędzie, dolne ograniczenie dla k = 3 i ogólne ograniczenie przy ostrzejszym limicie konfliktów. Pełny zakres, przypadki równości i stabilność mają dowody pisemne z dokładnymi certyfikatami. Przypadek k bliskiego n pozostaje otwarty.
+<b>Lean</b> verifies the split-ring counts, the bounds and local equality criteria for k = 3 at n ≥ 3 and k = 4 at n ≥ 5, and a general bound under a stricter conflict limit. The component description, full range and general stability results have written proofs.
+<b>Lean</b> potwierdza liczby wyborów w pierścieniu o dwóch połówkach w każdym rzędzie, oszacowania i lokalne warunki równości dla k = 3 przy n ≥ 3 i k = 4 przy n ≥ 5 oraz ogólne ograniczenie przy ostrzejszym limicie konfliktów. Opis składowych, pełny zakres i ogólne wyniki o stabilności mają dowody pisemne.
 
 A ring of 30 groups with d = 1. Each bar shows how many choices use exactly k groups, for k from 1 to 30, on a logarithmic scale. For the red bars the ring is proved to be the minimum.
 Krąg 30 grup z d = 1. Każdy słupek pokazuje, ile wyborów używa dokładnie k grup, dla k od 1 do 30, w skali logarytmicznej. Dla czerwonych słupków udowodniono, że krąg daje minimum.
@@ -2579,3 +2579,24 @@ Source 55f17cd
 
 Lean ring formulas
 Wzory dla pierścienia w Leanie
+
+@A sixth test for weighted choices in four rows
+Szósty test dla ważonych wyborów z czterech rzędów
+
+Six disjoint groups of four vertices, each with all six edges.
+Sześć rozłącznych grup po cztery wierzchołki, w każdej wszystkie sześć krawędzi.
+
+The sixth test has six cliques. Each clique contains one label of mass 1/3 from each row.
+Szósty test składa się z sześciu klik. Każda zawiera po jednej etykiecie o masie 1/3 z każdego rzędu.
+
+Allow two kinds of labels in four rows of mass two. Labels of mass 1/2 have at most two conflicts each. Labels of mass 1/3 form disjoint four-cliques. There are no conflicts between the two kinds.
+W czterech rzędach o masie dwa dopuszczamy dwa rodzaje etykiet. Etykiety o masie 1/2 mają po najwyżej dwa konflikty. Etykiety o masie 1/3 tworzą rozłączne kliki po cztery wierzchołki. Między rodzajami nie ma konfliktów.
+
+Five tests miss an invalid bound. Adding the system of six cliques decides the whole six-parameter family. When both kinds occur, the corrected bound has an additional sharp margin of 5/24.
+Pięć testów przepuszcza fałszywe oszacowanie. Po dodaniu układu sześciu klik można rozstrzygnąć całą rodzinę nierówności o sześciu parametrach. Gdy występują oba rodzaje etykiet, poprawione ograniczenie można zwiększyć dokładnie o 5/24.
+
+Lean covers the weighted identities, both finite searches, sharpness and minimality for the specified class.
+Lean obejmuje tożsamości ważone, oba skończone przeglądy, ostrość i minimalność dla opisanej klasy.
+
+Source fd4e956
+Źródło fd4e956
