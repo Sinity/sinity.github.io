@@ -547,6 +547,33 @@ def binary():
     body = ['<path class="p" d="M' + "L".join(f"{f(P[v][0])} {f(P[v][1])}" for v in tri) + 'Z"/>', line(*P[0], *P[5], "q", 1.8)]
     body += [line(*P[u], *P[v], "k", 4) for u, v in sorted(E)]
     save("binary", SEA, -118, -118, 236, 236, body + [dot(*x, 11, "c" if k < 5 else "a") for k, x in enumerate(P)])
+def projection_laws():
+    """The sharp six-cycle coupling, in twelfths."""
+    table = [[2, 0, 0, 1], [0, 2, 0, 1], [0, 0, 2, 1], [1, 1, 1, 0]]
+    assert all(sum(s) == 3 for s in [*table, *zip(*table)])
+    assert sum(Fraction(v, 12)**2 for row in table for v in row) == Fraction(1, 8)
+    body = []
+    for i, row in enumerate(table):
+        for j, v in enumerate(row):
+            x, y = 52*j - 78, 52*i - 78
+            body.append(sq(x-25, y-25, 50, ["p", "c", "a"][v], 2))
+            if i != j and i < 3 and j < 3:
+                body.extend(line(x-8, y+dy, x+8, y-dy, "r", 3.5) for dy in (-8, 8))
+            else:
+                body.append(num(x, y, 29, v, "t" if v else "w"))
+    save("projection-laws", SKY, -118, -118, 236, 236, body)
+
+def row_orders():
+    """The four-row path. The row visited first is forced."""
+    rows = [0, 1, 0, 1, 2, 3, 2, 0, 1, 2, 3, 2, 3, 1, 3, 0]
+    assert Counter(rows) == dict.fromkeys(range(4), 4)
+    assert all(a != b for a, b in zip(rows, rows[1:]))
+    points = [(56*(j if i % 2 == 0 else 3-j)-84, 56*i-84) for i in range(4) for j in range(4)]
+    body = [line(*p, *q, "k", 5) for p, q in zip(points, points[1:])]
+    for p, r in zip(points, rows):
+        body.extend([dot(*p, 19, "b" if r == 2 else "a"), num(*p, 27, r, "t")])
+    save("row-orders", SKY, -118, -118, 236, 236, body)
+
 def seven_deletions():
     """The four systems of seven groups of two items in which the reciprocals of the counts without one group add up to 1."""
     body = []
@@ -925,7 +952,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

@@ -66,3 +66,5 @@ collapsible                hypertrees                collapsible.pdf
 exchange                   hypertrees                exchange.pdf
 bases                      hypertrees                bases.pdf
 seven-deletions            independent-transversals  paper/seven-deletions.pdf
+projection-laws            independent-transversals  paper/projection-laws.pdf
+row-orders                 independent-transversals  paper/row-orders.pdf

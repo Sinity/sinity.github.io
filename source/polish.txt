@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Fifty-six papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Pięćdziesiąt sześć prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Sixty-two papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Sześćdziesiąt dwie prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -1853,3 +1853,42 @@ Cztery rysunki po siedem ponumerowanych kropek: krąg siedmiu oraz kręgi cztere
 
 Source 13d2d8a
 Źródło 13d2d8a
+
+Source faedee2
+Źródło faedee2
+
+@One law for every projection of an independent transversal
+Jeden rozkład dla wszystkich rzutów transwersali niezależnej
+
+A four by four table with three twos on the diagonal, six ones along the edges and six crosses.
+Tabela o czterech wierszach i czterech kolumnach. Trzy dwójki na przekątnej, sześć jedynek przy brzegach i sześć krzyżyków.
+
+Two groups of four items. Crosses mark clashes. Divide the numbers by 12 to get the probabilities of choosing each pair. Every item has probability 1/4. Two independent draws give the same pair with probability 1/8.
+Dwie grupy po cztery elementy. Krzyżyki oznaczają konflikty. Po podzieleniu liczb przez 12 otrzymamy prawdopodobieństwa wyboru poszczególnych par. Każdy element ma szansę 1/4. W dwóch niezależnych losowaniach ta sama para wypada z prawdopodobieństwem 1/8.
+
+Take one item from each group of 2d, avoiding clashes. Each item clashes with at most d others, all in a single other group that can depend on the item. There is a way to draw a legal choice so that two independent draws agree on any s specified groups with probability at most 1/(2d<sup>s</sup>). The same rule works for every nonempty set of groups.
+Z każdej grupy liczącej 2d elementów wybieramy jeden, unikając konfliktów. Każdy element ma konflikty z co najwyżej d elementami jednej innej grupy. Grupa ta może zależeć od elementu. Można losować poprawny wybór tak, aby dwa niezależne losowania zgadzały się we wszystkich s wskazanych grupach z prawdopodobieństwem co najwyżej 1/(2d<sup>s</sup>). Ta sama reguła działa dla każdego niepustego zbioru grup.
+
+The count of at least 2d<sup>n</sup> choices for n such groups was known. The paper gives two proofs of the simultaneous bound with weights. A conditional bound also lets us join systems at a shared group under a local condition.
+Dla n takich grup było już wiadomo, że istnieje co najmniej 2d<sup>n</sup> wyborów. Praca podaje dwa dowody wspólnego oszacowania dla grup z wagami. Oszacowanie warunkowe pozwala też łączyć układy przez wspólną grupę, jeśli spełnia ona lokalny warunek.
+
+<b>Lean:</b> the splitting of a coupling on two groups in Lemma 3. <b>Written proofs, not in Lean:</b> the full construction, attachment, second proof by rank and sharpness of the exponent 2.
+<b>Lean:</b> rozkład sprzężenia na dwie części dla dwóch grup w lemacie 3. <b>Dowody na piśmie, nie w Leanie:</b> pełna konstrukcja, łączenie układów, drugi dowód z użyciem rzędu macierzy i optymalność wykładnika 2.
+
+@When the next row depends on a coin
+Kiedy o następnym wierszu decyduje rzut monetą
+
+A path winds through sixteen dots labelled 0 to 3. The four dots labelled 2 are red.
+Ścieżka biegnie przez szesnaście kropek z numerami od 0 do 3. Cztery kropki z numerem 2 są czerwone.
+
+Follow the path from the top left. The numbers tell us which group each item belongs to. Start with group 2. The first toss forces the next group to be 0 or 3 for one outcome, and 1 for the other.
+Idź wzdłuż ścieżki od lewego górnego rogu. Numery wskazują grupę każdego elementu. Zaczynamy od grupy 2. Po jednym wyniku rzutu trzeba wybrać grupę 0 lub 3, po drugim grupę 1.
+
+A rule for drawing a choice without clashes visits each group of four items once. Split the group into pairs and keep one pair by a fair coin toss. It must always be possible to colour the survivors with two colours so that retained pairs and clashing pairs have opposite colours. Take one colour at random.
+Reguła losowania wyboru bez konfliktów odwiedza raz każdą czteroelementową grupę. Dzielimy grupę na pary i rzutem symetryczną monetą wybieramy jedną parę. Musi się zawsze dać pokolorować pozostałe elementy dwoma kolorami tak, by elementy każdej zachowanej pary i każdej pary w konflikcie miały różne kolory. Losujemy jeden kolor.
+
+For each positive integer k there is a single path on 16k items in 4k groups for which this rule needs exactly 2<sup>k</sup> different orders of the groups. The minimum entropy of the order is k bits. This restriction applies only to the stated rule.
+Dla każdej dodatniej liczby całkowitej k istnieje ścieżka o 16k elementach w 4k grupach, dla której ta reguła wymaga dokładnie 2<sup>k</sup> różnych kolejności grup. Najmniejsza możliwa entropia kolejności wynosi k bitów. Ograniczenie dotyczy tylko tej reguły.
+
+<b>Computation:</b> a Python program checks all 2401 states on four groups. <b>Written proofs, not in Lean:</b> the sampling bound and the passage to any number of copies.
+<b>Obliczenia:</b> program w Pythonie sprawdza wszystkie 2401 stanów dla czterech grup. <b>Dowody na piśmie, nie w Leanie:</b> oszacowanie prawdopodobieństwa i przejście do dowolnej liczby kopii.

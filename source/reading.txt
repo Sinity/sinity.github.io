@@ -649,3 +649,23 @@ Z<sub>1</sub> and Z<sub>2</sub> are the numbers left without group 1 and without
 Z<sub>1</sub> i Z<sub>2</sub> to liczby, które zostają bez grupy 1 i bez grupy 2. Jeśli jedna z nich jest bliska minimum równego 2, druga musi wynosić co najmniej około 12. Dowód dla siedmiu grup korzysta z pięciu takich oszacowań, a krótki rachunek daje potem sumę odwrotności.
 For each bound a computer search found an exact certificate, a sum of terms that cannot be negative. The search is not part of the proof. Lean expands the five certificates again and derives the inequality from the definitions.
 Dla każdego oszacowania program znalazł dokładny certyfikat, czyli sumę składników, które nie mogą być ujemne. Samo szukanie nie jest częścią dowodu. Lean rozwija pięć certyfikatów od nowa i wyprowadza nierówność z definicji.
+
+projection-laws
+Which groups will match?
+W których grupach wyniki się powtórzą?
+3 · (2/12)² + 6 · (1/12)² = 1/8
+3 · (2/12)² + 6 · (1/12)² = 1/8
+Draw twice from the table. To see the same cell both times, square its probability. Adding those squares gives the chance that both groups match. To check just one group, first add along each row or each column, then square and add. That gives 1/4.
+Losujemy dwa razy z tabeli. Szansa trafienia za każdym razem w dane pole jest kwadratem jego prawdopodobieństwa. Suma tych kwadratów to szansa zgodności w obu grupach. Dla jednej grupy najpierw dodajemy liczby w każdym wierszu lub w każdej kolumnie, a dopiero potem podnosimy sumy prawdopodobieństw do kwadratu i dodajemy. Wynik to 1/4.
+A sampler that only tries to avoid repeats of an entire choice can still repeat a particular item too often. A bound for every set of groups controls both kinds of repetition.
+Losowanie, które rzadko powtarza cały wybór, może zbyt często powtarzać konkretny element. Oszacowanie dla każdego zbioru grup ogranicza oba rodzaje powtórzeń.
+
+row-orders
+Reading the first toss from the order
+Jak odczytać wynik pierwszego rzutu z kolejności grup
+2 → 0 → 1 → 3 &nbsp; / &nbsp; 2 → 1 → 0 → 3
+2 → 0 → 1 → 3 &nbsp; / &nbsp; 2 → 1 → 0 → 3
+These are the two orders used by one successful strategy. The second group reveals the result of the first toss. The four-group calculation shows that every successful strategy has to reveal that bit, even if it uses more orders.
+Oto dwie kolejności używane przez jedną ze skutecznych strategii. Druga grupa zdradza wynik pierwszego rzutu. Obliczenie dla czterech grup pokazuje, że każda skuteczna strategia musi ujawnić ten bit, nawet jeśli korzysta z większej liczby kolejności.
+Join copies of the path end to end. In the complete order, keep only the groups from one copy. We can still read its first toss. Each copy contributes one independent bit, so each doubles the number of orders needed.
+Połączmy kopie ścieżki końcami. W całej kolejności zostawmy tylko grupy z jednej kopii. Nadal można odczytać wynik jej pierwszego rzutu. Każda kopia wnosi jeden niezależny bit, więc podwaja liczbę potrzebnych kolejności.

@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Fifty-six papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Sixty-two papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -171,6 +171,8 @@
       <li><a href="#one-half"><span class="plate sky"><img src="../figures/table.svg" alt=""></span><span>Avoiding conflicts up to load one half</span></a><span class="pdf"><a href="papers/local-lemma.pdf" aria-label="PDF: Avoiding conflicts up to load one half">PDF</a></span></li>
       <li><a href="#percolation"><span class="plate sky"><img src="../figures/percolation.svg" alt=""></span><span>When does an independent transversal survive?</span></a><span class="pdf"><a href="papers/percolation.pdf" aria-label="PDF: When does an independent transversal survive?">PDF</a></span></li>
       <li><a href="#energy-transversals"><span class="plate sky"><img src="../figures/energy-transversals.svg" alt=""></span><span>Minimizing agreements between independent transversals</span></a><span class="pdf"><a href="papers/energy-transversals.pdf" aria-label="PDF: Minimizing agreements between independent transversals">PDF</a></span></li>
+      <li><a href="#projection-laws"><span class="plate sky"><img src="../figures/projection-laws.svg" alt=""></span><span>One law for every projection of an independent transversal</span></a><span class="pdf"><a href="papers/projection-laws.pdf" aria-label="PDF: One law for every projection of an independent transversal">PDF</a></span></li>
+      <li><a href="#row-orders"><span class="plate sky"><img src="../figures/row-orders.svg" alt=""></span><span>When the next row depends on a coin</span></a><span class="pdf"><a href="papers/row-orders.pdf" aria-label="PDF: When the next row depends on a coin">PDF</a></span></li>
       <li><a href="#more-transversals"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>More independent transversals</span></a><span class="pdf"><a href="papers/more-transversals.pdf" aria-label="PDF: More independent transversals">PDF</a></span></li>
       <li><a href="#partial-transversals"><span class="plate sea"><img src="../figures/partial-ring.svg" alt=""></span><span>Partial independent transversals and the ring</span></a><span class="pdf"><a href="papers/partial-transversals.pdf" aria-label="PDF: Partial independent transversals and the ring">PDF</a></span></li>
       <li><a href="#partial-counts"><span class="plate sky"><img src="../figures/partial-counts.svg" alt=""></span><span>Partial independent transversals of a fixed size</span></a><span class="pdf"><a href="papers/partial-counts.pdf" aria-label="PDF: Partial independent transversals of a fixed size">PDF</a></span></li>
@@ -738,6 +740,34 @@
           <a href="https://github.com/Sinity/independent-transversals/tree/a56c65468d916a8bc092efad6e597bb3b3f42e8b/lean-energy" aria-label="Supplement with Lean: Minimizing agreements between independent transversals">Supplement with Lean</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/326a3e2c0faec0eade6562438687ba3b1aaf492c/paper/energy-transversals.tex" aria-label="Source 326a3e2: Minimizing agreements between independent transversals">Source 326a3e2</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/326a3e2c0faec0eade6562438687ba3b1aaf492c/computations/energy-transversals" aria-label="Exact checks: Minimizing agreements between independent transversals">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="projection-laws">
+      <figure><div class="plate sky"><img src="../figures/projection-laws.svg" alt="A four by four table with three twos on the diagonal, six ones along the edges and six crosses."></div><figcaption>Two groups of four items. Crosses mark clashes. Divide the numbers by 12 to get the probabilities of choosing each pair. Every item has probability 1/4. Two independent draws give the same pair with probability 1/8.</figcaption></figure>
+      <div>
+        <h3>One law for every projection of an independent transversal</h3>
+        <p class="claim">Take one item from each group of 2d, avoiding clashes. Each item clashes with at most d others, all in a single other group that can depend on the item. There is a way to draw a legal choice so that two independent draws agree on any s specified groups with probability at most 1/(2d<sup>s</sup>). The same rule works for every nonempty set of groups.</p>
+        <p class="more">The count of at least 2d<sup>n</sup> choices for n such groups was known. The paper gives two proofs of the simultaneous bound with weights. A conditional bound also lets us join systems at a shared group under a local condition.</p>
+        <p class="status"><b>Lean:</b> the splitting of a coupling on two groups in Lemma 3. <b>Written proofs, not in Lean:</b> the full construction, attachment, second proof by rank and sharpness of the exponent 2.</p>
+        <p class="links">
+          <a href="papers/projection-laws.pdf" aria-label="Paper (PDF): One law for every projection of an independent transversal">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/paper/projection-laws.tex" aria-label="Source faedee2: One law for every projection of an independent transversal">Source faedee2</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/lean-energy/ProjectionSplit" aria-label="Lean code: One law for every projection of an independent transversal">Lean code</a>
+        </p>
+      </div>
+    </article>
+    <article id="row-orders">
+      <figure><div class="plate sky"><img src="../figures/row-orders.svg" alt="A path winds through sixteen dots labelled 0 to 3. The four dots labelled 2 are red."></div><figcaption>Follow the path from the top left. The numbers tell us which group each item belongs to. Start with group 2. The first toss forces the next group to be 0 or 3 for one outcome, and 1 for the other.</figcaption></figure>
+      <div>
+        <h3>When the next row depends on a coin</h3>
+        <p class="claim">A rule for drawing a choice without clashes visits each group of four items once. Split the group into pairs and keep one pair by a fair coin toss. It must always be possible to colour the survivors with two colours so that retained pairs and clashing pairs have opposite colours. Take one colour at random.</p>
+        <p class="more">For each positive integer k there is a single path on 16k items in 4k groups for which this rule needs exactly 2<sup>k</sup> different orders of the groups. The minimum entropy of the order is k bits. This restriction applies only to the stated rule.</p>
+        <p class="status"><b>Computation:</b> a Python program checks all 2401 states on four groups. <b>Written proofs, not in Lean:</b> the sampling bound and the passage to any number of copies.</p>
+        <p class="links">
+          <a href="papers/row-orders.pdf" aria-label="Paper (PDF): When the next row depends on a coin">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/paper/row-orders.tex" aria-label="Source faedee2: When the next row depends on a coin">Source faedee2</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/computations/row-orders/order.py" aria-label="Exact checks: When the next row depends on a coin">Exact checks</a>
         </p>
       </div>
     </article>

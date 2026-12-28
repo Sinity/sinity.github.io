@@ -337,6 +337,30 @@ const catalogue = {
       "context": "Draw a legal choice τ at random and let σ be the legal choice for which V is smallest. This σ agrees with τ as rarely as possible. Every legal change of σ then makes V larger or keeps it equal. That is a strong condition, and it can be used for one, two or three rows at a time."
     },
     {
+      "slug": "projection-laws",
+      "title": "One law for every projection of an independent transversal",
+      "group": "choices",
+      "claim": "Take one item from each group of 2d, avoiding clashes. Each item clashes with at most d others, all in a single other group that can depend on the item. There is a way to draw a legal choice so that two independent draws agree on any s specified groups with probability at most 1/(2d<sup>s</sup>). The same rule works for every nonempty set of groups.",
+      "status": "<b>Lean:</b> the splitting of a coupling on two groups in Lemma 3. <b>Written proofs, not in Lean:</b> the full construction, attachment, second proof by rank and sharpness of the exponent 2.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/lean-energy/ProjectionSplit",
+      "lean": true,
+      "pdf": "../papers/projection-laws.pdf",
+      "record": "",
+      "context": "Draw twice from the table. To see the same cell both times, square its probability. Adding those squares gives the chance that both groups match. To check just one group, first add along each row or each column, then square and add. That gives 1/4."
+    },
+    {
+      "slug": "row-orders",
+      "title": "When the next row depends on a coin",
+      "group": "choices",
+      "claim": "A rule for drawing a choice without clashes visits each group of four items once. Split the group into pairs and keep one pair by a fair coin toss. It must always be possible to colour the survivors with two colours so that retained pairs and clashing pairs have opposite colours. Take one colour at random.",
+      "status": "<b>Computation:</b> a Python program checks all 2401 states on four groups. <b>Written proofs, not in Lean:</b> the sampling bound and the passage to any number of copies.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/paper/row-orders.tex",
+      "lean": false,
+      "pdf": "../papers/row-orders.pdf",
+      "record": "",
+      "context": "These are the two orders used by one successful strategy. The second group reveals the result of the first toss. The four-group calculation shows that every successful strategy has to reveal that bit, even if it uses more orders."
+    },
+    {
       "slug": "more-transversals",
       "title": "More independent transversals",
       "group": "choices",
