@@ -204,16 +204,6 @@ Po podzieleniu obu kolumn wyznaczników przez cztery każda staje się rozkłade
 Positive mutual information predicts the direction close to one. The explicit two-site calculation makes that prediction into a numerical counterexample. Establishing convergence for large blocks requires a separate argument.
 Dodatnia informacja wzajemna przewiduje znak w pobliżu jedynki. Jawny rachunek dla dwóch pozycji daje konkretny kontrprzykład. Ustalenie zbieżności dla dużych bloków wymaga osobnego argumentu.
 
-variance
-A five-outcome calculation
-Rachunek dla pięciu wyników
-E[X²] − E[X]² = 7/5 − (5/5)² = 2/5
-E[X²] − E[X]² = 7/5 − (5/5)² = 2/5
-List the independent sets of a three-vertex path. The empty set, three singletons and the two endpoints have sizes 0, 1, 1, 1 and 2. At unit activity these are equiprobable. The exact variance comes directly from those five numbers.
-Wypisz zbiory niezależne ścieżki o trzech wierzchołkach. Zbiór pusty, trzy singletony i para końców mają rozmiary 0, 1, 1, 1 i 2. Przy aktywności jeden wszystkie są jednakowo prawdopodobne. Wariancję odczytujemy z tych pięciu liczb.
-Taking the maximum degree at all three vertices gives 3/16. Restoring each local degree raises it to 41/144. The remaining gap to 2/5 is consistent with the missing edge between the endpoints.
-Użycie maksymalnego stopnia dla wszystkich trzech wierzchołków daje 3/16. Przywrócenie lokalnych stopni podnosi ograniczenie do 41/144. Pozostaje odstęp od 2/5, bo pomiędzy końcami brakuje krawędzi.
-
 history-paper
 What one more read buys
 Co daje dodatkowy odczyt
@@ -302,7 +292,7 @@ Przy ustalonym stopniu iloraz rośnie o około 18 procent z każdym dodatkowym w
 The component statement means the bound survives even when you start from one legal choice and can change just one row at a time, keeping every intermediate choice legal. A large number of possible choices need not make all of them reachable from the same starting point.
 Wynik dla składowej obowiązuje nawet wtedy, gdy zaczynasz od jednego poprawnego wyboru i zmieniasz po jednym wierszu, zachowując poprawność na każdym kroku. Duża liczba możliwych wyborów nie gwarantuje, że wszystkie są osiągalne z tego samego punktu.
 
-statistics
+fluctuations
 Fluctuations beyond size
 Wahania inne niż zmiany liczebności
 Var f(I) ≥ ∑ᵥ xᵥ / (1 + x(N[v]))²
@@ -311,6 +301,8 @@ Here x(N[v]) sums the activities of v and its neighbours. Give all three vertice
 Symbol x(N[v]) oznacza sumę aktywności v i jego sąsiadów. Nadaj wszystkim trzem wierzchołkom ścieżki aktywność jeden. Każdy z pięciu zbiorów na rysunku ma wtedy prawdopodobieństwo 1/5. Ich rozmiary to 0, 1, 1, 1, 2. Jeśli policzymy pokryte wierzchołki wraz z sąsiadami, otrzymamy 0, 2, 3, 2, 3.
 The variance changes from 2/5 to 6/5. Both are above the same floor, 41/144. Why does coverage qualify? A vertex that can legally be added has no chosen neighbour, so it always adds at least itself to the covered set.
 Wariancja rośnie z 2/5 do 6/5. Obie wartości przekraczają wspólną dolną granicę 41/144. Dlaczego możemy liczyć pokryte wierzchołki? Wierzchołek, który można dodać, nie ma wybranego sąsiada, więc zbiór pokrytych wierzchołków powiększy się co najmniej o niego samego.
+Now score matchings. Give each side of a square one point. There are two perfect matchings and two edges to remove from each. Each of the four remaining single edges scores one point below perfection.
+Teraz punkty za skojarzenia. Przyznaj każdemu bokowi kwadratu jeden punkt. Są dwa skojarzenia doskonałe i z każdego można usunąć jedną z dwóch krawędzi. Każdej z czterech pojedynczych krawędzi brakuje jednego punktu do wyniku skojarzenia doskonałego.
 
 partial-transversals
 When a nearly empty row is compatible with a large total
@@ -542,7 +534,7 @@ Po każdym prefiksie, również pustym, zapisz parzystość liczby wystąpień k
 Cutting that block down to letters works but wastes cuts. The proof first matches longer pieces with each other, so few letters are left over. In the other direction long words come from Hamilton cycles of a cube. There are so many of them that some choice avoids every tangram with few cuts.
 Cięcie tego bloku na litery działa, ale marnuje cięcia. Dowód najpierw dopasowuje do siebie dłuższe kawałki, więc zostaje niewiele liter. W drugą stronę długie słowa powstają z cykli Hamiltona w kostce. Jest ich tak wiele, że pewien wybór unika wszystkich tangramów o małej liczbie cięć.
 
-three-odd-tiles
+odd-squares
 Two rectangles decide
 Decydują dwa prostokąty
 (b − a)/2 × (c + a)/2 &nbsp; · &nbsp; (c − a)/2 × (b + a)/2
@@ -551,14 +543,6 @@ A triple is possible in a rectangle exactly when these two smaller rectangles ca
 Trójka jest możliwa w prostokącie dokładnie wtedy, gdy te dwa mniejsze prostokąty można pociąć na kwadraty o całkowitych bokach, wszystkich różnych, także między prostokątami. Parzystość nie gra już roli.
 If the first rectangle is too narrow, there are not enough different squares that fit into it, and this gives the condition on b − a. The harder direction fills two long rectangles at the same time without using any side twice.
 Jeśli pierwszy prostokąt jest zbyt wąski, nie ma dość różnych kwadratów, które się w nim mieszczą, i stąd bierze się warunek na b − a. Trudniejszy kierunek wypełnia dwa długie prostokąty naraz i nie używa żadnego boku dwukrotnie.
-
-sparse-evens
-One list for all rectangles of a size
-Jedna lista dla wszystkich prostokątów danej wielkości
-log₂ x − K &nbsp;≤&nbsp; even squares up to x &nbsp;≤&nbsp; (log x)<sup>3 + ε</sup>
-log₂ x − K &nbsp;≤&nbsp; parzyste kwadraty do x &nbsp;≤&nbsp; (log x)<sup>3 + ε</sup>
-The upper bound holds for every ε &gt; 0 and large x. The strips around the chain are divided into rectangles whose sides roughly double from step to step. Only a few rectangles of each size are needed.
-Ograniczenie górne zachodzi dla każdego ε &gt; 0 i dużych x. Pasy wokół łańcucha dzieli się na prostokąty, których boki z kroku na krok mniej więcej się podwajają. Każdej wielkości potrzeba tylko kilku.
 For each size there is one short list of squares that can fill every rectangle of about this size. It comes from lists for much smaller rectangles: every side is cut into parts that share large common divisors, and dividing by them leaves a small problem.
 Dla każdej wielkości istnieje jedna krótka lista kwadratów, którymi można wypełnić każdy prostokąt zbliżony do niej rozmiarem. Powstaje ona z list dla dużo mniejszych prostokątów: każdy bok dzieli się na części o dużych wspólnych dzielnikach, a po podzieleniu przez nie zostaje mały problem.
 
@@ -703,12 +687,12 @@ Odłóżmy jeden wierzchołek i użyjmy tylko par z dala od niego. Nie zaznaczym
 helper-bounds
 How much does one change cost?
 Ile kosztuje jedna zmiana?
-(6.455/5.973)ⁿ
-(6,455/5,973)ⁿ
-This is the factor gained over the previous general bound. Each extra group multiplies the gain by about 1.08.
-Tyle razy wzrasta poprzednie ogólne oszacowanie. Każda kolejna grupa zwiększa ten mnożnik około 1,08 raza.
-A blocked item may need several helpers before it can enter. The proof spreads those moves among the available helpers and counts each agreement once.
-Zanim wybierzemy zablokowany element, możemy potrzebować kilku pomocników. Dowód rozdziela ruchy między dostępnych pomocników i liczy każdą zgodność raz.
+(6.455/4.71)ⁿ
+(6,455/4,71)ⁿ
+This is the factor gained over the agreement method. Each extra group multiplies the gain by about 1.37.
+Tyle razy wzrasta oszacowanie z metody zgodności. Każda kolejna grupa zwiększa ten mnożnik około 1,37 raza.
+A blocked item may need several helpers before it can enter. A random order of the items gives a good start. Changes with up to three helpers, and then with two, control how often the choices agree with a fixed one.
+Zanim wybierzemy zablokowany element, możemy potrzebować kilku pomocników. Dobry początek daje losowa kolejność elementów. Zmiany z najwyżej trzema pomocnikami, a potem z dwoma, kontrolują, jak często wybory zgadzają się z ustalonym.
 
 forest-laws
 What if we skip the middle?
@@ -890,16 +874,6 @@ Wybierz po jednym symbolu w każdym wierszu i każdej kolumnie. Każda litera i 
 A seventh colour changes the answer for every balanced array of this size. The proof keeps the row and column sums equal while bounding how much of any colour can be used.
 Siódmy kolor zmienia odpowiedź dla każdej zrównoważonej tablicy tego rozmiaru. Dowód zachowuje równe sumy w wierszach i kolumnach i ogranicza wagę każdego koloru.
 
-matching-scores
-One edge short
-O jedną krawędź za mało
-2 × 2 = 4
-2 × 2 = 4
-Give each side of the square one point. There are two perfect matchings and two edges to remove from each. Each of the four remaining single edges scores one point below perfection.
-Przyznaj każdemu bokowi kwadratu jeden punkt. Są dwa skojarzenia doskonałe i z każdego można usunąć jedną z dwóch krawędzi. Każdej z czterech pojedynczych krawędzi brakuje jednego punktu do wyniku skojarzenia doskonałego.
-In other graphs, some near-perfect matchings cannot be completed. The proof counts those too, by tracing the choices that produced them.
-W innych grafach pewnych skojarzeń prawie doskonałych nie da się uzupełnić. Dowód uwzględnia je, odtwarzając wybory, które do nich prowadzą.
-
 races
 Why the reply starts one place earlier
 Dlaczego odpowiedź zaczyna się o jedno miejsce wcześniej
@@ -962,16 +936,6 @@ Dwa nieprzystające trójkąty o tych promieniach nie mogą mieć jednakowego k�
 The sine law gives two possible angles opposite the side. The two partners must use different ones.
 Z twierdzenia sinusów wynikają dwie możliwości dla kąta naprzeciw wspólnego boku. Każdy z trójkątów musi wybrać inną.
 
-five-tests
-Why are five examples necessary?
-Dlaczego potrzeba pięciu przykładów?
-5
-5
-Each of five proposed inequalities fails on its own example.
-Każdą z pięciu proponowanych nierówności obala odpowiadający jej przykład.
-No graph can refute two of these particular inequalities. A collection of four graphs must therefore miss at least one.
-Żaden graf nie obala dwóch spośród tych nierówności. Zestaw czterech grafów musi więc pominąć co najmniej jedną.
-
 memory
 How far back must we look?
 Jak daleko trzeba się cofnąć?
@@ -983,14 +947,14 @@ Every additional letter to the left then leaves the prediction unchanged. A stri
 Kolejne litery po lewej stronie już nie zmieniają prognozy. Same litery A nigdy nie wystarczą.
 
 six-tests
-Why add a sixth graph?
-Po co dodawać szósty graf?
+Why six examples?
+Po co sześć przykładów?
 5 → 6
 5 → 6
-The old examples have no four-cliques.
-W poprzednich przykładach nie ma klik czterowierzchołkowych.
-Their inequalities put no restriction on the coefficient of the four-clique count. The new example supplies the missing condition.
-Ich nierówności nie ograniczają współczynnika przy liczbie klik czterowierzchołkowych. Nowy przykład dostarcza brakującego warunku.
+Without cliques, each of five proposed inequalities fails on its own example. No graph can refute two of these particular inequalities. A collection of four graphs must therefore miss at least one.
+Bez klik każdą z pięciu proponowanych nierówności obala odpowiadający jej przykład. Żaden graf nie obala dwóch spośród tych nierówności. Zestaw czterech grafów musi więc pominąć co najmniej jedną.
+These examples have no four-cliques, so they put no restriction on the coefficient of the four-clique count. The sixth example supplies the missing condition.
+W tych przykładach nie ma klik czterowierzchołkowych, więc nie ograniczają one współczynnika przy liczbie takich klik. Brakującego warunku dostarcza szósty przykład.
 
 euler
 What changes when the chain closes?

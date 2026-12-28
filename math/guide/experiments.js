@@ -332,8 +332,9 @@ if(typeof document!=='undefined')(()=>{
   function showGain(){
     const n=+get('nrows').value,d=+get('deg').value,scale=Math.log10(2)+n*Math.log10(d);
     gain.querySelector('[for="nrows"] span').textContent=n;gain.querySelector('[for="deg"] span').textContent=d;
-    gain.querySelector('.bars').innerHTML=bar('(d/'+fmt(6.5)+')ⁿ · Lean',n*Math.log10(d/6.5),scale)+bar('(d/'+fmt(6.455)+')ⁿ',n*Math.log10(d/6.455),scale)+bar('(d/'+fmt(5.973)+')ⁿ',n*Math.log10(d/5.973),scale,true)+bar('2dⁿ · '+t('conjecture','hipoteza'),scale,scale);
-    gain.querySelector('output').textContent=t('New bound ÷ Lean bound ≈ ','Nowa granica ÷ granica z Leana ≈ ')+fmt((6.5/5.973)**n,2)+' ×';
+    gain.querySelector('.bars').innerHTML=bar('(d/'+fmt(6.5)+')ⁿ · Lean',n*Math.log10(d/6.5),scale)+bar('(d/'+fmt(6.455)+')ⁿ',n*Math.log10(d/6.455),scale)+bar('(d/'+fmt(4.71)+')ⁿ · Lean',n*Math.log10(d/4.71),scale,true)+bar('2dⁿ · '+t('conjecture','hipoteza'),scale,scale);
+    const power=n*Math.log10(6.455/4.71);
+    gain.querySelector('output').innerHTML=t('Three helpers ÷ agreement method ≈ ','Trzej pomocnicy ÷ metoda zgodności ≈ ')+(power<6?fmt(10**power,1):'10<sup>'+fmt(power,1)+'</sup>')+' ×';
   }
   get('nrows').oninput=get('deg').oninput=showGain;showGain();
 })();

@@ -54,12 +54,6 @@
     "sha256": "d19bdad28c238fd8026ad2a82d3c5ae147a6fa1d58b5e79e4a55da65cc389e56",
     "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/families/Coins.lean"
   },
-  "five-tests": {
-    "audit": "math/audits/five-tests.html",
-    "level": "complete",
-    "sha256": "fa835185e7329979be8dae2a67a058d5fcec84e8d1e825c0fe6bf59f760c26ce",
-    "source": "https://github.com/Sinity/independent-transversals/blob/ebdccf704786378179cccacbd4cd02531d181395/lean-five-tests/Check.lean"
-  },
   "fixed-size-nine": {
     "level": "partial",
     "sha256": "e14e5e82967f90c6e1f8c47349dadfcca99f6cf43864d2a386b072e682c038d5",
@@ -125,12 +119,6 @@
     "sha256": "8407fc0d78cf0a24a946fecc472b1b15594bae8fad88baad9cadff16d7429d9c",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean"
   },
-  "six-tests": {
-    "audit": "math/audits/six-tests.html",
-    "level": "complete",
-    "sha256": "498051fe9cb0b12f171ae407fe5a8a6351f38a94d9e22f8a16ab3882356f1162",
-    "source": "https://github.com/Sinity/independent-transversals/blob/fd4e95632143f5d00fa0fb7d1f92eb4f386111af/lean-five-tests/CheckSix.lean"
-  },
   "tangrams": {
     "level": "partial",
     "sha256": "4d25c81b909da42ae3ec087279f9d9e8c61fa8e5cacdaff4e7fbbff497a2a593",
@@ -151,9 +139,29 @@
     "sha256": "3a9a3ede3bb3cf245b06e4b08272e96bf30fa86819ea3051bd7f576b26a4184b",
     "source": "https://github.com/Sinity/independent-sets/blob/8b63719f347353d306b8d625114d706d3756ea7e/twin-free-cliques/Trace.lean#L1117"
   },
-  "variance": {
+  "helper-bounds": {
     "level": "partial",
-    "sha256": "9918acdde7a5541acf1f97231d3298489aa43539b49f29cad337793d1df7e8db",
-    "source": "https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/IndependentSets/HardCoreVariance.lean"
+    "sha256": "38cdc7dd4b6410c60ab8dc52852699c8b70849fae91aa4f5f24adf59bdba0874",
+    "source": "https://github.com/Sinity/independent-transversals/tree/3c4a71198bcc3105698abd3d1a4d320bfa377ee1/lean-helper-bounds"
+  },
+  "six-tests": {
+    "level": "partial",
+    "sha256": "131fe28315248442cd0ff7406bbec64554f74b26e7245693c8dbc2ce0d9913c2",
+    "source": "https://github.com/Sinity/independent-transversals/tree/697464e0eff5725f6256143c58f73e04ef3abe51/lean-five-tests"
+  },
+  "forest-laws": {
+    "level": "partial",
+    "sha256": "dad075e1e307f6dffb4facb2384bdaf9df0af20c132ab3c4c23a22315c4cbc56",
+    "source": "https://github.com/Sinity/independent-transversals/tree/627dae69319a5406738d8e715da2ea538a1f1b10/lean-forest-law"
+  },
+  "odd-squares": {
+    "level": "partial",
+    "sha256": "14886d9e7cf132f79af36e5294f7ebcb72d6a78b042e5b66f73cb1e6fc8aaae4",
+    "source": "https://github.com/Sinity/tilings/blob/9acf1a4bead2f4016bff02da4ab8635725a48d3c/Check/ThreeOddTiles.lean"
+  },
+  "fluctuations": {
+    "level": "partial",
+    "sha256": "e57745c32096712db377a8dcf0a8a90c3074548b57e518c64783ab82b145cf31",
+    "source": "https://github.com/Sinity/independent-sets/tree/5baed44f6a68640a3a40e7e057ffb602741bf4d8/fluctuations"
   }
 }

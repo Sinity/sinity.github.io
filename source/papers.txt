@@ -121,3 +121,5 @@ columns odd-upper-counts columns/columns.pdf
 halin hamilton-cycles halin/halin.pdf
 johnson hamilton-cycles johnson/johnson.pdf
 races words-from-lists papers/races/races.pdf
+odd-squares tilings papers/odd-squares/odd-squares.pdf
+fluctuations independent-sets fluctuations/fluctuations.pdf

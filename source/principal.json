@@ -29,11 +29,6 @@
     "level": "main-proved",
     "evidence": "Lean checks the theorem. The sketch using two stronger results to reduce the number of layers remains outside the formalization."
   },
-  "sparse-evens": {
-    "sha256": "5f272245998ff801ef20bed245158d5984c5d6169d598a2b6e8f28d89f6aa0e3",
-    "level": "written",
-    "evidence": "Written proof, not in Lean: both theorems. They use a filling lemma that is in Lean. Open: the right order between log x and (log x)³."
-  },
   "greedy-colours": {
     "sha256": "1aa793df23223192fccd83b51d9ec4ebabdfc5a22d69cd42e3b27fecc3b61f84",
     "level": "written",
@@ -75,14 +70,14 @@
     "evidence": "Lean: both theorems. Open: in general, every u above 18/25, the conjecture included."
   },
   "helper-bounds": {
-    "sha256": "ee1344ca3eefba2fbf63cd08448090a3367170d3d093f62485d05c37b2811b29",
-    "level": "conditional",
-    "evidence": "Lean: the count given the initial bound and the agreement estimates. Written proof, not in Lean: the bound with denominator 5.973. Computation: rational bounds for the integral."
+    "sha256": "38cdc7dd4b6410c60ab8dc52852699c8b70849fae91aa4f5f24adf59bdba0874",
+    "level": "main-proved",
+    "evidence": "Lean: the bound for every closed family and for all choices. Written proof, not in Lean: the version with weights. Open: the conjectured count 2dⁿ."
   },
   "forest-laws": {
     "sha256": "dad075e1e307f6dffb4facb2384bdaf9df0af20c132ab3c4c23a22315c4cbc56",
-    "level": "conditional",
-    "evidence": "Lean: the recursion given local inequalities. Written proof, not in Lean: the forest theorem. Computation: an exact polynomial inequality for hidden groups."
+    "level": "main-proved",
+    "evidence": "Lean: the forest theorem, by a different proof. Written proof, not in Lean: the proof in the paper with its lemmas, and the consequence for generating functions. Computation: an exact polynomial inequality for hidden groups."
   },
   "energy-transversals": {
     "sha256": "ccc32d89423e04133de160a5912ffe6c081e8a613d50c92c32f8f0b41a884c7b",
@@ -269,20 +264,10 @@
     "level": "written",
     "evidence": "Written proof, not in Lean: the whole result. Open: the best rate for each range."
   },
-  "variance": {
-    "sha256": "9918acdde7a5541acf1f97231d3298489aa43539b49f29cad337793d1df7e8db",
-    "level": "main-proved",
-    "evidence": "Lean checks the bounds for nonnegative weights and for equal weights and their equality cases. The convexity and semidefinite reformulations and numerical examples are outside this formalization."
-  },
   "fixed-size": {
     "sha256": "652b0e0c55256320beb41aae459ec827c2bf11777a3e8758958b4263f434b160",
     "level": "main-proved",
     "evidence": "Lean: both theorems, the version for graphs with at least 5·10⁹ vertices outside the complete components, and small set sizes for every maximum degree."
-  },
-  "statistics": {
-    "sha256": "0848b05e8b50d9e7d9ebbd527129c36d6f82e18faea6edd4acf99f522f7af940",
-    "level": "main-proved",
-    "evidence": "Lean: the unit bound, the covariance result, both characterizations and the bound for random matchings, with the equality cases. Written proof, not in Lean: on general graphs the bound can fail once the squared scores differ by more than a factor of 2."
   },
   "twin-free": {
     "sha256": "24b644097b5c7eaab64cce703506a3a302e0a296af827077abc74d63c10b8f92",
@@ -303,5 +288,20 @@
     "sha256": "f0c27c6b600c030a25b9a2d528ccae4bf2687e16489935d5299dd7ccd25d2e33",
     "level": "component",
     "evidence": "Written proofs, not in Lean: both theorems, with exact computations for short patterns. Lean: steps of both proofs, among them the advantage at time k + 1, the overlaps one step apart and the final comparisons from given bounds."
+  },
+  "six-tests": {
+    "sha256": "131fe28315248442cd0ff7406bbec64554f74b26e7245693c8dbc2ce0d9913c2",
+    "level": "main-proved",
+    "evidence": "Lean: both sets of tests, their minimality, the bound with its margin, and equality in the cases given. Written proof, not in Lean: that mixed systems have no other case of equality, and equality after splitting labels."
+  },
+  "odd-squares": {
+    "sha256": "14886d9e7cf132f79af36e5294f7ebcb72d6a78b042e5b66f73cb1e6fc8aaae4",
+    "level": "component",
+    "evidence": "Lean: the case of three odd squares in the plane, the condition for rectangles, a lower bound for the number of exceptions, and the two filling theorems on which everything rests. Written proof, not in Lean: all other statements. Open: whether any set with an odd number of odd squares is impossible."
+  },
+  "fluctuations": {
+    "sha256": "e57745c32096712db377a8dcf0a8a90c3074548b57e518c64783ab82b145cf31",
+    "level": "main-proved",
+    "evidence": "Lean: equal steps, claw-free graphs, the corrected bound, the size, the mean, the partition function and the two largest sizes, with all cases of equality. Written proof, not in Lean: the exact ratio two, with an integer interval computation, and matchings with one edge missing."
   }
 }

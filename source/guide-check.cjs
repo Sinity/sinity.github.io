@@ -58,11 +58,11 @@ for(const [url,rec] of Object.entries(index)){
       await get('#matches a').waitFor();
       assert.match(await get('#matches a').getAttribute('href'),/collapse.pdf#page=/);
       await click('#clear');
-      await get('#kind').selectOption('complete');
+      await get('#kind').selectOption('main-proved');
       assert.deepEqual(await page.locator('.entries li:visible').evaluateAll(rs=>rs.map(r=>r.dataset.slug)),
-        await page.locator('.entries li[data-coverage="complete"]').evaluateAll(rs=>rs.map(r=>r.dataset.slug)));
-      assert.equal(await get('[data-slug="five-tests"]').isVisible(),true);
-      assert.equal(await get('[data-slug="five-tests"]').getAttribute("data-coverage"),"complete");
+        await page.locator('.entries li[data-principal="main-proved"]').evaluateAll(rs=>rs.map(r=>r.dataset.slug)));
+      assert.equal(await get('[data-slug="six-tests"]').isVisible(),true);
+      assert.equal(await get('[data-slug="six-tests"]').getAttribute("data-coverage"),"partial");
       const audit=await page.locator('a[href$="audits/five-tests.html"]').first().getAttribute("href");
       assert.equal(new URL(audit,base).pathname,"/math/audits/five-tests.html");
       assert.equal(await get('[data-slug="dense-matchings"]').getAttribute('data-coverage'),'partial');

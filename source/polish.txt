@@ -127,8 +127,8 @@ Dziesięć rzeczy, które chcielibyśmy wiedzieć
 Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?
 Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?
 
-Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/5.973)<sup><i>n</i></sup> with a written proof, and (<i>d</i>/6.5)<sup><i>n</i></sup> checked in Lean.
-Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Tę hipotezę postawili w równoważnej postaci Buys, Kang i Ozeki, a dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/5,973)<sup><i>n</i></sup> z dowodem na piśmie oraz (<i>d</i>/6,5)<sup><i>n</i></sup> sprawdzone w Leanie.
+Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/4.71)<sup><i>n</i></sup>, checked in Lean.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Tę hipotezę postawili w równoważnej postaci Buys, Kang i Ozeki, a dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/4,71)<sup><i>n</i></sup>, sprawdzone w Leanie.
 
 How many triangle sides must be repeated?
 Ile boków trójkątów musi się powtarzać?
@@ -951,9 +951,6 @@ W Leanie sprawdzono oszacowanie dla pięciu wierszy i opis wszystkich przypadkó
 The paper proves the second inequality and classifies equality for five and six weighted rows.
 Praca zawiera dowód drugiej nierówności i klasyfikację przypadków równości dla pięciu i sześciu wierszy z wagami.
 
-@A degree-sequence lower bound for hard-core variance
-Dolne ograniczenie wariancji w modelu twardego rdzenia w zależności od ciągu stopni
-
 Independent sets
 Zbiory niezależne
 
@@ -989,24 +986,6 @@ Ograniczenie z ciągu stopni
 
 Actual variance
 Rzeczywista wariancja
-
-One empty selection, three selections with one vertex and one with both endpoints.
-Jeden wybór pusty, trzy wybory jednego wierzchołka i jeden wybór obu końców.
-
-The five independent sets of a three-vertex path, grouped by size. Gold dots mark selected vertices.
-Pięć zbiorów niezależnych na ścieżce złożonej z trzech wierzchołków, pogrupowanych według liczebności. Złote kropki oznaczają wybrane wierzchołki.
-
-Each vertex contributes a term that depends on its weight and the weights of its neighbours. Add these contributions to bound the variance of the count. Equality holds exactly when the vertices of positive weight form a disjoint union of complete graphs.
-Dla każdego wierzchołka obliczamy składnik zależny od jego wagi i wag jego sąsiadów. Suma tych składników wyznacza dolne ograniczenie wariancji liczby wybranych wierzchołków. Równość zachodzi dokładnie wtedy, gdy wierzchołki o dodatnich wagach tworzą rozłączną sumę grafów pełnych.
-
-<b>Lean</b> checks the bounds for nonnegative weights and for equal weights and their equality cases. The convexity and semidefinite reformulations and numerical examples are outside this formalization.
-<b>Lean</b> sprawdza ograniczenia dla wag nieujemnych oraz dla wag równych oraz warunki równości. Wersje oparte na wypukłości i półokreśloności oraz przykłady liczbowe pozostają poza formalizacją.
-
-Source f72c083
-Źródło f72c083
-
-Lean snapshot f72c083
-Kod w Leanie f72c083
 
 Davies, Sandhu and Tan
 Davies, Sandhu i Tan
@@ -1065,26 +1044,8 @@ Dokładne obliczenia
 Numerical checks
 Obliczenia numeryczne
 
-Lean 031d167
-Lean 031d167
-
-@Variance bounds for statistics of a random independent set
-Dolne ograniczenia wariancji statystyk losowego zbioru niezależnego
-
-Replace the size of a random independent set by a statistic f, possibly nonlinear or vector-valued. If each vertex has a fixed direction along which inserting it always moves f by at least one, the same lower bound on the variance holds.
-Zastąp liczebność losowego zbioru niezależnego statystyką f. Może być nieliniowa lub wektorowa. Jeśli dla każdego wierzchołka istnieje ustalony kierunek, w którym dodanie go zawsze przesuwa f o co najmniej jeden, obowiązuje to samo dolne ograniczenie wariancji.
-
-<b>Lean:</b> the unit bound, the covariance result, both characterizations and the bound for random matchings, with the equality cases. <b>Written proof, not in Lean:</b> on general graphs the bound can fail once the squared scores differ by more than a factor of 2.
-<b>Lean:</b> ograniczenie dla jednostkowych przyrostów, wynik o kowariancji, obie charakteryzacje i ograniczenie dla losowych skojarzeń, wraz z przypadkami równości. <b>Dowód na piśmie, nie w Leanie:</b> w dowolnych grafach ograniczenie może zawieść, gdy kwadraty wartości różnią się więcej niż 2 razy.
-
 The five independent sets of a three-vertex path. Gold marks the chosen vertices. The shaded band covers these vertices and their neighbours.
 Pięć zbiorów niezależnych w ścieżce na trzech wierzchołkach. Wybrane wierzchołki oznaczono złotem. Pasek obejmuje je wraz z sąsiadami.
-
-For different insertion sizes the answer depends on the graph. The corresponding weighted bound holds for every real function exactly on disjoint unions of cliques. For sums of vertex scores the class expands to all claw-free graphs.
-Dla przyrostów różnej wielkości odpowiedź zależy od grafu. Odpowiednie ważone ograniczenie obowiązuje dla wszystkich funkcji rzeczywistych dokładnie na rozłącznych sumach klik. Dla sum wartości przypisanych wierzchołkom klasa ta rozszerza się do wszystkich grafów bez pazurów.
-
-Source 031d167
-Źródło 031d167
 
 Lean 22abdfe
 Lean 22abdfe
@@ -1626,44 +1587,11 @@ U góry cztery kropki w trzech kapsułkach, a od nich linie do czterech kropek w
 Source 3faf937
 Źródło 3faf937
 
-@Three odd tiles
-Trzy nieparzyste kwadraty
-
-Take any three different odd numbers. The squares with these sides, together with one square of every even side, tile the whole plane without gaps or overlaps. This answers a question of Berkoff, Henle, McDonough and Wesolowski.
-Weź dowolne trzy różne liczby nieparzyste. Kwadraty o tych bokach wraz z jednym kwadratem o każdym parzystym boku pokrywają całą płaszczyznę bez luk i nakładania się. To odpowiedź na pytanie Berkoffa, Henle’a, McDonough i Wesolowskiego.
-
-A rectangle is more demanding. Three odd squares with sides a &lt; b &lt; c can share one with finitely many different even squares only if (b − a)² is at least 2c. An example is 1, 129 and 131. If (b − a)² is at least a large constant times c, it is always possible. So the exceptions become rare: among odd numbers up to N their share is of the order 1/√N.
-Prostokąt wymaga więcej. Trzy nieparzyste kwadraty o bokach a &lt; b &lt; c mogą go wypełnić razem ze skończenie wieloma różnymi parzystymi tylko wtedy, gdy (b − a)² wynosi co najmniej 2c. Przykładem są 1, 129 i 131. Jeśli (b − a)² jest co najmniej dużą stałą razy c, zawsze się to udaje. Wyjątki są więc rzadkie: wśród liczb nieparzystych do N ich udział jest rzędu 1/√N.
-
-<b>Lean:</b> the tiling of the plane, the condition for rectangles, and a lower bound for the number of exceptions. <b>Written proof, not in Lean:</b> that a large enough gap between a and b always suffices.
-<b>Lean:</b> pokrycie płaszczyzny, warunek dla prostokątów i oszacowanie z dołu liczby wyjątków. <b>Dowód na piśmie, nie w Leanie:</b> że dostatecznie duży odstęp między a i b zawsze wystarcza.
-
 The odd squares 3, 5 and 11 (bright) and the first even squares around them. The remaining even squares fill the two quarter-planes at the upper left and the lower right.
 Nieparzyste kwadraty 3, 5 i 11 (jasne) oraz pierwsze parzyste kwadraty wokół nich. Pozostałe parzyste kwadraty wypełniają dwie ćwiartki: u góry po lewej i u dołu po prawej.
 
 Three bright squares in a row, surrounded by larger and larger squares, with two empty quadrants.
 Trzy jasne kwadraty w rzędzie, otoczone coraz większymi kwadratami, i dwie puste ćwiartki.
-
-Source c9d409f
-Źródło c9d409f
-
-@A sparse supply of even squares
-Oszczędny zapas parzystych kwadratów
-
-Different squares with odd sides never tile the plane without help from even ones. How many even squares must be added? One very thin set works for every infinite set of odd squares. Up to x it has little more than (log x)³ members.
-Same różne kwadraty o nieparzystych bokach nigdy nie pokryją płaszczyzny bez pomocy parzystych. Ile parzystych trzeba dodać? Jeden bardzo rzadki zbiór działa dla każdego nieskończonego zbioru nieparzystych kwadratów. Do x ma on niewiele więcej niż (log x)³ elementów.
-
-The set is fixed before anyone names the odd squares, and every square is used exactly once. More even squares may be added freely. A set that works for all infinite sets of odd squares needs at least about log₂ x members up to x.
-Zbiór jest ustalony, zanim ktokolwiek poda nieparzyste kwadraty, a każdy kwadrat jest użyty dokładnie raz. Można swobodnie dodawać kolejne parzyste. Zbiór, który działa dla wszystkich nieskończonych zbiorów nieparzystych kwadratów, musi mieć do x co najmniej około log₂ x elementów.
-
-<b>Written proof, not in Lean:</b> both theorems. They use a filling lemma that is in Lean. <b>Open:</b> the right order between log x and (log x)³.
-<b>Dowód na piśmie, nie w Leanie:</b> oba twierdzenia. Korzystają z lematu o wypełnianiu, który jest w Leanie. <b>Otwarte:</b> właściwy rząd wielkości między log x a (log x)³.
-
-The odd squares form a chain, small and large in turn (bright, not to scale). The even squares fill the strips above and below it.
-Nieparzyste kwadraty tworzą łańcuch, na przemian małe i duże (jasne, bez zachowania skali). Parzyste kwadraty wypełniają pasy nad nim i pod nim.
-
-A staircase of bright squares, alternately small and large, with horizontal strips above it and vertical strips below it.
-Schody z jasnych kwadratów, na przemian małych i dużych, z poziomymi pasami powyżej i pionowymi poniżej.
 
 @The binary homology of determinantal hypertrees
 Binarne homologie determinantalnych hiperdrzew
@@ -1968,15 +1896,6 @@ Trzy ciemne punkty blokują czerwony wybór. Na prawo od każdego leży wolny pu
 Move the three dark choices to the open circles. Now the red choice is legal.
 Przesuń trzy ciemne punkty do pustych kółek. Teraz można wybrać czerwony punkt.
 
-Take n groups of 2d items. Each item clashes with at most d others. Start with any choice of one item per group without clashes. By changing one group at a time and avoiding clashes throughout, you can reach more than (d/5.973)ⁿ choices, counting the starting one.
-Mamy n grup po 2d elementów. Każdy element jest w konflikcie z co najwyżej d innymi. Zacznij od dowolnego wyboru po jednym elemencie z każdej grupy bez konfliktów. Zmieniając za każdym razem wybór w jednej grupie i stale unikając konfliktów, można dotrzeć do ponad (d/5,973)ⁿ wyborów, licząc też początkowy.
-
-The previous denominator was 6.455. The proof limits how often the same item has to help with a change elsewhere.
-Poprzedni mianownik wynosił 6,455. Dowód ogranicza liczbę sytuacji, w których ten sam element musi pomóc przy zmianie w innej grupie.
-
-<b>Lean:</b> the count given the initial bound and the agreement estimates. <b>Written proof, not in Lean:</b> the bound with denominator 5.973. <b>Computation:</b> rational bounds for the integral.
-<b>Lean:</b> wyprowadzenie wyniku z oszacowania początkowego i nierówności dla zgodności. <b>Dowód na piśmie, nie w Leanie:</b> oszacowanie z mianownikiem 5,973. <b>Obliczenia:</b> oszacowania całki za pomocą liczb wymiernych.
-
 @Projection laws on weighted row forests
 Rozkłady rzutów w ważonych lasach wierszy
 
@@ -1991,9 +1910,6 @@ Połączmy grupy, jeśli ich elementy są w konflikcie. Załóżmy, że połącz
 
 The groups we observe may lie far apart. The proof allows unequal probabilities and removes an earlier restriction on individual links.
 Obserwowane grupy mogą leżeć daleko od siebie. Dowód dopuszcza nierówne prawdopodobieństwa i usuwa wcześniejsze ograniczenie dotyczące poszczególnych połączeń.
-
-<b>Lean:</b> the recursion given local inequalities. <b>Written proof, not in Lean:</b> the forest theorem. <b>Computation:</b> an exact polynomial inequality for hidden groups.
-<b>Lean:</b> krok rekurencyjny przy założeniu lokalnych nierówności. <b>Dowód na piśmie, nie w Leanie:</b> twierdzenie o lasach. <b>Obliczenia:</b> dokładne sprawdzenie nierówności wielomianowej dla ukrytych grup.
 
 Source 4bc29f6
 Źródło 4bc29f6
@@ -2361,27 +2277,6 @@ Dla n ≥ 4 więcej niż n(n − 1)/2 wierzchołków w trzeciej grupie gwarantuj
 Source 519e294
 Źródło 519e294
 
-@Score deficits of near-perfect matchings
-Deficyty punktowe skojarzeń prawie doskonałych
-
-A square with two opposite sides highlighted.
-Kwadrat z wyróżnionymi dwoma przeciwległymi bokami.
-
-Exchange the highlighted edges for the other pair. Every vertex still belongs to exactly one chosen edge.
-Zamień wyróżnione krawędzie na drugą parę. Każdy wierzchołek nadal należy do dokładnie jednej wybranej krawędzi.
-
-Give edges real scores so that every perfect matching has the same total. Remove one edge from perfection. How far can the new totals be from that common score?
-Przypisz krawędziom rzeczywiste wartości tak, by każde skojarzenie doskonałe miało tę samą sumę. O ile mogą się od niej różnić sumy dla skojarzeń o jedną krawędź mniejszych?
-
-If there are P perfect matchings and the maximum degree is D ≥ 1, the sum of squared deficits over all near-perfect matchings is at least P/(5D) times the sum of squared edge scores.
-Jeśli jest P skojarzeń doskonałych, a maksymalny stopień wynosi D ≥ 1, suma kwadratów deficytów wszystkich skojarzeń prawie doskonałych jest co najmniej równa sumie kwadratów wartości krawędzi pomnożonej przez P/(5D).
-
-<b>Written proof, not in Lean:</b> the dependence on maximum degree is optimal up to a constant.
-<b>Dowód na piśmie, nie w Leanie:</b> zależność od maksymalnego stopnia jest optymalna z dokładnością do stałego czynnika.
-
-Source d368953
-Źródło d368953
-
 @Races between order patterns
 Wyścigi wzorców porządkowych
 
@@ -2511,27 +2406,6 @@ Dowód pisemny. Osobny program sprawdza cztery ostre nierówności za pomocą ar
 Source 8b68f6f
 Źródło 8b68f6f
 
-@Five tests for counting independent choices in four rows
-Pięć testów dla liczby niezależnych wyborów z czterech rzędów
-
-Three disjoint squares on pairs of rows 02, 03 and 23, with four isolated vertices in row 1.
-Trzy rozłączne kwadraty na parach rzędów 02, 03 i 23 oraz cztery izolowane wierzchołki w rzędzie 1.
-
-The fifth graph tests the coefficient of missing edges. The numbers identify the rows.
-Piąty graf sprawdza współczynnik przy liczbie brakujących krawędzi. Cyfry oznaczają rzędy.
-
-Choose one item from each of four rows of four. Each item clashes with at most two items in other rows. Which lower bounds on the number of choices without clashes hold for every such arrangement?
-Z każdego z czterech rzędów po cztery elementy wybieramy jeden. Każdy element koliduje z co najwyżej dwoma elementami z innych rzędów. Jakie dolne ograniczenia liczby wyborów bez kolizji obowiązują dla każdego takiego układu?
-
-For the five coefficients in inequality (1), testing five explicit graphs suffices. Every smaller collection misses at least one invalid inequality.
-Dla pięciu współczynników z nierówności (1) wystarczy sprawdzić pięć wskazanych grafów. Każdy mniejszy zestaw przepuszcza przynajmniej jedną fałszywą nierówność.
-
-Lean covers the counting identity, all bounds, the five examples, the exact coefficient region and minimality.
-Lean obejmuje wzór na liczbę wyborów, wszystkie oszacowania, pięć przykładów, dokładny obszar współczynników i minimalność zestawu.
-
-Source ebdccf7
-Źródło ebdccf7
-
 @How long until the first memory word?
 Jak długie jest najkrótsze słowo pamięci?
 
@@ -2556,26 +2430,11 @@ Source 55f17cd
 Lean ring formulas
 Wzory dla pierścienia w Leanie
 
-@A sixth test for weighted choices in four rows
-Szósty test dla ważonych wyborów z czterech rzędów
-
 Six disjoint groups of four vertices, each with all six edges.
 Sześć rozłącznych grup po cztery wierzchołki, w każdej wszystkie sześć krawędzi.
 
 The sixth test has six cliques. Each clique contains one label of mass 1/3 from each row.
 Szósty test składa się z sześciu klik. Każda zawiera po jednej etykiecie o masie 1/3 z każdego rzędu.
-
-Allow two kinds of labels in four rows of mass two. Labels of mass 1/2 have at most two conflicts each. Labels of mass 1/3 form disjoint four-cliques. There are no conflicts between the two kinds.
-W czterech rzędach o masie dwa dopuszczamy dwa rodzaje etykiet. Etykiety o masie 1/2 mają po najwyżej dwa konflikty. Etykiety o masie 1/3 tworzą rozłączne kliki po cztery wierzchołki. Między rodzajami nie ma konfliktów.
-
-Five tests miss an invalid bound. Adding the system of six cliques decides the whole six-parameter family. When both kinds occur, the corrected bound has an additional sharp margin of 5/24.
-Pięć testów przepuszcza fałszywe oszacowanie. Po dodaniu układu sześciu klik można rozstrzygnąć całą rodzinę nierówności o sześciu parametrach. Gdy występują oba rodzaje etykiet, poprawione ograniczenie można zwiększyć dokładnie o 5/24.
-
-Lean covers the weighted identities, both finite searches, sharpness and minimality for the specified class.
-Lean obejmuje tożsamości ważone, oba skończone przeglądy, ostrość i minimalność dla opisanej klasy.
-
-Source fd4e956
-Źródło fd4e956
 
 @Euler parity of induced subcomplexes
 Parzystość charakterystyki Eulera podkompleksów indukowanych
@@ -2852,3 +2711,78 @@ halin.py
 
 check_halin.py
 check_halin.py
+
+Take n groups of 2d items. Each item clashes with at most d others. Start with any choice of one item per group without clashes. By changing one group at a time and avoiding clashes throughout, you can reach more than (d/4.71)ⁿ choices, counting the starting one.
+Weźmy n grup po 2d elementów. Każdy element koliduje z co najwyżej d innymi. Zacznij od dowolnego bezkolizyjnego wyboru po jednym elemencie z każdej grupy. Zmieniając po jednej grupie i stale unikając kolizji, można dojść do ponad (d/4,71)ⁿ wyborów, licząc początkowy.
+
+The first edition had 5.973 in place of 4.71. The proof measures how often the choices agree with a fixed one. Changes that need up to three helpers in other groups keep this number under control.
+W pierwszym wydaniu było 5,973 zamiast 4,71. Dowód mierzy, jak często wybory zgadzają się z jednym ustalonym. Kontrolują to zmiany, które wymagają najwyżej trzech pomocników w innych grupach.
+
+<b>Lean:</b> the bound for every closed family and for all choices. <b>Written proof, not in Lean:</b> the version with weights. <b>Open:</b> the conjectured count 2dⁿ.
+<b>Lean:</b> oszacowanie dla każdej rodziny zamkniętej na takie zmiany i dla wszystkich wyborów. <b>Dowód na piśmie, nie w Leanie:</b> wersja z wagami. <b>Otwarte:</b> przypuszczalna liczba 2dⁿ.
+
+Source 3c4a711
+Źródło 3c4a711
+
+First edition
+Pierwsze wydanie
+
+@Six tests decide weighted choices in four rows
+Sześć testów rozstrzyga o ważonych wyborach z czterech rzędów
+
+Four rows of labels have total mass two each. Labels of mass 1/2 have at most two conflicts each, and labels of mass 1/3 form disjoint four-cliques. Which linear corrections, in six statistics, can be added to the lower bound for the mass of choices of one label per row without conflicts? Six explicit systems test every one, and no smaller collection does.
+Każdy z czterech rzędów etykiet ma łączną masę dwa. Etykiety o masie 1/2 mają po najwyżej dwa konflikty, a etykiety o masie 1/3 tworzą rozłączne kliki po cztery wierzchołki. Jakie poprawki liniowe, zależne od sześciu statystyk, można dodać do dolnego ograniczenia masy wyborów po jednej etykiecie z rzędu bez konfliktów? Każdą z nich sprawdza sześć podanych układów i nie wystarcza do tego żaden mniejszy zestaw.
+
+Without cliques, five tests decide the five remaining coefficients. When both kinds of labels occur, the bound has an additional sharp margin of 5/24. The paper finds all cases of equality.
+Bez klik pięć testów rozstrzyga o pięciu pozostałych współczynnikach. Gdy występują oba rodzaje etykiet, ograniczenie można zwiększyć dokładnie o 5/24. Praca podaje wszystkie przypadki równości.
+
+<b>Lean:</b> both sets of tests, their minimality, the bound with its margin, and equality in the cases given. <b>Written proof, not in Lean:</b> that mixed systems have no other case of equality, and equality after splitting labels.
+<b>Lean:</b> oba zestawy testów, ich minimalność, ograniczenie wraz z zapasem oraz równość w podanych przypadkach. <b>Dowód na piśmie, nie w Leanie:</b> że w układach mieszanych nie ma innych przypadków równości, oraz równość po podziale etykiet.
+
+Source 697464e
+Źródło 697464e
+
+<b>Lean:</b> the forest theorem, by a different proof. <b>Written proof, not in Lean:</b> the proof in the paper with its lemmas, and the consequence for generating functions. <b>Computation:</b> an exact polynomial inequality for hidden groups.
+<b>Lean:</b> twierdzenie o lasach, innym dowodem. <b>Dowód na piśmie, nie w Leanie:</b> dowód z pracy wraz z lematami oraz wniosek dla funkcji tworzących. <b>Obliczenia:</b> dokładne sprawdzenie nierówności wielomianowej dla ukrytych grup.
+
+@Odd squares among the even ones
+Nieparzyste kwadraty wśród parzystych
+
+Take one square of every even side and add some odd ones, all different. When can they tile the plane without gaps? With one, with three or with infinitely many odd squares, always. With two, never. With an even number of them, only if they can be divided into two groups with the same sum of sides.
+Weźmy po jednym kwadracie o każdym parzystym boku i dodajmy kilka różnych kwadratów o bokach nieparzystych. Kiedy można nimi wypełnić płaszczyznę bez luk? Gdy nieparzystych jest jeden, trzy lub nieskończenie wiele, zawsze. Gdy są dwa, nigdy. Gdy jest ich parzyście wiele, tylko wtedy, gdy można je podzielić na dwie grupy o równych sumach boków.
+
+All but finitely many sets of five odd squares are possible. The results answer two questions of Berkoff, Henle, McDonough and Wesolowski and prove their conjecture that every number of odd squares except two occurs. If there are infinitely many odd squares, one fixed and very thin set of even ones is enough, with little more than (log x)³ members up to x. In a rectangle, three odd squares a &lt; b &lt; c need a gap between a and b of the order of the square root of c.
+Pięć nieparzystych kwadratów można dobrać dowolnie, poza skończenie wieloma wyjątkami. Wyniki odpowiadają na dwa pytania Berkoffa, Henle’a, McDonough i Wesolowskiego i dowodzą ich hipotezy, że możliwa jest każda liczba nieparzystych kwadratów oprócz dwóch. Gdy nieparzystych jest nieskończenie wiele, wystarcza jeden ustalony, bardzo rzadki zbiór parzystych, który do x ma niewiele więcej niż (log x)³ elementów. W prostokącie trzy nieparzyste kwadraty a &lt; b &lt; c wymagają odstępu między a i b rzędu pierwiastka z c.
+
+<b>Lean:</b> the case of three odd squares in the plane, the condition for rectangles, a lower bound for the number of exceptions, and the two filling theorems on which everything rests. <b>Written proof, not in Lean:</b> all other statements. <b>Open:</b> whether any set with an odd number of odd squares is impossible.
+<b>Lean:</b> przypadek trzech nieparzystych kwadratów na płaszczyźnie, warunek dla prostokątów, dolne ograniczenie liczby wyjątków i dwa twierdzenia o wypełnianiu, na których wszystko się opiera. <b>Dowód na piśmie, nie w Leanie:</b> wszystkie pozostałe stwierdzenia. <b>Otwarte:</b> czy jakikolwiek układ nieparzyście wielu nieparzystych kwadratów jest niemożliwy.
+
+Source 9acf1a4
+Źródło 9acf1a4
+
+@Fluctuations of random independent sets and matchings
+Wahania losowych zbiorów niezależnych i skojarzeń
+
+Five copies of a path on three vertices, one for each independent set.
+Pięć kopii ścieżki na trzech wierzchołkach, po jednej na każdy zbiór niezależny.
+
+Draw a set of vertices with no two neighbours, each set with weight equal to the product of the weights of its vertices. Suppose that adding a vertex always moves a statistic by at least one, in a direction that belongs to the vertex. Then the variance is at least a sum of one simple term per vertex. Equality holds exactly when the graph is a disjoint union of complete graphs and the statistic adds a fixed unit step for each chosen vertex, the same one within a component.
+Wylosuj zbiór wierzchołków, z których żadne dwa nie sąsiadują. Waga zbioru jest iloczynem wag jego wierzchołków. Załóżmy, że dołączenie wierzchołka zawsze przesuwa badaną wielkość co najmniej o jeden w kierunku przypisanym temu wierzchołkowi. Wtedy wariancja jest nie mniejsza niż suma prostych składników, po jednym na wierzchołek. Równość zachodzi dokładnie wtedy, gdy graf jest rozłączną sumą grafów pełnych, a statystyka dodaje za każdy wybrany wierzchołek ustalony krok jednostkowy, wspólny dla całej składowej.
+
+Steps of different sizes are allowed as long as their squares differ by a factor of at most two, and two is the exact limit. For arbitrary scores the bound holds precisely on graphs without an induced claw. With a corrected denominator it holds on every graph. Random matchings are a special case. When all perfect matchings have the same score, matchings with one edge missing must miss that score by a definite amount on average.
+Kroki mogą mieć różną wielkość, o ile ich kwadraty różnią się najwyżej dwukrotnie. Liczby dwa nie da się zwiększyć. Dla dowolnych wag punktowych oszacowanie zachodzi dokładnie w grafach bez indukowanego pazura. Po poprawieniu mianownika jest prawdziwe w każdym grafie. Losowe skojarzenia są przypadkiem szczególnym. Jeśli wszystkie skojarzenia doskonałe mają ten sam wynik, to skojarzenia bez jednej krawędzi muszą średnio odbiegać od niego o określoną wartość.
+
+<b>Lean:</b> equal steps, claw-free graphs, the corrected bound, the size, the mean, the partition function and the two largest sizes, with all cases of equality. <b>Written proof, not in Lean:</b> the exact ratio two, with an integer interval computation, and matchings with one edge missing.
+<b>Lean:</b> równe kroki, grafy bez pazura, poprawione oszacowanie, liczebność, średnia, suma statystyczna i dwie największe liczebności, wraz ze wszystkimi przypadkami równości. <b>Dowód na piśmie, nie w Leanie:</b> dokładny stosunek dwa, z obliczeniem na przedziałach całkowitoliczbowych, oraz skojarzenia bez jednej krawędzi.
+
+Source 5baed44
+Źródło 5baed44
+
+The papers on <a>three odd tiles</a> and on <a>a sparse supply of even squares</a> are now together in <a>Odd squares among the even ones</a>.
+Prace o <a>trzech nieparzystych kwadratach</a> i o <a>oszczędnym zapasie parzystych kwadratów</a> są teraz razem w pracy <a>Nieparzyste kwadraty wśród parzystych</a>.
+
+<a>Five tests</a> and the <a>first paper on a sixth test</a> are now together in <a>Six tests decide weighted choices in four rows</a>. The coverage reports on <a>five</a> and <a>six tests</a> describe these earlier papers.
+<a>Pięć testów</a> i <a>pierwsza praca o szóstym teście</a> są teraz razem w pracy <a>Sześć testów rozstrzyga o ważonych wyborach z czterech rzędów</a>. Opisy zakresu weryfikacji dla <a>pięciu</a> i <a>sześciu testów</a> dotyczą tych wcześniejszych prac.
+
+The papers on <a>the variance of the size</a>, on <a>other statistics</a> and on <a>score deficits of matchings</a> are now together in <a>Fluctuations of random independent sets and matchings</a>.
+Prace o <a>wariancji liczebności</a>, o <a>innych statystykach</a> i o <a>deficytach punktowych skojarzeń</a> są teraz razem w pracy <a>Wahania losowych zbiorów niezależnych i skojarzeń</a>.

@@ -85,28 +85,16 @@ const catalogue = {
       "context": "For example, the first eleven squares have total area 506, which factors as 22 × 23. Even an exact area match says nothing about whether edges and corners can be made to fit. Partitioning the sizes adds another constraint. No size may be shared between the rectangles."
     },
     {
-      "slug": "three-odd-tiles",
-      "title": "Three odd tiles",
+      "slug": "odd-squares",
+      "title": "Odd squares among the even ones",
       "group": "tiles",
-      "claim": "Take any three different odd numbers. The squares with these sides, together with one square of every even side, tile the whole plane without gaps or overlaps. This answers a question of Berkoff, Henle, McDonough and Wesolowski.",
-      "status": "<b>Lean:</b> the tiling of the plane, the condition for rectangles, and a lower bound for the number of exceptions. <b>Written proof, not in Lean:</b> that a large enough gap between a and b always suffices.",
-      "source": "https://github.com/Sinity/tilings/blob/c9d409fdbc01bb7d77bbdbe51a78282b34ecd359/Check/ThreeOddTiles.lean",
+      "claim": "Take one square of every even side and add some odd ones, all different. When can they tile the plane without gaps? With one, with three or with infinitely many odd squares, always. With two, never. With an even number of them, only if they can be divided into two groups with the same sum of sides.",
+      "status": "<b>Lean:</b> the case of three odd squares in the plane, the condition for rectangles, a lower bound for the number of exceptions, and the two filling theorems on which everything rests. <b>Written proof, not in Lean:</b> all other statements. <b>Open:</b> whether any set with an odd number of odd squares is impossible.",
+      "source": "https://github.com/Sinity/tilings/blob/9acf1a4bead2f4016bff02da4ab8635725a48d3c/Check/ThreeOddTiles.lean",
       "lean": true,
-      "pdf": "../papers/three-odd-tiles.pdf",
+      "pdf": "../papers/odd-squares.pdf",
       "record": "",
       "context": "A triple is possible in a rectangle exactly when these two smaller rectangles can be cut into squares with whole-number sides, all different, also between the two. The parity no longer plays a role."
-    },
-    {
-      "slug": "sparse-evens",
-      "title": "A sparse supply of even squares",
-      "group": "tiles",
-      "claim": "Different squares with odd sides never tile the plane without help from even ones. How many even squares must be added? One very thin set works for every infinite set of odd squares. Up to x it has little more than (log x)³ members.",
-      "status": "<b>Written proof, not in Lean:</b> both theorems. They use a filling lemma that is in Lean. <b>Open:</b> the right order between log x and (log x)³.",
-      "source": "https://github.com/Sinity/tilings/blob/c9d409fdbc01bb7d77bbdbe51a78282b34ecd359/papers/sparse-even-squares/sparse-even-squares.tex",
-      "lean": false,
-      "pdf": "../papers/sparse-evens.pdf",
-      "record": "",
-      "context": "The upper bound holds for every ε &gt; 0 and large x. The strips around the chain are divided into rectangles whose sides roughly double from step to step. Only a few rectangles of each size are needed."
     },
     {
       "slug": "greedy-colours",
@@ -242,27 +230,15 @@ const catalogue = {
     },
     {
       "slug": "six-tests",
-      "title": "A sixth test for weighted choices in four rows",
+      "title": "Six tests decide weighted choices in four rows",
       "group": "choices",
-      "claim": "Allow two kinds of labels in four rows of mass two. Labels of mass 1/2 have at most two conflicts each. Labels of mass 1/3 form disjoint four-cliques. There are no conflicts between the two kinds.",
-      "status": "Lean covers the weighted identities, both finite searches, sharpness and minimality for the specified class.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/fd4e95632143f5d00fa0fb7d1f92eb4f386111af/lean-five-tests/CheckSix.lean",
+      "claim": "Four rows of labels have total mass two each. Labels of mass 1/2 have at most two conflicts each, and labels of mass 1/3 form disjoint four-cliques. Which linear corrections, in six statistics, can be added to the lower bound for the mass of choices of one label per row without conflicts? Six explicit systems test every one, and no smaller collection does.",
+      "status": "<b>Lean:</b> both sets of tests, their minimality, the bound with its margin, and equality in the cases given. <b>Written proof, not in Lean:</b> that mixed systems have no other case of equality, and equality after splitting labels.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/697464e0eff5725f6256143c58f73e04ef3abe51/lean-five-tests",
       "lean": true,
       "pdf": "../papers/six-tests.pdf",
       "record": "",
-      "context": "The old examples have no four-cliques."
-    },
-    {
-      "slug": "five-tests",
-      "title": "Five tests for counting independent choices in four rows",
-      "group": "choices",
-      "claim": "Choose one item from each of four rows of four. Each item clashes with at most two items in other rows. Which lower bounds on the number of choices without clashes hold for every such arrangement?",
-      "status": "Lean covers the counting identity, all bounds, the five examples, the exact coefficient region and minimality.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/ebdccf704786378179cccacbd4cd02531d181395/lean-five-tests/Check.lean",
-      "lean": true,
-      "pdf": "../papers/five-tests.pdf",
-      "record": "",
-      "context": "Each of five proposed inequalities fails on its own example."
+      "context": "Without cliques, each of five proposed inequalities fails on its own example. No graph can refute two of these particular inequalities. A collection of four graphs must therefore miss at least one."
     },
     {
       "slug": "four-rows",
@@ -412,21 +388,21 @@ const catalogue = {
       "slug": "helper-bounds",
       "title": "Counting independent transversals with three helpers",
       "group": "choices",
-      "claim": "Take n groups of 2d items. Each item clashes with at most d others. Start with any choice of one item per group without clashes. By changing one group at a time and avoiding clashes throughout, you can reach more than (d/5.973)ⁿ choices, counting the starting one.",
-      "status": "<b>Lean:</b> the count given the initial bound and the agreement estimates. <b>Written proof, not in Lean:</b> the bound with denominator 5.973. <b>Computation:</b> rational bounds for the integral.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/lean-energy/Bounds",
+      "claim": "Take n groups of 2d items. Each item clashes with at most d others. Start with any choice of one item per group without clashes. By changing one group at a time and avoiding clashes throughout, you can reach more than (d/4.71)ⁿ choices, counting the starting one.",
+      "status": "<b>Lean:</b> the bound for every closed family and for all choices. <b>Written proof, not in Lean:</b> the version with weights. <b>Open:</b> the conjectured count 2dⁿ.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/3c4a71198bcc3105698abd3d1a4d320bfa377ee1/lean-helper-bounds",
       "lean": true,
       "pdf": "../papers/helper-bounds.pdf",
       "record": "",
-      "context": "This is the factor gained over the previous general bound. Each extra group multiplies the gain by about 1.08."
+      "context": "This is the factor gained over the agreement method. Each extra group multiplies the gain by about 1.37."
     },
     {
       "slug": "forest-laws",
       "title": "Projection laws on weighted row forests",
       "group": "choices",
       "claim": "Join groups whenever their items clash. Suppose these links form no cycle. With 2d items per group and at most d clashes per item, one sampling rule gives legal choices whose independent draws agree on any k specified groups with probability at most 1/(2d<sup>k</sup>) for k ≥ 1.",
-      "status": "<b>Lean:</b> the recursion given local inequalities. <b>Written proof, not in Lean:</b> the forest theorem. <b>Computation:</b> an exact polynomial inequality for hidden groups.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/lean-energy/Bounds",
+      "status": "<b>Lean:</b> the forest theorem, by a different proof. <b>Written proof, not in Lean:</b> the proof in the paper with its lemmas, and the consequence for generating functions. <b>Computation:</b> an exact polynomial inequality for hidden groups.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/627dae69319a5406738d8e715da2ea538a1f1b10/lean-forest-law",
       "lean": true,
       "pdf": "../papers/forest-laws.pdf",
       "record": "",
@@ -1177,16 +1153,16 @@ const catalogue = {
       "context": "The loss is measured in nats per prediction. The numbers 40 and 2 are not claimed to be best possible. What matters is that the bound does not depend on the kernel in any other way."
     },
     {
-      "slug": "variance",
-      "title": "A degree-sequence lower bound for hard-core variance",
+      "slug": "fluctuations",
+      "title": "Fluctuations of random independent sets and matchings",
       "group": "independent-sets",
-      "claim": "Each vertex contributes a term that depends on its weight and the weights of its neighbours. Add these contributions to bound the variance of the count. Equality holds exactly when the vertices of positive weight form a disjoint union of complete graphs.",
-      "status": "<b>Lean</b> checks the bounds for nonnegative weights and for equal weights and their equality cases. The convexity and semidefinite reformulations and numerical examples are outside this formalization.",
-      "source": "https://github.com/Sinity/independent-sets/blob/f72c083b7bad0c16f8a883c79aa3f5824d6d4741/IndependentSets/HardCoreVariance.lean",
+      "claim": "Draw a set of vertices with no two neighbours, each set with weight equal to the product of the weights of its vertices. Suppose that adding a vertex always moves a statistic by at least one, in a direction that belongs to the vertex. Then the variance is at least a sum of one simple term per vertex. Equality holds exactly when the graph is a disjoint union of complete graphs and the statistic adds a fixed unit step for each chosen vertex, the same one within a component.",
+      "status": "<b>Lean:</b> equal steps, claw-free graphs, the corrected bound, the size, the mean, the partition function and the two largest sizes, with all cases of equality. <b>Written proof, not in Lean:</b> the exact ratio two, with an integer interval computation, and matchings with one edge missing.",
+      "source": "https://github.com/Sinity/independent-sets/tree/5baed44f6a68640a3a40e7e057ffb602741bf4d8/fluctuations",
       "lean": true,
-      "pdf": "../papers/hard-core-variance.pdf",
+      "pdf": "../papers/fluctuations.pdf",
       "record": "",
-      "context": "List the independent sets of a three-vertex path. The empty set, three singletons and the two endpoints have sizes 0, 1, 1, 1 and 2. At unit activity these are equiprobable. The exact variance comes directly from those five numbers."
+      "context": "Here x(N[v]) sums the activities of v and its neighbours. Give all three vertices of a path activity one. Each of the five sets in the figure then has probability 1/5. Their sizes are 0, 1, 1, 1, 2. Count the vertices they cover instead, including neighbours, and the list becomes 0, 2, 3, 2, 3."
     },
     {
       "slug": "twin-free-cliques",
@@ -1235,30 +1211,6 @@ const catalogue = {
       "pdf": "../papers/fixed-size-nine.pdf",
       "record": "",
       "context": "Let a(k) count independent sets of size k. Each larger set of size k + 1 can lose any one vertex, so it accounts for exactly k + 1 extensions."
-    },
-    {
-      "slug": "matching-scores",
-      "title": "Score deficits of near-perfect matchings",
-      "group": "independent-sets",
-      "claim": "Give edges real scores so that every perfect matching has the same total. Remove one edge from perfection. How far can the new totals be from that common score?",
-      "status": "<b>Written proof, not in Lean:</b> the dependence on maximum degree is optimal up to a constant.",
-      "source": "https://github.com/Sinity/independent-sets/blob/d36895379ff687fa77749bf9df8e26fc9f3c67dd/matching-scores/matching-scores.tex",
-      "lean": false,
-      "pdf": "../papers/matching-scores.pdf",
-      "record": "",
-      "context": "Give each side of the square one point. There are two perfect matchings and two edges to remove from each. Each of the four remaining single edges scores one point below perfection."
-    },
-    {
-      "slug": "statistics",
-      "title": "Variance bounds for statistics of a random independent set",
-      "group": "independent-sets",
-      "claim": "Replace the size of a random independent set by a statistic f, possibly nonlinear or vector-valued. If each vertex has a fixed direction along which inserting it always moves f by at least one, the same lower bound on the variance holds.",
-      "status": "<b>Lean:</b> the unit bound, the covariance result, both characterizations and the bound for random matchings, with the equality cases. <b>Written proof, not in Lean:</b> on general graphs the bound can fail once the squared scores differ by more than a factor of 2.",
-      "source": "https://github.com/Sinity/independent-sets/blob/031d167674eba1d6d618bc34a96a60753b82e218/statistics/Statistics/Theorems.lean",
-      "lean": true,
-      "pdf": "../papers/statistics.pdf",
-      "record": "",
-      "context": "Here x(N[v]) sums the activities of v and its neighbours. Give all three vertices of a path activity one. Each of the five sets in the figure then has probability 1/5. Their sizes are 0, 1, 1, 1, 2. Count the vertices they cover instead, including neighbours, and the list becomes 0, 2, 3, 2, 3."
     },
     {
       "slug": "lorentzian-colourings",

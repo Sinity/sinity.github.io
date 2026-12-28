@@ -119,8 +119,8 @@ The middle vertex is different
 Środkowy wierzchołek ma inną rolę
 Var |I| ≥ Σᵥ xᵥ / (1 + sᵥ)²
 Var |I| ≥ Σᵥ xᵥ / (1 + sᵥ)²
-Here sᵥ includes vertex v itself and all its neighbours. A single high-degree vertex need not weaken every term in the estimate. On the three-vertex path at unit weight the two endpoints each contribute 1/9, the centre contributes 1/16. Switch from size to the number of vertices covered, or score the centre −1 and each endpoint +1. The <a href="#statistics">same lower bound</a> works for all three statistics.
-Suma sᵥ obejmuje sam wierzchołek v i jego sąsiadów. Jeden wierzchołek o dużym stopniu nie musi osłabiać każdego składnika oszacowania. Na ścieżce z trzema wierzchołkami i wagami jeden każdy koniec wnosi 1/9, a środek 1/16. Zamiast rozmiaru policz pokryte wierzchołki albo przypisz środkowi −1, a końcom po +1. <a href="#statistics">Ta sama dolna granica</a> działa dla wszystkich trzech statystyk.
+Here sᵥ includes vertex v itself and all its neighbours. A single high-degree vertex need not weaken every term in the estimate. On the three-vertex path at unit weight the two endpoints each contribute 1/9, the centre contributes 1/16. Switch from size to the number of vertices covered, or score the centre −1 and each endpoint +1. The <a href="#fluctuations">same lower bound</a> works for all three statistics.
+Suma sᵥ obejmuje sam wierzchołek v i jego sąsiadów. Jeden wierzchołek o dużym stopniu nie musi osłabiać każdego składnika oszacowania. Na ścieżce z trzema wierzchołkami i wagami jeden każdy koniec wnosi 1/9, a środek 1/16. Zamiast rozmiaru policz pokryte wierzchołki albo przypisz środkowi −1, a końcom po +1. <a href="#fluctuations">Ta sama dolna granica</a> działa dla wszystkich trzech statystyk.
 Select Size and set the weight of the centre to zero on the path. The endpoints are now independent coin flips. The lower bound becomes exact. Close the triangle with all three weights positive and it becomes exact again, for a different reason. You can pick at most one vertex.
 Wybierz Rozmiar i ustaw wagę środka ścieżki na zero. Końce odpowiadają teraz niezależnym rzutom monetą. Dolne ograniczenie staje się dokładne. Domknij trójkąt przy wszystkich wagach dodatnich. Znów zachodzi równość, tym razem dlatego, że można wybrać najwyżej jeden wierzchołek.
 For size, the exact equality condition looks only at vertices with positive weight. Each connected component they induce must be a clique.
@@ -157,8 +157,8 @@ gain
 <strong>Co daje mniejszy mianownik?</strong>
 Compare the three general estimates on a logarithmic scale. Each bar shows the base-ten logarithm of a bound. A difference of one on this scale is a factor of ten. Both the vertical gap and the row count matter.
 Porównaj trzy ogólne oszacowania w skali logarytmicznej. Wykres przedstawia logarytm dziesiętny dolnego ograniczenia. Różnica o jeden oznacza mnożnik dziesięć. Znaczenie ma zarówno odległość między wynikami, jak i liczba wierszy.
-The <a href="#energy-transversals">agreement method</a> gave 6.455 in the denominator. Lean verifies a variant with 6.5. The <a href="#helper-bounds">three-helper argument</a> gives 5.973 with exact integration. The comparison omits improvements for individual degrees.
-W <a href="#energy-transversals">metodzie zgodności</a> mianownik wynosił 6,455. W Leanie sprawdzono wariant z 6,5. <a href="#helper-bounds">Dowód z trzema pomocnikami</a> daje 5,973 dzięki dokładnemu całkowaniu. Porównanie pomija ulepszenia dla poszczególnych stopni.
+The <a href="#energy-transversals">agreement method</a> gave 6.455 in the denominator. Lean verifies a variant with 6.5. The <a href="#helper-bounds">three-helper argument</a> gives 4.71, also in Lean. The comparison omits improvements for individual degrees.
+W <a href="#energy-transversals">metodzie zgodności</a> mianownik wynosił 6,455. W Leanie sprawdzono wariant z 6,5. <a href="#helper-bounds">Dowód z trzema pomocnikami</a> daje 4,71, także w Leanie. Porównanie pomija ulepszenia dla poszczególnych stopni.
 
 extend
 <strong>What happens when the size is fixed?</strong>
