@@ -1146,7 +1146,7 @@ const catalogue = {
       "group": "independent-sets",
       "claim": "Draw a set of vertices with no two neighbours, each set with weight equal to the product of the weights of its vertices. Suppose that adding a vertex always moves a statistic by at least one, in a direction that belongs to the vertex. Then the variance is at least a sum of one simple term per vertex. Equality holds exactly when the graph is a disjoint union of complete graphs and the statistic adds a fixed unit step for each chosen vertex, the same one within a component.",
       "status": "<b>Lean:</b> equal steps, claw-free graphs, the corrected bound, the size, the mean, the partition function and the two largest sizes, with all cases of equality. <b>Written proof, not in Lean:</b> the exact ratio two, with an integer interval computation, and matchings with one edge missing.",
-      "source": "https://github.com/Sinity/independent-sets/tree/5baed44f6a68640a3a40e7e057ffb602741bf4d8/fluctuations",
+      "source": "https://github.com/Sinity/independent-sets/tree/2bd458650b299b1823037514a5dc8b7ffb927125/fluctuations",
       "lean": true,
       "pdf": "../papers/fluctuations.pdf",
       "record": "",

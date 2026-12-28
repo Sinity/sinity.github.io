@@ -161,8 +161,8 @@
   },
   "fluctuations": {
     "level": "partial",
-    "sha256": "e57745c32096712db377a8dcf0a8a90c3074548b57e518c64783ab82b145cf31",
-    "source": "https://github.com/Sinity/independent-sets/tree/5baed44f6a68640a3a40e7e057ffb602741bf4d8/fluctuations"
+    "sha256": "e543e9acc1432d37c9e0da98ff4796b10d4657a812e4a07b690f1f9908ef4179",
+    "source": "https://github.com/Sinity/independent-sets/tree/2bd458650b299b1823037514a5dc8b7ffb927125/fluctuations"
   },
   "soft-ring": {
     "level": "partial",

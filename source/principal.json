@@ -295,7 +295,7 @@
     "evidence": "Lean: the case of three odd squares in the plane, the condition for rectangles, a lower bound for the number of exceptions, and the two filling theorems on which everything rests. Written proof, not in Lean: all other statements. Open: whether any set with an odd number of odd squares is impossible."
   },
   "fluctuations": {
-    "sha256": "e57745c32096712db377a8dcf0a8a90c3074548b57e518c64783ab82b145cf31",
+    "sha256": "e543e9acc1432d37c9e0da98ff4796b10d4657a812e4a07b690f1f9908ef4179",
     "level": "main-proved",
     "evidence": "Lean: equal steps, claw-free graphs, the corrected bound, the size, the mean, the partition function and the two largest sizes, with all cases of equality. Written proof, not in Lean: the exact ratio two, with an integer interval computation, and matchings with one edge missing."
   },

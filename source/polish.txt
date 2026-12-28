@@ -2742,8 +2742,8 @@ Kroki mogą mieć różną wielkość, o ile ich kwadraty różnią się najwyż
 <b>Lean:</b> equal steps, claw-free graphs, the corrected bound, the size, the mean, the partition function and the two largest sizes, with all cases of equality. <b>Written proof, not in Lean:</b> the exact ratio two, with an integer interval computation, and matchings with one edge missing.
 <b>Lean:</b> równe kroki, grafy bez pazura, poprawione oszacowanie, liczebność, średnia, suma statystyczna i dwie największe liczebności, wraz ze wszystkimi przypadkami równości. <b>Dowód na piśmie, nie w Leanie:</b> dokładny stosunek dwa, z obliczeniem na przedziałach całkowitoliczbowych, oraz skojarzenia bez jednej krawędzi.
 
-Source 5baed44
-Źródło 5baed44
+Source 2bd4586
+Źródło 2bd4586
 
 The papers on <a>three odd tiles</a> and on <a>a sparse supply of even squares</a> are now together in <a>Odd squares among the even ones</a>.
 Prace o <a>trzech nieparzystych kwadratach</a> i o <a>oszczędnym zapasie parzystych kwadratów</a> są teraz razem w pracy <a>Nieparzyste kwadraty wśród parzystych</a>.
