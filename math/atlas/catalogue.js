@@ -301,18 +301,6 @@ const catalogue = {
       "context": "This is the factor gained over the agreement method. Each extra group multiplies the gain by about 1.37."
     },
     {
-      "slug": "forest-laws",
-      "title": "Projection laws on weighted row forests",
-      "group": "choices",
-      "claim": "Join groups whenever their items clash. Suppose these links form no cycle. With 2d items per group and at most d clashes per item, one sampling rule gives legal choices whose independent draws agree on any k specified groups with probability at most 1/(2d<sup>k</sup>) for k ≥ 1.",
-      "status": "<b>Lean:</b> the forest theorem, by a different proof. <b>Written proof, not in Lean:</b> the proof in the paper with its lemmas, and the consequence for generating functions. <b>Computation:</b> an exact polynomial inequality for hidden groups.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/627dae69319a5406738d8e715da2ea538a1f1b10/lean-forest-law",
-      "lean": true,
-      "pdf": "../papers/forest-laws.pdf",
-      "record": "",
-      "context": "Pick two groups at opposite ends of a path. Each has four items. The chance of matching at both ends in two independent draws is at most 1/8."
-    },
-    {
       "slug": "energy-transversals",
       "title": "Minimizing agreements between independent transversals",
       "group": "choices",
@@ -325,52 +313,28 @@ const catalogue = {
       "context": "Draw a legal choice τ at random and let σ be the legal choice for which V is smallest. This σ agrees with τ as rarely as possible. Every legal change of σ then makes V larger or keeps it equal. That is a strong condition, and it can be used for one, two or three rows at a time."
     },
     {
-      "slug": "projection-laws",
+      "slug": "one-law",
       "title": "One law for every projection of an independent transversal",
       "group": "choices",
-      "claim": "Take one item from each group of 2d, avoiding clashes. Each item clashes with at most d others, all in a single other group that can depend on the item. There is a way to draw a legal choice so that two independent draws agree on any s specified groups with probability at most 1/(2d<sup>s</sup>). The same rule works for every nonempty set of groups.",
-      "status": "<b>Lean:</b> the splitting of a coupling on two groups in Lemma 3. <b>Written proofs, not in Lean:</b> the full construction, attachment, second proof by rank and sharpness of the exponent 2.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/lean-energy/ProjectionSplit",
+      "claim": "Take one item from each group of 2d. Each item clashes with at most d others. We look for one random rule such that two independent draws agree on any s given groups with probability at most 1/(2d<sup>s</sup>), for all sets of groups at once. Such a rule exists if the graph of the groups is a forest, if the clashes of each item lie in one other group, if d = 2 and the graph of the groups is a cactus, and if the groups form bounded blocks with forests inside and thin links between them.",
+      "status": "<b>Lean:</b> the cases of forests, cacti and blocks in full, and the splitting lemma for the second case. <b>Written proofs, not in Lean:</b> the rest of the second case, attaching systems, the general form of the block theorem and the sharpness of the exponent 2.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/066de9d91617d6bfdea6c3e43ef4b74140833d4d/lean-one-law/README.md",
       "lean": true,
-      "pdf": "../papers/projection-laws.pdf",
+      "pdf": "../papers/one-law.pdf",
       "record": "",
       "context": "Draw twice from the table. To see the same cell both times, square its probability. Adding those squares gives the chance that both groups match. To check just one group, first add along each row or each column, then square and add. That gives 1/4."
     },
     {
-      "slug": "row-orders",
-      "title": "When the next row depends on a coin",
+      "slug": "pointwise",
+      "title": "Pointwise bounds for random independent transversals",
       "group": "choices",
-      "claim": "A rule for drawing a choice without clashes visits each group of four items once. Split the group into pairs and keep one pair by a fair coin toss. It must always be possible to colour the survivors with two colours so that retained pairs and clashing pairs have opposite colours. Take one colour at random.",
-      "status": "<b>Computation:</b> a Python program checks all 2401 states on four groups. <b>Written proofs, not in Lean:</b> the sampling bound and the passage to any number of copies.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/paper/row-orders.tex",
-      "lean": false,
-      "pdf": "../papers/row-orders.pdf",
-      "record": "",
-      "context": "These are the two orders used by one successful strategy. The second group reveals the result of the first toss. The four-group calculation shows that every successful strategy has to reveal that bit, even if it uses more orders."
-    },
-    {
-      "slug": "ordered-laws",
-      "title": "Sampling independent transversals in a prescribed order",
-      "group": "choices",
-      "claim": "Choose one of four items per group in order, with at most two conflicts per item. Suppose every legal history rules out at most two options and each triple in the next group has at most five conflicts with earlier groups. Then all items can have equal chances, with no chance above 1/2 even given the earlier choices.",
-      "status": "<b>Written proof, not in Lean:</b> the extension and the infinite families. <b>Lean:</b> the two-group example and one deletion. <b>Computation:</b> exact checks of the finite cases used in the proof.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/5cc64488884f7f83a232463a132c871ebefe01b7/lean-energy/OrderedLaws",
+      "claim": "Take one item from each group of 2d. Each item clashes with at most d others. Is there a random choice without clashes in which any s given items from different groups appear together with probability at most 1/(2d<sup>s</sup>)? Not always. It exists if every item has only a small fixed share of d clashes with any single group.",
+      "status": "<b>Written proofs</b>, with exact computations for up to four groups and for the finite examples. <b>Lean</b> checks that six clashes are too many and the arithmetic of adding a group. The theorem for small shares of clashes is not in Lean.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/066de9d91617d6bfdea6c3e43ef4b74140833d4d/lean-energy/OrderedLaws",
       "lean": true,
-      "pdf": "../papers/ordered-laws.pdf",
+      "pdf": "../papers/pointwise.pdf",
       "record": "",
       "context": "The first group gives a number three times in four. On each such history the cap forces a fair choice between the two remaining items. The second star already exceeds its target of 1/4."
-    },
-    {
-      "slug": "cylinder-packing",
-      "title": "Packing and covering independent transversals by cylinders",
-      "group": "choices",
-      "claim": "A pattern fixes some choices and leaves the rest free. With four items per group and at most two conflicts per item, a pattern with j free groups can hold at most 2<sup>j</sup> selected words. Through four groups, allowing fractions of words never increases the largest packing.",
-      "status": "<b>Computation:</b> exact classification through four groups. <b>Written proof, not in Lean:</b> products and extensions. <b>Lean:</b> the cost calculation given the slice bounds.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/79928f84e3368bfa0f0cfa4269962a79724dc9a4/lean-energy/CylinderPacking",
-      "lean": true,
-      "pdf": "../papers/cylinder-packing.pdf",
-      "record": "",
-      "context": "In each exception a collection costing 62 covers every legal word at least twice. Take half of every pattern and the cost drops to 31."
     },
     {
       "slug": "johnson",
@@ -469,30 +433,6 @@ const catalogue = {
       "context": "Each of the 2ⁿ subsets can be present or absent. Without the rule there are two choices per subset. With the oddness rule the effective number of choices tends to one and a half. This is a geometric average. It does not assert that the decisions are independent."
     },
     {
-      "slug": "digits",
-      "title": "Two cyclotomic factors of the fourteenth descent set polynomial",
-      "group": "families",
-      "claim": "Suppose the binary expansion of n has exactly three ones. Then Φ₄ divides the descent set polynomial exactly for n = 14 · 2ʰ with h a nonnegative integer.",
-      "status": "<b>Lean</b> verifies the recurrence calculation and all four counts at length 14. The permutation interpretation, the other seven cases and the general classification have written proofs.",
-      "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/Histogram.lean",
-      "lean": true,
-      "pdf": "../papers/digits.pdf",
-      "record": "",
-      "context": "At a primitive fourth root of unity, opposite residues cancel in pairs."
-    },
-    {
-      "slug": "columns",
-      "title": "Why even totals win in two rows",
-      "group": "families",
-      "claim": "Fill two rows with the numbers from 1 to 2N. Compare each entry with both entries in the next column. More fillings have an even number of descents than an odd number.",
-      "status": "Written proof. Direct counts through four columns, rank counts through twelve and series checks through forty. No Lean proof.",
-      "source": "https://github.com/Sinity/odd-upper-counts/blob/9fd70452d0d90169516cecfb0b4bd1f2130f30a9/columns/columns.tex",
-      "lean": false,
-      "pdf": "../papers/columns.pdf",
-      "record": "",
-      "context": "Of the six ways to choose the two numbers on the left, just two give alternating endpoints. They are the pairs 1, 3 and 2, 4."
-    },
-    {
       "slug": "pairs",
       "title": "Which pairs of descent sets occur?",
       "group": "families",
@@ -505,14 +445,14 @@ const catalogue = {
       "context": "The number 1 is in position 3, the number 2 in position 1 and the number 3 in position 2. Reading off those positions gives the inverse."
     },
     {
-      "slug": "descent-sets",
-      "title": "How many descent sets are odd",
+      "slug": "descent-parity",
+      "title": "How often is a descent statistic odd?",
       "group": "families",
-      "claim": "Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets? Not exactly, but almost: the share tends to one half very fast as the number of ones in the binary form of n grows.",
-      "status": "<b>Lean</b> checks the recurrence for every length, the reduction to the number of one bits and the identity that removes one rank. The limit and the two fast procedures have written proofs. The value for seven ones comes from a single program.",
-      "source": "https://github.com/Sinity/odd-upper-counts/blob/143787c743a430cc704b5d517cd757c9a714b619/descents/lean/Stanley.lean",
+      "claim": "Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets?",
+      "status": "<b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. <b>Written proofs, not in Lean:</b> all main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/README.md#proof-status",
       "lean": true,
-      "pdf": "../papers/descent-sets.pdf",
+      "pdf": "../papers/descent-parity.pdf",
       "record": "",
       "context": "Here k ≥ 4 is the number of ones in the binary form of n, and N is the largest binomial coefficient in row k. So the bound falls doubly exponentially in k."
     },
@@ -539,18 +479,6 @@ const catalogue = {
       "pdf": "../papers/perfect-matchings.pdf",
       "record": "",
       "context": "Nine points can be split into three blocks of three in 280 ways. If each block is allowed with probability 2/3, the expected number of allowed splittings is 280 · (2/3)³, about 83. The theorem says that for many points no list with the degree condition falls far below this expectation, measured per point."
-    },
-    {
-      "slug": "euler",
-      "title": "Euler parity of induced subcomplexes",
-      "group": "hypertrees",
-      "claim": "Choose a subset of vertices uniformly and keep every face it contains. When is the Euler characteristic equally likely to be odd or even?",
-      "status": "<b>Lean</b> verifies the signed sums for chains and cycles of all lengths in the stated ranges. The connection to Euler characteristic and the general criteria have written proofs.",
-      "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/Triangles.lean",
-      "lean": true,
-      "pdf": "../papers/euler.pdf",
-      "record": "",
-      "context": "In the open chain the two end vertices can be chosen independently."
     },
     {
       "slug": "collapsible-hypertrees",
@@ -601,18 +529,6 @@ const catalogue = {
       "context": "This is the case of triangles, and D is the number of edges on n points. There are far more ways to cover all edges than to build a hypertree. Asking for a connected cover changes the constant by only about 0.0002."
     },
     {
-      "slug": "one-out",
-      "title": "The permanent of a random 1-out complex",
-      "group": "hypertrees",
-      "claim": "Every edge on n points picks one triangle that contains it, at random. In how many ways can you now give each picked triangle an edge of its own? Linial and Peled asked whether the local picture around a typical edge can tell. It can: it determines the logarithm of this number up to an error that is small compared with the number of edges. The same holds in higher dimensions.",
-      "status": "<b>Written proof, not in Lean:</b> the whole result. The constant has only been estimated numerically.",
-      "source": "https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/one-out.tex",
-      "lean": false,
-      "pdf": "../papers/one-out.pdf",
-      "record": "",
-      "context": "P is the number of assignments, D the number of edges. L is an average of a logarithm over the spectrum of a random tree, the limit of what one sees around an edge. For triangles the estimate is about 0.19."
-    },
-    {
       "slug": "sparse-homology",
       "title": "Torsion and finite coefficients in sparse random complexes",
       "group": "hypertrees",
@@ -625,14 +541,14 @@ const catalogue = {
       "context": "Suppose the rest of the complex fills the white star modulo 2 and no other triangle uses a gold edge. Subtract that filling from the band, take the boundary over the integers and halve the coefficients. This gives a cycle h."
     },
     {
-      "slug": "torsion",
-      "title": "The torsion of uniform hypertrees",
+      "slug": "hypertree-torsion",
+      "title": "Torsion of uniform hypertrees and permanents of 1-out complexes",
       "group": "hypertrees",
-      "claim": "A rational hypertree has no holes that rational numbers can see, but it can hide a finite group, its torsion. How large is this group? The usual random model favours hypertrees with a large group. If instead every hypertree is equally likely, the group is exponentially smaller, except with exponentially small probability.",
-      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the typical size of the group when all hypertrees are equally likely.",
-      "source": "https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/torsion.tex",
+      "claim": "Every edge on n points picks one triangle that contains it, at random. In how many ways can you now give each picked triangle an edge of its own? Linial and Peled asked whether the local picture around a typical edge gives a bound. It gives more: it determines the logarithm of this number up to an error that is small compared with the number of edges. The same constant gives the size of the finite group, the torsion, that a random hypertree hides if hypertrees with a large group are favoured in the usual way. All this holds in higher dimensions too.",
+      "status": "<b>Written proof, not in Lean:</b> the whole result. The two constants have only been estimated numerically. <b>Open:</b> the typical size of the group when all hypertrees are equally likely.",
+      "source": "https://github.com/Sinity/hypertrees/blob/5e7fcc138db3ce2c57c46d8305c230b9cc655bf3/hypertree-torsion.tex",
       "lean": false,
-      "pdf": "../papers/torsion.pdf",
+      "pdf": "../papers/hypertree-torsion.pdf",
       "record": "",
       "context": "|H| is the size of the group, and both bounds hold up to small errors in the exponent. For triangles D is the number of edges, I is about 0.173 and g about 0.00014. The gap is small, but it is multiplied by D."
     },
@@ -661,16 +577,16 @@ const catalogue = {
       "context": "After dividing the determinant columns by four, each becomes a probability distribution. The second is the product of the marginals of the first. Differentiating the difference of the powered sums at one brings down a logarithm. What remains is mutual information."
     },
     {
-      "slug": "short-memory",
-      "title": "The price of a short memory for one-dependent bits",
+      "slug": "one-dependent-memory",
+      "title": "How much memory does a one-dependent sequence need?",
       "group": "entropy",
-      "claim": "In a one-dependent sequence the past and the future become independent as soon as one bit between them is left out. Predict the next bit from the last w bits instead of the whole past. How much do you lose in the worst case? If every bit is a function of two neighbours in an independent sequence, the largest loss is about 0.3459 / w bits for large w.",
-      "status": "<b>Written proof, not in Lean:</b> all bounds. <b>Computation:</b> the numerical constant. <b>Open:</b> the best constant for all stationary one-dependent sequences.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/short-memory.tex",
-      "lean": false,
-      "pdf": "../papers/short-memory.pdf",
+      "claim": "In a one-dependent sequence the letters before and after any single place are independent. A predictor who reads all earlier letters can still gain from the distant past. How much is lost with only w reads before each guess? For n places and q letters the largest total loss is exactly ⌊n/(w + 2)⌋ · log₂ q bits.",
+      "status": "<b>Lean:</b> the exact largest loss for any alphabet, any number of reads at each place and any weights, complete. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> the constant 0.3459 with exact bounds, and finite examples. <b>Open:</b> the best constant for all stationary one-dependent bits.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/one-dependent/README.md#what-lean-proves",
+      "lean": true,
+      "pdf": "../papers/one-dependent-memory.pdf",
       "record": "",
-      "context": "The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product."
+      "context": "A guess that may use w reads owns the interval of w + 2 symbols that ends with it. Suppose that it loses something. Then this loss can be charged to all symbols of the interval, and no symbol ever pays more than its own entropy. Disjoint intervals therefore give the largest total."
     },
     {
       "slug": "extraction",
@@ -697,64 +613,16 @@ const catalogue = {
       "context": "In this example four points survive. Next time all twelve starting locations are drawn afresh."
     },
     {
-      "slug": "density",
-      "title": "Density bounds for finitely dependent hard-core processes on the line",
+      "slug": "hard-core",
+      "title": "How dense can a finitely dependent hard-core process be?",
       "group": "entropy",
-      "claim": "How dense can a stationary sequence of ones and zeros be with no consecutive ones and independence beyond a fixed range? At range two the maximum lies in [0.360423, 0.3615). At range three it lies in [0.3817, 0.4).",
-      "status": "<b>Lean</b> checks the polynomial estimates, conditional equality from recurrence inequalities and an induction step. The process constructions, finite certificates and completeness argument use written proofs and exact computations.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/521982403cf245af9ec087522a2035c8bf76e11f/density/Density.lean",
+      "claim": "Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.361275 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.",
+      "status": "<b>Lean:</b> the maximum for independent gaps, complete, and steps for the second class. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/README.md#what-lean-proves",
       "lean": true,
-      "pdf": "../papers/density.pdf",
+      "pdf": "../papers/hard-core.pdf",
       "record": "",
       "context": "At range two, knowing the first site is occupied can change the chance that the third is occupied. It cannot change the chance for the fourth."
-    },
-    {
-      "slug": "renewal",
-      "title": "The densest two-dependent hard-core renewal process",
-      "group": "entropy",
-      "claim": "Mark integers at random without marking neighbours. Require a stationary law and independence between sets of sites at least three steps apart. Can more than 1/3 of the sites be marked on average? Yes. A renewal process reaches density 0.355293425804…",
-      "status": "<b>Lean:</b> the algebraic optimum and exact gap support. <b>Written proof, not in Lean:</b> the probability argument, density curve and switches. <b>Open:</b> the maximum without renewal.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean",
-      "lean": true,
-      "pdf": "../papers/renewal.pdf",
-      "record": "",
-      "context": "Starting at a mark, look six steps ahead. Even at the optimum that site can be marked. But there must then be another mark in between."
-    },
-    {
-      "slug": "memory",
-      "title": "How long until the first memory word?",
-      "group": "entropy",
-      "claim": "A memory word makes the next letter independent of how the word was reached. For processes of finite Hankel rank, we give an exact criterion for almost every past to end with such a word.",
-      "status": "Written proof. Exact checks compare predictions, matrix ranks and pattern occurrences through length 12 for L from 3 to 12. No Lean proof.",
-      "source": "https://github.com/Sinity/words-from-lists/blob/55f17cdbb4306fca76a530568bd831ca19edc1ce/papers/memory/memory.tex",
-      "lean": false,
-      "pdf": "../papers/memory.pdf",
-      "record": "",
-      "context": "For this example, read backwards until the entire pattern is visible."
-    },
-    {
-      "slug": "one-dependent",
-      "title": "Finite memory under one-dependence and its loss under every merger",
-      "group": "entropy",
-      "claim": "Skip one letter and the past and future are independent. In one example the last three letters suffice for prediction, yet merging any two of the three symbols makes every fixed history length insufficient.",
-      "status": "<b>Written proof, not in Lean:</b> the constructions and memory bounds. <b>Computation:</b> exact finite examples.",
-      "source": "https://github.com/Sinity/words-from-lists/blob/e6c13fc26b499168d35ab8505ccd67a387306702/papers/one-dependent/one-dependent.tex",
-      "lean": false,
-      "pdf": "../papers/one-dependent.pdf",
-      "record": "",
-      "context": "To predict the next letter, compare two pasts that end in the same visible word. After a merger the word may stand for several different sequences of the original letters."
-    },
-    {
-      "slug": "fresh-reads",
-      "title": "The exact price of predicting from a few fresh reads",
-      "group": "entropy",
-      "claim": "A predictor knows the law of a random word but keeps no memory. Before each guess it may look up a few earlier symbols. How much does it lose in total compared with one that sees the whole past? The paper gives the exact largest loss for words in which the two sides of every single symbol are independent.",
-      "status": "<b>Lean</b> checks the exact value for bits with the same number of reads before each guess, and the interval packing lemma. The general case and the other two theorems have written proofs.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/FreshReads.lean",
-      "lean": true,
-      "pdf": "../papers/fresh-reads.pdf",
-      "record": "",
-      "context": "A guess that may use w reads owns the interval of w + 2 symbols that ends with it. Suppose that it loses something. Then this loss can be charged to all symbols of the interval, and no symbol ever pays more than its own entropy. Disjoint intervals therefore give the largest total."
     },
     {
       "slug": "pairs-entropy",
@@ -769,26 +637,14 @@ const catalogue = {
       "context": "D is the total dependence: how far the process is from independent bits with the same densities. I₂ adds up the information that each pair shares, and s is the sum of the variances of the bits. C is the same constant for all processes."
     },
     {
-      "slug": "remote-past",
-      "title": "The remote past of a stationary determinantal process",
-      "group": "entropy",
-      "claim": "On the line, prediction is continuous at almost every past exactly when the symbol and its complement have positive geometric means. This excludes the two deterministic laws.",
-      "status": "<b>Lean</b> bounds the mean gap between predictions and proves it tends to zero under assumptions on the forecasts and run probabilities. The process assumptions, continuity criterion, entropy and order results have written proofs. Exact checks cover 56 finite conditional laws.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/85e6f2a7fe6ab91d6e67682d9442437a63720fd4/lean-remote-past/RemotePast.lean",
-      "lean": true,
-      "pdf": "../papers/remote-past.pdf",
-      "record": "",
-      "context": "Keep the recent bits. Force all earlier bits to be ones, then try all zeros. The two predictions bound what any earlier history can do. For almost every sampled past the bounds meet in the limit precisely under the displayed condition, apart from deterministic laws."
-    },
-    {
-      "slug": "odds",
+      "slug": "continuity",
       "title": "When is determinantal prediction continuous?",
       "group": "entropy",
-      "claim": "Hide one bit and observe all the others. In every dimension a polynomial test tells when prediction is continuous almost surely. Two tests on sets of frequencies tell when it is continuous everywhere.",
-      "status": "<b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Lean:</b> parts of the dimension, trace and conditional probability arguments under explicit hypotheses. <b>Computation:</b> exact checks on a 3 × 3 square.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/d260136dd2ec11188b32b4d5bb73d18cf20cdcd2/odds/AlmostEndpoints.lean",
+      "claim": "Hide one bit of a stationary determinantal process and observe the others. Does the guess settle down as you look farther out? On the line, prediction from the past does so for almost every past exactly when the symbol and its complement have positive geometric means. If all other bits are observed, in any dimension, a test with polynomials decides it.",
+      "status": "<b>Lean:</b> the criterion for the past on the line with its rate and entropy bounds, complete, and steps for two other results. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> exact checks on finite windows. <b>Open:</b> a criterion for continuity at every past.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/continuity/README.md#what-lean-proves",
       "lean": true,
-      "pdf": "../papers/odds.pdf",
+      "pdf": "../papers/continuity.pdf",
       "record": "",
       "context": "Every finite window of the pictured pattern leaves predictions arbitrarily close to zero and others at least 1/64. Yet almost every exterior drawn from the process is a point of continuity."
     },
@@ -805,40 +661,16 @@ const catalogue = {
       "context": "For each hidden site, take the largest and smallest predictions consistent with the two visible bits. Average their difference over those bits. Then add the three averages."
     },
     {
-      "slug": "quasilocality",
-      "title": "Finite-range determinantal processes on the line are quasi-local",
+      "slug": "bandwidth",
+      "title": "How far back must one look? Determinantal processes of finite range",
       "group": "entropy",
-      "claim": "Hide one bit of a stationary determinantal process on the line. If the kernel has finite range, changing distant observations has a vanishing effect on the prediction for every pattern. This holds whether you see both sides, only the past or any selection of sites.",
-      "status": "<b>Written proof, not in Lean:</b> the continuity and decay theorems. <b>Lean:</b> the abstract commutator argument in Lemma 5. <b>Computation:</b> exact checks on finite windows.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/SpectralSeparation.lean",
+      "claim": "In some random sequences of bits two bits are independent if they are more than b places apart. Still a bit can depend on the distant past once you know the bits between. How much do you lose if you predict it from the last w bits only? For determinantal processes the worst loss decays exponentially in w/b², and nothing else about the process matters.",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> two inequalities for comparing two laws. <b>Open:</b> the loss of stationary processes for b of at least 2.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/bandwidth/README.md#proof-status",
       "lean": true,
-      "pdf": "../papers/quasilocality.pdf",
-      "record": "",
-      "context": "Take the symbol (1 + cos θ)/2. Observe n bits on either side of the hole. When they are all ones, two long tails of zeros and two long tails of ones give the largest possible gap in the limit. With n = 3 the gap is 1/7."
-    },
-    {
-      "slug": "bandwidth-scale",
-      "title": "How bandwidth controls determinantal prediction",
-      "group": "entropy",
-      "claim": "Bits more than b steps apart are independent. If we already know the last b² bits, how much can the rest of the past still tell us about the next bit?",
-      "status": "<b>Written proofs</b> establish both bounds and their limiting regimes. <b>Lean</b> checks auxiliary inequalities for comparing probability laws.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/bcef57bc601f6cfb18e43688362c9053b6cfd275/bandwidth/Affinity.lean",
-      "lean": true,
-      "pdf": "../papers/bandwidth-scale.pdf",
+      "pdf": "../papers/bandwidth.pdf",
       "record": "",
       "context": "Score every site by the extra log loss from using only the last w bits instead of its full past. In this range the worst average over a finite interval has order b²/w²."
-    },
-    {
-      "slug": "finite-range",
-      "title": "Determinantal processes of finite range forget exponentially fast",
-      "group": "entropy",
-      "claim": "Suppose the kernel of a determinantal process links only positions at distance at most b. To predict the next bit, how much do you lose if you remember only the last w bits? The loss falls exponentially in w, at a rate that depends only on b.",
-      "status": "<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the best rate for each range.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/banded-history.tex",
-      "lean": false,
-      "pdf": "../papers/finite-range.pdf",
-      "record": "",
-      "context": "The loss is measured in nats per prediction. The numbers 40 and 2 are not claimed to be best possible. What matters is that the bound does not depend on the kernel in any other way."
     },
     {
       "slug": "fluctuations",

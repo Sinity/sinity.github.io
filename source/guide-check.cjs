@@ -67,7 +67,7 @@ for(const [url,rec] of Object.entries(index)){
       assert.equal(new URL(audit,base).pathname,"/math/audits/five-tests.html");
       assert.equal(await get('[data-slug="perfect-matchings"]').getAttribute('data-coverage'),'partial');
       assert.equal(await get('[data-slug="perfect-matchings"]').isVisible(),false);
-      await get('#kind').selectOption('draft');assert.equal(await page.locator('.entries li:visible').count(),2);
+      await get('#kind').selectOption('draft');assert.equal(await page.locator('.entries li:visible').count(),1);
       await click('#clear');await click('.stats a[href="#working"]');
       assert.ok(await get('#working').evaluate(el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().top<innerHeight));
       await click('#dimensions [data-d="6"]');assert.equal(await get('#phase').getAttribute('max'),'63');
@@ -109,7 +109,7 @@ for(const [url,rec] of Object.entries(index)){
     const atlas=await browser.newPage();
     atlas.on('pageerror',e=>errors.push(String(e)));
     await atlas.goto(root+'/math/atlas/#index');
-    assert.equal(await atlas.locator('.entry').count(),Object.keys(index).length-3);
+    assert.equal(await atlas.locator('.entry').count(),Object.keys(index).length-2);
     await atlas.goto(root+'/math/atlas/#sets');await atlas.locator('.option button').last().click({timeout:5000});
     assert.match(await atlas.locator('output').innerText(),/17\/36/);
     assert.deepEqual(errors,[]);

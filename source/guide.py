@@ -127,8 +127,8 @@ def make(base,pl):
     if not pl:
         sync_atlas(records,notes)
     working=dict(re.findall('<p id="([^"]+)">(.*?)</p>',getsection('working'),re.S))
-    workinggroups=['entropy','choices']
-    assert list(working)==['history-paper','weighted-cuts-paper']
+    workinggroups=['choices']
+    assert list(working)==['weighted-cuts-paper']
     for (slug,body),k in zip(working.items(),workinggroups):
         pdf,title=links(body)[0]
         records[slug]=(k,body,title,pdf)
@@ -239,8 +239,8 @@ def make(base,pl):
     highlights=[
         ('helper-bounds','Full choices|Pełne wybory','The general lower bound is now (d/4.71)ⁿ, proved in Lean. The conjectured 2dⁿ remains open.|Ogólna dolna granica wynosi teraz (d/4,71)ⁿ i ma dowód w Leanie. Hipoteza 2dⁿ pozostaje otwarta.'),
         ('covers','Random triangles|Losowe trójkąty','Random triangles that cover every edge almost never form a hypertree. This answers a question of Gil Kalai from 2008.|Losowe trójkąty, które pokrywają każdą krawędź, prawie nigdy nie tworzą hiperdrzewa. To odpowiedź na pytanie Gila Kalaia z 2008 roku.'),
-        ('word-probabilities','Random waves|Losowe fale','Waves with random frequencies of density t approximate every function on a set exactly if the set covers at most the share t.|Fale o losowych częstościach gęstości t przybliżają każdą funkcję na zbiorze dokładnie wtedy, gdy zajmuje on najwyżej ułamek t.'),
-        ('lorentzian-colourings','Graph colourings|Kolorowania grafów','A conjecture of Lee, Oh and Seo holds for all connected graphs except possibly regular ones with adjacent twins and at least 13 vertices.|Hipoteza Lee, Oha i Seo zachodzi dla wszystkich grafów spójnych, być może poza regularnymi z sąsiednimi bliźniakami i co najmniej 13 wierzchołkami.'),
+        ('one-law','One rule for all groups|Jedna reguła dla wszystkich grup','One random rule controls the agreements in every set of groups at once. New cases with a proof in Lean: cacti for d = 2, and bounded blocks of forests with thin links.|Jedna losowa reguła kontroluje zgodność we wszystkich zbiorach grup naraz. Nowe przypadki z dowodem w Leanie: kaktusy dla d = 2 oraz ograniczone bloki lasów z cienkimi połączeniami.'),
+        ('hard-core','Marks without neighbours|Punkty bez sąsiadów','If groups of sites more than 2 apart are independent, the largest share of marked sites lies between 0.361275 and 0.3615. Holroyd and Liggett had asked whether it is 1/3.|Jeśli grupy miejsc odległe o więcej niż 2 są niezależne, największy udział zaznaczonych miejsc leży między 0,361275 a 0,3615. Holroyd i Liggett pytali, czy wynosi 1/3.'),
     ]
     news=''.join(a('#'+k,'<strong>'+T(h)+' ↗</strong><span>'+T(t)+'</span>') for k,h,t in highlights)
     top+='<section id="recent"><div class="subhead"><h2>'+L('New results','Nowe wyniki')+'</h2>'+label(L('28 December 2026','28 grudnia 2026'))+'</div><div class="news">'+news+'</div></section>'
@@ -290,7 +290,7 @@ def make(base,pl):
     lib=''
     for slug,(k,body,title,pdf) in records.items():
         draft=slug in working
-        if slug=='history-paper':lib+=f'<h3 id="working">{L("Working papers","Wersje robocze")}</h3>'
+        if slug=='weighted-cuts-paper':lib+=f'<h3 id="working">{L("Working papers","Wersje robocze")}</h3>'
         primary=body if draft else match(r'<p class="links">(.*?)</p>',body)
         lean=next(((url,t) for url,t in links(primary) if ('Lean' in t and ('github.com' in url or '.lean' in url))),None)
         level=coverage(slug)

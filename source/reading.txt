@@ -172,16 +172,6 @@ Dodatnia informacja wzajemna przewiduje znak w pobliżu jedynki. Jawny rachunek 
 The same powers decide how long a word k readers can all find. If their lists of starting points have equal size, the order q = k counts. If one list is much longer than another, an order strictly between whole numbers can take over. The long list then finds almost any word, and the short one decides.
 Te same potęgi rozstrzygają, jak długie słowo znajdzie każdy z k czytelników. Gdy ich listy punktów startowych są równie długie, liczy się rząd q = k. Gdy jedna lista jest dużo dłuższa od innej, decydować może rząd leżący ściśle między liczbami całkowitymi. Na długiej liście jest wtedy prawie każde słowo, a rozstrzyga krótka.
 
-history-paper
-What one more read buys
-Co daje dodatkowy odczyt
-4<sup>−w</sup> / (w + 1)
-4<sup>−w</sup> / (w + 1)
-A predictor may read w past bits anew at each position. The displayed quantity gives the order of the worst average excess logarithmic loss for tridiagonal Hermitian determinantal kernels, uniformly when n ≥ w + 2. The exact loss depends on the source.
-Predyktor może na każdej pozycji wybrać od nowa w przeszłych bitów. Wzór podaje rząd najgorszej średniej nadwyżki straty logarytmicznej dla trójdiagonalnych hermitowskich jąder determinantalnych, jednostajnie przy n ≥ w + 2. Dokładna strata zależy od źródła.
-For unrestricted one-dependent binary sources the worst total loss in the draft is ⌊n/(w + 2)⌋ bits. The extra determinant structure changes how far dependence can propagate through a string of observations.
-Dla dowolnych binarnych źródeł 1-zależnych wersja robocza podaje najgorszą łączną stratę ⌊n/(w + 2)⌋ bitów. Struktura wyznacznika zmienia zasięg zależności w ciągu obserwacji.
-
 weighted-cuts-paper
 What a counterexample must cross
 Jak duży musi być przekrój
@@ -278,16 +268,6 @@ Weź trzy wiersze z rysunku, gdzie d = 1. Jest jeden wybór pusty i sześć jedn
 At t = 1 this gives 18 choices. A large value of t puts more weight on larger choices. To isolate the count with no skipped rows, one would need control of the leading coefficient. A comparison on a bounded interval alone cannot do that.
 Przy t = 1 otrzymujemy 18 wyborów. Duże t mocniej premiuje większe wybory. Aby wyodrębnić liczbę wyborów bez pominiętych wierszy, trzeba kontrolować współczynnik wiodący. Samo porównanie na ograniczonym przedziale do tego nie wystarcza.
 
-short-memory
-Two candidates for the hidden signs
-Dwóch kandydatów na ukryte znaki
-largest loss = (C + O(w<sup>−1/2</sup>)) / (w + 2) &nbsp; · &nbsp; C = 0.34589…
-największa strata = (C + O(w<sup>−1/2</sup>)) / (w + 2) &nbsp; · &nbsp; C = 0,34589…
-The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product.
-Ostatnie w iloczynów wyznacza ukryte znaki z dokładnością do odwrócenia wszystkich naraz. Jeśli plusy są częstsze niż minusy, większość podpowiada, która z dwóch wersji jest właściwa. To mówi coś o następnym iloczynie.
-With no bias there is nothing to learn, and a large bias shows in a few signs. The loss is largest in between, when w signs are just about enough to notice the bias. That happens at order 1 / √w.
-Bez odchylenia nie ma się czego dowiedzieć, a duże odchylenie widać po kilku znakach. Strata jest największa pośrodku, gdy w znaków ledwie wystarcza, by zauważyć odchylenie. Dzieje się tak dla rzędu 1 / √w.
-
 perfect-matchings
 As few as chance would give
 Tak mało, jak daje przypadek
@@ -332,16 +312,6 @@ Dowód górnego ograniczenia odsłania bity po jednym w losowej kolejności. Ods
 The covariance of two bits at distance j is minus the squared size of the j-th Fourier coefficient. Moving the values of the function around changes these numbers but keeps the density p. If all of them are small, the process is hard to tell from independent bits.
 Kowariancja dwóch bitów w odległości j to minus kwadrat modułu j-tego współczynnika Fouriera. Przestawianie wartości funkcji zmienia te liczby, ale zachowuje gęstość p. Gdy wszystkie są małe, proces trudno odróżnić od niezależnych bitów.
 
-finite-range
-A short memory is almost as good as a long one
-Krótka pamięć jest prawie tak dobra jak długa
-loss ≤ (1 − 1 / (40 b²))<sup>⌊w / 2b⌋</sup>
-strata ≤ (1 − 1 / (40 b²))<sup>⌊w / 2b⌋</sup>
-The loss is measured in nats per prediction. The numbers 40 and 2 are not claimed to be best possible. What matters is that the bound does not depend on the kernel in any other way.
-Stratę mierzy się w natach na jedno przewidywanie. Nie twierdzimy, że liczby 40 i 2 są najlepsze. Ważne, że ograniczenie nie zależy od jądra w żaden inny sposób.
-Given the bits in between, the two sides interact only through small matrices. The proof follows how one such matrix changes when another stretch of 2b bits is revealed. On average its size shrinks by a fixed factor, because the count of ones in the stretch has a bounded variance.
-Przy danych bitach pośrodku obie strony oddziałują tylko przez małe macierze. Dowód śledzi, jak taka macierz zmienia się po odsłonięciu kolejnych 2b bitów. Średnio jej rozmiar maleje o stały czynnik, bo liczba jedynek w tym odcinku ma ograniczoną wariancję.
-
 three-marked-rows
 Two systems no short certificate can satisfy
 Dwa układy, z którymi krótki certyfikat sobie nie radzi
@@ -362,17 +332,7 @@ To przypadek trójkątów, a D to liczba krawędzi na n punktach. Sposobów pokr
 The lower bound for connected covers starts from covers without separate trees and joins the remaining parts with few extra blocks. It works in every connected system of this kind, with no condition on how well connected it is.
 Dolne ograniczenie dla spójnych pokryć wychodzi od pokryć bez oddzielnych drzew i łączy pozostałe części niewieloma dodatkowymi blokami. Działa w każdym spójnym układzie tego rodzaju, bez warunku na to, jak dobrze jest on połączony.
 
-one-out
-Add up all outcomes before taking the limit
-Najpierw zsumuj wszystkie wyniki, potem przejdź do granicy
-log P = (L + o(1)) · D
-log P = (L + o(1)) · D
-P is the number of assignments, D the number of edges. L is an average of a logarithm over the spectrum of a random tree, the limit of what one sees around an edge. For triangles the estimate is about 0.19.
-P to liczba przydziałów, a D to liczba krawędzi. L jest średnią logarytmu po widmie losowego drzewa, czyli granicy tego, co widać wokół krawędzi. Dla trójkątów szacunek wynosi około 0,19.
-A count that also allows incomplete matchings, with a small penalty, does depend continuously on the local picture. The remaining step shows that the penalty changes little for a typical outcome. For that the proof sums over all outcomes at once.
-Liczba, która dopuszcza też niepełne skojarzenia z małą karą, zależy od obrazu lokalnego w sposób ciągły. Pozostaje pokazać, że przy typowym wyniku kara niewiele zmienia. W tym celu dowód sumuje wszystkie wyniki naraz.
-
-torsion
+hypertree-torsion
 Torsion tells the two models apart
 Torsja odróżnia oba modele
 equal weights: |H|² ≤ e<sup>(I − g) D</sup> &nbsp; · &nbsp; usual model: |H|² ≥ e<sup>(I + g) D</sup>
@@ -381,6 +341,8 @@ równe wagi: |H|² ≤ e<sup>(I − g) D</sup> &nbsp; · &nbsp; zwykły model: |
 |H| to rozmiar grupy, a oba ograniczenia zachodzą z małym błędem w wykładniku. Dla trójkątów D jest liczbą krawędzi, I wynosi około 0,173, a g około 0,00014. Różnica jest mała, ale mnoży się ją przez D.
 The usual model weights each hypertree by |H|². So |H|² says how much more likely a hypertree is there than under equal weights. The number of edges in exactly one triangle differs between the models, so typical outcomes of one are very rare in the other. This forces the gap.
 Zwykły model nadaje każdemu hiperdrzewu wagę |H|². Liczba |H|² mówi więc, o ile bardziej prawdopodobne jest tam dane hiperdrzewo niż przy równych wagach. Liczba krawędzi należących do dokładnie jednego trójkąta jest w obu modelach inna, więc typowe wyniki jednego są bardzo rzadkie w drugim. Stąd bierze się różnica.
+The number of assignments grows in the same way. Its logarithm is (L + o(1)) · D, where L is an average of a logarithm over the spectrum of a random tree, the limit of what one sees around an edge. For triangles the estimate of L is about 0.19.
+Liczba przydziałów rośnie podobnie. Jej logarytm to (L + o(1)) · D, gdzie L jest średnią logarytmu po widmie losowego drzewa, czyli granicy tego, co widać wokół krawędzi. Dla trójkątów szacunek L wynosi około 0,19.
 
 four-rows
 Two ways to leave the ring
@@ -404,7 +366,7 @@ Każda nieukończona para rzędów dostaje wagę, która rośnie, gdy zbliża si
 Now put letters back. Start from 2012 and insert as far to the right as possible. Appending 0 or 1 works, while 2 would repeat the last letter. The smaller letter wins, so the next word is 20120.
 Teraz przywracajmy litery. Zacznij od 2012 i wstawiaj jak najdalej na prawo. Można dopisać 0 lub 1, a cyfra 2 powtórzyłaby ostatnią literę. Wygrywa mniejsza, więc następne słowo to 20120.
 
-descent-sets
+descent-parity
 Parity becomes a count of chains
 Parzystość jako liczba łańcuchów
 | share of odd sets − ½ | &nbsp;≤&nbsp; ½ · 2<sup>−c √(N / k³)</sup>
@@ -456,7 +418,7 @@ To oszacowanie dla multigrafu o k wierzchołkach i m krawędziach, gdy na wszyst
 With a single cycle the trees attached to it have to help. Many groups off the cycle or many leaves make the counts large. A program adds exact bounds for fewer than 128 groups off the cycle, and a short estimate covers all larger numbers.
 Przy jednym cyklu muszą pomóc doczepione do niego drzewa. Wiele grup poza cyklem lub wiele liści sprawia, że liczby te są duże. Program dodaje dokładne ograniczenia, gdy poza cyklem leży mniej niż 128 grup, a krótkie oszacowanie obejmuje wszystkie większe liczby.
 
-fresh-reads
+one-dependent-memory
 Every symbol can be charged once
 Każdy symbol można obciążyć tylko raz
 largest total loss &nbsp;=&nbsp; log₂ q · max Σ weights of disjoint intervals
@@ -486,7 +448,7 @@ Z<sub>1</sub> i Z<sub>2</sub> to liczby, które zostają bez grupy 1 i bez grupy
 For each bound a computer search found an exact certificate, a sum of terms that cannot be negative. The search is not part of the proof. Lean expands the five certificates again and derives the inequality from the definitions.
 Dla każdego oszacowania program znalazł dokładny certyfikat, czyli sumę składników, które nie mogą być ujemne. Samo szukanie nie jest częścią dowodu. Lean rozwija pięć certyfikatów od nowa i wyprowadza nierówność z definicji.
 
-projection-laws
+one-law
 Which groups will match?
 W których grupach wyniki się powtórzą?
 3 · (2/12)² + 6 · (1/12)² = 1/8
@@ -495,16 +457,8 @@ Draw twice from the table. To see the same cell both times, square its probabili
 Losujemy dwa razy z tabeli. Szansa trafienia za każdym razem w dane pole jest kwadratem jego prawdopodobieństwa. Suma tych kwadratów to szansa zgodności w obu grupach. Dla jednej grupy najpierw dodajemy liczby w każdym wierszu lub w każdej kolumnie, a dopiero potem podnosimy sumy prawdopodobieństw do kwadratu i dodajemy. Wynik to 1/4.
 A sampler that only tries to avoid repeats of an entire choice can still repeat a particular item too often. A bound for every set of groups controls both kinds of repetition.
 Losowanie, które rzadko powtarza cały wybór, może zbyt często powtarzać konkretny element. Oszacowanie dla każdego zbioru grup ogranicza oba rodzaje powtórzeń.
-
-row-orders
-Reading the first toss from the order
-Jak odczytać wynik pierwszego rzutu z kolejności grup
-2 → 0 → 1 → 3 &nbsp; / &nbsp; 2 → 1 → 0 → 3
-2 → 0 → 1 → 3 &nbsp; / &nbsp; 2 → 1 → 0 → 3
-These are the two orders used by one successful strategy. The second group reveals the result of the first toss. The four-group calculation shows that every successful strategy has to reveal that bit, even if it uses more orders.
-Oto dwie kolejności używane przez jedną ze skutecznych strategii. Druga grupa zdradza wynik pierwszego rzutu. Obliczenie dla czterech grup pokazuje, że każda skuteczna strategia musi ujawnić ten bit, nawet jeśli korzysta z większej liczby kolejności.
-Join copies of the path end to end. In the complete order, keep only the groups from one copy. We can still read its first toss. Each copy contributes one independent bit, so each doubles the number of orders needed.
-Połączmy kopie ścieżki końcami. W całej kolejności zostawmy tylko grupy z jednej kopii. Nadal można odczytać wynik jej pierwszego rzutu. Każda kopia wnosi jeden niezależny bit, więc podwaja liczbę potrzebnych kolejności.
+Pick two groups at opposite ends of a path. Each has four items. The chance of matching at both ends in two independent draws is at most 1/8.
+Wybierz dwie grupy na końcach ścieżki. Każda ma cztery elementy. Szansa zgodności na obu końcach w dwóch niezależnych losowaniach wynosi co najwyżej 1/8.
 
 sparse-homology
 Why five triangles help
@@ -530,27 +484,7 @@ Tyle razy wzrasta oszacowanie z metody zgodności. Każda kolejna grupa zwiększ
 A blocked item may need several helpers before it can enter. A random order of the items gives a good start. Changes with up to three helpers, and then with two, control how often the choices agree with a fixed one.
 Zanim wybierzemy zablokowany element, możemy potrzebować kilku pomocników. Dobry początek daje losowa kolejność elementów. Zmiany z najwyżej trzema pomocnikami, a potem z dwoma, kontrolują, jak często wybory zgadzają się z ustalonym.
 
-forest-laws
-What if we skip the middle?
-Co się stanie, gdy pominiemy środek?
-k = 2, d = 2
-k = 2, d = 2
-Pick two groups at opposite ends of a path. Each has four items. The chance of matching at both ends in two independent draws is at most 1/8.
-Wybierz dwie grupy na końcach ścieżki. Każda ma cztery elementy. Szansa zgodności na obu końcach w dwóch niezależnych losowaniach wynosi co najwyżej 1/8.
-The groups between them can correlate the ends. The proof sums over the hidden choices while keeping the original sampling rule.
-Grupy pośrednie mogą uzależniać wyniki na końcach od siebie. Dowód sumuje po ukrytych wyborach bez zmiany reguły losowania.
-
-quasilocality
-A word that keeps the most influence
-Słowo, przy którym wpływ otoczenia jest największy
-max Dₙ = 1 / (2n + 1)
-maks. Dₙ = 1 / (2n + 1)
-Take the symbol (1 + cos θ)/2. Observe n bits on either side of the hole. When they are all ones, two long tails of zeros and two long tails of ones give the largest possible gap in the limit. With n = 3 the gap is 1/7.
-Weźmy symbol (1 + cos θ)/2. Obserwujemy po n bitów z każdej strony luki. Jeśli widzimy same jedynki, największą różnicę w granicy uzyskamy, porównując dwa długie ciągi zer po obu stronach z dwoma ciągami jedynek. Dla n = 3 różnica wynosi 1/7.
-Theorem 7 gives continuity in any dimension when the symbol and its complement approach zero like positive powers of distance at finitely many isolated points and stay bounded away from zero elsewhere. The exponential estimate concerns finite range on the line.
-Twierdzenie 7 daje ciągłość w dowolnym wymiarze, gdy symbol i jego dopełnienie zbliżają się do zera jak dodatnie potęgi odległości w skończenie wielu izolowanych punktach, a poza ich otoczeniami są oddzielone od zera. Oszacowanie wykładnicze dotyczy skończonego zasięgu na prostej.
-
-ordered-laws
+pointwise
 Why the star gets too much
 Skąd nadmiar szans na gwiazdkę
 3/4 × 1/2 = 3/8
@@ -559,16 +493,6 @@ The first group gives a number three times in four. On each such history the cap
 W pierwszej grupie liczba wypada w trzech przypadkach na cztery. Po każdym takim wyniku limit wymusza równy podział między dwa pozostałe elementy. Szansa na drugą gwiazdkę już przekracza docelowe 1/4.
 Remove just the conflict from 0 to 1. For first choices 0, 1, 2 and star, draw fairly from the pairs 01, 1★, 2★ and 02. Each second item appears twice.
 Usuń tylko konflikt od 0 do 1. Po wyborze 0, 1, 2 lub gwiazdki losuj z równymi szansami odpowiednio z par 01, 1★, 2★ i 02. Każdy element drugiej grupy występuje dwa razy.
-
-cylinder-packing
-Why half a pattern matters
-Co daje połowa wzorca
-62 / 2 = 31
-62 / 2 = 31
-In each exception a collection costing 62 covers every legal word at least twice. Take half of every pattern and the cost drops to 31.
-W obu wyjątkowych układach rodzina o koszcie 62 pokrywa każde dopuszczalne słowo co najmniej dwa razy. Gdy weźmiemy po połowie każdego wzorca, koszt spadnie do 31.
-A whole cover at that price would have to count each of the 31 packed words exactly once. The certificates show that some other legal word must then be missed.
-Przy takim koszcie pokrycie całymi wzorcami musiałoby liczyć każde z 31 upakowanych słów dokładnie raz. Certyfikaty pokazują, że wtedy pominiemy jakieś inne dopuszczalne słowo.
 
 twin-free
 Three ways to stop adding vertices
@@ -582,17 +506,7 @@ W dowolnym grafie dwa wierzchołki są sąsiadami dokładnie wtedy, gdy żaden m
 The path has four vertices and three such sets, so it attains the bound ⌈n/2⌉ + 1. It is bipartite, as it must be.
 Ścieżka ma cztery wierzchołki i trzy takie zbiory, więc osiąga ograniczenie ⌈n/2⌉ + 1. Jest dwudzielna, tak jak musi być.
 
-remote-past
-Two ways to continue a past
-Dwa skrajne przedłużenia przeszłości
-GM(f) · GM(1 − f) > 0
-GM(f) · GM(1 − f) > 0
-Keep the recent bits. Force all earlier bits to be ones, then try all zeros. The two predictions bound what any earlier history can do. For almost every sampled past the bounds meet in the limit precisely under the displayed condition, apart from deterministic laws.
-Zachowujemy ostatnie bity. Wcześniejsze zastępujemy najpierw samymi jedynkami, potem samymi zerami. Wyniki ograniczają prognozę dla każdej wcześniejszej historii. Dla prawie każdej wylosowanej przeszłości granice są równe dokładnie przy podanym warunku, poza przypadkami deterministycznymi.
-GM is the geometric mean. Both logarithms must have finite integrals. The criterion concerns the usual past on the integer line.
-GM oznacza średnią geometryczną. Całki z obu logarytmów muszą być skończone. Kryterium dotyczy zwykłego porządku na prostej całkowitoliczbowej.
-
-odds
+continuity
 An exceptional row
 Wyjątkowy wiersz
 f(x,y) = (1 − cos x − cos y)² / 16
@@ -601,26 +515,8 @@ Every finite window of the pictured pattern leaves predictions arbitrarily close
 W każdym skończonym oknie pokazanego wzoru możliwe są prognozy dowolnie bliskie zeru oraz prognozy wynoszące co najmniej 1/64. Mimo to prawie każde otoczenie wylosowane z procesu jest punktem ciągłości.
 For a nondeterministic law, almost sure continuity holds exactly when some nonzero trigonometric polynomial h makes |h|² / (f(1 − f)) integrable. Lyons and Steif gave this same test for the strong full K property.
 Dla procesu niedeterministycznego ciągłość prawie na pewno zachodzi dokładnie wtedy, gdy dla pewnego niezerowego wielomianu trygonometrycznego h funkcja |h|² / (f(1 − f)) jest całkowalna. Lyons i Steif podali ten sam warunek dla własności strong full K.
-
-renewal
-The next mark or just another mark?
-Następny czy po prostu kolejny zaznaczony punkt?
-0.355293425804… &gt; 1/3
-0,355293425804… &gt; 1/3
-Starting at a mark, look six steps ahead. Even at the optimum that site can be marked. But there must then be another mark in between.
-Od zaznaczonego punktu przesuwamy się o sześć kroków w prawo. Nawet przy optymalnej gęstości ten punkt może być zaznaczony. Wtedy jednak po drodze musi wystąpić jeszcze jeden zaznaczony punkt.
-Subtract the cases with an earlier return. The remainder is the probability that the point six steps away is the next one. Raising the density too far would make a return probability negative.
-Odejmujemy przypadki wcześniejszego powrotu. Pozostaje prawdopodobieństwo, że pierwszy powrót nastąpi po sześciu krokach. Gdybyśmy za bardzo zwiększyli gęstość, któreś z prawdopodobieństw powrotu stałoby się ujemne.
-
-one-dependent
-What does the hidden letter change?
-Co zmienia ukryta litera?
-largest finite order = n(n − 1)/2 for n ≥ 3
-największy skończony rząd = n(n − 1)/2 dla n ≥ 3
-To predict the next letter, compare two pasts that end in the same visible word. After a merger the word may stand for several different sequences of the original letters.
-Aby przewidzieć następną literę, porównaj dwie historie kończące się tym samym widocznym słowem. Po scaleniu słowo może odpowiadać kilku różnym ciągom pierwotnych liter.
-The earlier history can affect the relative probabilities of those sequences. In the example this happens for arbitrarily long shared endings.
-Wcześniejsza historia może zmienić względne prawdopodobieństwa tych ciągów. W tym przykładzie dzieje się tak dla dowolnie długich wspólnych końcówek.
+Take the symbol (1 + cos θ)/2. Observe n bits on either side of the hole. When they are all ones, two long tails of zeros and two long tails of ones give the largest possible gap in the limit. With n = 3 the gap is 1/7.
+Weźmy symbol (1 + cos θ)/2. Obserwujemy po n bitów z każdej strony luki. Jeśli widzimy same jedynki, największą różnicę w granicy uzyskamy, porównując dwa długie ciągi zer po obu stronach z dwoma ciągami jedynek. Dla n = 3 różnica wynosi 1/7.
 
 cut-ranks
 Where did the last eighth go?
@@ -634,7 +530,7 @@ Zmieńmy prawdopodobieństwo zachowania punktu na p. Przy tych rzędach ogólna 
 Take a weighted spanning tree of the five-edge cycle. Keep each tree edge with probability 1/2. For each of the four solid edges in turn, hide it and compare predictions with the dashed edge present and absent. The sum of the four mean differences can approach 15/16.
 Losujemy drzewo rozpinające ważonego cyklu o pięciu krawędziach. Każdą krawędź drzewa zachowujemy z prawdopodobieństwem 1/2. Ukrywamy kolejno każdą z czterech krawędzi ciągłych i porównujemy prognozy przy obecności i braku krawędzi przerywanej. Suma czterech średnich różnic może być dowolnie bliska 15/16.
 
-bandwidth-scale
+bandwidth
 What does a longer window buy?
 Co daje dłuższe okno?
 b ≤ w ≤ b²
@@ -676,7 +572,7 @@ Długie nakładanie się wzorców daje przewagę. Krótsze części wspólne mog
 Moving the last rank to the front is called rotation. Among races ending at any fixed time after the first window, the smallest winning probability of the rotation over starting patterns is 1/2 + 1/(4k) + O(k⁻²), uniformly in that time as k grows.
 Przeniesienie ostatniej rangi na początek nazywamy rotacją. Wśród wyścigów zakończonych w ustalonej chwili po pierwszym oknie najmniejsze po wzorcach początkowych prawdopodobieństwo wygranej rotacji wynosi 1/2 + 1/(4k) + O(k⁻²). Przy rosnącym k oszacowanie jest jednostajne względem tej chwili.
 
-density
+hard-core
 A gap of two or three
 Odstęp dwóch lub trzech miejsc
 101 · 1001
@@ -716,16 +612,6 @@ W tym przykładzie zostają cztery punkty. Następnym razem od nowa losujemy wsz
 On a fixed finite set every output is confined to that set. Averaging over new candidates is essential to the guarantee.
 Przy ustalonym zbiorze skończonym każdy wynik jest jego podzbiorem. Gwarancja wymaga uśrednienia po nowych zestawach kandydatów.
 
-memory
-How far back must we look?
-Jak daleko trzeba się cofnąć?
-BAAAB
-BAAAB
-For this example, read backwards until the entire pattern is visible.
-W tym przykładzie czytamy od końca, aż zobaczymy cały wzorzec.
-Every additional letter to the left then leaves the prediction unchanged. A string of A’s alone never suffices.
-Kolejne litery po lewej stronie już nie zmieniają prognozy. Same litery A nigdy nie wystarczą.
-
 six-tests
 Why six examples?
 Po co sześć przykładów?
@@ -735,26 +621,6 @@ Without cliques, each of five proposed inequalities fails on its own example. No
 Bez klik każdą z pięciu proponowanych nierówności obala odpowiadający jej przykład. Żaden graf nie obala dwóch spośród tych nierówności. Zestaw czterech grafów musi więc pominąć co najmniej jedną.
 These examples have no four-cliques, so they put no restriction on the coefficient of the four-clique count. The sixth example supplies the missing condition.
 W tych przykładach nie ma klik czterowierzchołkowych, więc nie ograniczają one współczynnika przy liczbie takich klik. Brakującego warunku dostarcza szósty przykład.
-
-euler
-What changes when the chain closes?
-Co się zmienia po zamknięciu łańcucha?
-3
-3
-In the open chain the two end vertices can be chosen independently.
-W otwartym łańcuchu oba skrajne wierzchołki można wybrać niezależnie.
-Closing the chain identifies those vertices. Only terms with matching end states now contribute.
-Zamknięcie łańcucha utożsamia te wierzchołki. Liczą się już tylko składniki o zgodnych stanach na końcach.
-
-digits
-Why do the four bars matter?
-Dlaczego ważne są cztery słupki?
-1 + i − 1 − i = 0
-1 + i − 1 − i = 0
-At a primitive fourth root of unity, opposite residues cancel in pairs.
-Dla pierwotnego pierwiastka czwartego stopnia z jedności przeciwległe reszty znoszą się parami.
-Equal counts give cancellation here. To rule out other lengths one must also check the other seven cases.
-Tutaj równe liczności dają takie skracanie. Aby wykluczyć inne długości, trzeba też sprawdzić pozostałych siedem przypadków.
 
 fair-coins
 Do fair choices give a uniform family?
@@ -785,16 +651,6 @@ Every largest simplex in the triangulation has the smallest possible volume for 
 Każdy pełnowymiarowy sympleks triangulacji ma najmniejszą możliwą objętość wśród sympleksów kratowych wymiaru n.
 The determinant of its edge vectors is a nonzero integer. Dividing its absolute value by n! gives the volume.
 Wyznacznik wektorów krawędzi jest niezerową liczbą całkowitą. Jego wartość bezwzględna podzielona przez n! daje objętość.
-
-columns
-What happens with two columns?
-Co się dzieje dla dwóch kolumn?
-16 − 8
-16 − 8
-Of the six ways to choose the two numbers on the left, just two give alternating endpoints. They are the pairs 1, 3 and 2, 4.
-Spośród sześciu sposobów wyboru dwóch liczb po lewej tylko dwa dają naprzemienne końce. To pary 1, 3 oraz 2, 4.
-Each choice allows four orders within the columns. Thus eight fillings have an odd total and sixteen have an even total.
-Każdy wybór pozwala na cztery uporządkowania wewnątrz kolumn. Osiem układów daje więc sumę nieparzystą, a szesnaście parzystą.
 
 halin
 Why do three counts describe a branch?

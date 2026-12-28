@@ -66,7 +66,6 @@
 <main>
   <section id="working"><h2>Working papers</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.75rem 3rem;margin-top:1.5rem">
-    <p id="history-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/history/path.pdf">The cost of limited history on a determinantal path</a> · <a href="/math/preprints/history/path.tex">TeX</a><br>How much prediction accuracy does each extra read buy? The answer depends on the structure of the source. The main rate has a written proof.</p>
     <p id="weighted-cuts-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/weighted-cuts/weighted-cuts.pdf">Small cuts in the weighted independent transversal problem</a> · <a href="/math/preprints/weighted-cuts/weighted-cuts.tex">TeX</a> · <a href="https://github.com/Sinity/independent-transversals/blob/2b1342e62bf477dd0e72a8b981278e78169fddcc/paper/star-cut.pdf">Follow-up (PDF)</a> · <a href="https://github.com/Sinity/independent-transversals/blob/832193be9bfadd935f18a6506b092b4398ed6e65/paper/forbidden-pairs.pdf">Note on its lemma (PDF)</a><br>A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open. The follow-up of 28 December shows that this case needs many further groups with many conflicts among them, but does not exclude it.</p>
     </div>
   </section>
@@ -164,12 +163,9 @@
       <li><a href="#one-half"><span class="plate sky"><img src="../figures/table.svg" alt=""></span><span>Avoiding conflicts up to load one half</span></a><span class="pdf"><a href="papers/local-lemma.pdf" aria-label="PDF: Avoiding conflicts up to load one half">PDF</a></span></li>
       <li><a href="#percolation"><span class="plate sky"><img src="../figures/percolation.svg" alt=""></span><span>When does an independent transversal survive?</span></a><span class="pdf"><a href="papers/percolation.pdf" aria-label="PDF: When does an independent transversal survive?">PDF</a></span></li>
       <li><a href="#helper-bounds"><span class="plate sky"><img src="../figures/helper-bounds.svg" alt=""></span><span>Counting independent transversals with three helpers</span></a><span class="pdf"><a href="papers/helper-bounds.pdf" aria-label="PDF: Counting independent transversals with three helpers">PDF</a></span></li>
-      <li><a href="#forest-laws"><span class="plate sky"><img src="../figures/forest-laws.svg" alt=""></span><span>Projection laws on weighted row forests</span></a><span class="pdf"><a href="papers/forest-laws.pdf" aria-label="PDF: Projection laws on weighted row forests">PDF</a></span></li>
       <li><a href="#energy-transversals"><span class="plate sky"><img src="../figures/energy-transversals.svg" alt=""></span><span>Minimizing agreements between independent transversals</span></a><span class="pdf"><a href="papers/energy-transversals.pdf" aria-label="PDF: Minimizing agreements between independent transversals">PDF</a></span></li>
-      <li><a href="#projection-laws"><span class="plate sky"><img src="../figures/projection-laws.svg" alt=""></span><span>One law for every projection of an independent transversal</span></a><span class="pdf"><a href="papers/projection-laws.pdf" aria-label="PDF: One law for every projection of an independent transversal">PDF</a></span></li>
-      <li><a href="#row-orders"><span class="plate sky"><img src="../figures/row-orders.svg" alt=""></span><span>When the next row depends on a coin</span></a><span class="pdf"><a href="papers/row-orders.pdf" aria-label="PDF: When the next row depends on a coin">PDF</a></span></li>
-      <li><a href="#ordered-laws"><span class="plate sky"><img src="../figures/ordered-laws.svg" alt=""></span><span>Sampling independent transversals in a prescribed order</span></a><span class="pdf"><a href="papers/ordered-laws.pdf" aria-label="PDF: Sampling independent transversals in a prescribed order">PDF</a></span></li>
-      <li><a href="#cylinder-packing"><span class="plate sky"><img src="../figures/cylinder-packing.svg" alt=""></span><span>Packing and covering independent transversals by cylinders</span></a><span class="pdf"><a href="papers/cylinder-packing.pdf" aria-label="PDF: Packing and covering independent transversals by cylinders">PDF</a></span></li>
+      <li><a href="#one-law"><span class="plate sky"><img src="../figures/projection-laws.svg" alt=""></span><span>One law for every projection of an independent transversal</span></a><span class="pdf"><a href="papers/one-law.pdf" aria-label="PDF: One law for every projection of an independent transversal">PDF</a></span></li>
+      <li><a href="#pointwise"><span class="plate sky"><img src="../figures/ordered-laws.svg" alt=""></span><span>Pointwise bounds for random independent transversals</span></a><span class="pdf"><a href="papers/pointwise.pdf" aria-label="PDF: Pointwise bounds for random independent transversals">PDF</a></span></li>
       <li><a href="#johnson"><span class="plate sea"><img src="../figures/johnson.svg" alt=""></span><span>The sharp vertex deletion bound for Hamilton paths in Johnson graphs</span></a><span class="pdf"><a href="papers/johnson.pdf" aria-label="PDF: The sharp vertex deletion bound for Hamilton paths in Johnson graphs">PDF</a></span></li>
       <li><a href="#halin"><span class="plate sea"><img src="../figures/halin.svg" alt=""></span><span>How many Hamilton cycles can a Halin graph have?</span></a><span class="pdf"><a href="papers/halin.pdf" aria-label="PDF: How many Hamilton cycles can a Halin graph have?">PDF</a></span></li>
       <li><a href="#unequal-cycle-links"><span class="plate sky"><img src="../figures/unequal-cycle-links.svg" alt=""></span><span>A product bound for conflicts on a cycle</span></a><span class="pdf"><a href="papers/unequal-cycle-links.pdf" aria-label="PDF: A product bound for conflicts on a cycle">PDF</a></span></li>
@@ -178,37 +174,26 @@
       <li><a href="#partial-counts"><span class="plate sky"><img src="../figures/partial-counts.svg" alt=""></span><span>Partial independent transversals of a fixed size</span></a><span class="pdf"><a href="papers/partial-counts.pdf" aria-label="PDF: Partial independent transversals of a fixed size">PDF</a></span></li>
       <li><a href="#fair-coins"><span class="plate sea"><img src="../figures/fair-coins.svg" alt=""></span><span>Fair coins for families with odd upper counts</span></a><span class="pdf"><a href="papers/fair-coins.pdf" aria-label="PDF: Fair coins for families with odd upper counts">PDF</a></span></li>
       <li><a href="#odd-upper-sets"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting subsets with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-sets.pdf" aria-label="PDF: Counting subsets with odd upper counts">PDF</a></span></li>
-      <li><a href="#digits"><span class="plate sea"><img src="../figures/digits.svg" alt=""></span><span>Two cyclotomic factors of the fourteenth descent set polynomial</span></a><span class="pdf"><a href="papers/digits.pdf" aria-label="PDF: Two cyclotomic factors of the fourteenth descent set polynomial">PDF</a></span></li>
-      <li><a href="#columns"><span class="plate sea"><img src="../figures/columns.svg" alt=""></span><span>Why even totals win in two rows</span></a><span class="pdf"><a href="papers/columns.pdf" aria-label="PDF: Why even totals win in two rows">PDF</a></span></li>
       <li><a href="#pairs"><span class="plate sea"><img src="../figures/pairs.svg" alt=""></span><span>Which pairs of descent sets occur?</span></a><span class="pdf"><a href="papers/pairs.pdf" aria-label="PDF: Which pairs of descent sets occur?">PDF</a></span></li>
-      <li><a href="#descent-sets"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How many descent sets are odd</span></a><span class="pdf"><a href="papers/descent-sets.pdf" aria-label="PDF: How many descent sets are odd">PDF</a></span></li>
+      <li><a href="#descent-parity"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How often is a descent statistic odd?</span></a><span class="pdf"><a href="papers/descent-parity.pdf" aria-label="PDF: How often is a descent statistic odd?">PDF</a></span></li>
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
       <li><a href="#perfect-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>How many perfect matchings? Comparison with the random count</span></a><span class="pdf"><a href="papers/perfect-matchings.pdf" aria-label="PDF: How many perfect matchings? Comparison with the random count">PDF</a></span></li>
-      <li><a href="#euler"><span class="plate sea"><img src="../figures/euler.svg" alt=""></span><span>Euler parity of induced subcomplexes</span></a><span class="pdf"><a href="papers/euler.pdf" aria-label="PDF: Euler parity of induced subcomplexes">PDF</a></span></li>
       <li><a href="#collapsible-hypertrees"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Collapsible hypertrees</span></a><span class="pdf"><a href="papers/collapsible-hypertrees.pdf" aria-label="PDF: Collapsible hypertrees">PDF</a></span></li>
       <li><a href="#bases"><span class="plate sea"><img src="../figures/bases.svg" alt=""></span><span>Entropy bounds for the number of bases</span></a><span class="pdf"><a href="papers/bases.pdf" aria-label="PDF: Entropy bounds for the number of bases">PDF</a></span></li>
       <li><a href="#uniform-hypertrees"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>Uniform hypertrees and simplicial forests</span></a><span class="pdf"><a href="papers/uniform-hypertrees.pdf" aria-label="PDF: Uniform hypertrees and simplicial forests">PDF</a></span></li>
       <li><a href="#covers"><span class="plate sea"><img src="../figures/covers.svg" alt=""></span><span>Covers and connected covers in regular linear hypergraphs</span></a><span class="pdf"><a href="papers/covers.pdf" aria-label="PDF: Covers and connected covers in regular linear hypergraphs">PDF</a></span></li>
-      <li><a href="#one-out"><span class="plate sea"><img src="../figures/one-out.svg" alt=""></span><span>The permanent of a random 1-out complex</span></a><span class="pdf"><a href="papers/one-out.pdf" aria-label="PDF: The permanent of a random 1-out complex">PDF</a></span></li>
       <li><a href="#sparse-homology"><span class="plate sea"><img src="../figures/transition.svg" alt=""></span><span>Torsion and finite coefficients in sparse random complexes</span></a><span class="pdf"><a href="papers/sparse-homology.pdf" aria-label="PDF: Torsion and finite coefficients in sparse random complexes">PDF</a></span></li>
-      <li><a href="#torsion"><span class="plate sea"><img src="../figures/torsion.svg" alt=""></span><span>The torsion of uniform hypertrees</span></a><span class="pdf"><a href="papers/torsion.pdf" aria-label="PDF: The torsion of uniform hypertrees">PDF</a></span></li>
+      <li><a href="#hypertree-torsion"><span class="plate sea"><img src="../figures/torsion.svg" alt=""></span><span>Torsion of uniform hypertrees and permanents of 1-out complexes</span></a><span class="pdf"><a href="papers/hypertree-torsion.pdf" aria-label="PDF: Torsion of uniform hypertrees and permanents of 1-out complexes">PDF</a></span></li>
       <li><a href="#binary"><span class="plate sea"><img src="../figures/binary.svg" alt=""></span><span>The binary homology of determinantal hypertrees</span></a><span class="pdf"><a href="papers/binary.pdf" aria-label="PDF: The binary homology of determinantal hypertrees">PDF</a></span></li>
       <li><a href="#word-probabilities"><span class="plate sky"><img src="../figures/common-words.svg" alt=""></span><span>Word probabilities of determinantal processes</span></a><span class="pdf"><a href="papers/word-probabilities.pdf" aria-label="PDF: Word probabilities of determinantal processes">PDF</a></span></li>
-      <li><a href="#short-memory"><span class="plate sky"><img src="../figures/short-memory.svg" alt=""></span><span>The price of a short memory for one-dependent bits</span></a><span class="pdf"><a href="papers/short-memory.pdf" aria-label="PDF: The price of a short memory for one-dependent bits">PDF</a></span></li>
+      <li><a href="#one-dependent-memory"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>How much memory does a one-dependent sequence need?</span></a><span class="pdf"><a href="papers/one-dependent-memory.pdf" aria-label="PDF: How much memory does a one-dependent sequence need?">PDF</a></span></li>
       <li><a href="#extraction"><span class="plate sea"><img src="../figures/extraction.svg" alt=""></span><span>Which order statistics preserve a determinantal law?</span></a><span class="pdf"><a href="papers/extraction.pdf" aria-label="PDF: Which order statistics preserve a determinantal law?">PDF</a></span></li>
       <li><a href="#pool"><span class="plate sea"><img src="../figures/pool.svg" alt=""></span><span>One discrete draw for a continuous determinantal process</span></a><span class="pdf"><a href="papers/pool.pdf" aria-label="PDF: One discrete draw for a continuous determinantal process">PDF</a></span></li>
-      <li><a href="#density"><span class="plate sea"><img src="../figures/density.svg" alt=""></span><span>Density bounds for finitely dependent hard-core processes on the line</span></a><span class="pdf"><a href="papers/density.pdf" aria-label="PDF: Density bounds for finitely dependent hard-core processes on the line">PDF</a></span></li>
-      <li><a href="#renewal"><span class="plate sky"><img src="../figures/renewal.svg" alt=""></span><span>The densest two-dependent hard-core renewal process</span></a><span class="pdf"><a href="papers/renewal.pdf" aria-label="PDF: The densest two-dependent hard-core renewal process">PDF</a></span></li>
-      <li><a href="#memory"><span class="plate sea"><img src="../figures/memory.svg" alt=""></span><span>How long until the first memory word?</span></a><span class="pdf"><a href="papers/memory.pdf" aria-label="PDF: How long until the first memory word?">PDF</a></span></li>
-      <li><a href="#one-dependent"><span class="plate sky"><img src="../figures/one-dependent.svg" alt=""></span><span>Finite memory under one-dependence and its loss under every merger</span></a><span class="pdf"><a href="papers/one-dependent.pdf" aria-label="PDF: Finite memory under one-dependence and its loss under every merger">PDF</a></span></li>
-      <li><a href="#fresh-reads"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>The exact price of predicting from a few fresh reads</span></a><span class="pdf"><a href="papers/fresh-reads.pdf" aria-label="PDF: The exact price of predicting from a few fresh reads">PDF</a></span></li>
+      <li><a href="#hard-core"><span class="plate sky"><img src="../figures/density.svg" alt=""></span><span>How dense can a finitely dependent hard-core process be?</span></a><span class="pdf"><a href="papers/hard-core.pdf" aria-label="PDF: How dense can a finitely dependent hard-core process be?">PDF</a></span></li>
       <li><a href="#pairs-entropy"><span class="plate sky"><img src="../figures/pair-information.svg" alt=""></span><span>How pairs control the entropy of a determinantal process</span></a><span class="pdf"><a href="papers/pairs-entropy.pdf" aria-label="PDF: How pairs control the entropy of a determinantal process">PDF</a></span></li>
-      <li><a href="#remote-past"><span class="plate sky"><img src="../figures/remote-past.svg" alt=""></span><span>The remote past of a stationary determinantal process</span></a><span class="pdf"><a href="papers/remote-past.pdf" aria-label="PDF: The remote past of a stationary determinantal process">PDF</a></span></li>
-      <li><a href="#odds"><span class="plate sky"><img src="../figures/odds.svg" alt=""></span><span>When is determinantal prediction continuous?</span></a><span class="pdf"><a href="papers/odds.pdf" aria-label="PDF: When is determinantal prediction continuous?">PDF</a></span></li>
+      <li><a href="#continuity"><span class="plate sky"><img src="../figures/odds.svg" alt=""></span><span>When is determinantal prediction continuous?</span></a><span class="pdf"><a href="papers/continuity.pdf" aria-label="PDF: When is determinantal prediction continuous?">PDF</a></span></li>
       <li><a href="#cut-ranks"><span class="plate sky"><img src="../figures/cut-profile.svg" alt=""></span><span>Cut ranks and determinantal prediction</span></a><span class="pdf"><a href="papers/cut-ranks.pdf" aria-label="PDF: Cut ranks and determinantal prediction">PDF</a></span></li>
-      <li><a href="#quasilocality"><span class="plate sky"><img src="../figures/quasilocality.svg" alt=""></span><span>Finite-range determinantal processes on the line are quasi-local</span></a><span class="pdf"><a href="papers/quasilocality.pdf" aria-label="PDF: Finite-range determinantal processes on the line are quasi-local">PDF</a></span></li>
-      <li><a href="#bandwidth-scale"><span class="plate sky"><img src="../figures/bandwidth-scale.svg" alt=""></span><span>How bandwidth controls determinantal prediction</span></a><span class="pdf"><a href="papers/bandwidth-scale.pdf" aria-label="PDF: How bandwidth controls determinantal prediction">PDF</a></span></li>
-      <li><a href="#finite-range"><span class="plate sky"><img src="../figures/finite-range.svg" alt=""></span><span>Determinantal processes of finite range forget exponentially fast</span></a><span class="pdf"><a href="papers/finite-range.pdf" aria-label="PDF: Determinantal processes of finite range forget exponentially fast">PDF</a></span></li>
+      <li><a href="#bandwidth"><span class="plate sky"><img src="../figures/bandwidth-scale.svg" alt=""></span><span>How far back must one look? Determinantal processes of finite range</span></a><span class="pdf"><a href="papers/bandwidth.pdf" aria-label="PDF: How far back must one look? Determinantal processes of finite range">PDF</a></span></li>
       <li><a href="#fluctuations"><span class="plate sea"><img src="../figures/coverage.svg" alt=""></span><span>Fluctuations of random independent sets and matchings</span></a><span class="pdf"><a href="papers/fluctuations.pdf" aria-label="PDF: Fluctuations of random independent sets and matchings">PDF</a></span></li>
       <li><a href="#twin-free"><span class="plate sea"><img src="../figures/twin-free.svg" alt=""></span><span>Maximal independent sets in twin-free graphs</span></a><span class="pdf"><a href="papers/twin-free-graphs.pdf" aria-label="PDF: Maximal independent sets in twin-free graphs">PDF</a></span></li>
       <li><a href="#fixed-size"><span class="plate sea"><img src="../figures/fixed-size.svg" alt=""></span><span>Extending independent sets of a fixed size through maximum degree nine</span></a><span class="pdf"><a href="papers/fixed-size-through-nine.pdf" aria-label="PDF: Extending independent sets of a fixed size through maximum degree nine">PDF</a></span></li>
@@ -243,6 +228,14 @@
     <p>The papers on <a id="pair-information" href="papers/pair-information.pdf">pair information</a>, on <a id="entropy-extremes" href="papers/entropy-extremes.pdf">extreme entropies</a> and on <a id="sine-variance" href="papers/sine-variance.pdf">count variances and the sine process</a> are now together in <a href="#pairs-entropy">How pairs control the entropy of a determinantal process</a>.</p>
     <p>The papers on torsion <a id="transition" href="papers/transition.pdf">on both sides of the transition</a>, on <a id="finite-groups" href="papers/groups.pdf">finite abelian groups</a> and on <a id="cocycles" href="papers/cocycles.pdf">cocycles of 1-out complexes</a> are now together in <a href="#sparse-homology">Torsion and finite coefficients in sparse random complexes</a>.</p>
     <p>Seven papers on hypertrees are now two. <a href="#uniform-hypertrees">Uniform hypertrees and simplicial forests</a> contains the papers on <a id="local-limit" href="papers/local-limit.pdf">the local limit</a> and on <a id="simplicial-forests" href="papers/forests.pdf">forests</a>. <a href="#collapsible-hypertrees">Collapsible hypertrees</a> contains those on <a id="collapsible" href="papers/collapsible.pdf">the number of collapsible hypertrees</a>, on <a id="exchange" href="papers/exchange.pdf">exchange and sampling</a> and on <a id="greedy-hypertrees" href="papers/greedy-hypertrees.pdf">greedy complexes</a>. The papers on <a id="collapse" href="papers/collapse.pdf">the cost of collapsibility</a> and on <a id="cubes" href="papers/cubes.pdf">cubical trees</a> are divided between the two.</p>
+    <p><a href="#one-law">One law for every projection of an independent transversal</a> contains its <a id="projection-laws" href="papers/projection-laws.pdf">first edition</a> and the paper on <a id="forest-laws" href="papers/forest-laws.pdf">weighted row forests</a>.</p>
+    <p>The papers on <a id="ordered-laws" href="papers/ordered-laws.pdf">sampling in a prescribed order</a>, on <a id="cylinder-packing" href="papers/cylinder-packing.pdf">packing and covering by patterns</a> and on <a id="row-orders" href="papers/row-orders.pdf">orders that depend on a coin</a> are now together in <a href="#pointwise">Pointwise bounds for random independent transversals</a>.</p>
+    <p>The papers on <a id="torsion" href="papers/torsion.pdf">the torsion of uniform hypertrees</a> and on <a id="one-out" href="papers/one-out.pdf">the permanent of a random 1-out complex</a> are now together in <a href="#hypertree-torsion">Torsion of uniform hypertrees and permanents of 1-out complexes</a>.</p>
+    <p>The papers on <a id="bandwidth-scale" href="papers/bandwidth-scale.pdf">bandwidth and prediction</a> and on <a id="finite-range" href="papers/finite-range.pdf">exponential forgetting</a> and the working paper on <a id="history-paper" href="/math/preprints/history/path.pdf">limited history on a path</a> are now together in <a href="#bandwidth">How far back must one look?</a></p>
+    <p>The papers on <a id="density" href="papers/density.pdf">density bounds for hard-core processes</a> and on <a id="renewal" href="papers/renewal.pdf">the densest renewal process</a> are now together in <a href="#hard-core">How dense can a finitely dependent hard-core process be?</a></p>
+    <p><a href="#continuity">When is determinantal prediction continuous?</a> contains its <a id="odds" href="papers/odds.pdf">first edition</a> and the papers on <a id="quasilocality" href="papers/quasilocality.pdf">finite range on the line</a> and on <a id="remote-past" href="papers/remote-past.pdf">the remote past</a>.</p>
+    <p>Four papers are now together in <a href="#one-dependent-memory">How much memory does a one-dependent sequence need?</a> They treat <a id="short-memory" href="papers/short-memory.pdf">the price of a short memory</a>, <a id="fresh-reads" href="papers/fresh-reads.pdf">predicting from a few fresh reads</a>, <a id="one-dependent" href="papers/one-dependent.pdf">the loss of finite memory when letters are merged</a> and <a id="memory" href="papers/memory.pdf">memory words</a>.</p>
+    <p>Four papers are now together in <a href="#descent-parity">How often is a descent statistic odd?</a> They treat <a id="descent-sets" href="papers/descent-sets.pdf">odd descent sets</a>, <a id="digits" href="papers/digits.pdf">two cyclotomic factors</a>, <a id="euler" href="papers/euler.pdf">the Euler parity of induced subcomplexes</a> and <a id="columns" href="papers/columns.pdf">even totals in two rows</a>.</p>
     <p>The <a href="#transversals">general counting paper</a> gives a tenth of the degree as the base. Version 7 of <a href="#one-half">Avoiding conflicts</a> improves it to a ninth, with 18 in place of 20 in the probability bound.</p>
     <p>Palomar records for <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000268&amp;version=1">one square of each size</a>, <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000267&amp;version=1">the small squares</a>, <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000265&amp;version=1">additions to version 7 on odd tiles</a> and <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000019&amp;version=2">the earlier large-list paper</a>. Registry versions and paper versions are numbered separately.</p>
     <p>Earlier papers on Diderot include <a href="https://projectdiderot.com/papers/7e559916-0a75-49a2-84ad-21b920ad66b1">odd tiles</a>, <a href="https://projectdiderot.com/papers/0bcc324f-5978-43e7-9d20-3e0d552fe175">more tilings</a>, <a href="https://projectdiderot.com/papers/53877fbf-2c31-4e1b-821c-f46ffd1f7121">maximum degree two</a> and <a href="https://projectdiderot.com/papers/8e39fc93-ff49-44d8-aa37-41d79670d61e">clear sets of rows</a>. The earlier odd tiles paper also appears on <a href="https://hexagonmath.org/2612.05367v3">Hexagon</a> and <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000027&amp;version=1">Palomar</a>.</p>
@@ -716,21 +709,6 @@
         </p>
       </div>
     </article>
-    <article id="forest-laws">
-      <figure><div class="plate sky"><img src="../figures/forest-laws.svg" alt="Three marked leaves in a tree with two unmarked branching points."></div><figcaption>Observe just the red groups. The other groups still affect which choices can appear together.</figcaption></figure>
-      <div>
-        <h3>Projection laws on weighted row forests</h3>
-        <p class="claim">Join groups whenever their items clash. Suppose these links form no cycle. With 2d items per group and at most d clashes per item, one sampling rule gives legal choices whose independent draws agree on any k specified groups with probability at most 1/(2d<sup>k</sup>) for k ≥ 1.</p>
-        <p class="more">The groups we observe may lie far apart. The proof allows unequal probabilities and removes an earlier restriction on individual links.</p>
-        <p class="status"><b>Lean:</b> the forest theorem, by a different proof. <b>Written proof, not in Lean:</b> the proof in the paper with its lemmas, and the consequence for generating functions. <b>Computation:</b> an exact polynomial inequality for hidden groups.</p>
-        <p class="links">
-          <a href="papers/forest-laws.pdf" aria-label="Paper (PDF): Projection laws on weighted row forests">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/paper/forest-laws.tex" aria-label="Source 4bc29f6: Projection laws on weighted row forests">Source 4bc29f6</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/computations/forest-laws" aria-label="Exact checks: Projection laws on weighted row forests">Exact checks</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/627dae69319a5406738d8e715da2ea538a1f1b10/lean-forest-law" aria-label="Lean code: Projection laws on weighted row forests">Lean code</a>
-        </p>
-      </div>
-    </article>
     <article id="energy-transversals">
       <figure><div class="plate sky"><img src="../figures/energy-transversals.svg" alt="Four pairs of bars, falling from about one half at d = 10 to about one fifth at d = 1000. The red bar is higher in every pair."></div><figcaption>The proven base divided by d, for d = 10, 50, 100 and 1000. Dark bars show the previous paper, red bars the new one. The conjecture asks for a base of at least d.</figcaption></figure>
       <div>
@@ -748,61 +726,33 @@
         </p>
       </div>
     </article>
-    <article id="projection-laws">
-      <figure><div class="plate sky"><img src="../figures/projection-laws.svg" alt="A four by four table with three twos on the diagonal, six ones along the edges and six crosses."></div><figcaption>Two groups of four items. Crosses mark clashes. Divide the numbers by 12 to get the probabilities of choosing each pair. Every item has probability 1/4. Two independent draws give the same pair with probability 1/8.</figcaption></figure>
+    <article id="one-law">
+      <figure><div class="plate sky"><img src="../figures/projection-laws.svg" alt="A four by four table with three twos on the diagonal, six ones along the edges and six crosses."></div><figcaption>Two groups of four items. Crosses mark clashes. Divide the numbers by 12 to get the probabilities of the pairs. This is the only rule that works here.</figcaption></figure>
       <div>
         <h3>One law for every projection of an independent transversal</h3>
-        <p class="claim">Take one item from each group of 2d, avoiding clashes. Each item clashes with at most d others, all in a single other group that can depend on the item. There is a way to draw a legal choice so that two independent draws agree on any s specified groups with probability at most 1/(2d<sup>s</sup>). The same rule works for every nonempty set of groups.</p>
-        <p class="more">The count of at least 2d<sup>n</sup> choices for n such groups was known. The paper gives two proofs of the simultaneous bound with weights. A conditional bound also lets us join systems at a shared group under a local condition.</p>
-        <p class="status"><b>Lean:</b> the splitting of a coupling on two groups in Lemma 3. <b>Written proofs, not in Lean:</b> the full construction, attachment, second proof by rank and sharpness of the exponent 2.</p>
+        <p class="claim">Take one item from each group of 2d. Each item clashes with at most d others. We look for one random rule such that two independent draws agree on any s given groups with probability at most 1/(2d<sup>s</sup>), for all sets of groups at once. Such a rule exists if the graph of the groups is a forest, if the clashes of each item lie in one other group, if d = 2 and the graph of the groups is a cactus, and if the groups form bounded blocks with forests inside and thin links between them.</p>
+        <p class="more">Such a rule gives at least 2d<sup>n</sup> choices without clashes, the number conjectured by Buys, Kang and Ozeki. The first two cases allow any probabilities. In the last one a clash graph can join every pair of groups, but d must be very large. Whether the rule always exists is open.</p>
+        <p class="status"><b>Lean:</b> the cases of forests, cacti and blocks in full, and the splitting lemma for the second case. <b>Written proofs, not in Lean:</b> the rest of the second case, attaching systems, the general form of the block theorem and the sharpness of the exponent 2.</p>
         <p class="links">
-          <a href="papers/projection-laws.pdf" aria-label="Paper (PDF): One law for every projection of an independent transversal">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/paper/projection-laws.tex" aria-label="Source faedee2: One law for every projection of an independent transversal">Source faedee2</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/lean-energy/ProjectionSplit" aria-label="Lean code: One law for every projection of an independent transversal">Lean code</a>
+          <a href="papers/one-law.pdf" aria-label="Paper (PDF): One law for every projection of an independent transversal">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/066de9d91617d6bfdea6c3e43ef4b74140833d4d/paper/one-law.tex" aria-label="Source 066de9d: One law for every projection of an independent transversal">Source 066de9d</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/066de9d91617d6bfdea6c3e43ef4b74140833d4d/lean-one-law/README.md" aria-label="Lean code: One law for every projection of an independent transversal">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/066de9d91617d6bfdea6c3e43ef4b74140833d4d/computations/one-law" aria-label="Exact checks: One law for every projection of an independent transversal">Exact checks</a>
         </p>
       </div>
     </article>
-    <article id="row-orders">
-      <figure><div class="plate sky"><img src="../figures/row-orders.svg" alt="A path winds through sixteen dots labelled 0 to 3. The four dots labelled 2 are red."></div><figcaption>Follow the path from the top left. The numbers tell us which group each item belongs to. Start with group 2. The first toss forces the next group to be 0 or 3 for one outcome, and 1 for the other.</figcaption></figure>
-      <div>
-        <h3>When the next row depends on a coin</h3>
-        <p class="claim">A rule for drawing a choice without clashes visits each group of four items once. Split the group into pairs and keep one pair by a fair coin toss. It must always be possible to colour the survivors with two colours so that retained pairs and clashing pairs have opposite colours. Take one colour at random.</p>
-        <p class="more">For each positive integer k there is a single path on 16k items in 4k groups for which this rule needs exactly 2<sup>k</sup> different orders of the groups. The minimum entropy of the order is k bits. This restriction applies only to the stated rule.</p>
-        <p class="status"><b>Computation:</b> a Python program checks all 2401 states on four groups. <b>Written proofs, not in Lean:</b> the sampling bound and the passage to any number of copies.</p>
-        <p class="links">
-          <a href="papers/row-orders.pdf" aria-label="Paper (PDF): When the next row depends on a coin">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/paper/row-orders.tex" aria-label="Source faedee2: When the next row depends on a coin">Source faedee2</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/faedee2c01ea42c4576c0658f9b79d37cbcd7d7f/computations/row-orders/order.py" aria-label="Exact checks: When the next row depends on a coin">Exact checks</a>
-        </p>
-      </div>
-    </article>
-    <article id="ordered-laws">
+    <article id="pointwise">
       <figure><div class="plate sky"><img src="../figures/ordered-laws.svg" alt="Six red edges join unequal numbers in two rows of four. Each star is isolated."></div><figcaption>After a number, only the matching number and the star remain. Splitting evenly would give the second star probability at least 3/8.</figcaption></figure>
       <div>
-        <h3>Sampling independent transversals in a prescribed order</h3>
-        <p class="claim">Choose one of four items per group in order, with at most two conflicts per item. Suppose every legal history rules out at most two options and each triple in the next group has at most five conflicts with earlier groups. Then all items can have equal chances, with no chance above 1/2 even given the earlier choices.</p>
-        <p class="more">Six conflicts can defeat the rule. Even without this two-group example, a failed order can require arbitrarily many groups before the failure becomes visible.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the extension and the infinite families. <b>Lean:</b> the two-group example and one deletion. <b>Computation:</b> exact checks of the finite cases used in the proof.</p>
+        <h3>Pointwise bounds for random independent transversals</h3>
+        <p class="claim">Take one item from each group of 2d. Each item clashes with at most d others. Is there a random choice without clashes in which any s given items from different groups appear together with probability at most 1/(2d<sup>s</sup>)? Not always. It exists if every item has only a small fixed share of d clashes with any single group.</p>
+        <p class="more">For d = 2 we ask when the groups can be handled one by one in a given order. If a clash-free start never rules out more than two items of the next group, five clashes per triple of items are allowed and six are too many. No finite list describes all orders that fail. For up to four groups the best constant is known in every case. The worst case loses a factor 4/3.</p>
+        <p class="status"><b>Written proofs</b>, with exact computations for up to four groups and for the finite examples. <b>Lean</b> checks that six clashes are too many and the arithmetic of adding a group. The theorem for small shares of clashes is not in Lean.</p>
         <p class="links">
-          <a href="papers/ordered-laws.pdf" aria-label="Paper (PDF): Sampling independent transversals in a prescribed order">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/5cc64488884f7f83a232463a132c871ebefe01b7/paper/ordered-laws.tex" aria-label="Source 5cc6448: Sampling independent transversals in a prescribed order">Source 5cc6448</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/5cc64488884f7f83a232463a132c871ebefe01b7/computations/ordered-laws" aria-label="Exact checks: Sampling independent transversals in a prescribed order">Exact checks</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/5cc64488884f7f83a232463a132c871ebefe01b7/lean-energy/OrderedLaws" aria-label="Lean code: Sampling independent transversals in a prescribed order">Lean code</a>
-        </p>
-      </div>
-    </article>
-    <article id="cylinder-packing">
-      <figure><div class="plate sky"><img src="../figures/cylinder-packing.svg" alt="Two grids with 32 places each. The first has one empty place and the second is full."></div><figcaption>The largest packing uses 31 words. Covering all legal words with whole patterns costs 32.</figcaption></figure>
-      <div>
-        <h3>Packing and covering independent transversals by cylinders</h3>
-        <p class="claim">A pattern fixes some choices and leaves the rest free. With four items per group and at most two conflicts per item, a pattern with j free groups can hold at most 2<sup>j</sup> selected words. Through four groups, allowing fractions of words never increases the largest packing.</p>
-        <p class="more">Charge each pattern its capacity. Exactly two types through four groups need fractional patterns to cover all legal words at the packing cost. The extra cost of whole patterns can grow without bound even when the groups are connected.</p>
-        <p class="status"><b>Computation:</b> exact classification through four groups. <b>Written proof, not in Lean:</b> products and extensions. <b>Lean:</b> the cost calculation given the slice bounds.</p>
-        <p class="links">
-          <a href="papers/cylinder-packing.pdf" aria-label="Paper (PDF): Packing and covering independent transversals by cylinders">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/79928f84e3368bfa0f0cfa4269962a79724dc9a4/paper/cylinder-packing.tex" aria-label="Source 79928f8: Packing and covering independent transversals by cylinders">Source 79928f8</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/79928f84e3368bfa0f0cfa4269962a79724dc9a4/computations/cylinder-packing" aria-label="Exact checks: Packing and covering independent transversals by cylinders">Exact checks</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/79928f84e3368bfa0f0cfa4269962a79724dc9a4/lean-energy/CylinderPacking" aria-label="Lean code: Packing and covering independent transversals by cylinders">Lean code</a>
+          <a href="papers/pointwise.pdf" aria-label="Paper (PDF): Pointwise bounds for random independent transversals">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/066de9d91617d6bfdea6c3e43ef4b74140833d4d/paper/pointwise.tex" aria-label="Source 066de9d: Pointwise bounds for random independent transversals">Source 066de9d</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/066de9d91617d6bfdea6c3e43ef4b74140833d4d/lean-energy/OrderedLaws" aria-label="Lean code: Pointwise bounds for random independent transversals">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/066de9d91617d6bfdea6c3e43ef4b74140833d4d/computations/pointwise/README.md" aria-label="Exact checks: Pointwise bounds for random independent transversals">Exact checks</a>
         </p>
       </div>
     </article>
@@ -947,35 +897,6 @@
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
-    <article id="digits">
-      <figure><div class="plate sea"><img src="../figures/digits.svg" alt="Four equal bars of height 256 for residues 0 through 3."></div><figcaption>At length 14 each residue modulo 4 occurs on 256 of the 1024 active masks.</figcaption></figure>
-      <div>
-        <h3>Two cyclotomic factors of the fourteenth descent set polynomial</h3>
-        <p class="claim">Suppose the binary expansion of n has exactly three ones. Then Φ₄ divides the descent set polynomial exactly for n = 14 · 2ʰ with h a nonnegative integer.</p>
-        <p class="more">Every such length also gives the factor Φ₂₈. The proof reduces the calculation modulo 4 to eight cases.</p>
-        <p class="status"><b>Lean</b> verifies the recurrence calculation and all four counts at length 14. The permutation interpretation, the other seven cases and the general classification have written proofs.</p>
-        <p class="links">
-          <a href="papers/digits.pdf" aria-label="Paper (PDF): Two cyclotomic factors of the fourteenth descent set polynomial">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/digits.tex" aria-label="Source 921d992: Two cyclotomic factors of the fourteenth descent set polynomial">Source 921d992</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/Histogram.lean" aria-label="Lean code: Two cyclotomic factors of the fourteenth descent set polynomial">Lean code</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/check.py" aria-label="Exact checks: Two cyclotomic factors of the fourteenth descent set polynomial">Exact checks</a>
-        </p>
-      </div>
-    </article>
-    <article id="columns">
-      <figure><div class="plate sea"><img src="../figures/columns.svg" alt="Two chords with alternating endpoints intersect inside a circle."></div><figcaption>A crossing means an odd number of descents between the columns.</figcaption></figure>
-      <div>
-        <h3>Why even totals win in two rows</h3>
-        <p class="claim">Fill two rows with the numbers from 1 to 2N. Compare each entry with both entries in the next column. More fillings have an even number of descents than an odd number.</p>
-        <p class="more">Random chords give the generating function for the difference. A ranking algorithm pairs every odd filling with a different even one.</p>
-        <p class="status">Written proof. Direct counts through four columns, rank counts through twelve and series checks through forty. No Lean proof.</p>
-        <p class="links">
-          <a href="papers/columns.pdf" aria-label="Paper (PDF): Why even totals win in two rows">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/9fd70452d0d90169516cecfb0b4bd1f2130f30a9/columns/columns.tex" aria-label="Source 9fd7045: Why even totals win in two rows">Source 9fd7045</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/9fd70452d0d90169516cecfb0b4bd1f2130f30a9/columns/check.py" aria-label="Exact checks: Why even totals win in two rows">Exact checks</a>
-        </p>
-      </div>
-    </article>
     <article id="pairs">
       <figure><div class="plate sea"><img src="../figures/pairs.svg" alt="The permutation 231 and its inverse 312, with drops marked."></div><figcaption>In 231 the drop comes second. In the inverse permutation 312 it comes first.</figcaption></figure>
       <div>
@@ -992,18 +913,20 @@
         </p>
       </div>
     </article>
-    <article id="descent-sets">
-      <figure><div class="plate oxblood"><img src="../figures/descent-sets.svg" alt="A grid of eight by eight squares, half of them bright."></div><figcaption>The 64 possible sets of marks for n = 7, one square each. Bright squares have an odd number of orders. Seven has three ones in binary, and here the share is exactly one half.</figcaption></figure>
+    <article id="descent-parity">
+      <figure><div class="plate oxblood"><img src="../figures/descent-sets.svg" alt="A grid of eight by eight squares, half of them bright."></div><figcaption>The 64 possible sets of marks for n = 7, one square each. Bright squares have an odd number of orders. Seven has three ones in binary, and here the share is exactly one half.</figcaption>
+        <div class="plate sea"><img src="../figures/euler.svg" alt="Three filled triangles in a chain. Each adjacent pair shares a single vertex."></div><figcaption>Exactly 64 of the 128 vertex subsets give odd Euler characteristic.</figcaption></figure>
       <div>
-        <h3>How many descent sets are odd</h3>
-        <p class="claim">Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets? Not exactly, but almost: the share tends to one half very fast as the number of ones in the binary form of n grows.</p>
-        <p class="more">Chebikin, Ehrenborg, Pylyavskyy and Readdy had shown that the share depends only on this number of ones. Richard Stanley asked for a formula or a recurrence. The paper gives two exact procedures and a new value, for seven ones. A short formula is not known.</p>
-        <p class="status"><b>Lean</b> checks the recurrence for every length, the reduction to the number of one bits and the identity that removes one rank. The limit and the two fast procedures have written proofs. The value for seven ones comes from a single program.</p>
+        <h3>How often is a descent statistic odd?</h3>
+        <p class="claim">Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets?</p>
+        <p class="more">Not exactly, but almost. The share depends only on the number of ones in the binary form of n, and it tends to one half extremely fast as this number grows. The same method works for remainders modulo prime powers. It explains two factors of the descent set polynomial for n = 14 that Ehrenborg and Fox had found but could not explain: they return at every length 14 · 2<sup>h</sup>.</p>
+        <p class="more">The question is a special case of another one: when do exactly half of the induced subcomplexes of a simplicial complex have odd Euler characteristic? The paper answers it for several classes. A last part counts fillings of two rows by the parity of their number of descents. There even always wins.</p>
+        <p class="status"><b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. <b>Written proofs, not in Lean:</b> all main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.</p>
         <p class="links">
-          <a href="papers/descent-sets.pdf" aria-label="Paper (PDF): How many descent sets are odd">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/143787c743a430cc704b5d517cd757c9a714b619/descents/lean/Stanley.lean" aria-label="Lean code: How many descent sets are odd">Lean code</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/b673836b2325e20e612220b0e13f6ea94d1cd634/descents/odd-descent-sets.tex" aria-label="Source b673836: How many descent sets are odd">Source b673836</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/tree/b673836b2325e20e612220b0e13f6ea94d1cd634/descents" aria-label="Exact checks: How many descent sets are odd">Exact checks</a>
+          <a href="papers/descent-parity.pdf" aria-label="Paper (PDF): How often is a descent statistic odd?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/descent-parity.tex" aria-label="Source 76af2c8: How often is a descent statistic odd?">Source 76af2c8</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/README.md#proof-status" aria-label="Lean code: How often is a descent statistic odd?">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/tree/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/programs" aria-label="Exact checks: How often is a descent statistic odd?">Exact checks</a>
         </p>
       </div>
     </article>
@@ -1043,21 +966,6 @@
 
   <section class="subject" id="hypertrees">
     <div class="head" style="--c:var(--sea)"><h2>Rational hypertrees</h2><p>Join every pair of labelled vertices. Fill in just enough triangles for their oriented boundaries to form a basis of the cycle space over the rational numbers. This gives a two-dimensional hypertree. Now remove any edge that belongs to just one triangle, along with that triangle. Can you remove all the triangles?</p></div>
-    <article id="euler">
-      <figure><div class="plate sea"><img src="../figures/euler.svg" alt="Three filled triangles in a chain. Each adjacent pair shares a single vertex."></div><figcaption>Exactly 64 of the 128 vertex subsets give odd Euler characteristic.</figcaption></figure>
-      <div>
-        <h3>Euler parity of induced subcomplexes</h3>
-        <p class="claim">Choose a subset of vertices uniformly and keep every face it contains. When is the Euler characteristic equally likely to be odd or even?</p>
-        <p class="more">For a loose chain of triangles this happens exactly when the length is a multiple of 3. For a loose cycle it never happens.</p>
-        <p class="status"><b>Lean</b> verifies the signed sums for chains and cycles of all lengths in the stated ranges. The connection to Euler characteristic and the general criteria have written proofs.</p>
-        <p class="links">
-          <a href="papers/euler.pdf" aria-label="Paper (PDF): Euler parity of induced subcomplexes">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/euler.tex" aria-label="Source 921d992: Euler parity of induced subcomplexes">Source 921d992</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/Triangles.lean" aria-label="Lean code: Euler parity of induced subcomplexes">Lean code</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/check.py" aria-label="Exact checks: Euler parity of induced subcomplexes">Exact checks</a>
-        </p>
-      </div>
-    </article>
     <article id="collapsible-hypertrees">
       <figure><div class="plate sea"><img src="../figures/collapse.svg" alt="Three triangles meet at a central vertex. The bottom triangle is gold."></div><figcaption>Start with the bottom edge. Only the gold triangle uses it. Its other two edges then become free.</figcaption>
         <div class="plate sea"><img src="../figures/collapsible.svg" alt="Three horizontal bars. The top one is the longest, the bottom one the shortest, and the middle one has a dark end."></div><figcaption>The constant c as a length. Top: all hypertrees. Middle: collapsible ones, where the exact value lies in the dark end. Bottom: the earlier lower bound for collapsible ones.</figcaption>
@@ -1123,20 +1031,6 @@
         </p>
       </div>
     </article>
-    <article id="one-out">
-      <figure><div class="plate sea"><img src="../figures/one-out.svg" alt="Six dots above four triangles. Each dot has one bright and one faint line to a triangle."></div><figcaption>Top, the six edges on four points. Bottom, the four triangles. Bright lines show which triangle each edge picked. All four were picked, and there are 30 ways to give each an edge of its own.</figcaption></figure>
-      <div>
-        <h3>The permanent of a random 1-out complex</h3>
-        <p class="claim">Every edge on n points picks one triangle that contains it, at random. In how many ways can you now give each picked triangle an edge of its own? Linial and Peled asked whether the local picture around a typical edge can tell. It can: it determines the logarithm of this number up to an error that is small compared with the number of edges. The same holds in higher dimensions.</p>
-        <p class="more">In general the local picture is not enough. The paper gives two systems that differ in only three blocks, and one has exponentially more matchings than the other. The random choice makes such pairs very unlikely. The result also shows that these random complexes concentrate on exponentially fewer possibilities than there are hypertrees.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the whole result. The constant has only been estimated numerically.</p>
-        <p class="links">
-          <a href="papers/one-out.pdf" aria-label="Paper (PDF): The permanent of a random 1-out complex">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/one-out.tex" aria-label="Source af2f338: The permanent of a random 1-out complex">Source af2f338</a>
-          <a href="https://github.com/Sinity/hypertrees/tree/af2f338f12a03cec56cb57c690acdd8b18372fa8/computations/one-out" aria-label="Exact checks: The permanent of a random 1-out complex">Exact checks</a>
-        </p>
-      </div>
-    </article>
     <article id="sparse-homology">
       <figure><div class="plate sea"><img src="../figures/transition.svg" alt="A pentagon with gold sides and a white star formed by its diagonals."></div><figcaption>Take the triangle at each corner. Each gold edge occurs twice and each white one once. The white star is the boundary of the band modulo 2.</figcaption>
         <div class="plate sea"><img src="../figures/finite-groups.svg" alt="Two strips of four triangles with numbered vertices. Each strip returns to its first vertex."></div><figcaption>Identify equal numbers and add the triangle with vertices 0, 1 and 2. These two strips and the extra triangle give a pattern of 9 triangles on 7 vertices.</figcaption></figure>
@@ -1152,17 +1046,18 @@
         </p>
       </div>
     </article>
-    <article id="torsion">
-      <figure><div class="plate sea"><img src="../figures/torsion.svg" alt="A hexagon divided into ten triangles. Opposite corners have the same colour."></div><figcaption>A hypertree with torsion: ten triangles on six points. Rim points of the same colour are one and the same point. The surface is a projective plane, and its torsion group has two elements.</figcaption></figure>
+    <article id="hypertree-torsion">
+      <figure><div class="plate sea"><img src="../figures/torsion.svg" alt="A hexagon divided into ten triangles. Opposite corners have the same colour."></div><figcaption>A hypertree with torsion: ten triangles on six points. Rim points of the same colour are one and the same point. The surface is a projective plane, and its torsion group has two elements.</figcaption>
+        <div class="plate sea"><img src="../figures/one-out.svg" alt="Six dots above four triangles. Each dot has one bright and one faint line to a triangle."></div><figcaption>Top, the six edges on four points. Bottom, the four triangles. Bright lines show which triangle each edge picked. All four were picked, and there are 30 ways to give each an edge of its own.</figcaption></figure>
       <div>
-        <h3>The torsion of uniform hypertrees</h3>
-        <p class="claim">A rational hypertree has no holes that rational numbers can see, but it can hide a finite group, its torsion. How large is this group? The usual random model favours hypertrees with a large group. If instead every hypertree is equally likely, the group is exponentially smaller, except with exponentially small probability.</p>
-        <p class="more">For equally likely hypertrees the paper also finds an exact upper edge. Larger groups are exponentially unlikely, while sizes close to the edge are not. By exchanging a small share of the faces of a typical hypertree you can reach the edge, but not go beyond it.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the typical size of the group when all hypertrees are equally likely.</p>
+        <h3>Torsion of uniform hypertrees and permanents of 1-out complexes</h3>
+        <p class="claim">Every edge on n points picks one triangle that contains it, at random. In how many ways can you now give each picked triangle an edge of its own? Linial and Peled asked whether the local picture around a typical edge gives a bound. It gives more: it determines the logarithm of this number up to an error that is small compared with the number of edges. The same constant gives the size of the finite group, the torsion, that a random hypertree hides if hypertrees with a large group are favoured in the usual way. All this holds in higher dimensions too.</p>
+        <p class="more">If instead every hypertree is equally likely, the group is exponentially smaller, except with exponentially small probability. For this case the paper finds an exact upper edge. Larger groups are exponentially unlikely, while sizes close to the edge are not. By exchanging a small share of the faces of a typical hypertree you can reach the edge, but not go beyond it. In general the local picture is not enough: two systems can differ in only three blocks, and one has exponentially more matchings than the other.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the whole result. The two constants have only been estimated numerically. <b>Open:</b> the typical size of the group when all hypertrees are equally likely.</p>
         <p class="links">
-          <a href="papers/torsion.pdf" aria-label="Paper (PDF): The torsion of uniform hypertrees">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/torsion.tex" aria-label="Source af2f338: The torsion of uniform hypertrees">Source af2f338</a>
-          <a href="https://github.com/Sinity/hypertrees/tree/af2f338f12a03cec56cb57c690acdd8b18372fa8/computations/torsion" aria-label="Exact checks: The torsion of uniform hypertrees">Exact checks</a>
+          <a href="papers/hypertree-torsion.pdf" aria-label="Paper (PDF): Torsion of uniform hypertrees and permanents of 1-out complexes">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/5e7fcc138db3ce2c57c46d8305c230b9cc655bf3/hypertree-torsion.tex" aria-label="Source 5e7fcc1: Torsion of uniform hypertrees and permanents of 1-out complexes">Source 5e7fcc1</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/5e7fcc138db3ce2c57c46d8305c230b9cc655bf3/computations/hypertree-torsion" aria-label="Numerical checks: Torsion of uniform hypertrees and permanents of 1-out complexes">Numerical checks</a>
         </p>
       </div>
     </article>
@@ -1212,17 +1107,18 @@
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
     </article>
-    <article id="short-memory">
-      <figure><div class="plate sky"><img src="../figures/short-memory.svg" alt="Seven coloured dots in a row, joined to six smaller dots below. Four of these are filled and two are empty."></div><figcaption>The worst case. The upper row shows signs, red for plus and blue for minus. Each bit below compares two neighbours and is filled if they agree.</figcaption></figure>
+    <article id="one-dependent-memory">
+      <figure><div class="plate sky"><img src="../figures/fresh-reads.svg" alt="Three rows of four dots. In every row two dots are yellow, one is empty and the last one is red."></div><figcaption>A worst case for twelve bits, read line by line, with two reads before each guess. Each line contains an even number of ones, so the first three bits determine the red one. Two of them (yellow) say nothing about it.</figcaption></figure>
       <div>
-        <h3>The price of a short memory for one-dependent bits</h3>
-        <p class="claim">In a one-dependent sequence the past and the future become independent as soon as one bit between them is left out. Predict the next bit from the last w bits instead of the whole past. How much do you lose in the worst case? If every bit is a function of two neighbours in an independent sequence, the largest loss is about 0.3459 / w bits for large w.</p>
-        <p class="more">The worst case is a product of neighbouring signs with a small bias of order 1 / √w. For all other stationary one-dependent sequences the paper proves an upper bound of about 0.7923 / w bits.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> all bounds. <b>Computation:</b> the numerical constant. <b>Open:</b> the best constant for all stationary one-dependent sequences.</p>
+        <h3>How much memory does a one-dependent sequence need?</h3>
+        <p class="claim">In a one-dependent sequence the letters before and after any single place are independent. A predictor who reads all earlier letters can still gain from the distant past. How much is lost with only w reads before each guess? For n places and q letters the largest total loss is exactly ⌊n/(w + 2)⌋ · log₂ q bits.</p>
+        <p class="more">If every bit is a function of two neighbours in an independent sequence, the largest loss per guess is about 0.3459 / w bits, and for all stationary one-dependent bits it is less than 0.7923 / w. With three letters a fixed number of reads can be enough, but merging letters can destroy this. The first word that makes the earlier past irrelevant can also be arbitrarily long.</p>
+        <p class="status"><b>Lean:</b> the exact largest loss for any alphabet, any number of reads at each place and any weights, complete. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> the constant 0.3459 with exact bounds, and finite examples. <b>Open:</b> the best constant for all stationary one-dependent bits.</p>
         <p class="links">
-          <a href="papers/short-memory.pdf" aria-label="Paper (PDF): The price of a short memory for one-dependent bits">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/short-memory.tex" aria-label="Source ade1868: The price of a short memory for one-dependent bits">Source ade1868</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/enclose.py" aria-label="Exact checks: The price of a short memory for one-dependent bits">Exact checks</a>
+          <a href="papers/one-dependent-memory.pdf" aria-label="Paper (PDF): How much memory does a one-dependent sequence need?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/one-dependent/one-dependent.tex" aria-label="Source beaae9a: How much memory does a one-dependent sequence need?">Source beaae9a</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/one-dependent/README.md#what-lean-proves" aria-label="Lean code: How much memory does a one-dependent sequence need?">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/tree/beaae9a311db39e06457fbcba452c1a7b4f3f799/one-dependent/programs" aria-label="Exact checks: How much memory does a one-dependent sequence need?">Exact checks</a>
         </p>
       </div>
     </article>
@@ -1253,76 +1149,18 @@
         </p>
       </div>
     </article>
-    <article id="density">
-      <figure><div class="plate sea"><img src="../figures/density.svg" alt="A row of sites with no adjacent occupied sites."></div><figcaption>Occupied sites cannot touch. Far enough apart, groups of sites must behave independently.</figcaption></figure>
+    <article id="hard-core">
+      <figure><div class="plate sky"><img src="../figures/density.svg" alt="A row of sites with no adjacent occupied sites."></div><figcaption>Occupied sites cannot touch. Far enough apart, groups of sites must behave independently.</figcaption></figure>
       <div>
-        <h3>Density bounds for finitely dependent hard-core processes on the line</h3>
-        <p class="claim">How dense can a stationary sequence of ones and zeros be with no consecutive ones and independence beyond a fixed range? At range two the maximum lies in [0.360423, 0.3615). At range three it lies in [0.3817, 0.4).</p>
-        <p class="more">Both exact maxima remain open. With a constant continuation probability after the first alternating step, the range-two maximum is about 0.357758 and the maximizing law is unique.</p>
-        <p class="status"><b>Lean</b> checks the polynomial estimates, conditional equality from recurrence inequalities and an induction step. The process constructions, finite certificates and completeness argument use written proofs and exact computations.</p>
+        <h3>How dense can a finitely dependent hard-core process be?</h3>
+        <p class="claim">Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.361275 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.</p>
+        <p class="more">In three classes of processes for k = 2 the paper finds the exact maximum and the only law that attains it. If the gaps between marks are independent, it is 0.355293425804…, and in the law that attains it gaps of 6 and 7 never occur. Finite tests with whole numbers approach the general maximum from both sides, so it is computable.</p>
+        <p class="status"><b>Lean:</b> the maximum for independent gaps, complete, and steps for the second class. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.</p>
         <p class="links">
-          <a href="papers/density.pdf" aria-label="Paper (PDF): Density bounds for finitely dependent hard-core processes on the line">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/521982403cf245af9ec087522a2035c8bf76e11f/density/density.tex" aria-label="Source 5219824: Density bounds for finitely dependent hard-core processes on the line">Source 5219824</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/521982403cf245af9ec087522a2035c8bf76e11f/density/Density.lean" aria-label="Lean code: Density bounds for finitely dependent hard-core processes on the line">Lean code</a>
-        </p>
-      </div>
-    </article>
-    <article id="renewal">
-      <figure><div class="plate sky"><img src="../figures/renewal.svg" alt="Four rows of dots with the two middle rows crossed out."></div><figcaption>Distances between successive points. At maximum density, gaps of 5 and 8 are possible, but 6 and 7 never occur.</figcaption></figure>
-      <div>
-        <h3>The densest two-dependent hard-core renewal process</h3>
-        <p class="claim">Mark integers at random without marking neighbours. Require a stationary law and independence between sets of sites at least three steps apart. Can more than 1/3 of the sites be marked on average? Yes. A renewal process reaches density 0.355293425804…</p>
-        <p class="more">Given a mark at the origin, the successive gaps to its right are independent and identically distributed. Under this renewal assumption the optimum is unique. The construction answers the question about 1/3 posed by Holroyd and Liggett.</p>
-        <p class="status"><b>Lean:</b> the algebraic optimum and exact gap support. <b>Written proof, not in Lean:</b> the probability argument, density curve and switches. <b>Open:</b> the maximum without renewal.</p>
-        <p class="links">
-          <a href="papers/renewal.pdf" aria-label="Paper (PDF): The densest two-dependent hard-core renewal process">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal.tex" aria-label="Source 2012238: The densest two-dependent hard-core renewal process">Source 2012238</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean" aria-label="Lean code: The densest two-dependent hard-core renewal process">Lean code</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/check.py" aria-label="Exact checks: The densest two-dependent hard-core renewal process">Exact checks</a>
-        </p>
-      </div>
-    </article>
-    <article id="memory">
-      <figure><div class="plate sea"><img src="../figures/memory.svg" alt="Five letters in a row, B A A A B."></div><figcaption>For L = 5, a word erases the influence of the earlier past exactly when it contains BAAAB.</figcaption></figure>
-      <div>
-        <h3>How long until the first memory word?</h3>
-        <p class="claim">A memory word makes the next letter independent of how the word was reached. For processes of finite Hankel rank, we give an exact criterion for almost every past to end with such a word.</p>
-        <p class="more">Even at rank three, the first such word can be arbitrarily long. The same binary rule reads two consecutive independent inputs. Only the probabilities of the 24 input symbols change.</p>
-        <p class="status">Written proof. Exact checks compare predictions, matrix ranks and pattern occurrences through length 12 for L from 3 to 12. No Lean proof.</p>
-        <p class="links">
-          <a href="papers/memory.pdf" aria-label="Paper (PDF): How long until the first memory word?">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/55f17cdbb4306fca76a530568bd831ca19edc1ce/papers/memory/memory.tex" aria-label="Source 55f17cd: How long until the first memory word?">Source 55f17cd</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/55f17cdbb4306fca76a530568bd831ca19edc1ce/papers/memory/memory.py" aria-label="Exact checks: How long until the first memory word?">Exact checks</a>
-        </p>
-      </div>
-    </article>
-    <article id="one-dependent">
-      <figure><div class="plate sky"><img src="../figures/one-dependent.svg" alt="Three dots map to two, with the first two sharing an image."></div><figcaption>Two letters become indistinguishable. The third keeps its own label.</figcaption></figure>
-      <div>
-        <h3>Finite memory under one-dependence and its loss under every merger</h3>
-        <p class="claim">Skip one letter and the past and future are independent. In one example the last three letters suffice for prediction, yet merging any two of the three symbols makes every fixed history length insufficient.</p>
-        <p class="more">Three symbols are necessary and sufficient for each positive finite Markov order under stationary one-dependence. A separate construction attains the largest finite order at every Hankel rank n ≥ 3 and loses finite memory under every nonconstant recoding that merges symbols.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the constructions and memory bounds. <b>Computation:</b> exact finite examples.</p>
-        <p class="links">
-          <a href="papers/one-dependent.pdf" aria-label="Paper (PDF): Finite memory under one-dependence and its loss under every merger">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/e6c13fc26b499168d35ab8505ccd67a387306702/papers/one-dependent/one-dependent.tex" aria-label="Source e6c13fc: Finite memory under one-dependence and its loss under every merger">Source e6c13fc</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/e6c13fc26b499168d35ab8505ccd67a387306702/papers/one-dependent/check.py" aria-label="Exact checks: Finite memory under one-dependence and its loss under every merger">Exact checks</a>
-        </p>
-      </div>
-    </article>
-    <article id="fresh-reads">
-      <figure><div class="plate sky"><img src="../figures/fresh-reads.svg" alt="Three rows of four dots. In every row two dots are yellow, one is empty and the last one is red."></div><figcaption>A worst case for twelve bits, read line by line, with two reads before each guess. Each line contains an even number of ones, so the first three bits determine the red one. Two of them (yellow) say nothing about it.</figcaption></figure>
-      <div>
-        <h3>The exact price of predicting from a few fresh reads</h3>
-        <p class="claim">A predictor knows the law of a random word but keeps no memory. Before each guess it may look up a few earlier symbols. How much does it lose in total compared with one that sees the whole past? The paper gives the exact largest loss for words in which the two sides of every single symbol are independent.</p>
-        <p class="more">With w reads before each guess, n symbols and q letters, it is ⌊n/(w + 2)⌋ · log₂ q bits. The number of reads and the weight of the loss may also change from place to place. If instead at most h ≤ log₂ q bits of information cross each cut between neighbours, the largest loss is h · ⌊(n − 1)/(w + 1)⌋.</p>
-        <p class="status"><b>Lean</b> checks the exact value for bits with the same number of reads before each guess, and the interval packing lemma. The general case and the other two theorems have written proofs.</p>
-        <p class="links">
-          <a href="papers/fresh-reads.pdf" aria-label="Paper (PDF): The exact price of predicting from a few fresh reads">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/fresh-reads.tex" aria-label="Source 65260b7: The exact price of predicting from a few fresh reads">Source 65260b7</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/FreshReads.lean" aria-label="Lean code: The exact price of predicting from a few fresh reads">Lean code</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/reads_check.py" aria-label="Exact checks: The exact price of predicting from a few fresh reads">Exact checks</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/IntervalPacking.lean#L74" aria-label="Lean · IntervalPacking: The exact price of predicting from a few fresh reads">Lean · IntervalPacking</a>
+          <a href="papers/hard-core.pdf" aria-label="Paper (PDF): How dense can a finitely dependent hard-core process be?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/hard-core.tex" aria-label="Source beaae9a: How dense can a finitely dependent hard-core process be?">Source beaae9a</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/README.md#what-lean-proves" aria-label="Lean code: How dense can a finitely dependent hard-core process be?">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/tree/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/programs" aria-label="Exact checks: How dense can a finitely dependent hard-core process be?">Exact checks</a>
         </p>
       </div>
     </article>
@@ -1341,33 +1179,18 @@
         </p>
       </div>
     </article>
-    <article id="remote-past">
-      <figure><div class="plate sky"><img src="../figures/remote-past.svg" alt="Two histories share their last five bits. The earlier bits are all zeros in one history and all ones in the other."></div><figcaption>How much can the distant past change the prediction of the next bit?</figcaption></figure>
-      <div>
-        <h3>The remote past of a stationary determinantal process</h3>
-        <p class="claim">On the line, prediction is continuous at almost every past exactly when the symbol and its complement have positive geometric means. This excludes the two deterministic laws.</p>
-        <p class="more">Under this condition the entropy bounds from extreme continuations converge to the entropy rate. In the plane, changing which coordinate comes first can make the influence of a forced remote past disappear.</p>
-        <p class="status"><b>Lean</b> bounds the mean gap between predictions and proves it tends to zero under assumptions on the forecasts and run probabilities. The process assumptions, continuity criterion, entropy and order results have written proofs. Exact checks cover 56 finite conditional laws.</p>
-        <p class="links">
-          <a href="papers/remote-past.pdf" aria-label="Paper (PDF): The remote past of a stationary determinantal process">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/85e6f2a7fe6ab91d6e67682d9442437a63720fd4/lean-remote-past/RemotePast.lean" aria-label="Lean code: The remote past of a stationary determinantal process">Lean code</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/67a587897994e90adbf293949240847b98e05025/remote-past.tex" aria-label="Source 67a5878: The remote past of a stationary determinantal process">Source 67a5878</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/67a587897994e90adbf293949240847b98e05025/past_check.py" aria-label="Exact checks: The remote past of a stationary determinantal process">Exact checks</a>
-        </p>
-      </div>
-    </article>
-    <article id="odds">
+    <article id="continuity">
       <figure><div class="plate sky"><img src="../figures/odds.svg" alt="A square grid of ones with zeros along the middle row and a missing bit at the centre."></div><figcaption>Even if the pattern extends arbitrarily far, the spread in the prediction stays at least 1/64.</figcaption></figure>
       <div>
         <h3>When is determinantal prediction continuous?</h3>
-        <p class="claim">Hide one bit and observe all the others. In every dimension a polynomial test tells when prediction is continuous almost surely. Two tests on sets of frequencies tell when it is continuous everywhere.</p>
-        <p class="more">For smooth symbols on the line the two properties coincide. In the plane even a kernel of range two can give an exception along a single row of zeros.</p>
-        <p class="status"><b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Lean:</b> parts of the dimension, trace and conditional probability arguments under explicit hypotheses. <b>Computation:</b> exact checks on a 3 × 3 square.</p>
+        <p class="claim">Hide one bit of a stationary determinantal process and observe the others. Does the guess settle down as you look farther out? On the line, prediction from the past does so for almost every past exactly when the symbol and its complement have positive geometric means. If all other bits are observed, in any dimension, a test with polynomials decides it.</p>
+        <p class="more">Two more tests tell when prediction is continuous for every pattern. This holds for all kernels of finite range on the line. There the influence of distant bits falls exponentially on average, but in the worst case it can fall as slowly as 1/n. In the plane a kernel of range two can fail along a single row of zeros.</p>
+        <p class="status"><b>Lean:</b> the criterion for the past on the line with its rate and entropy bounds, complete, and steps for two other results. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> exact checks on finite windows. <b>Open:</b> a criterion for continuity at every past.</p>
         <p class="links">
-          <a href="papers/odds.pdf" aria-label="Paper (PDF): When is determinantal prediction continuous?">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/7f20a97bba877f8ed3e6b7d70d55bf7d9ba96db3/odds.tex" aria-label="Source 7f20a97: When is determinantal prediction continuous?">Source 7f20a97</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/d260136dd2ec11188b32b4d5bb73d18cf20cdcd2/odds/AlmostEndpoints.lean" aria-label="Lean code: When is determinantal prediction continuous?">Lean code</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/7f20a97bba877f8ed3e6b7d70d55bf7d9ba96db3/odds/plane.py" aria-label="Exact checks: When is determinantal prediction continuous?">Exact checks</a>
+          <a href="papers/continuity.pdf" aria-label="Paper (PDF): When is determinantal prediction continuous?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/continuity/continuity.tex" aria-label="Source beaae9a: When is determinantal prediction continuous?">Source beaae9a</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/continuity/README.md#what-lean-proves" aria-label="Lean code: When is determinantal prediction continuous?">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/tree/beaae9a311db39e06457fbcba452c1a7b4f3f799/continuity/programs" aria-label="Exact checks: When is determinantal prediction continuous?">Exact checks</a>
         </p>
       </div>
     </article>
@@ -1386,46 +1209,18 @@
         </p>
       </div>
     </article>
-    <article id="quasilocality">
-      <figure><div class="plate sky"><img src="../figures/quasilocality.svg" alt="Two rows agree on three bits to each side of the missing bit. The outer bits differ."></div><figcaption>Keep the six middle neighbours fixed. How far apart can the two predictions be?</figcaption></figure>
-      <div>
-        <h3>Finite-range determinantal processes on the line are quasi-local</h3>
-        <p class="claim">Hide one bit of a stationary determinantal process on the line. If the kernel has finite range, changing distant observations has a vanishing effect on the prediction for every pattern. This holds whether you see both sides, only the past or any selection of sites.</p>
-        <p class="more">For each observed word, take the largest change over all distant continuations. The average of these changes falls exponentially with the radius. The worst word can be much slower. This gives sufficient conditions for Question 9.8 of Lyons and Steif.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the continuity and decay theorems. <b>Lean:</b> the abstract commutator argument in Lemma 5. <b>Computation:</b> exact checks on finite windows.</p>
-        <p class="links">
-          <a href="papers/quasilocality.pdf" aria-label="Paper (PDF): Finite-range determinantal processes on the line are quasi-local">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/quasilocality.tex" aria-label="Source 5c2caaa: Finite-range determinantal processes on the line are quasi-local">Source 5c2caaa</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/SpectralSeparation.lean" aria-label="Lean code: Finite-range determinantal processes on the line are quasi-local">Lean code</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/exteriors.py" aria-label="Exact checks: Finite-range determinantal processes on the line are quasi-local">Exact checks</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/masks.py" aria-label="Checks with gaps: Finite-range determinantal processes on the line are quasi-local">Checks with gaps</a>
-        </p>
-      </div>
-    </article>
-    <article id="bandwidth-scale">
+    <article id="bandwidth">
       <figure><div class="plate sky"><img src="../figures/bandwidth-scale.svg" alt="A square of sixteen past bits in four rows of four, followed by one unknown bit."></div><figcaption>A range of four and a window of sixteen</figcaption></figure>
       <div>
-        <h3>How bandwidth controls determinantal prediction</h3>
-        <p class="claim">Bits more than b steps apart are independent. If we already know the last b² bits, how much can the rest of the past still tell us about the next bit?</p>
-        <p class="more">For a chosen site, the extra information can stay above a positive constant as b grows. In the same window the largest loss averaged over a finite interval is of order 1/b².</p>
-        <p class="status"><b>Written proofs</b> establish both bounds and their limiting regimes. <b>Lean</b> checks auxiliary inequalities for comparing probability laws.</p>
+        <h3>How far back must one look? Determinantal processes of finite range</h3>
+        <p class="claim">In some random sequences of bits two bits are independent if they are more than b places apart. Still a bit can depend on the distant past once you know the bits between. How much do you lose if you predict it from the last w bits only? For determinantal processes the worst loss decays exponentially in w/b², and nothing else about the process matters.</p>
+        <p class="more">The average loss over many places is much smaller, of order b²/w² for windows between b and b². For b = 1 the paper finds the exact orders. The loss is about 4<sup>−w</sup> at the worst place, 4<sup>−w</sup>/(w + 1) on average, and 4<sup>−w</sup>/(w + 1)³ if the process looks the same everywhere.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> two inequalities for comparing two laws. <b>Open:</b> the loss of stationary processes for b of at least 2.</p>
         <p class="links">
-          <a href="papers/bandwidth-scale.pdf" aria-label="Paper (PDF): How bandwidth controls determinantal prediction">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/bcef57bc601f6cfb18e43688362c9053b6cfd275/bandwidth-scale.tex" aria-label="Source bcef57b: How bandwidth controls determinantal prediction">Source bcef57b</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/bcef57bc601f6cfb18e43688362c9053b6cfd275/bandwidth/Affinity.lean" aria-label="Lean code: How bandwidth controls determinantal prediction">Lean code</a>
-        </p>
-      </div>
-    </article>
-    <article id="finite-range">
-      <figure><div class="plate sky"><img src="../figures/finite-range.svg" alt="A square grid with a diagonal band of coloured cells."></div><figcaption>A kernel of range 2 on 13 positions. Only entries within two places of the diagonal can differ from zero.</figcaption></figure>
-      <div>
-        <h3>Determinantal processes of finite range forget exponentially fast</h3>
-        <p class="claim">Suppose the kernel of a determinantal process links only positions at distance at most b. To predict the next bit, how much do you lose if you remember only the last w bits? The loss falls exponentially in w, at a rate that depends only on b.</p>
-        <p class="more">Such results usually need the spectrum of the kernel to stay away from 0 and 1. Here it may touch both. The same holds for two long blocks: given w bits between them, they share exponentially little information. For one kernel of range 1 the loss is at least about 4 to the power −w, so nothing faster than exponential is possible in general.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the best rate for each range.</p>
-        <p class="links">
-          <a href="papers/finite-range.pdf" aria-label="Paper (PDF): Determinantal processes of finite range forget exponentially fast">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/banded-history.tex" aria-label="Source 47919c9: Determinantal processes of finite range forget exponentially fast">Source 47919c9</a>
+          <a href="papers/bandwidth.pdf" aria-label="Paper (PDF): How far back must one look? Determinantal processes of finite range">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/bandwidth/bandwidth.tex" aria-label="Source beaae9a: How far back must one look? Determinantal processes of finite range">Source beaae9a</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/bandwidth/README.md#proof-status" aria-label="Lean code: How far back must one look? Determinantal processes of finite range">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/tree/beaae9a311db39e06457fbcba452c1a7b4f3f799/bandwidth/programs" aria-label="Numerical checks: How far back must one look? Determinantal processes of finite range">Numerical checks</a>
         </p>
       </div>
     </article>

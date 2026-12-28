@@ -762,12 +762,6 @@ Dowód w Leanie obejmuje lasy z wagami i dowolną liczbą wierszy. Ogólny przyp
 Working papers
 Prace w wersji roboczej
 
-<a>The cost of limited history on a determinantal path</a> · <a>TeX</a>
-<a>Koszt ograniczonego dostępu do historii w procesie determinantalnym na ścieżce</a> · <a>TeX</a>
-
-How much prediction accuracy does each extra read buy? The answer depends on the structure of the source. The main rate has a written proof.
-O ile poprawia się prognoza po każdym dodatkowym odczycie? Zależy to od struktury źródła. Główny wynik ma dowód pisemny.
-
 <a>Small cuts in the weighted independent transversal problem</a> · <a>TeX</a> · <a>Follow-up (PDF)</a> · <a>Note on its lemma (PDF)</a>
 <a>Małe przekroje w problemie ważonych transwersal niezależnych</a> · <a>TeX</a> · <a>Ciąg dalszy (PDF)</a> · <a>Notatka o lemacie (PDF)</a>
 
@@ -957,9 +951,6 @@ Dwa słowa po 14 bitów. Jasne pasy oznaczają najdłuższy wspólny blok. Ma os
 Two rows of filled and empty dots. A band in each row marks the same pattern of eight dots.
 Dwa rzędy pełnych i pustych kropek. Pas w każdym rzędzie oznacza ten sam układ ośmiu kropek.
 
-Source ade1868
-Źródło ade1868
-
 Two sets that each cover half of a circle. For small deviations from a constant the single arc gives the least entropy. Scattered sets with small Fourier coefficients come close to independent bits.
 Dwa zbiory, z których każdy pokrywa połowę okręgu. Przy małych odchyleniach od stałej jeden łuk daje najmniejszą entropię. Rozproszone zbiory o małych współczynnikach Fouriera zbliżają się do niezależnych bitów.
 
@@ -968,24 +959,6 @@ Dwa pierścienie. W pierwszym połowę zajmuje jeden czerwony łuk. W drugim po�
 
 <b>Written proof, not in Lean:</b> the whole result.
 <b>Dowód na piśmie, nie w Leanie:</b> cały wynik.
-
-@The price of a short memory for one-dependent bits
-Cena krótkiej pamięci dla bitów jednozależnych
-
-In a one-dependent sequence the past and the future become independent as soon as one bit between them is left out. Predict the next bit from the last w bits instead of the whole past. How much do you lose in the worst case? If every bit is a function of two neighbours in an independent sequence, the largest loss is about 0.3459 / w bits for large w.
-W ciągu jednozależnym przeszłość i przyszłość stają się niezależne, gdy pominiemy jeden bit między nimi. Przewiduj następny bit na podstawie ostatnich w bitów zamiast całej przeszłości. Ile tracisz w najgorszym przypadku? Jeśli każdy bit jest funkcją dwóch sąsiadów w ciągu niezależnym, największa strata wynosi dla dużych w około 0,3459 / w bita.
-
-The worst case is a product of neighbouring signs with a small bias of order 1 / √w. For all other stationary one-dependent sequences the paper proves an upper bound of about 0.7923 / w bits.
-Najgorszy przypadek to iloczyny sąsiednich znaków z małym odchyleniem rzędu 1 / √w. Dla wszystkich innych stacjonarnych ciągów jednozależnych praca dowodzi ograniczenia około 0,7923 / w bita.
-
-<b>Written proof, not in Lean:</b> all bounds. <b>Computation:</b> the numerical constant. <b>Open:</b> the best constant for all stationary one-dependent sequences.
-<b>Dowód na piśmie, nie w Leanie:</b> wszystkie oszacowania. <b>Obliczenia:</b> stała liczbowa. <b>Otwarte:</b> najlepsza stała dla wszystkich stacjonarnych ciągów jednozależnych.
-
-The worst case. The upper row shows signs, red for plus and blue for minus. Each bit below compares two neighbours and is filled if they agree.
-Najgorszy przypadek. Górny rząd pokazuje znaki, czerwone plusy i niebieskie minusy. Każdy bit poniżej porównuje dwóch sąsiadów i jest pełny, gdy są zgodni.
-
-Seven coloured dots in a row, joined to six smaller dots below. Four of these are filled and two are empty.
-Siedem kolorowych kropek w rzędzie, połączonych z sześcioma mniejszymi poniżej. Cztery z nich są pełne, a dwie puste.
 
 Twelve points split into four blocks of three. Every point lies in exactly one block.
 Dwanaście punktów podzielonych na cztery bloki po trzy. Każdy punkt należy do dokładnie jednego bloku.
@@ -1044,27 +1017,6 @@ Osiem sąsiednich bitów dyskretnego procesu sinusowego o gęstości jedna druga
 Eight dots in a row joined by arcs. The arcs between neighbours are the widest.
 Osiem kropek w rzędzie połączonych łukami. Łuki między sąsiadami są najszersze.
 
-Source 47919c9
-Źródło 47919c9
-
-@Determinantal processes of finite range forget exponentially fast
-Procesy determinantalne o skończonym zasięgu zapominają wykładniczo szybko
-
-Suppose the kernel of a determinantal process links only positions at distance at most b. To predict the next bit, how much do you lose if you remember only the last w bits? The loss falls exponentially in w, at a rate that depends only on b.
-Załóżmy, że jądro procesu determinantalnego łączy tylko pozycje odległe o najwyżej b. Ile tracisz przy przewidywaniu następnego bitu, jeśli pamiętasz tylko ostatnie w bitów? Strata maleje wykładniczo wraz z w, w tempie zależnym tylko od b.
-
-Such results usually need the spectrum of the kernel to stay away from 0 and 1. Here it may touch both. The same holds for two long blocks: given w bits between them, they share exponentially little information. For one kernel of range 1 the loss is at least about 4 to the power −w, so nothing faster than exponential is possible in general.
-Takie wyniki zwykle wymagają, by widmo jądra było oddzielone od 0 i 1. Tutaj może ich dotykać. To samo dotyczy dwóch długich bloków: przy danych w bitach między nimi mają wykładniczo mało wspólnej informacji. Dla pewnego jądra o zasięgu 1 strata wynosi co najmniej około 4 do potęgi −w, więc w ogólności nie da się szybciej niż wykładniczo.
-
-<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the best rate for each range.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> najlepsze tempo dla każdego zasięgu.
-
-A kernel of range 2 on 13 positions. Only entries within two places of the diagonal can differ from zero.
-Jądro o zasięgu 2 na 13 pozycjach. Tylko wyrazy odległe o najwyżej dwa miejsca od przekątnej mogą być różne od zera.
-
-A square grid with a diagonal band of coloured cells.
-Kwadratowa siatka z ukośnym pasem kolorowych pól.
-
 @Eight rows need three marked rows
 Osiem wierszy wymaga trzech zaznaczonych
 
@@ -1104,35 +1056,11 @@ Trzy bloki tworzą trójkąt i mają wspólne rogi. Czwarty blok stoi obok.
 Source af2f338
 Źródło af2f338
 
-@The permanent of a random 1-out complex
-Permanent losowego kompleksu 1-out
-
-Every edge on n points picks one triangle that contains it, at random. In how many ways can you now give each picked triangle an edge of its own? Linial and Peled asked whether the local picture around a typical edge can tell. It can: it determines the logarithm of this number up to an error that is small compared with the number of edges. The same holds in higher dimensions.
-Każda krawędź na n punktach wybiera losowo jeden trójkąt, który ją zawiera. Na ile sposobów można teraz przydzielić każdemu wybranemu trójkątowi jego własną krawędź? Linial i Peled zapytali, czy wystarczy znać obraz lokalny wokół typowej krawędzi. Wystarczy: wyznacza on logarytm tej liczby z błędem małym w porównaniu z liczbą krawędzi. To samo zachodzi w wyższych wymiarach.
-
-In general the local picture is not enough. The paper gives two systems that differ in only three blocks, and one has exponentially more matchings than the other. The random choice makes such pairs very unlikely. The result also shows that these random complexes concentrate on exponentially fewer possibilities than there are hypertrees.
-W ogólności obraz lokalny nie wystarcza. Praca podaje dwa układy różniące się tylko trzema blokami, z których jeden ma wykładniczo więcej skojarzeń niż drugi. Losowy wybór sprawia, że takie pary są bardzo mało prawdopodobne. Z wyniku wynika też, że te losowe kompleksy skupiają się na wykładniczo mniejszej liczbie możliwości, niż jest hiperdrzew.
-
-<b>Written proof, not in Lean:</b> the whole result. The constant has only been estimated numerically.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. Stałą oszacowano tylko numerycznie.
-
 Top, the six edges on four points. Bottom, the four triangles. Bright lines show which triangle each edge picked. All four were picked, and there are 30 ways to give each an edge of its own.
 U góry sześć krawędzi na czterech punktach, a na dole cztery trójkąty. Jasne linie pokazują, który trójkąt wybrała każda krawędź. Wybrano wszystkie cztery i jest 30 sposobów, by każdemu dać własną krawędź.
 
 Six dots above four triangles. Each dot has one bright and one faint line to a triangle.
 Sześć kropek nad czterema trójkątami. Od każdej kropki biegnie jedna jasna i jedna słaba linia do trójkąta.
-
-@The torsion of uniform hypertrees
-Torsja jednostajnych hiperdrzew
-
-A rational hypertree has no holes that rational numbers can see, but it can hide a finite group, its torsion. How large is this group? The usual random model favours hypertrees with a large group. If instead every hypertree is equally likely, the group is exponentially smaller, except with exponentially small probability.
-Hiperdrzewo nad ciałem liczb wymiernych nie ma dziur widocznych dla liczb wymiernych, ale może ukrywać skończoną grupę, czyli torsję. Jak duża jest ta grupa? Zwykły model losowy faworyzuje hiperdrzewa o dużej grupie. Gdy zamiast tego każde hiperdrzewo jest tak samo prawdopodobne, grupa jest wykładniczo mniejsza, poza przypadkami o wykładniczo małym prawdopodobieństwie.
-
-For equally likely hypertrees the paper also finds an exact upper edge. Larger groups are exponentially unlikely, while sizes close to the edge are not. By exchanging a small share of the faces of a typical hypertree you can reach the edge, but not go beyond it.
-Dla jednakowo prawdopodobnych hiperdrzew praca wyznacza też dokładną górną krawędź. Większe grupy są wykładniczo mało prawdopodobne, a rozmiary bliskie krawędzi nie. Wymieniając niewielką część ścian typowego hiperdrzewa, można dojść do krawędzi, ale nie dalej.
-
-<b>Written proof, not in Lean:</b> the whole result. <b>Open:</b> the typical size of the group when all hypertrees are equally likely.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. <b>Otwarte:</b> typowy rozmiar grupy, gdy wszystkie hiperdrzewa są jednakowo prawdopodobne.
 
 A hypertree with torsion: ten triangles on six points. Rim points of the same colour are one and the same point. The surface is a projective plane, and its torsion group has two elements.
 Hiperdrzewo z torsją: dziesięć trójkątów na sześciu punktach. Punkty na brzegu w tym samym kolorze to jeden i ten sam punkt. Ta powierzchnia to płaszczyzna rzutowa, a jej grupa torsji ma dwa elementy.
@@ -1167,26 +1095,11 @@ Każdy kolor to litera, a trzy kółka to trzy inne litery. W górnym słowie ż
 A row of nine dots, three of them hollow. Lines lead from the six others to a row below in which three colours appear twice.
 Rząd dziewięciu kropek, w tym trzy puste. Od sześciu pozostałych biegną linie do dolnego rzędu, w którym trzy kolory występują dwukrotnie.
 
-@How many descent sets are odd
-Ile zbiorów spadków jest nieparzystych
-
-Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets? Not exactly, but almost: the share tends to one half very fast as the number of ones in the binary form of n grows.
-Zapisz liczby od 1 do n w dowolnej kolejności i zaznacz miejsca, po których następna liczba jest mniejsza. Dla każdego zbioru zaznaczeń policz kolejności, które go dają. Czy ta liczba jest nieparzysta dla połowy zbiorów? Nie dokładnie, ale prawie: udział dąży bardzo szybko do jednej drugiej, gdy rośnie liczba jedynek w zapisie dwójkowym n.
-
-Chebikin, Ehrenborg, Pylyavskyy and Readdy had shown that the share depends only on this number of ones. Richard Stanley asked for a formula or a recurrence. The paper gives two exact procedures and a new value, for seven ones. A short formula is not known.
-Chebikin, Ehrenborg, Pylyavskyy i Readdy pokazali, że udział zależy tylko od tej liczby jedynek. Richard Stanley zapytał o wzór albo rekurencję. Praca podaje dwie dokładne procedury i nową wartość, dla siedmiu jedynek. Krótkiego wzoru nie znamy.
-
-<b>Lean</b> checks the recurrence for every length, the reduction to the number of one bits and the identity that removes one rank. The limit and the two fast procedures have written proofs. The value for seven ones comes from a single program.
-<b>Lean</b> sprawdza rekurencję dla każdej długości, redukcję do liczby jedynek i tożsamość usuwającą jeden poziom. Granica i dwie szybkie metody mają dowody na piśmie. Wynik dla siedmiu jedynek pochodzi z jednego programu.
-
 The 64 possible sets of marks for n = 7, one square each. Bright squares have an odd number of orders. Seven has three ones in binary, and here the share is exactly one half.
 64 możliwe zbiory zaznaczeń dla n = 7, każdy jako jedno pole. Jasne pola mają nieparzystą liczbę kolejności. Siedem ma w zapisie dwójkowym trzy jedynki, a udział wynosi tu dokładnie połowę.
 
 A grid of eight by eight squares, half of them bright.
 Siatka osiem na osiem pól, z których połowa jest jasna.
-
-Source b673836
-Źródło b673836
 
 A grid of six by six points. A point lies above all points to its left and below it. For every bright point, the number of bright points above it, itself included, is odd.
 Krata sześć na sześć punktów. Punkt leży nad wszystkimi punktami na lewo i poniżej. Dla każdego jasnego punktu liczba jasnych punktów nad nim, wraz z nim samym, jest nieparzysta.
@@ -1263,26 +1176,11 @@ Jedenaście kwadratów prowadzi do koloru 5. Najpierw kładzie się kwadraty w k
 A row of four squares with the numbers 1 to 4, six smaller ones hanging below, and a very large square with the number 5 on top.
 Rząd czterech kwadratów z liczbami od 1 do 4, pod nimi sześć mniejszych, a na górze bardzo duży kwadrat z liczbą 5.
 
-@The exact price of predicting from a few fresh reads
-Dokładna cena przewidywania na podstawie kilku odczytów
-
-A predictor knows the law of a random word but keeps no memory. Before each guess it may look up a few earlier symbols. How much does it lose in total compared with one that sees the whole past? The paper gives the exact largest loss for words in which the two sides of every single symbol are independent.
-Przewidujący zna rozkład losowego słowa, ale niczego nie pamięta. Przed każdym typowaniem może odczytać kilka wcześniejszych symboli. Ile łącznie traci w porównaniu z kimś, kto widzi całą przeszłość? Praca podaje dokładną największą stratę dla słów, w których obie strony każdego pojedynczego symbolu są niezależne.
-
-With w reads before each guess, n symbols and q letters, it is ⌊n/(w + 2)⌋ · log₂ q bits. The number of reads and the weight of the loss may also change from place to place. If instead at most h ≤ log₂ q bits of information cross each cut between neighbours, the largest loss is h · ⌊(n − 1)/(w + 1)⌋.
-Przy w odczytach przed każdym typowaniem, n symbolach i q literach wynosi ona ⌊n/(w + 2)⌋ · log₂ q bitów. Liczba odczytów i waga straty mogą się też zmieniać od miejsca do miejsca. Jeśli zamiast tego przez każde cięcie między sąsiadami przechodzi najwyżej h ≤ log₂ q bitów informacji, największa strata wynosi h · ⌊(n − 1)/(w + 1)⌋.
-
-<b>Lean</b> checks the exact value for bits with the same number of reads before each guess, and the interval packing lemma. The general case and the other two theorems have written proofs.
-<b>Lean</b> sprawdza dokładną wartość dla bitów przy tej samej liczbie odczytów przed każdą próbą oraz lemat o pakowaniu przedziałów. Przypadek ogólny i dwa pozostałe twierdzenia mają dowody na piśmie.
-
 A worst case for twelve bits, read line by line, with two reads before each guess. Each line contains an even number of ones, so the first three bits determine the red one. Two of them (yellow) say nothing about it.
 Najgorszy przypadek dla dwunastu bitów, czytanych wiersz po wierszu, przy dwóch odczytach przed każdym typowaniem. W każdym wierszu liczba jedynek jest parzysta, więc pierwsze trzy bity wyznaczają czerwony. Dwa z nich (żółte) nic o nim nie mówią.
 
 Three rows of four dots. In every row two dots are yellow, one is empty and the last one is red.
 Trzy rzędy po cztery kropki. W każdym rzędzie dwie kropki są żółte, jedna pusta, a ostatnia czerwona.
-
-Source 65260b7
-Źródło 65260b7
 
 One random order of all 1140 triangles on 20 points. The curve counts the accepted ones from left to right. The dashed line is the maximum of 171.
 Jedna losowa kolejność wszystkich 1140 trójkątów na 20 punktach. Krzywa zlicza od lewej do prawej przyjęte trójkąty. Linia przerywana to maksimum 171.
@@ -1338,44 +1236,11 @@ Cztery rysunki po siedem ponumerowanych kropek: krąg siedmiu oraz kręgi cztere
 Source 13d2d8a
 Źródło 13d2d8a
 
-Source faedee2
-Źródło faedee2
-
 @One law for every projection of an independent transversal
 Jeden rozkład dla wszystkich rzutów transwersali niezależnej
 
 A four by four table with three twos on the diagonal, six ones along the edges and six crosses.
 Tabela o czterech wierszach i czterech kolumnach. Trzy dwójki na przekątnej, sześć jedynek przy brzegach i sześć krzyżyków.
-
-Two groups of four items. Crosses mark clashes. Divide the numbers by 12 to get the probabilities of choosing each pair. Every item has probability 1/4. Two independent draws give the same pair with probability 1/8.
-Dwie grupy po cztery elementy. Krzyżyki oznaczają konflikty. Po podzieleniu liczb przez 12 otrzymamy prawdopodobieństwa wyboru poszczególnych par. Każdy element ma szansę 1/4. W dwóch niezależnych losowaniach ta sama para wypada z prawdopodobieństwem 1/8.
-
-Take one item from each group of 2d, avoiding clashes. Each item clashes with at most d others, all in a single other group that can depend on the item. There is a way to draw a legal choice so that two independent draws agree on any s specified groups with probability at most 1/(2d<sup>s</sup>). The same rule works for every nonempty set of groups.
-Z każdej grupy liczącej 2d elementów wybieramy jeden, unikając konfliktów. Każdy element ma konflikty z co najwyżej d elementami jednej innej grupy. Grupa ta może zależeć od elementu. Można losować poprawny wybór tak, aby dwa niezależne losowania zgadzały się we wszystkich s wskazanych grupach z prawdopodobieństwem co najwyżej 1/(2d<sup>s</sup>). Ta sama reguła działa dla każdego niepustego zbioru grup.
-
-The count of at least 2d<sup>n</sup> choices for n such groups was known. The paper gives two proofs of the simultaneous bound with weights. A conditional bound also lets us join systems at a shared group under a local condition.
-Dla n takich grup było już wiadomo, że istnieje co najmniej 2d<sup>n</sup> wyborów. Praca podaje dwa dowody wspólnego oszacowania dla grup z wagami. Oszacowanie warunkowe pozwala też łączyć układy przez wspólną grupę, jeśli spełnia ona lokalny warunek.
-
-<b>Lean:</b> the splitting of a coupling on two groups in Lemma 3. <b>Written proofs, not in Lean:</b> the full construction, attachment, second proof by rank and sharpness of the exponent 2.
-<b>Lean:</b> rozkład sprzężenia na dwie części dla dwóch grup w lemacie 3. <b>Dowody na piśmie, nie w Leanie:</b> pełna konstrukcja, łączenie układów, drugi dowód z użyciem rzędu macierzy i optymalność wykładnika 2.
-
-@When the next row depends on a coin
-Kiedy o następnym wierszu decyduje rzut monetą
-
-A path winds through sixteen dots labelled 0 to 3. The four dots labelled 2 are red.
-Ścieżka biegnie przez szesnaście kropek z numerami od 0 do 3. Cztery kropki z numerem 2 są czerwone.
-
-Follow the path from the top left. The numbers tell us which group each item belongs to. Start with group 2. The first toss forces the next group to be 0 or 3 for one outcome, and 1 for the other.
-Idź wzdłuż ścieżki od lewego górnego rogu. Numery wskazują grupę każdego elementu. Zaczynamy od grupy 2. Po jednym wyniku rzutu trzeba wybrać grupę 0 lub 3, po drugim grupę 1.
-
-A rule for drawing a choice without clashes visits each group of four items once. Split the group into pairs and keep one pair by a fair coin toss. It must always be possible to colour the survivors with two colours so that retained pairs and clashing pairs have opposite colours. Take one colour at random.
-Reguła losowania wyboru bez konfliktów odwiedza raz każdą czteroelementową grupę. Dzielimy grupę na pary i rzutem symetryczną monetą wybieramy jedną parę. Musi się zawsze dać pokolorować pozostałe elementy dwoma kolorami tak, by elementy każdej zachowanej pary i każdej pary w konflikcie miały różne kolory. Losujemy jeden kolor.
-
-For each positive integer k there is a single path on 16k items in 4k groups for which this rule needs exactly 2<sup>k</sup> different orders of the groups. The minimum entropy of the order is k bits. This restriction applies only to the stated rule.
-Dla każdej dodatniej liczby całkowitej k istnieje ścieżka o 16k elementach w 4k grupach, dla której ta reguła wymaga dokładnie 2<sup>k</sup> różnych kolejności grup. Najmniejsza możliwa entropia kolejności wynosi k bitów. Ograniczenie dotyczy tylko tej reguły.
-
-<b>Computation:</b> a Python program checks all 2401 states on four groups. <b>Written proofs, not in Lean:</b> the sampling bound and the passage to any number of copies.
-<b>Obliczenia:</b> program w Pythonie sprawdza wszystkie 2401 stanów dla czterech grup. <b>Dowody na piśmie, nie w Leanie:</b> oszacowanie prawdopodobieństwa i przejście do dowolnej liczby kopii.
 
 A pentagon with gold sides and a white star formed by its diagonals.
 Pięciokąt o złotych bokach z białą gwiazdą utworzoną przez przekątne.
@@ -1398,116 +1263,17 @@ Trzy ciemne punkty blokują czerwony wybór. Na prawo od każdego leży wolny pu
 Move the three dark choices to the open circles. Now the red choice is legal.
 Przesuń trzy ciemne punkty do pustych kółek. Teraz można wybrać czerwony punkt.
 
-@Projection laws on weighted row forests
-Rozkłady rzutów w ważonych lasach wierszy
-
-Three marked leaves in a tree with two unmarked branching points.
-Trzy zaznaczone liście w drzewie z dwoma niezaznaczonymi rozgałęzieniami.
-
-Observe just the red groups. The other groups still affect which choices can appear together.
-Obserwujemy tylko czerwone grupy. Pozostałe nadal wpływają na to, które wyniki mogą wystąpić razem.
-
-Join groups whenever their items clash. Suppose these links form no cycle. With 2d items per group and at most d clashes per item, one sampling rule gives legal choices whose independent draws agree on any k specified groups with probability at most 1/(2d<sup>k</sup>) for k ≥ 1.
-Połączmy grupy, jeśli ich elementy są w konflikcie. Załóżmy, że połączenia nie tworzą cyklu. Przy 2d elementach w grupie i co najwyżej d konfliktach na element istnieje jedna reguła losowania poprawnych wyborów, przy której dwa niezależne wyniki zgadzają się w dowolnych k wskazanych grupach z prawdopodobieństwem co najwyżej 1/(2d<sup>k</sup>) dla k ≥ 1.
-
-The groups we observe may lie far apart. The proof allows unequal probabilities and removes an earlier restriction on individual links.
-Obserwowane grupy mogą leżeć daleko od siebie. Dowód dopuszcza nierówne prawdopodobieństwa i usuwa wcześniejsze ograniczenie dotyczące poszczególnych połączeń.
-
-Source 4bc29f6
-Źródło 4bc29f6
-
-@Finite-range determinantal processes on the line are quasi-local
-Procesy determinantalne o skończonym zasięgu na prostej są quasi-lokalne
-
-Two rows agree on three bits to each side of the missing bit. The outer bits differ.
-W obu rzędach po trzy bity z każdej strony brakującego bitu są takie same. Dalsze bity się różnią.
-
-Keep the six middle neighbours fixed. How far apart can the two predictions be?
-Ustalmy sześć najbliższych bitów. Jak bardzo mogą się różnić obie prognozy?
-
-Hide one bit of a stationary determinantal process on the line. If the kernel has finite range, changing distant observations has a vanishing effect on the prediction for every pattern. This holds whether you see both sides, only the past or any selection of sites.
-Ukryjmy jeden bit stacjonarnego procesu determinantalnego na prostej. Gdy jądro ma skończony zasięg, wpływ zmian w odległych obserwacjach na prognozę zanika dla każdego układu bitów. Możemy obserwować obie strony, samą przeszłość lub dowolnie wybrane miejsca.
-
-For each observed word, take the largest change over all distant continuations. The average of these changes falls exponentially with the radius. The worst word can be much slower. This gives sufficient conditions for Question 9.8 of Lyons and Steif.
-Dla każdego zaobserwowanego słowa wybieramy największą zmianę spośród wszystkich odległych kontynuacji. Średnia tych zmian maleje wykładniczo wraz z promieniem. Dla najgorszego słowa spadek może być znacznie wolniejszy. To daje warunki wystarczające w pytaniu 9.8 Lyonsa i Steifa.
-
-<b>Written proof, not in Lean:</b> the continuity and decay theorems. <b>Lean:</b> the abstract commutator argument in Lemma 5. <b>Computation:</b> exact checks on finite windows.
-<b>Dowód na piśmie, nie w Leanie:</b> twierdzenia o ciągłości i tempie zaniku. <b>Lean:</b> abstrakcyjny argument z komutatorem w lemacie 5. <b>Obliczenia:</b> dokładne sprawdzenie skończonych okien.
-
-Source 5c2caaa
-Źródło 5c2caaa
-
-Checks with gaps
-Obliczenia z lukami
-
-@Sampling independent transversals in a prescribed order
-Losowanie transwersal niezależnych w ustalonej kolejności
-
 Six red edges join unequal numbers in two rows of four. Each star is isolated.
 Sześć czerwonych krawędzi łączy różne liczby w dwóch rzędach po cztery elementy. Obie gwiazdki są izolowane.
 
 After a number, only the matching number and the star remain. Splitting evenly would give the second star probability at least 3/8.
 Po wybraniu liczby pozostają tylko ta sama liczba i gwiazdka. Przy równym podziale druga gwiazdka miałaby prawdopodobieństwo co najmniej 3/8.
 
-Choose one of four items per group in order, with at most two conflicts per item. Suppose every legal history rules out at most two options and each triple in the next group has at most five conflicts with earlier groups. Then all items can have equal chances, with no chance above 1/2 even given the earlier choices.
-W każdej kolejnej grupie wybieramy jeden z czterech elementów. Każdy element ma najwyżej dwa konflikty. Jeżeli każdy dopuszczalny ciąg wcześniejszych wyborów wyklucza najwyżej dwie opcje, a każda trójka w następnej grupie ma najwyżej pięć konfliktów z poprzednimi grupami, można zapewnić równe szanse wszystkim elementom. Nawet po poznaniu wcześniejszych wyborów żadna szansa nie przekracza 1/2.
-
-Six conflicts can defeat the rule. Even without this two-group example, a failed order can require arbitrarily many groups before the failure becomes visible.
-Przy sześciu konfliktach reguła może zawieść. Nawet po wykluczeniu tego przykładu z dwiema grupami wykrycie przeszkody może wymagać dowolnie wielu grup.
-
-<b>Written proof, not in Lean:</b> the extension and the infinite families. <b>Lean:</b> the two-group example and one deletion. <b>Computation:</b> exact checks of the finite cases used in the proof.
-<b>Dowód na piśmie, nie w Leanie:</b> przedłużanie rozkładu i rodziny nieskończone. <b>Lean:</b> przykład z dwiema grupami i usunięcie jednej krawędzi. <b>Obliczenia:</b> dokładne sprawdzenie przypadków skończonych użytych w dowodzie.
-
-Source 5cc6448
-Źródło 5cc6448
-
-@Packing and covering independent transversals by cylinders
-Pakowanie i pokrywanie transwersal niezależnych cylindrami
-
-Two grids with 32 places each. The first has one empty place and the second is full.
-Dwie siatki po 32 pola. W pierwszej jedno pole jest puste, druga jest pełna.
-
-The largest packing uses 31 words. Covering all legal words with whole patterns costs 32.
-Największe pakowanie zawiera 31 słów. Pokrycie wszystkich dopuszczalnych słów całymi wzorcami kosztuje 32.
-
-A pattern fixes some choices and leaves the rest free. With four items per group and at most two conflicts per item, a pattern with j free groups can hold at most 2<sup>j</sup> selected words. Through four groups, allowing fractions of words never increases the largest packing.
-Wzorzec ustala część wyborów, a pozostałe pozostawia dowolne. Przy czterech elementach w grupie i najwyżej dwóch konfliktach na element wzorzec z j wolnymi grupami może pomieścić do 2<sup>j</sup> wybranych słów. Dla najwyżej czterech grup dopuszczenie ułamków słów nigdy nie powiększa optymalnego pakowania.
-
-Charge each pattern its capacity. Exactly two types through four groups need fractional patterns to cover all legal words at the packing cost. The extra cost of whole patterns can grow without bound even when the groups are connected.
-Każdy wzorzec kosztuje tyle, ile wynosi jego pojemność. Dla najwyżej czterech grup dokładnie dwa typy wymagają ułamków wzorców, aby pokryć wszystkie dopuszczalne słowa kosztem równym wielkości pakowania. Dopłata za całe wzorce może rosnąć bez ograniczeń nawet dla spójnego układu grup.
-
-<b>Computation:</b> exact classification through four groups. <b>Written proof, not in Lean:</b> products and extensions. <b>Lean:</b> the cost calculation given the slice bounds.
-<b>Obliczenia:</b> dokładna klasyfikacja dla najwyżej czterech grup. <b>Dowód na piśmie, nie w Leanie:</b> iloczyny i rozszerzenia. <b>Lean:</b> rachunek kosztów przy założeniu oszacowań dla przekrojów.
-
-Source 79928f8
-Źródło 79928f8
-
 A path of four vertices with its two middle vertices marked.
 Ścieżka o czterech wierzchołkach z zaznaczonymi dwoma środkowymi wierzchołkami.
 
 Every edge touches a marked vertex. The two end edges have no common endpoint, so one mark would never suffice.
 Każda krawędź dotyka zaznaczonego wierzchołka. Skrajne krawędzie nie mają wspólnego końca, więc jedno zaznaczenie nie wystarczy.
-
-@The remote past of a stationary determinantal process
-Odległa przeszłość stacjonarnego procesu determinantalnego
-
-Two histories share their last five bits. The earlier bits are all zeros in one history and all ones in the other.
-Dwie historie mają te same ostatnie pięć bitów. Wcześniej w jednej występują same zera, a w drugiej same jedynki.
-
-How much can the distant past change the prediction of the next bit?
-Jak bardzo odległa przeszłość może zmienić prognozę kolejnego bitu?
-
-On the line, prediction is continuous at almost every past exactly when the symbol and its complement have positive geometric means. This excludes the two deterministic laws.
-Na prostej prognoza jest ciągła dla prawie każdej przeszłości dokładnie wtedy, gdy zarówno symbol, jak i jego dopełnienie mają dodatnie średnie geometryczne. Pomijamy dwa przypadki deterministyczne.
-
-Under this condition the entropy bounds from extreme continuations converge to the entropy rate. In the plane, changing which coordinate comes first can make the influence of a forced remote past disappear.
-Przy tym założeniu oszacowania entropii ze skrajnych przedłużeń zbiegają do tempa entropii. Na płaszczyźnie zmiana kolejności współrzędnych może sprawić, że narzucenie odległej przeszłości przestanie wpływać na prognozę.
-
-<b>Lean</b> bounds the mean gap between predictions and proves it tends to zero under assumptions on the forecasts and run probabilities. The process assumptions, continuity criterion, entropy and order results have written proofs. Exact checks cover 56 finite conditional laws.
-<b>Lean</b> ogranicza średnią różnicę między prognozami i dowodzi jej zbieżności do zera przy założeniach o prognozach i prawdopodobieństwach serii. Założenia dla procesu, kryterium ciągłości oraz wyniki o entropii i kolejności mają dowody na piśmie. Dokładne obliczenia obejmują 56 skończonych rozkładów warunkowych.
-
-Source 67a5878
-Źródło 67a5878
 
 @When is determinantal prediction continuous?
 Kiedy prognoza w procesie determinantalnym jest ciągła?
@@ -1518,65 +1284,11 @@ Kwadratowa siatka jedynek z zerami w środkowym wierszu i brakującym bitem w ś
 Even if the pattern extends arbitrarily far, the spread in the prediction stays at least 1/64.
 Nawet gdy wzór sięga dowolnie daleko, rozpiętość prognoz wynosi co najmniej 1/64.
 
-Hide one bit and observe all the others. In every dimension a polynomial test tells when prediction is continuous almost surely. Two tests on sets of frequencies tell when it is continuous everywhere.
-Ukrywamy jeden bit i obserwujemy wszystkie pozostałe. W każdym wymiarze warunek wielomianowy rozstrzyga, kiedy prognoza jest ciągła prawie na pewno. Dwa warunki na zbiory częstości rozstrzygają, kiedy jest ciągła wszędzie.
-
-For smooth symbols on the line the two properties coincide. In the plane even a kernel of range two can give an exception along a single row of zeros.
-Dla gładkich symboli na prostej obie własności są równoważne. Na płaszczyźnie nawet jądro o zasięgu dwóch kroków dopuszcza wyjątek wzdłuż jednego wiersza zer.
-
-<b>Written proofs, not in Lean:</b> both criteria and the examples. <b>Lean:</b> parts of the dimension, trace and conditional probability arguments under explicit hypotheses. <b>Computation:</b> exact checks on a 3 × 3 square.
-<b>Dowody na piśmie, nie w Leanie:</b> oba kryteria i przykłady. <b>Lean:</b> część argumentów o wymiarze, śladzie i prawdopodobieństwie warunkowym przy jawnych założeniach. <b>Obliczenia:</b> dokładne sprawdzenie na kwadracie 3 × 3.
-
-Source 7f20a97
-Źródło 7f20a97
-
 A cycle with four solid edges labelled 1/2, 1/4, 1/8 and 1/16, and a dashed fifth edge.
 Cykl z czterema ciągłymi krawędziami oznaczonymi kolejno 1/2, 1/4, 1/8 i 1/16 oraz piątą, przerywaną krawędzią.
 
 How much can the dashed edge change four predictions?
 Jak bardzo przerywana krawędź może zmienić cztery prognozy?
-
-@The densest two-dependent hard-core renewal process
-Najgęstszy dwuzależny proces odnowy bez sąsiednich punktów
-
-Four rows of dots with the two middle rows crossed out.
-Cztery rzędy kropek. Dwa środkowe rzędy są przekreślone.
-
-Distances between successive points. At maximum density, gaps of 5 and 8 are possible, but 6 and 7 never occur.
-Odległości między kolejnymi punktami. Przy największej gęstości możliwe są odstępy 5 i 8, ale nigdy 6 ani 7.
-
-Mark integers at random without marking neighbours. Require a stationary law and independence between sets of sites at least three steps apart. Can more than 1/3 of the sites be marked on average? Yes. A renewal process reaches density 0.355293425804…
-Zaznaczamy losowo liczby całkowite, nigdy dwie sąsiednie. Rozkład ma być stacjonarny, a wybory na zbiorach oddalonych od siebie o co najmniej trzy kroki mają być niezależne. Czy można zaznaczyć średnio więcej niż 1/3 liczb? Tak. Proces odnowy osiąga gęstość 0,355293425804…
-
-Given a mark at the origin, the successive gaps to its right are independent and identically distributed. Under this renewal assumption the optimum is unique. The construction answers the question about 1/3 posed by Holroyd and Liggett.
-Pod warunkiem, że zaznaczono zero, kolejne odstępy na prawo od niego są niezależne i mają ten sam rozkład. Przy tym założeniu odnowy rozkład optymalny jest jedyny. Konstrukcja odpowiada na pytanie Holroyda i Liggetta o 1/3.
-
-<b>Lean:</b> the algebraic optimum and exact gap support. <b>Written proof, not in Lean:</b> the probability argument, density curve and switches. <b>Open:</b> the maximum without renewal.
-<b>Lean:</b> optimum algebraiczne i zbiór możliwych odstępów. <b>Dowód na piśmie, nie w Leanie:</b> argument probabilistyczny, krzywa gęstości i zmiany aktywnego ograniczenia. <b>Otwarte:</b> maksimum bez założenia odnowy.
-
-Source 2012238
-Źródło 2012238
-
-@Finite memory under one-dependence and its loss under every merger
-Skończona pamięć procesów jednozależnych i jej utrata przy każdym scaleniu symboli
-
-Three dots map to two, with the first two sharing an image.
-Trzy kropki przechodzą w dwie. Pierwsze dwie mają wspólny obraz.
-
-Two letters become indistinguishable. The third keeps its own label.
-Dwie litery stają się nierozróżnialne. Trzecia zachowuje własną etykietę.
-
-Skip one letter and the past and future are independent. In one example the last three letters suffice for prediction, yet merging any two of the three symbols makes every fixed history length insufficient.
-Gdy pominiemy jedną literę, przeszłość i przyszłość są niezależne. W jednym z przykładów do prognozowania wystarczą trzy ostatnie litery, ale po scaleniu dowolnych dwóch z trzech symboli żaden fragment przeszłości o ustalonej długości już nie wystarcza.
-
-Three symbols are necessary and sufficient for each positive finite Markov order under stationary one-dependence. A separate construction attains the largest finite order at every Hankel rank n ≥ 3 and loses finite memory under every nonconstant recoding that merges symbols.
-Dla każdego dodatniego skończonego rzędu Markowa w stacjonarnym procesie jednozależnym potrzeba i wystarcza trzech symboli. Osobna konstrukcja osiąga największy skończony rząd dla każdej rangi Hankela n ≥ 3 i traci skończoną pamięć przy każdym niestałym przekodowaniu scalającym symbole.
-
-<b>Written proof, not in Lean:</b> the constructions and memory bounds. <b>Computation:</b> exact finite examples.
-<b>Dowód na piśmie, nie w Leanie:</b> konstrukcje i ograniczenia pamięci. <b>Obliczenia:</b> dokładne sprawdzenie skończonych przykładów.
-
-Source e6c13fc
-Źródło e6c13fc
 
 Two bars divided into eighths. Seven parts are shaded above and six below.
 Dwa paski podzielone na ósme części. Na górze zaznaczono siedem części, na dole sześć.
@@ -1584,26 +1296,11 @@ Dwa paski podzielone na ósme części. Na górze zaznaczono siedem części, na
 The same cut ranks give different limits.
 Te same rzędy przekrojów dają różne granice.
 
-@How bandwidth controls determinantal prediction
-Jak szerokość pasma wpływa na prognozy w procesach determinantalnych
-
 A square of sixteen past bits in four rows of four, followed by one unknown bit.
 Kwadrat z szesnastu poprzednich bitów w czterech rzędach po cztery. Za nim jeden nieznany bit.
 
 A range of four and a window of sixteen
 Zasięg czterech miejsc i okno długości szesnastu
-
-Bits more than b steps apart are independent. If we already know the last b² bits, how much can the rest of the past still tell us about the next bit?
-Bity odległe o więcej niż b miejsc są niezależne. Gdy znamy już ostatnie b² bitów, ile jeszcze o następnym bicie może nam powiedzieć reszta przeszłości?
-
-For a chosen site, the extra information can stay above a positive constant as b grows. In the same window the largest loss averaged over a finite interval is of order 1/b².
-Dla wybranego miejsca dodatkowa informacja może pozostawać powyżej stałej dodatniej mimo wzrostu b. Przy tej samej długości okna największa średnia strata na skończonym przedziale jest rzędu 1/b².
-
-<b>Written proofs</b> establish both bounds and their limiting regimes. <b>Lean</b> checks auxiliary inequalities for comparing probability laws.
-<b>Dowody na piśmie</b> dają oba oszacowania i opisują ich zachowanie graniczne. <b>Lean</b> sprawdza pomocnicze nierówności służące do porównywania rozkładów.
-
-Source bcef57b
-Źródło bcef57b
 
 @A product bound for conflicts on a cycle
 Oszacowanie iloczynowe dla konfliktów na cyklu
@@ -1625,9 +1322,6 @@ Iloczyn jest dolnym oszacowaniem prawdopodobieństwa uniknięcia wszystkich konf
 
 Source 9e9ae4e
 Źródło 9e9ae4e
-
-Lean · IntervalPacking
-Lean · IntervalPacking
 
 The word 2012 with three possible internal insertions marked above its gaps.
 Słowo 2012 z trzema możliwymi wstawieniami zaznaczonymi nad przerwami między literami.
@@ -1683,26 +1377,11 @@ Ta odpowiedź częściej wygrywa, niż przegrywa, nawet gdy dokładnie wiemy, ki
 Source 3550bdc
 Źródło 3550bdc
 
-@Density bounds for finitely dependent hard-core processes on the line
-Oszacowania gęstości procesów z wykluczeniem i skończonym zasięgiem zależności na prostej
-
 A row of sites with no adjacent occupied sites.
 Rząd miejsc bez sąsiadujących zajętych miejsc.
 
 Occupied sites cannot touch. Far enough apart, groups of sites must behave independently.
 Zajęte miejsca nie mogą ze sobą sąsiadować. Dostatecznie odległe grupy miejsc muszą być niezależne.
-
-How dense can a stationary sequence of ones and zeros be with no consecutive ones and independence beyond a fixed range? At range two the maximum lies in [0.360423, 0.3615). At range three it lies in [0.3817, 0.4).
-Jak gęsto można rozmieścić jedynki w stacjonarnym ciągu binarnym bez kolejnych jedynek, przy niezależności poza ustalonym zasięgiem? Dla zasięgu dwa maksimum leży w przedziale [0,360423, 0,3615), a dla zasięgu trzy w [0,3817, 0,4).
-
-Both exact maxima remain open. With a constant continuation probability after the first alternating step, the range-two maximum is about 0.357758 and the maximizing law is unique.
-Oba dokładne maksima pozostają nieznane. Przy stałym prawdopodobieństwie kontynuacji po pierwszym kroku naprzemiennym maksimum dla zasięgu dwa wynosi około 0,357758 i osiąga je dokładnie jeden rozkład.
-
-<b>Lean</b> checks the polynomial estimates, conditional equality from recurrence inequalities and an induction step. The process constructions, finite certificates and completeness argument use written proofs and exact computations.
-<b>Lean</b> sprawdza oszacowania wielomianowe, warunkową równość wynikającą z nierówności rekurencyjnych i krok indukcyjny. Konstrukcje procesów, skończone certyfikaty i dowód zupełności opierają się na argumentach pisemnych oraz dokładnych obliczeniach.
-
-Source 5219824
-Źródło 5219824
 
 @Which pairs of descent sets occur?
 Które pary zbiorów spadków są możliwe?
@@ -1773,27 +1452,6 @@ Dwa trójkąty mające wspólną przekątną czworokąta wpisanego w okrąg. Ich
 If two tiles share a whole side, their opposite angles must add up to 180°.
 Gdy dwa trójkąty mają wspólny cały bok, suma kątów leżących naprzeciw tego boku musi wynosić 180°.
 
-@How long until the first memory word?
-Jak długie jest najkrótsze słowo pamięci?
-
-Five letters in a row, B A A A B.
-Pięć liter w rzędzie, B A A A B.
-
-For L = 5, a word erases the influence of the earlier past exactly when it contains BAAAB.
-Dla L = 5 słowo usuwa wpływ wcześniejszej przeszłości dokładnie wtedy, gdy zawiera BAAAB.
-
-A memory word makes the next letter independent of how the word was reached. For processes of finite Hankel rank, we give an exact criterion for almost every past to end with such a word.
-Po słowie pamięci rozkład następnej litery nie zależy od tego, co je poprzedzało. Dla procesów o skończonym rzędzie macierzy Hankela podajemy warunek konieczny i wystarczający, by prawie każda przeszłość kończyła się takim słowem.
-
-Even at rank three, the first such word can be arbitrarily long. The same binary rule reads two consecutive independent inputs. Only the probabilities of the 24 input symbols change.
-Nawet przy rzędzie trzy najkrótsze takie słowo może być dowolnie długie. Ta sama reguła o dwóch możliwych wynikach odczytuje dwa kolejne niezależne symbole. Zmieniają się tylko prawdopodobieństwa 24 symboli wejściowych.
-
-Written proof. Exact checks compare predictions, matrix ranks and pattern occurrences through length 12 for L from 3 to 12. No Lean proof.
-Dowód pisemny. Dla L od 3 do 12 dokładne obliczenia porównują prognozy, rzędy macierzy i wystąpienia wzorca w słowach długości do 12. Brak dowodu w Leanie.
-
-Source 55f17cd
-Źródło 55f17cd
-
 Lean ring formulas
 Wzory dla pierścienia w Leanie
 
@@ -1803,41 +1461,11 @@ Sześć rozłącznych grup po cztery wierzchołki, w każdej wszystkie sześć k
 The sixth test has six cliques. Each clique contains one label of mass 1/3 from each row.
 Szósty test składa się z sześciu klik. Każda zawiera po jednej etykiecie o masie 1/3 z każdego rzędu.
 
-@Euler parity of induced subcomplexes
-Parzystość charakterystyki Eulera podkompleksów indukowanych
-
 Three filled triangles in a chain. Each adjacent pair shares a single vertex.
 Łańcuch trzech wypełnionych trójkątów. Każde dwa sąsiednie trójkąty mają jeden wspólny wierzchołek.
 
 Exactly 64 of the 128 vertex subsets give odd Euler characteristic.
 Dokładnie 64 ze 128 podzbiorów wierzchołków dają nieparzystą charakterystykę Eulera.
-
-Choose a subset of vertices uniformly and keep every face it contains. When is the Euler characteristic equally likely to be odd or even?
-Losujemy jednostajnie podzbiór wierzchołków i zachowujemy wszystkie zawarte w nim ściany. Kiedy charakterystyka Eulera jest równie często parzysta jak nieparzysta?
-
-For a loose chain of triangles this happens exactly when the length is a multiple of 3. For a loose cycle it never happens.
-W luźnym łańcuchu trójkątów zachodzi to dokładnie wtedy, gdy jego długość jest wielokrotnością 3. W luźnym cyklu nie zachodzi nigdy.
-
-<b>Lean</b> verifies the signed sums for chains and cycles of all lengths in the stated ranges. The connection to Euler characteristic and the general criteria have written proofs.
-<b>Lean</b> sprawdza sumy ze znakami dla łańcuchów i cykli wszystkich długości z podanych zakresów. Związek z charakterystyką Eulera i kryteria ogólne mają dowody pisemne.
-
-@Two cyclotomic factors of the fourteenth descent set polynomial
-Dwa czynniki cyklotomiczne czternastego wielomianu zbiorów spadków
-
-Four equal bars of height 256 for residues 0 through 3.
-Cztery równe słupki o wysokości 256 dla reszt od 0 do 3.
-
-At length 14 each residue modulo 4 occurs on 256 of the 1024 active masks.
-Dla długości 14 każda reszta modulo 4 występuje dla 256 spośród 1024 masek aktywnych pozycji.
-
-Suppose the binary expansion of n has exactly three ones. Then Φ₄ divides the descent set polynomial exactly for n = 14 · 2ʰ with h a nonnegative integer.
-Załóżmy, że w zapisie dwójkowym n występują dokładnie trzy jedynki. Wtedy Φ₄ dzieli wielomian zbiorów spadków dokładnie dla n = 14 · 2ʰ, gdzie h jest nieujemną liczbą całkowitą.
-
-Every such length also gives the factor Φ₂₈. The proof reduces the calculation modulo 4 to eight cases.
-Dla każdej takiej długości występuje też czynnik Φ₂₈. Dowód sprowadza rachunki modulo 4 do ośmiu przypadków.
-
-<b>Lean</b> verifies the recurrence calculation and all four counts at length 14. The permutation interpretation, the other seven cases and the general classification have written proofs.
-<b>Lean</b> sprawdza obliczenia rekurencyjne i wszystkie cztery liczności dla długości 14. Interpretacja przez permutacje, pozostałych siedem przypadków i ogólna klasyfikacja mają dowody pisemne.
 
 @Fair coins for families with odd upper counts
 Uczciwe monety a rodziny o nieparzystych liczbach nadzbiorów
@@ -1919,27 +1547,6 @@ Nota objaśniająca. Trzy sposoby liczenia dają zgodne wyniki w 29 przykładach
 
 Source 64a0d99
 Źródło 64a0d99
-
-@Why even totals win in two rows
-Dlaczego w dwóch wierszach częściej wypada suma parzysta
-
-Two chords with alternating endpoints intersect inside a circle.
-Dwie cięciwy o naprzemiennych końcach przecinają się wewnątrz koła.
-
-A crossing means an odd number of descents between the columns.
-Przecięcie oznacza nieparzystą liczbę spadków między kolumnami.
-
-Fill two rows with the numbers from 1 to 2N. Compare each entry with both entries in the next column. More fillings have an even number of descents than an odd number.
-Wpisz liczby od 1 do 2N w dwa wiersze. Porównaj każdy wpis z oboma wpisami w następnej kolumnie. Więcej układów ma parzystą liczbę spadków niż nieparzystą.
-
-Random chords give the generating function for the difference. A ranking algorithm pairs every odd filling with a different even one.
-Losowe cięciwy dają funkcję tworzącą różnicy. Algorytm oparty na numerowaniu przypisuje każdemu nieparzystemu układowi inny układ parzysty.
-
-Written proof. Direct counts through four columns, rank counts through twelve and series checks through forty. No Lean proof.
-Dowód pisemny. Zliczanie bezpośrednie do czterech kolumn, według rang do dwunastu i sprawdzenie szeregu do czterdziestu. Brak dowodu w Leanie.
-
-Source 9fd7045
-Źródło 9fd7045
 
 Criterion.lean
 Criterion.lean
@@ -2033,9 +1640,6 @@ Bez klik pięć testów rozstrzyga o pięciu pozostałych współczynnikach. Gdy
 
 Source 697464e
 Źródło 697464e
-
-<b>Lean:</b> the forest theorem, by a different proof. <b>Written proof, not in Lean:</b> the proof in the paper with its lemmas, and the consequence for generating functions. <b>Computation:</b> an exact polynomial inequality for hidden groups.
-<b>Lean:</b> twierdzenie o lasach, innym dowodem. <b>Dowód na piśmie, nie w Leanie:</b> dowód z pracy wraz z lematami oraz wniosek dla funkcji tworzących. <b>Obliczenia:</b> dokładne sprawdzenie nierówności wielomianowej dla ukrytych grup.
 
 @Odd squares among the even ones
 Nieparzyste kwadraty wśród parzystych
@@ -2396,3 +2000,135 @@ Prace o torsji <a>po obu stronach progu</a>, o <a>skończonych grupach abelowych
 
 Seven papers on hypertrees are now two. <a>Uniform hypertrees and simplicial forests</a> contains the papers on <a>the local limit</a> and on <a>forests</a>. <a>Collapsible hypertrees</a> contains those on <a>the number of collapsible hypertrees</a>, on <a>exchange and sampling</a> and on <a>greedy complexes</a>. The papers on <a>the cost of collapsibility</a> and on <a>cubical trees</a> are divided between the two.
 Z siedmiu prac o hiperdrzewach powstały dwie. <a>Jednostajne hiperdrzewa i lasy symplicjalne</a> obejmują prace o <a>granicy lokalnej</a> i o <a>lasach</a>. <a>Hiperdrzewa zapadalne</a> obejmują prace o <a>liczbie hiperdrzew zapadalnych</a>, o <a>wymianie i losowaniu</a> i o <a>kompleksach budowanych zachłannie</a>. Prace o <a>koszcie zapadalności</a> i o <a>drzewach kostkowych</a> są podzielone między obie.
+
+Two groups of four items. Crosses mark clashes. Divide the numbers by 12 to get the probabilities of the pairs. This is the only rule that works here.
+Dwie grupy po cztery elementy. Krzyżyki oznaczają kolizje. Po podzieleniu liczb przez 12 otrzymamy prawdopodobieństwa par. To jedyna reguła, która tu działa.
+
+Take one item from each group of 2d. Each item clashes with at most d others. We look for one random rule such that two independent draws agree on any s given groups with probability at most 1/(2d<sup>s</sup>), for all sets of groups at once. Such a rule exists if the graph of the groups is a forest, if the clashes of each item lie in one other group, if d = 2 and the graph of the groups is a cactus, and if the groups form bounded blocks with forests inside and thin links between them.
+Z każdej grupy 2d elementów wybieramy jeden. Każdy element koliduje z co najwyżej d innymi. Szukamy jednej losowej reguły, przy której dwa niezależne losowania zgadzają się na dowolnych s wskazanych grupach z prawdopodobieństwem co najwyżej 1/(2d<sup>s</sup>), dla wszystkich zbiorów grup naraz. Taka reguła istnieje, gdy graf grup jest lasem, gdy kolizje każdego elementu leżą w jednej innej grupie, gdy d = 2 i graf grup jest kaktusem, oraz gdy grupy tworzą ograniczone bloki z lasami wewnątrz i cienkimi połączeniami między blokami.
+
+Such a rule gives at least 2d<sup>n</sup> choices without clashes, the number conjectured by Buys, Kang and Ozeki. The first two cases allow any probabilities. In the last one a clash graph can join every pair of groups, but d must be very large. Whether the rule always exists is open.
+Taka reguła daje co najmniej 2d<sup>n</sup> wyborów bez kolizji, czyli tyle, ile przewiduje hipoteza Buysa, Kanga i Ozekiego. W dwóch pierwszych przypadkach prawdopodobieństwa mogą być dowolne. W ostatnim kolizje mogą łączyć każdą parę grup, ale d musi być bardzo duże. Nie wiadomo, czy taka reguła istnieje zawsze.
+
+<b>Lean:</b> the cases of forests, cacti and blocks in full, and the splitting lemma for the second case. <b>Written proofs, not in Lean:</b> the rest of the second case, attaching systems, the general form of the block theorem and the sharpness of the exponent 2.
+<b>Lean:</b> w całości przypadki lasów, kaktusów i bloków oraz lemat o podziale w drugim przypadku. <b>Dowody na piśmie, nie w Leanie:</b> reszta drugiego przypadku, doklejanie układów, ogólna postać twierdzenia o blokach i optymalność wykładnika 2.
+
+Source 066de9d
+Źródło 066de9d
+
+@Pointwise bounds for random independent transversals
+Oszacowania punktowe dla losowych transwersali niezależnych
+
+Take one item from each group of 2d. Each item clashes with at most d others. Is there a random choice without clashes in which any s given items from different groups appear together with probability at most 1/(2d<sup>s</sup>)? Not always. It exists if every item has only a small fixed share of d clashes with any single group.
+Z każdej grupy 2d elementów wybieramy jeden. Każdy element koliduje z co najwyżej d innymi. Czy istnieje losowy wybór bez kolizji, w którym dowolne s wskazanych elementów z różnych grup pojawia się razem z prawdopodobieństwem co najwyżej 1/(2d<sup>s</sup>)? Nie zawsze. Istnieje, gdy każdy element ma z każdą pojedynczą grupą tylko małą, ustaloną część z d kolizji.
+
+For d = 2 we ask when the groups can be handled one by one in a given order. If a clash-free start never rules out more than two items of the next group, five clashes per triple of items are allowed and six are too many. No finite list describes all orders that fail. For up to four groups the best constant is known in every case. The worst case loses a factor 4/3.
+Dla d = 2 pytamy, kiedy grupy można rozpatrywać po kolei w ustalonym porządku. Jeśli żaden bezkolizyjny początek nie wyklucza więcej niż dwóch elementów następnej grupy, pięć kolizji na trójkę elementów jest dozwolone, a sześć to za dużo. Żadna skończona lista nie opisuje wszystkich złych porządków. Dla co najwyżej czterech grup znamy najlepszą stałą w każdym przypadku. W najgorszym tracimy czynnik 4/3.
+
+<b>Written proofs</b>, with exact computations for up to four groups and for the finite examples. <b>Lean</b> checks that six clashes are too many and the arithmetic of adding a group. The theorem for small shares of clashes is not in Lean.
+<b>Dowody na piśmie</b> z dokładnymi obliczeniami dla co najwyżej czterech grup i dla skończonych przykładów. <b>Lean</b> sprawdza, że sześć kolizji to za dużo, oraz rachunek przy dodawaniu grupy. Twierdzenie o małych częściach kolizji nie jest w Leanie.
+
+@Torsion of uniform hypertrees and permanents of 1-out complexes
+Torsja jednostajnych hiperdrzew i permanenty kompleksów 1-out
+
+Every edge on n points picks one triangle that contains it, at random. In how many ways can you now give each picked triangle an edge of its own? Linial and Peled asked whether the local picture around a typical edge gives a bound. It gives more: it determines the logarithm of this number up to an error that is small compared with the number of edges. The same constant gives the size of the finite group, the torsion, that a random hypertree hides if hypertrees with a large group are favoured in the usual way. All this holds in higher dimensions too.
+Każda krawędź na n punktach wybiera losowo jeden trójkąt, który ją zawiera. Na ile sposobów można teraz przydzielić każdemu wybranemu trójkątowi jego własną krawędź? Linial i Peled zapytali, czy obraz lokalny wokół typowej krawędzi daje jakieś oszacowanie. Daje więcej: wyznacza logarytm tej liczby z błędem małym w porównaniu z liczbą krawędzi. Ta sama stała opisuje rozmiar skończonej grupy, czyli torsji, ukrytej w losowym hiperdrzewie, gdy hiperdrzewa o dużej grupie są faworyzowane w zwykły sposób. To wszystko zachodzi też w wyższych wymiarach.
+
+If instead every hypertree is equally likely, the group is exponentially smaller, except with exponentially small probability. For this case the paper finds an exact upper edge. Larger groups are exponentially unlikely, while sizes close to the edge are not. By exchanging a small share of the faces of a typical hypertree you can reach the edge, but not go beyond it. In general the local picture is not enough: two systems can differ in only three blocks, and one has exponentially more matchings than the other.
+Gdy zamiast tego każde hiperdrzewo jest tak samo prawdopodobne, grupa jest wykładniczo mniejsza, poza przypadkami o wykładniczo małym prawdopodobieństwie. Dla tego przypadku praca wyznacza dokładną górną krawędź. Większe grupy są wykładniczo mało prawdopodobne, a rozmiary bliskie krawędzi nie. Wymieniając niewielką część ścian typowego hiperdrzewa, można dojść do krawędzi, ale nie dalej. W ogólności obraz lokalny nie wystarcza: dwa układy mogą różnić się tylko trzema blokami, a jeden ma wykładniczo więcej skojarzeń niż drugi.
+
+<b>Written proof, not in Lean:</b> the whole result. The two constants have only been estimated numerically. <b>Open:</b> the typical size of the group when all hypertrees are equally likely.
+<b>Dowód na piśmie, nie w Leanie:</b> cały wynik. Obie stałe oszacowano tylko numerycznie. <b>Otwarte:</b> typowy rozmiar grupy, gdy wszystkie hiperdrzewa są jednakowo prawdopodobne.
+
+Source 5e7fcc1
+Źródło 5e7fcc1
+
+@How far back must one look? Determinantal processes of finite range
+Jak daleko wstecz trzeba patrzeć? Procesy determinantalne o skończonym zasięgu
+
+In some random sequences of bits two bits are independent if they are more than b places apart. Still a bit can depend on the distant past once you know the bits between. How much do you lose if you predict it from the last w bits only? For determinantal processes the worst loss decays exponentially in w/b², and nothing else about the process matters.
+W niektórych losowych ciągach bitów dwa bity są niezależne, gdy dzieli je więcej niż b miejsc. Mimo to bit może zależeć od odległej przeszłości, gdy znamy bity pomiędzy. Ile tracimy, przewidując go tylko z ostatnich w bitów? Dla procesów determinantalnych największa strata maleje wykładniczo względem w/b² i nic więcej o procesie nie ma znaczenia.
+
+The average loss over many places is much smaller, of order b²/w² for windows between b and b². For b = 1 the paper finds the exact orders. The loss is about 4<sup>−w</sup> at the worst place, 4<sup>−w</sup>/(w + 1) on average, and 4<sup>−w</sup>/(w + 1)³ if the process looks the same everywhere.
+Średnia strata po wielu miejscach jest znacznie mniejsza, rzędu b²/w² dla okien długości od b do b². Dla b = 1 praca podaje dokładne rzędy. Strata wynosi około 4<sup>−w</sup> w najgorszym miejscu, 4<sup>−w</sup>/(w + 1) średnio i 4<sup>−w</sup>/(w + 1)³, gdy proces wszędzie wygląda tak samo.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> two inequalities for comparing two laws. <b>Open:</b> the loss of stationary processes for b of at least 2.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Lean:</b> dwie nierówności do porównywania dwóch rozkładów. <b>Otwarte:</b> strata procesów stacjonarnych dla b równego co najmniej 2.
+
+Source beaae9a
+Źródło beaae9a
+
+@How dense can a finitely dependent hard-core process be?
+Jak gęsty może być skończenie zależny proces bez sąsiednich punktów?
+
+Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.361275 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.
+Zaznaczamy losowo liczby całkowite, wszędzie według tego samego prawa, tak że żadne dwie sąsiednie nie są zaznaczone, a grupy miejsc odległe o więcej niż k są niezależne. Jaką część miejsc można zaznaczyć? Dla k = 2 maksimum leży między 0,361275 a 0,3615. Dla k = 3 leży między 0,3817 a 0,4. Holroyd i Liggett pytali, czy 1/3 to maksimum dla k = 2.
+
+In three classes of processes for k = 2 the paper finds the exact maximum and the only law that attains it. If the gaps between marks are independent, it is 0.355293425804…, and in the law that attains it gaps of 6 and 7 never occur. Finite tests with whole numbers approach the general maximum from both sides, so it is computable.
+W trzech klasach procesów dla k = 2 praca podaje dokładne maksimum i jedyny rozkład, który je osiąga. Gdy odstępy między zaznaczonymi miejscami są niezależne, wynosi ono 0,355293425804…, a w rozkładzie, który je osiąga, odstępy 6 i 7 nigdy nie występują. Skończone testy na liczbach całkowitych zbliżają się do ogólnego maksimum z obu stron, więc jest ono obliczalne.
+
+<b>Lean:</b> the maximum for independent gaps, complete, and steps for the second class. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.
+<b>Lean:</b> maksimum dla niezależnych odstępów, w całości, oraz kroki dla drugiej klasy. <b>Dowody na piśmie, nie w Leanie:</b> oszacowania i dwie pozostałe klasy, z dokładnymi obliczeniami. <b>Otwarte:</b> dokładne maksimum dla k = 2 i dla k = 3.
+
+Hide one bit of a stationary determinantal process and observe the others. Does the guess settle down as you look farther out? On the line, prediction from the past does so for almost every past exactly when the symbol and its complement have positive geometric means. If all other bits are observed, in any dimension, a test with polynomials decides it.
+Ukrywamy jeden bit stacjonarnego procesu determinantalnego i obserwujemy pozostałe. Czy prognoza stabilizuje się, gdy patrzymy coraz dalej? Na prostej, gdy znamy przeszłość, dzieje się tak dla prawie każdej przeszłości dokładnie wtedy, gdy symbol i jego dopełnienie mają dodatnie średnie geometryczne. Gdy znamy wszystkie pozostałe bity, w dowolnym wymiarze rozstrzyga to test wielomianowy.
+
+Two more tests tell when prediction is continuous for every pattern. This holds for all kernels of finite range on the line. There the influence of distant bits falls exponentially on average, but in the worst case it can fall as slowly as 1/n. In the plane a kernel of range two can fail along a single row of zeros.
+Dwa dalsze testy mówią, kiedy prognoza jest ciągła dla każdego wzoru. Tak jest dla wszystkich jąder o skończonym zasięgu na prostej. Wpływ dalekich bitów maleje tam średnio wykładniczo, ale w najgorszym przypadku może maleć tak wolno jak 1/n. Na płaszczyźnie jądro o zasięgu dwa może zawieść wzdłuż jednego wiersza zer.
+
+<b>Lean:</b> the criterion for the past on the line with its rate and entropy bounds, complete, and steps for two other results. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> exact checks on finite windows. <b>Open:</b> a criterion for continuity at every past.
+<b>Lean:</b> kryterium dla przeszłości na prostej wraz z tempem i oszacowaniami entropii, w całości, oraz kroki dwóch innych wyników. <b>Dowody na piśmie, nie w Leanie:</b> cała reszta. <b>Obliczenia:</b> dokładne sprawdzenia na skończonych oknach. <b>Otwarte:</b> kryterium ciągłości dla każdej przeszłości.
+
+@How much memory does a one-dependent sequence need?
+Ile pamięci potrzebuje ciąg jednozależny?
+
+In a one-dependent sequence the letters before and after any single place are independent. A predictor who reads all earlier letters can still gain from the distant past. How much is lost with only w reads before each guess? For n places and q letters the largest total loss is exactly ⌊n/(w + 2)⌋ · log₂ q bits.
+W ciągu jednozależnym litery przed dowolnym miejscem i po nim są niezależne. Mimo to przewidujący, który czyta wszystkie wcześniejsze litery, może skorzystać z dalekiej przeszłości. Ile traci, gdy przed każdym typowaniem ma tylko w odczytów? Dla n miejsc i q liter największa łączna strata wynosi dokładnie ⌊n/(w + 2)⌋ · log₂ q bitów.
+
+If every bit is a function of two neighbours in an independent sequence, the largest loss per guess is about 0.3459 / w bits, and for all stationary one-dependent bits it is less than 0.7923 / w. With three letters a fixed number of reads can be enough, but merging letters can destroy this. The first word that makes the earlier past irrelevant can also be arbitrarily long.
+Jeśli każdy bit jest funkcją dwóch sąsiadów w ciągu niezależnym, największa strata na jedno typowanie wynosi około 0,3459 / w bita, a dla wszystkich stacjonarnych bitów jednozależnych jest mniejsza niż 0,7923 / w. Przy trzech literach może wystarczyć stała liczba odczytów, ale scalenie liter może to zniszczyć. Pierwsze słowo, po którym wcześniejsza przeszłość nie ma znaczenia, może też być dowolnie długie.
+
+<b>Lean:</b> the exact largest loss for any alphabet, any number of reads at each place and any weights, complete. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> the constant 0.3459 with exact bounds, and finite examples. <b>Open:</b> the best constant for all stationary one-dependent bits.
+<b>Lean:</b> dokładna największa strata dla dowolnego alfabetu, dowolnej liczby odczytów w każdym miejscu i dowolnych wag, w całości. <b>Dowody na piśmie, nie w Leanie:</b> cała reszta. <b>Obliczenia:</b> stała 0,3459 z dokładnymi oszacowaniami oraz skończone przykłady. <b>Otwarte:</b> najlepsza stała dla wszystkich stacjonarnych bitów jednozależnych.
+
+@How often is a descent statistic odd?
+Jak często statystyka spadków jest nieparzysta?
+
+Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets?
+Zapisz liczby od 1 do n w dowolnej kolejności i zaznacz miejsca, po których następna liczba jest mniejsza. Dla każdego zbioru zaznaczonych miejsc policz kolejności, które go dają. Czy dla połowy zbiorów wynik jest nieparzysty?
+
+Not exactly, but almost. The share depends only on the number of ones in the binary form of n, and it tends to one half extremely fast as this number grows. The same method works for remainders modulo prime powers. It explains two factors of the descent set polynomial for n = 14 that Ehrenborg and Fox had found but could not explain: they return at every length 14 · 2<sup>h</sup>.
+Nie dokładnie, ale prawie. Udział zależy tylko od liczby jedynek w zapisie dwójkowym n i bardzo szybko dąży do jednej drugiej, gdy ta liczba rośnie. Ta sama metoda działa dla reszt modulo potęgi liczb pierwszych. Wyjaśnia dwa czynniki wielomianu zbiorów spadków dla n = 14, które Ehrenborg i Fox znaleźli, ale nie umieli wyjaśnić: wracają one przy każdej długości 14 · 2<sup>h</sup>.
+
+The question is a special case of another one: when do exactly half of the induced subcomplexes of a simplicial complex have odd Euler characteristic? The paper answers it for several classes. A last part counts fillings of two rows by the parity of their number of descents. There even always wins.
+To pytanie jest szczególnym przypadkiem innego: kiedy dokładnie połowa podkompleksów indukowanych kompleksu symplicjalnego ma nieparzystą charakterystykę Eulera? Praca odpowiada na nie dla kilku klas. Ostatnia część liczy wypełnienia dwóch wierszy według parzystości liczby spadków. Tam zawsze wygrywają parzyste.
+
+<b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. <b>Written proofs, not in Lean:</b> all main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.
+<b>Lean:</b> sprowadzenie do liczby jedynek dla każdego n, liczby dla n = 14 z rekurencji oraz sumy ze znakami dla łańcuchów i cykli trójkątów. <b>Dowody na piśmie, nie w Leanie:</b> wszystkie główne twierdzenia. Tabelę reszt modulo cztery obliczyły dwa programy, a udział dla siedmiu jedynek dwa niezależne programy.
+
+Source 76af2c8
+Źródło 76af2c8
+
+<a>One law for every projection of an independent transversal</a> contains its <a>first edition</a> and the paper on <a>weighted row forests</a>.
+<a>Jeden rozkład dla wszystkich rzutów transwersali niezależnej</a> obejmuje <a>pierwsze wydanie</a> tej pracy i pracę o <a>ważonych lasach grup</a>.
+
+The papers on <a>sampling in a prescribed order</a>, on <a>packing and covering by patterns</a> and on <a>orders that depend on a coin</a> are now together in <a>Pointwise bounds for random independent transversals</a>.
+Prace o <a>losowaniu w ustalonym porządku</a>, o <a>pakowaniu i pokrywaniu wzorcami</a> i o <a>kolejności zależnej od rzutu monetą</a> są teraz razem w pracy <a>Oszacowania punktowe dla losowych transwersali niezależnych</a>.
+
+The papers on <a>the torsion of uniform hypertrees</a> and on <a>the permanent of a random 1-out complex</a> are now together in <a>Torsion of uniform hypertrees and permanents of 1-out complexes</a>.
+Prace o <a>torsji jednostajnych hiperdrzew</a> i o <a>permanencie losowego kompleksu 1-out</a> są teraz razem w pracy <a>Torsja jednostajnych hiperdrzew i permanenty kompleksów 1-out</a>.
+
+The papers on <a>bandwidth and prediction</a> and on <a>exponential forgetting</a> and the working paper on <a>limited history on a path</a> are now together in <a>How far back must one look?</a>
+Prace o <a>szerokości pasma i prognozach</a> i o <a>wykładniczym zapominaniu</a> oraz wersja robocza o <a>ograniczonej historii na ścieżce</a> są teraz razem w pracy <a>Jak daleko wstecz trzeba patrzeć?</a>
+
+The papers on <a>density bounds for hard-core processes</a> and on <a>the densest renewal process</a> are now together in <a>How dense can a finitely dependent hard-core process be?</a>
+Prace o <a>oszacowaniach gęstości procesów bez sąsiednich punktów</a> i o <a>najgęstszym procesie odnowy</a> są teraz razem w pracy <a>Jak gęsty może być skończenie zależny proces bez sąsiednich punktów?</a>
+
+<a>When is determinantal prediction continuous?</a> contains its <a>first edition</a> and the papers on <a>finite range on the line</a> and on <a>the remote past</a>.
+<a>Kiedy prognoza w procesie determinantalnym jest ciągła?</a> obejmuje <a>pierwsze wydanie</a> tej pracy oraz prace o <a>skończonym zasięgu na prostej</a> i o <a>odległej przeszłości</a>.
+
+Four papers are now together in <a>How much memory does a one-dependent sequence need?</a> They treat <a>the price of a short memory</a>, <a>predicting from a few fresh reads</a>, <a>the loss of finite memory when letters are merged</a> and <a>memory words</a>.
+Cztery prace są teraz razem w pracy <a>Ile pamięci potrzebuje ciąg jednozależny?</a> Dotyczą one <a>ceny krótkiej pamięci</a>, <a>przewidywania z kilku nowych odczytów</a>, <a>utraty skończonej pamięci po scaleniu liter</a> i <a>słów pamięci</a>.
+
+Four papers are now together in <a>How often is a descent statistic odd?</a> They treat <a>odd descent sets</a>, <a>two cyclotomic factors</a>, <a>the Euler parity of induced subcomplexes</a> and <a>even totals in two rows</a>.
+Cztery prace są teraz razem w pracy <a>Jak często statystyka spadków jest nieparzysta?</a> Dotyczą one <a>nieparzystych zbiorów spadków</a>, <a>dwóch czynników cyklotomicznych</a>, <a>parzystości charakterystyki Eulera podkompleksów indukowanych</a> i <a>parzystych sum w dwóch wierszach</a>.

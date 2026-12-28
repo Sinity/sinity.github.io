@@ -140,3 +140,11 @@ pairs-entropy determinantal-entropy pairs-entropy/pairs-entropy.pdf
 sparse-homology hypertrees sparse-homology.pdf
 uniform-hypertrees hypertrees uniform-hypertrees.pdf
 collapsible-hypertrees hypertrees collapsible-hypertrees.pdf
+one-law independent-transversals paper/one-law.pdf
+pointwise independent-transversals paper/pointwise.pdf
+hypertree-torsion hypertrees hypertree-torsion.pdf
+bandwidth determinantal-entropy bandwidth/bandwidth.pdf
+hard-core determinantal-entropy hard-core/hard-core.pdf
+continuity determinantal-entropy continuity/continuity.pdf
+one-dependent-memory determinantal-entropy one-dependent/one-dependent.pdf
+descent-parity odd-upper-counts descent-parity/descent-parity.pdf

@@ -4,35 +4,10 @@
     "sha256": "2ddafa6096f644730a5d84416ca7bc478aa536b68f69f616ea5b4d89c9f53bc4",
     "source": "https://github.com/Sinity/independent-transversals/blob/c376a7b1d8713bb94736c58393ed1f796a9d732a/lean-two-inequalities/Chains.lean#L163"
   },
-  "density": {
-    "level": "partial",
-    "sha256": "6259e4f7a689c069c172e255c05e13eca8e6283661664742681b25c6dee57837",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/521982403cf245af9ec087522a2035c8bf76e11f/density/Density.lean"
-  },
-  "digits": {
-    "level": "partial",
-    "sha256": "bb4c38957896a5d9013557e6040d8fa3bae017324e65674ccb8145e6a76af59d",
-    "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/digits/Histogram.lean"
-  },
-  "euler": {
-    "level": "partial",
-    "sha256": "987521e34fadbbe2c8f3316db4d0bafd8f5ac8c52b63d874f986d1213d9aa3ee",
-    "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/euler/Triangles.lean"
-  },
   "fair-coins": {
     "level": "partial",
     "sha256": "d19bdad28c238fd8026ad2a82d3c5ae147a6fa1d58b5e79e4a55da65cc389e56",
     "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/families/Coins.lean"
-  },
-  "fresh-reads": {
-    "level": "partial",
-    "sha256": "f8da3411c788b3a1059c80d54a853c48a60051d1cb338a4cb7ac775895db04f4",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/FreshReads.lean"
-  },
-  "odds": {
-    "level": "partial",
-    "sha256": "4da18eac6cf7977f7c21450b1ce2fc2abcfb4f9bec8003c7293483a01f522ead",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/d260136dd2ec11188b32b4d5bb73d18cf20cdcd2/odds/AlmostEndpoints.lean"
   },
   "pairs": {
     "level": "partial",
@@ -49,11 +24,6 @@
     "sha256": "9ff70f3e0d003dcdf802d76ccbdd16a6469c582b42c15fa9489cd8f0b8785abe",
     "source": "https://github.com/Sinity/independent-transversals/blob/8e8657b1dc13856f77b946ffb6d826122fe0b8ff/lean-partial-counts/CheckTotal.lean"
   },
-  "quasilocality": {
-    "level": "partial",
-    "sha256": "6158ec32f83d49a938682a013cbe794ddd18a5b51b9a787dfed1b211b38f2f50",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/SpectralSeparation.lean"
-  },
   "races": {
     "level": "partial",
     "sha256": "f0c27c6b600c030a25b9a2d528ccae4bf2687e16489935d5299dd7ccd25d2e33",
@@ -63,16 +33,6 @@
     "level": "partial",
     "sha256": "60b90d0a4781f5c5e6b34298574be0f683a0edfd9a2e71e7384da1faef6ce5aa",
     "source": "https://github.com/Sinity/dense-matchings/blob/d098bf121d095cdbd551f95fa69a7ed9812e145e/rainbow/Rainbow.lean"
-  },
-  "remote-past": {
-    "level": "partial",
-    "sha256": "f74a0866695b70abd4be39a570311ceb860e6966afa377e7d3c1b6e1d530ebf8",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/85e6f2a7fe6ab91d6e67682d9442437a63720fd4/lean-remote-past/RemotePast.lean"
-  },
-  "renewal": {
-    "level": "partial",
-    "sha256": "8407fc0d78cf0a24a946fecc472b1b15594bae8fad88baad9cadff16d7429d9c",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean"
   },
   "three-marked-rows": {
     "level": "partial",
@@ -88,11 +48,6 @@
     "level": "partial",
     "sha256": "131fe28315248442cd0ff7406bbec64554f74b26e7245693c8dbc2ce0d9913c2",
     "source": "https://github.com/Sinity/independent-transversals/tree/697464e0eff5725f6256143c58f73e04ef3abe51/lean-five-tests"
-  },
-  "forest-laws": {
-    "level": "partial",
-    "sha256": "dad075e1e307f6dffb4facb2384bdaf9df0af20c132ab3c4c23a22315c4cbc56",
-    "source": "https://github.com/Sinity/independent-transversals/tree/627dae69319a5406738d8e715da2ea538a1f1b10/lean-forest-law"
   },
   "odd-squares": {
     "level": "partial",
@@ -178,5 +133,40 @@
     "level": "partial",
     "sha256": "21ffe3546329a03b0b0a93058ef0e8769574c2f013bccc7cf8034059c3f51fa4",
     "source": "https://github.com/Sinity/hypertrees/blob/046b5a87bbffb4e5edd950e2d450e2f7b9de1b9e/README.md#proof-status"
+  },
+  "one-law": {
+    "level": "partial",
+    "sha256": "16807d3af0b59f523d102507a1c8f6a36fb670be5fbca1fce6d784d35df918b6",
+    "source": "https://github.com/Sinity/independent-transversals/blob/066de9d91617d6bfdea6c3e43ef4b74140833d4d/lean-one-law/README.md"
+  },
+  "pointwise": {
+    "level": "partial",
+    "sha256": "49161a9e191170caaed0d1c69f60be495b0f8243940f83a56534f594c5006642",
+    "source": "https://github.com/Sinity/independent-transversals/tree/066de9d91617d6bfdea6c3e43ef4b74140833d4d/lean-energy/OrderedLaws"
+  },
+  "bandwidth": {
+    "level": "partial",
+    "sha256": "88e2d119020b4c53dcc3f2da9439f274260e0dc7676cc1394cd50d45b9dd92cd",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/bandwidth/README.md#proof-status"
+  },
+  "hard-core": {
+    "level": "partial",
+    "sha256": "b8ad5b2dde37bc37634e4ece9aff80cf7778fe59988194138b2aa9192b40e32e",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/README.md#what-lean-proves"
+  },
+  "continuity": {
+    "level": "partial",
+    "sha256": "92c228f4d6c14bba4fa572b4f841b6998893783ae89a88eaa352c23b807bab4b",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/continuity/README.md#what-lean-proves"
+  },
+  "one-dependent-memory": {
+    "level": "partial",
+    "sha256": "8a0610000f61ca4ae7487f4175ec848597a84aa27e578092471ff490410765b3",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/one-dependent/README.md#what-lean-proves"
+  },
+  "descent-parity": {
+    "level": "partial",
+    "sha256": "c6c145751320526e28b5da2508f815497d5c83372701c10dbd3da6fa58109026",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/README.md#proof-status"
   }
 }
