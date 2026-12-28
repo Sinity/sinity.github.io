@@ -157,6 +157,18 @@ const catalogue = {
       "context": "Appending 0 or 1 works. Appending 2 would repeat the last letter. The rightmost gap wins, then the smaller letter wins."
     },
     {
+      "slug": "best-reply",
+      "title": "The best reply in the permutation Penney game",
+      "group": "words",
+      "claim": "Two players wait for their chosen order patterns in a stream of independent observations from the same continuous distribution. For every opening pattern of length at least 3 there is a unique reply with the greatest chance of winning.",
+      "status": "<b>Computation:</b> exact integer comparisons settle the finite cases. A written proof handles the remaining lengths. No Lean verification.",
+      "source": "https://github.com/Sinity/words-from-lists/blob/b703515b6bf0cd019376b497b4c4cf0d6248d13b/papers/best-reply/best-reply.tex",
+      "lean": false,
+      "pdf": "../papers/best-reply.pdf",
+      "record": "",
+      "context": "The last three ranks of the reply increase, just like the first three of the opening pattern. Both can occur in five observations, with the reply first."
+    },
+    {
       "slug": "rotation-race",
       "title": "Rotation at every stopping time in permutation Penney games",
       "group": "words",
@@ -515,6 +527,18 @@ const catalogue = {
       "pdf": "../papers/odd-powers.pdf",
       "record": "",
       "context": "For each point let x say whether it is picked, and y whether the number of picked points strictly above it is odd. Only x = y = 1 is forbidden. Each allowed pair satisfies two of the three equations x = 0, y = 0 and x + y = 1. This is where the 3/2 comes from."
+    },
+    {
+      "slug": "rainbow",
+      "title": "The sharp third-side threshold for fractionally balanced tripartite matchings",
+      "group": "families",
+      "claim": "Each triple uses one vertex from each of three groups of sizes n, n and k. Give the triples nonnegative weights of positive total so that all vertices within each group carry equal weight.",
+      "status": "<b>Written proof, not in Lean:</b> Conjecture 1.10 of Aharoni and coauthors and every larger third group. The equality description concerns a reduced optimum.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/5ceec28177b4b1bb7703ab5cf0b572fff62bb01d/rainbow/rainbow.tex",
+      "lean": false,
+      "pdf": "../papers/rainbow.pdf",
+      "record": "",
+      "context": "Choose one symbol in each row and column. Each letter and each digit appears twice. Every row and column has three symbols."
     },
     {
       "slug": "dense-matchings",
@@ -937,6 +961,18 @@ const catalogue = {
       "context": "List the independent sets of a three-vertex path. The empty set, three singletons and the two endpoints have sizes 0, 1, 1, 1 and 2. At unit activity these are equiprobable. The exact variance comes directly from those five numbers."
     },
     {
+      "slug": "twin-free-cliques",
+      "title": "Maximal independent sets in twin-free graphs with small cliques",
+      "group": "independent-sets",
+      "claim": "In a triangle-free graph with no isolated vertices and distinct open neighbourhoods, at least ⌈n/2⌉ + 1 maximal independent sets are needed. At even order, equality forces the graph to be bipartite.",
+      "status": "<b>Written proofs, not in Lean:</b> the case of size 5 uses recent Ramsey bounds. Sharpness for larger cliques is conditional.",
+      "source": "https://github.com/Sinity/independent-sets/blob/006782b7f1b3a7c21e2b8581055a0fef936d8677/twin-free-cliques/twin-free-cliques.tex",
+      "lean": false,
+      "pdf": "../papers/twin-free-cliques.pdf",
+      "record": "",
+      "context": "On the path, vertices 2 and 5 together block every other vertex. The second set has an extra member. Neither set can grow."
+    },
+    {
       "slug": "twin-free",
       "title": "Maximal independent sets and vertex covers in twin-free graphs",
       "group": "independent-sets",
@@ -971,6 +1007,18 @@ const catalogue = {
       "pdf": "../papers/fixed-size-nine.pdf",
       "record": "",
       "context": "Let a(k) count independent sets of size k. Each larger set of size k + 1 can lose any one vertex, so it accounts for exactly k + 1 extensions."
+    },
+    {
+      "slug": "matching-scores",
+      "title": "Score deficits of near-perfect matchings",
+      "group": "independent-sets",
+      "claim": "Give edges real scores so that every perfect matching has the same total. Remove one edge from perfection. How far can the new totals be from that common score?",
+      "status": "<b>Written proof, not in Lean:</b> the dependence on maximum degree is optimal up to a constant.",
+      "source": "https://github.com/Sinity/independent-sets/blob/d36895379ff687fa77749bf9df8e26fc9f3c67dd/matching-scores/matching-scores.tex",
+      "lean": false,
+      "pdf": "../papers/matching-scores.pdf",
+      "record": "",
+      "context": "Give each side of the square one point. There are two perfect matchings and two edges to remove from each. Each of the four remaining single edges scores one point below perfection."
     },
     {
       "slug": "statistics",

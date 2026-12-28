@@ -58,6 +58,11 @@ for(const [url,rec] of Object.entries(index)){
       await get('#matches a').waitFor();
       assert.match(await get('#matches a').getAttribute('href'),/collapse.pdf#page=/);
       await click('#clear');
+      await get('#kind').selectOption('complete');
+      assert.deepEqual(await page.locator('.entries li:visible').evaluateAll(rs=>rs.map(r=>r.dataset.slug)),
+        await page.locator('.entries li[data-coverage="complete"]').evaluateAll(rs=>rs.map(r=>r.dataset.slug)));
+      assert.equal(await get('[data-slug="dense-matchings"]').getAttribute('data-coverage'),'partial');
+      assert.equal(await get('[data-slug="dense-matchings"]').isVisible(),false);
       await get('#kind').selectOption('draft');assert.equal(await page.locator('.entries li:visible').count(),7);
       await click('#clear');await click('.stats a[href="#working"]');
       assert.ok(await get('#working').evaluate(el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().top<innerHeight));

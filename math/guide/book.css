@@ -362,3 +362,8 @@ main{padding-inline:19px}.hero{display:block;padding:0 0 24px}.intro h1{font-siz
 .jump a{font-size:12px}.method{min-width:0}.inset{overflow-x:auto}#open .inset{padding-left:0}#sets,#arrows{min-height:215px}
 }
 @media print{.mobile,#rail,.jscontrol,.back,.filter,.jump,.actions,.switch,.find,.skip,.exercise button,.exercise input{display:none!important}main{padding:0;margin:0}body{background:white;color:black;font-size:11pt}#library{max-height:none;overflow:visible}.chapter{break-before:page;border:0;margin:0}figure,table,.mathline,h2,h3,h4,.entry{break-inside:avoid}h2,h3,h4{break-after:avoid}.plate,.try{print-color-adjust:exact}.hero{display:block}#cube{width:60%}}
+
+.coverage{display:inline-block;font:600 12px var(--mono);border-radius:5px;padding:5px 8px;margin:5px 0}
+.coverage.unaudited,[data-coverage="unaudited"] .lean{color:#465764;background:#eef1f3}
+.coverage.partial,[data-coverage="partial"] .lean{color:#814113;background:#f9eddf}
+.coverage.complete,[data-coverage="complete"] .lean{color:#005d50;background:#daf2ea}

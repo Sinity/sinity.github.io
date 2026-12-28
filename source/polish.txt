@@ -2342,3 +2342,87 @@ Source 025ca9d
 
 Lean packing proof
 Dowód upakowania w Leanie
+
+@Maximal independent sets in twin-free graphs with small cliques
+Maksymalne zbiory niezależne w grafach bez bliźniaków z małymi klikami
+
+A path with six vertices, numbered in order.
+Ścieżka o sześciu kolejno ponumerowanych wierzchołkach.
+
+The path has five maximal independent sets. A single vertex cannot block all five others.
+Ścieżka ma pięć maksymalnych zbiorów niezależnych. Jeden wierzchołek nie może zablokować wszystkich pięciu pozostałych.
+
+In a triangle-free graph with no isolated vertices and distinct open neighbourhoods, at least ⌈n/2⌉ + 1 maximal independent sets are needed. At even order, equality forces the graph to be bipartite.
+W grafie bez trójkątów i wierzchołków izolowanych, w którym każde dwa wierzchołki mają różne otwarte sąsiedztwa, jest co najmniej ⌈n/2⌉ + 1 maksymalnych zbiorów niezależnych. Dla parzystej liczby wierzchołków równość wymusza dwudzielność grafu.
+
+This proves Conjecture 15 of Cambie and Wagner. The paper also determines the order of the logarithm of the minimum when the forbidden clique has size 4 or 5.
+To dowodzi hipotezy 15 Cambie i Wagnera. Praca wyznacza też rząd logarytmu minimum, gdy zabroniona klika ma rozmiar 4 lub 5.
+
+<b>Written proofs, not in Lean:</b> the case of size 5 uses recent Ramsey bounds. Sharpness for larger cliques is conditional.
+<b>Dowody na piśmie, nie w Leanie:</b> przypadek rozmiaru 5 korzysta z nowych oszacowań liczb Ramseya. Ostrość dla większych klik jest warunkowa.
+
+Source 006782b
+Źródło 006782b
+
+@The sharp third-side threshold for fractionally balanced tripartite matchings
+Ostry próg dla trzeciej części w ułamkowo zrównoważonych hipergrafach trójdzielnych
+
+A four by four array with matching symbols across the last row and column.
+Tablica cztery na cztery z parami identycznych symboli w ostatnim wierszu i ostatniej kolumnie.
+
+The last row must take a letter. The last column then forces a second copy of that letter.
+Ostatni wiersz musi wybrać literę. Ostatnia kolumna wymusza wtedy drugi egzemplarz tej samej litery.
+
+Each triple uses one vertex from each of three groups of sizes n, n and k. Give the triples nonnegative weights of positive total so that all vertices within each group carry equal weight.
+Każda trójka zawiera po jednym wierzchołku z grup o rozmiarach n, n i k. Trójkom przypisujemy nieujemne wagi o dodatniej sumie tak, by w obrębie każdej grupy wszystkie wierzchołki miały jednakową sumę wag.
+
+For n ≥ 4, more than n(n − 1)/2 vertices in the third group guarantee n disjoint triples. At the boundary this can fail even with equal weights.
+Dla n ≥ 4 więcej niż n(n − 1)/2 wierzchołków w trzeciej grupie gwarantuje n rozłącznych trójek. Na granicy może ich zabraknąć nawet przy jednakowych wagach.
+
+<b>Written proof, not in Lean:</b> Conjecture 1.10 of Aharoni and coauthors and every larger third group. The equality description concerns a reduced optimum.
+<b>Dowód na piśmie, nie w Leanie:</b> hipoteza 1.10 Aharoniego i współautorów oraz wszystkie większe trzecie grupy. Opis przypadku równości dotyczy rozwiązania optymalnego po redukcji.
+
+Source 5ceec28
+Źródło 5ceec28
+
+@Score deficits of near-perfect matchings
+Deficyty punktowe skojarzeń prawie doskonałych
+
+A square with two opposite sides highlighted.
+Kwadrat z wyróżnionymi dwoma przeciwległymi bokami.
+
+Exchange the highlighted edges for the other pair. Every vertex still belongs to exactly one chosen edge.
+Zamień wyróżnione krawędzie na drugą parę. Każdy wierzchołek nadal należy do dokładnie jednej wybranej krawędzi.
+
+Give edges real scores so that every perfect matching has the same total. Remove one edge from perfection. How far can the new totals be from that common score?
+Przypisz krawędziom rzeczywiste wartości tak, by każde skojarzenie doskonałe miało tę samą sumę. O ile mogą się od niej różnić sumy dla skojarzeń o jedną krawędź mniejszych?
+
+If there are P perfect matchings and the maximum degree is D ≥ 1, the sum of squared deficits over all near-perfect matchings is at least P/(5D) times the sum of squared edge scores.
+Jeśli jest P skojarzeń doskonałych, a maksymalny stopień wynosi D ≥ 1, suma kwadratów deficytów wszystkich skojarzeń prawie doskonałych jest co najmniej równa sumie kwadratów wartości krawędzi pomnożonej przez P/(5D).
+
+<b>Written proof, not in Lean:</b> the dependence on maximum degree is optimal up to a constant.
+<b>Dowód na piśmie, nie w Leanie:</b> zależność od maksymalnego stopnia jest optymalna z dokładnością do stałego czynnika.
+
+Source d368953
+Źródło d368953
+
+@The best reply in the permutation Penney game
+Najlepsza odpowiedź w grze Penneya dla permutacji
+
+Two patterns of four ranks, one above the other.
+Dwa wzorce po cztery rangi, jeden nad drugim.
+
+Against 2341 the best reply is 2134. Moving the last rank to the front gives 1234 instead.
+Na 2341 najlepiej odpowiedzieć 2134. Przeniesienie ostatniej rangi na początek daje 1234.
+
+Two players wait for their chosen order patterns in a stream of independent observations from the same continuous distribution. For every opening pattern of length at least 3 there is a unique reply with the greatest chance of winning.
+Dwaj gracze czekają na wybrane wzorce porządku w ciągu niezależnych obserwacji z tego samego rozkładu ciągłego. Dla każdego wzorca początkowego długości co najmniej 3 istnieje dokładnie jedna odpowiedź dająca największą szansę wygranej.
+
+From length 6 onward, moving the last rank to the front works except for two patterns at each even length and four at each odd length. The comparison averages over all stopping times.
+Od długości 6 przeniesienie ostatniej rangi na początek działa z wyjątkiem dwóch wzorców każdej długości parzystej i czterech każdej długości nieparzystej. Porównanie uwzględnia wszystkie chwile zakończenia gry.
+
+<b>Computation:</b> exact integer comparisons settle the finite cases. A written proof handles the remaining lengths. No Lean verification.
+<b>Obliczenia:</b> dokładne porównania na liczbach całkowitych rozstrzygają skończoną listę przypadków. Pozostałe długości obejmuje dowód na piśmie. Brak weryfikacji w Leanie.
+
+Source b703515
+Źródło b703515

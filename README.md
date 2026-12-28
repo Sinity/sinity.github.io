@@ -17,3 +17,9 @@ Run `python3 -I source/papers.py --check` to verify public mirrors. Run `python3
 Start a local preview with `python3 -m http.server 8000 --bind 127.0.0.1` and open [the guide](http://127.0.0.1:8000/math/). With Playwright installed, run `node source/guide-check.cjs` to exercise desktop and phone layouts in both languages, PDF links, search, the compact atlas and the interactive examples. Set `BASE` to change the server and `CHROME` to select an installed Chromium executable.
 
 Run `node source/covers.cjs` against the local preview to regenerate the two mathematics social images. The geometric drawings in `figures/` include hand-authored SVGs and the constructions checked by `figures/source/draw.py`. The font Familjen Grotesk is distributed under the SIL Open Font License in `fonts/OFL.txt`.
+
+## Lean coverage
+
+The proof note on each paper describes the scope of its formal work. The guide labels linked editions as unaudited unless an editor records a coverage review in `source/lean-coverage.json`. Each review pins the PDF SHA-256 and the exact public Lean link. A changed PDF or replaced link needs a fresh review.
+
+Use `partial` for identified checked results with remaining gaps. Reserve `complete` for a review of every substantive mathematical claim, including subsidiary results, against the elaborated declarations, definitions, hypotheses and conclusions. Link the public claim map in the record’s `audit` field, using a site-relative path. Include the pinned build inputs, verification commands, standard axiom reports and confirmation that no unproved obligations remain. The complete-only filter uses this reviewed classification. A source link alone never qualifies.

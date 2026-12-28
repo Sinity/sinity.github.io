@@ -161,6 +161,22 @@ def make(base,pl):
     count=len(records)
     pdfindex=ROOT/'math/pages.json'
     pdfs=json.loads(pdfindex.read_text()) if pdfindex.exists() else {}
+    audits=json.loads((ROOT/'source/lean-coverage.json').read_text())
+    assert audits.keys() <= records.keys()
+    def coverage(slug):
+        audit=audits.get(slug)
+        if not audit:
+            return 'unaudited'
+        _,body,_,pdf=records[slug]
+        if pdfs[pdf.split('math/')[-1]]['sha256'] != audit['sha256'] or audit['source'] not in body:
+            return 'unaudited'
+        assert audit['level'] in ('partial','complete')
+        if audit['level']=='complete':
+            assert audit['audit'] and (ROOT/audit['audit']).is_file()
+        return audit['level']
+    badges={'unaudited':L('Lean · unaudited','Lean · brak audytu'),
+            'partial':L('Lean · partial','Lean · częściowa'),
+            'complete':L('Lean · complete','Lean · pełna')}
     npages=sum(len(x['pages']) for x in pdfs.values())
     title=L('Discrete mathematics · Sinity','Matematyka dyskretna · Sinity')
     desc=L(f'Explore {count} papers through interactive experiments on tilings, words, graphs, hypertrees and entropy. Includes proofs, Lean sources and open questions.',f'{count} prac o parkietażach, słowach, grafach, hiperdrzewach i entropii. Interaktywne eksperymenty, dowody, kod w Leanie i otwarte pytania.')
@@ -229,7 +245,7 @@ def make(base,pl):
     filters=f'''<div class="filter jscontrol">
     <div class="filters"><input id="query" type="search" aria-label="{searchtext}" placeholder="{searchtext}">
     <select id="topic" aria-label="{L('Subject','Temat')}"><option value="">{L('All subjects','Wszystkie tematy')}</option>{''.join(f'<option value="{k}">{v}</option>' for k,v in navnames.items())}</select>
-    <select id="kind" aria-label="{L('Document type','Rodzaj dokumentu')}"><option value="">{L('All papers','Wszystkie prace')}</option><option value="main">{L('Research papers','Prace badawcze')}</option><option value="draft">{L('Working papers','Wersje robocze')}</option><option value="lean">{L('With a Lean link','Z odsyłaczem do Leana')}</option></select></div>
+    <select id="kind" aria-label="{L('Document type','Rodzaj dokumentu')}"><option value="">{L('All papers','Wszystkie prace')}</option><option value="main">{L('Research papers','Prace badawcze')}</option><option value="draft">{L('Working papers','Wersje robocze')}</option><option value="complete">{L('Complete Lean proofs only','Tylko pełna weryfikacja w Leanie')}</option><option value="lean">{L('With a Lean link','Z odsyłaczem do Leana')}</option></select></div>
     <div class="filterbar"><label><input id="full" type="checkbox"> {L(f'Search inside the PDFs in English ({npages} pages)',f'Szukaj w angielskich plikach PDF ({npages} stron)')}</label><button id="clear">{L('Clear','Wyczyść')}</button></div></div>
     <div id="summary" role="status"></div><div id="matches" hidden></div>'''
     lib=''
@@ -238,11 +254,12 @@ def make(base,pl):
         if slug=='history-paper':lib+=f'<h3 id="working">{L("Working papers","Wersje robocze")}</h3>'
         primary=body if draft else match(r'<p class="links">(.*?)</p>',body)
         lean=next(((url,t) for url,t in links(primary) if ('Lean' in t and ('github.com' in url or '.lean' in url))),None)
-        chip= a(lean[0],'Lean ↗','lean') if lean else ''
-        lib+=f'<li data-slug="{slug}" data-topic="{k}" data-kind="{("draft" if draft else "main")}" data-path="{pdf.split("math/")[-1]}"><a class="entry" href="#{slug}"><i>{nums[slug]}</i><span>{title}<small>{navnames[k]}</small></span></a>{chip}<a href="{pdf}" aria-label="PDF · {escape(txt(title))}" class="pdf">PDF</a></li>\n'
+        level=coverage(slug)
+        chip=a(lean[0],badges[level]+' ↗','lean') if lean else ''
+        lib+=f'<li data-coverage="{level}" data-slug="{slug}" data-topic="{k}" data-kind="{("draft" if draft else "main")}" data-path="{pdf.split("math/")[-1]}"><a class="entry" href="#{slug}"><i>{nums[slug]}</i><span>{title}<small>{navnames[k]}</small></span></a>{chip}<a href="{pdf}" aria-label="PDF · {escape(txt(title))}" class="pdf">PDF</a></li>\n'
     lib=lib.replace('<h3 id="working">','</ul><h3 id="working">').replace('</h3>','</h3><ul class="entries">')
     card=f'<div id="library"><ul class="entries">{lib}</ul></div>'
-    top+=section('all',alltitle,L(f'Library &nbsp; / &nbsp; {count} titles',f'Biblioteka &nbsp; / &nbsp; {count} tytułów'),filters+card+'<p class="fine">'+L('A Lean link may cover just one statement. Follow a title to see the exact scope. The deletion supplement is indexed with its parent paper.','Odsyłacz do Leana może dotyczyć tylko jednego twierdzenia. Kliknij tytuł, by sprawdzić zakres weryfikacji. Dodatek o usuwaniu wierszy znajduje się przy pracy głównej.')+'</p>')
+    top+=section('all',alltitle,L(f'Library &nbsp; / &nbsp; {count} titles',f'Biblioteka &nbsp; / &nbsp; {count} tytułów'),filters+card+'<p class="fine">'+L('Complete means every mathematical claim in this edition has been checked in Lean. Partial covers selected claims. Unaudited means the edition still needs a coverage review. Follow a title for details. The deletion supplement is indexed with its parent paper.','Pełna weryfikacja oznacza, że Lean sprawdził wszystkie twierdzenia tego wydania. Częściowa obejmuje wybrane wyniki. Brak audytu oznacza, że zakres weryfikacji wydania wymaga przeglądu. Kliknij tytuł, aby poznać szczegóły. Dodatek o usuwaniu wierszy znajduje się przy pracy głównej.')+'</p>')
     lab=getsection('lab')
     ring=match(r'(<div id="ring">.*?</div>\s*)<div id="family">',lab)
     family=match(r'(<div id="family">.*?</div>\s*)</div>\s*</section>',lab)
@@ -269,6 +286,12 @@ def make(base,pl):
         else:
             body=re.sub(r'<a class="back".*?</a>','',body,flags=re.S)
             body=body.replace('<p class="status">',essay(slug)+'<p class="status">').replace('<img ','<img loading="lazy" width="600" height="600" ')
+        level=coverage(slug)
+        if any('Lean' in t and ('github.com' in h or '.lean' in h) for h,t in links(body)):
+            badge=f'<span class="coverage {level}">{badges[level]}</span>'
+            if level=='complete':
+                badge+=a(root+audits[slug]['audit'],L('Claim audit','Zakres audytu'))
+            body=body.replace('</h3>','</h3>'+badge,1)
         sections=contents(pdf)
         if slug=='two-inequalities':
             sections+=contents('/math/preprints/deletions/deletions.pdf',True)

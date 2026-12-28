@@ -96,3 +96,7 @@ port-circuits              determinantal-entropy     port-circuits.pdf
 unequal-cycle-links        independent-transversals  paper/unequal-cycle-links.pdf
 
 nonchalant-seeds           words-from-lists          papers/nonchalant-seeds/nonchalant-seeds.pdf
+twin-free-cliques independent-sets twin-free-cliques/twin-free-cliques.pdf
+rainbow dense-matchings rainbow/rainbow.pdf
+matching-scores independent-sets matching-scores/matching-scores.pdf
+best-reply words-from-lists papers/best-reply/best-reply.pdf

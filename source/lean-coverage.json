@@ -1,0 +1,67 @@
+{
+  "cacti": {
+    "level": "partial",
+    "sha256": "2ddafa6096f644730a5d84416ca7bc478aa536b68f69f616ea5b4d89c9f53bc4",
+    "source": "https://github.com/Sinity/independent-transversals/blob/c376a7b1d8713bb94736c58393ed1f796a9d732a/lean-two-inequalities/Chains.lean#L163"
+  },
+  "collapsible": {
+    "level": "partial",
+    "sha256": "ab952b9431fef880d715bb48de5e187354882e65c1501d4e9d307dd2ee5728fd",
+    "source": "https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/lean/Codes.lean#L546"
+  },
+  "cubes": {
+    "level": "partial",
+    "sha256": "00e7e1ec103b6bdae42ec49c4fe76946022644222de0a16e834f624586eceec2",
+    "source": "https://github.com/Sinity/hypertrees/blob/5c39af80b66393d4038fe0237abcf4ccd58d923e/lean/FiveCubePacking.lean"
+  },
+  "dense-matchings": {
+    "level": "partial",
+    "sha256": "3121c6a74f23129f930ee47ab131de827fdfae4edaa47596d6aec5408fb48536",
+    "source": "https://github.com/Sinity/dense-matchings/blob/13fcd78ba6dcf67d27256f45853b47af259d8d59/lean/Coupling.lean"
+  },
+  "fresh-reads": {
+    "level": "partial",
+    "sha256": "f8da3411c788b3a1059c80d54a853c48a60051d1cb338a4cb7ac775895db04f4",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/65260b78fef0cd54a2df59d19e05f22894f16abd/FreshReads.lean"
+  },
+  "nonchalant-seeds": {
+    "level": "partial",
+    "sha256": "efc708c76ca71f2bd846d8cdf76ae354dde74e27676dc5d09fa747ff45716d17",
+    "source": "https://github.com/Sinity/words-from-lists/blob/025ca9d941a5d475f8011f5e2abcea783985ec37/papers/nonchalant-seeds/Endpoint.lean"
+  },
+  "odds": {
+    "level": "partial",
+    "sha256": "4da18eac6cf7977f7c21450b1ce2fc2abcfb4f9bec8003c7293483a01f522ead",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/d260136dd2ec11188b32b4d5bb73d18cf20cdcd2/odds/AlmostEndpoints.lean"
+  },
+  "partial-counts": {
+    "level": "partial",
+    "sha256": "d5e18ebe756b9fc7882680da5673eada3bd152c7773d76c00fe293885e15fe34",
+    "source": "https://github.com/Sinity/independent-transversals/blob/3a14a0f50100141ed598bff23ca8614ac587ff3d/lean-partial-counts/ExactRows.lean"
+  },
+  "quasilocality": {
+    "level": "partial",
+    "sha256": "6158ec32f83d49a938682a013cbe794ddd18a5b51b9a787dfed1b211b38f2f50",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/SpectralSeparation.lean"
+  },
+  "remote-past": {
+    "level": "partial",
+    "sha256": "f74a0866695b70abd4be39a570311ceb860e6966afa377e7d3c1b6e1d530ebf8",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/85e6f2a7fe6ab91d6e67682d9442437a63720fd4/lean-remote-past/RemotePast.lean"
+  },
+  "renewal": {
+    "level": "partial",
+    "sha256": "8407fc0d78cf0a24a946fecc472b1b15594bae8fad88baad9cadff16d7429d9c",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean"
+  },
+  "rotation-race": {
+    "level": "partial",
+    "sha256": "cbbffe8803986ba91d3ebbfdb7758659a40005e920f91bd0853685ddb6436415",
+    "source": "https://github.com/Sinity/words-from-lists/blob/535092b7163da6b6429d81d64cb606a27a89e315/papers/rotation/Rotation.lean"
+  },
+  "twin-free": {
+    "level": "partial",
+    "sha256": "b7c9c8353c302f72deacfc7f48b6393446cb7d4a3c3689c2d2d80d70ffe81ec7",
+    "source": "https://github.com/Sinity/independent-sets/blob/3193a5a5f753d1c62235948986af1883a6c32bdf/twin-free/lean/Twin.lean"
+  }
+}

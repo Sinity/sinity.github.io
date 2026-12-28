@@ -879,3 +879,43 @@ Appending 0 or 1 works. Appending 2 would repeat the last letter. The rightmost 
 Można dopisać 0 lub 1. Cyfra 2 powtórzyłaby ostatnią literę. Wygrywa skrajna prawa przerwa, a potem mniejsza litera.
 The longer examples have blocks with one letter removed. In some examples every legal insertion restores a missing letter. Whichever repair comes first, the same word ends the process.
 W dłuższych przykładach niektórym blokom brakuje po jednej literze. Czasem każde dozwolone wstawienie przywraca brakującą literę. Niezależnie od kolejności napraw na końcu otrzymujemy to samo słowo.
+
+twin-free-cliques
+Maximal need not mean largest
+Maksymalny nie zawsze jest największy
+{2, 5} · {1, 3, 5}
+{2, 5} · {1, 3, 5}
+On the path, vertices 2 and 5 together block every other vertex. The second set has an extra member. Neither set can grow.
+Na ścieżce wierzchołki 2 i 5 razem blokują wszystkie pozostałe. Drugi zbiór ma o jeden element więcej. Żadnego z nich nie da się powiększyć.
+The proof counts different intersections with the neighbourhood of a vertex of minimum degree. A second count tracks what changes as its neighbours return one at a time.
+Dowód zlicza różne przecięcia z sąsiedztwem wierzchołka o najmniejszym stopniu. Drugi rachunek śledzi zmiany przy przywracaniu po jednym sąsiedzie.
+
+rainbow
+Six colours fall short
+Sześć kolorów nie wystarcza
+n = 4 · k = 6
+n = 4 · k = 6
+Choose one symbol in each row and column. Each letter and each digit appears twice. Every row and column has three symbols.
+Wybierz po jednym symbolu w każdym wierszu i każdej kolumnie. Każda litera i każda cyfra występuje dwa razy. W każdym wierszu i każdej kolumnie są trzy symbole.
+A seventh colour changes the answer for every balanced array of this size. The proof keeps the row and column sums equal while bounding how much of any colour can be used.
+Siódmy kolor zmienia odpowiedź dla każdej zrównoważonej tablicy tego rozmiaru. Dowód zachowuje równe sumy w wierszach i kolumnach i ogranicza wagę każdego koloru.
+
+matching-scores
+One edge short
+O jedną krawędź za mało
+2 × 2 = 4
+2 × 2 = 4
+Give each side of the square one point. There are two perfect matchings and two edges to remove from each. Each of the four remaining single edges scores one point below perfection.
+Przyznaj każdemu bokowi kwadratu jeden punkt. Są dwa skojarzenia doskonałe i z każdego można usunąć jedną z dwóch krawędzi. Każdej z czterech pojedynczych krawędzi brakuje jednego punktu do wyniku skojarzenia doskonałego.
+In other graphs, some near-perfect matchings cannot be completed. The proof counts those too, by tracing the choices that produced them.
+W innych grafach pewnych skojarzeń prawie doskonałych nie da się uzupełnić. Dowód uwzględnia je, odtwarzając wybory, które do nich prowadzą.
+
+best-reply
+Why the reply starts one place earlier
+Dlaczego odpowiedź zaczyna się o jedno miejsce wcześniej
+2134 → 2341
+2134 → 2341
+The last three ranks of the reply increase, just like the first three of the opening pattern. Both can occur in five observations, with the reply first.
+Trzy ostatnie rangi odpowiedzi rosną, tak jak trzy pierwsze rangi wzorca początkowego. Oba wzorce mogą wystąpić w pięciu obserwacjach, a odpowiedź pojawi się pierwsza.
+A long overlap gives an advantage. Shorter overlaps can still decide which of several replies is best.
+Długie nakładanie się wzorców daje przewagę. Krótsze części wspólne mogą jednak rozstrzygnąć, która odpowiedź jest najlepsza.
