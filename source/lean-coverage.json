@@ -19,6 +19,11 @@
     "sha256": "3121c6a74f23129f930ee47ab131de827fdfae4edaa47596d6aec5408fb48536",
     "source": "https://github.com/Sinity/dense-matchings/blob/13fcd78ba6dcf67d27256f45853b47af259d8d59/lean/Coupling.lean"
   },
+  "density": {
+    "level": "partial",
+    "sha256": "a46bd4f600b241207c4c5cb3d5e53aef73e5b30ada3ca84cdd7990ad284ce03d",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/76389cc035d073ce5ce579278495c23e0f57b198/density/Density.lean"
+  },
   "fresh-reads": {
     "level": "partial",
     "sha256": "f8da3411c788b3a1059c80d54a853c48a60051d1cb338a4cb7ac775895db04f4",
@@ -43,6 +48,11 @@
     "level": "partial",
     "sha256": "6158ec32f83d49a938682a013cbe794ddd18a5b51b9a787dfed1b211b38f2f50",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/SpectralSeparation.lean"
+  },
+  "rainbow": {
+    "level": "partial",
+    "sha256": "6ebc21e7b8ee3c5a78ab20d4168dc81f1199dcadc824ad478943a4f64893e6ae",
+    "source": "https://github.com/Sinity/dense-matchings/blob/6f48519519e1fb512b80467e8aaf30a3b2bcbe66/rainbow/Rainbow.lean"
   },
   "remote-past": {
     "level": "partial",

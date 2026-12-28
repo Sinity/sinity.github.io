@@ -2376,11 +2376,11 @@ Ostatni wiersz musi wybrać literę. Ostatnia kolumna wymusza wtedy drugi egzemp
 Each triple uses one vertex from each of three groups of sizes n, n and k. Give the triples nonnegative weights of positive total so that all vertices within each group carry equal weight.
 Każda trójka zawiera po jednym wierzchołku z grup o rozmiarach n, n i k. Trójkom przypisujemy nieujemne wagi o dodatniej sumie tak, by w obrębie każdej grupy wszystkie wierzchołki miały jednakową sumę wag.
 
-For n ≥ 4, more than n(n − 1)/2 vertices in the third group guarantee n disjoint triples. At the boundary this can fail even with equal weights.
-Dla n ≥ 4 więcej niż n(n − 1)/2 wierzchołków w trzeciej grupie gwarantuje n rozłącznych trójek. Na granicy może ich zabraknąć nawet przy jednakowych wagach.
+For n ≥ 4, more than n(n − 1)/2 vertices in the third group guarantee n disjoint triples. This proves Conjecture 1.10 of Aharoni and coauthors. At the boundary this can fail even with equal weights.
+Dla n ≥ 4 więcej niż n(n − 1)/2 wierzchołków w trzeciej grupie gwarantuje n rozłącznych trójek. To dowodzi hipotezy 1.10 Aharoniego i współautorów. Na granicy może ich zabraknąć nawet przy jednakowych wagach.
 
-<b>Written proof, not in Lean:</b> Conjecture 1.10 of Aharoni and coauthors and every larger third group. The equality description concerns a reduced optimum.
-<b>Dowód na piśmie, nie w Leanie:</b> hipoteza 1.10 Aharoniego i współautorów oraz wszystkie większe trzecie grupy. Opis przypadku równości dotyczy rozwiązania optymalnego po redukcji.
+<b>Lean</b> checks the threshold arithmetic, the counts under the support bounds and the last two-by-two square. The support reduction, matching theorem and boundary cases have written proofs.
+<b>Lean</b> sprawdza rachunek dla progu, liczebności przy założonych ograniczeniach nośnika i końcowy kwadrat dwa na dwa. Redukcja nośnika, twierdzenie o skojarzeniu i przypadki graniczne mają dowody na piśmie.
 
 Source 5ceec28
 Źródło 5ceec28
@@ -2426,3 +2426,24 @@ Od długości 6 przeniesienie ostatniej rangi na początek działa z wyjątkiem 
 
 Source b703515
 Źródło b703515
+
+@Density bounds for finitely dependent hard-core processes on the line
+Oszacowania gęstości procesów z wykluczeniem i skończonym zasięgiem zależności na prostej
+
+A row of sites with no adjacent occupied sites.
+Rząd miejsc bez sąsiadujących zajętych miejsc.
+
+Occupied sites cannot touch. Far enough apart, groups of sites must behave independently.
+Zajęte miejsca nie mogą ze sobą sąsiadować. Dostatecznie odległe grupy miejsc muszą być niezależne.
+
+How dense can a stationary sequence of ones and zeros be with no consecutive ones and independence beyond a fixed range? At range two the maximum lies in [0.360423, 0.3616). At range three it lies in [0.3817, 0.4).
+Jak gęsto można rozmieścić jedynki w stacjonarnym ciągu binarnym bez kolejnych jedynek, przy niezależności poza ustalonym zasięgiem? Dla zasięgu dwa maksimum leży w przedziale [0,360423, 0,3616), a dla zasięgu trzy w [0,3817, 0,4).
+
+Both exact maxima remain open. With a constant continuation probability after the first alternating step, the range-two maximum is about 0.357758 and the maximizing law is unique.
+Oba dokładne maksima pozostają nieznane. Przy stałym prawdopodobieństwie kontynuacji po pierwszym kroku naprzemiennym maksimum dla zasięgu dwa wynosi około 0,357758 i osiąga je dokładnie jeden rozkład.
+
+<b>Lean</b> checks the polynomial estimates, conditional equality from recurrence inequalities and an induction step. The process constructions, finite certificates and completeness argument use written proofs and exact computations.
+<b>Lean</b> sprawdza oszacowania wielomianowe, warunkową równość wynikającą z nierówności rekurencyjnych i krok indukcyjny. Konstrukcje procesów, skończone certyfikaty i dowód zupełności opierają się na argumentach pisemnych oraz dokładnych obliczeniach.
+
+Source 76389cc
+Źródło 76389cc

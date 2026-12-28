@@ -919,3 +919,13 @@ The last three ranks of the reply increase, just like the first three of the ope
 Trzy ostatnie rangi odpowiedzi rosną, tak jak trzy pierwsze rangi wzorca początkowego. Oba wzorce mogą wystąpić w pięciu obserwacjach, a odpowiedź pojawi się pierwsza.
 A long overlap gives an advantage. Shorter overlaps can still decide which of several replies is best.
 Długie nakładanie się wzorców daje przewagę. Krótsze części wspólne mogą jednak rozstrzygnąć, która odpowiedź jest najlepsza.
+
+density
+A gap of two or three
+Odstęp dwóch lub trzech miejsc
+101 · 1001
+101 · 1001
+At range two, knowing the first site is occupied can change the chance that the third is occupied. It cannot change the chance for the fourth.
+Przy zasięgu dwa informacja o zajęciu pierwszego miejsca może zmienić prawdopodobieństwo zajęcia trzeciego. Nie może go zmienić dla czwartego.
+A finite window gives necessary tests on word probabilities. The paper proves that passing the linear tests at every window size suffices for existence.
+Skończone okno daje warunki konieczne na prawdopodobieństwa słów. Praca dowodzi, że spełnienie warunków liniowych dla każdej długości okna wystarcza do istnienia procesu.

@@ -100,3 +100,4 @@ twin-free-cliques independent-sets twin-free-cliques/twin-free-cliques.pdf
 rainbow dense-matchings rainbow/rainbow.pdf
 matching-scores independent-sets matching-scores/matching-scores.pdf
 best-reply words-from-lists papers/best-reply/best-reply.pdf
+density determinantal-entropy density/density.pdf

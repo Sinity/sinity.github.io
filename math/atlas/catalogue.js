@@ -533,9 +533,9 @@ const catalogue = {
       "title": "The sharp third-side threshold for fractionally balanced tripartite matchings",
       "group": "families",
       "claim": "Each triple uses one vertex from each of three groups of sizes n, n and k. Give the triples nonnegative weights of positive total so that all vertices within each group carry equal weight.",
-      "status": "<b>Written proof, not in Lean:</b> Conjecture 1.10 of Aharoni and coauthors and every larger third group. The equality description concerns a reduced optimum.",
-      "source": "https://github.com/Sinity/dense-matchings/blob/5ceec28177b4b1bb7703ab5cf0b572fff62bb01d/rainbow/rainbow.tex",
-      "lean": false,
+      "status": "<b>Lean</b> checks the threshold arithmetic, the counts under the support bounds and the last two-by-two square. The support reduction, matching theorem and boundary cases have written proofs.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/6f48519519e1fb512b80467e8aaf30a3b2bcbe66/rainbow/Rainbow.lean",
+      "lean": true,
       "pdf": "../papers/rainbow.pdf",
       "record": "",
       "context": "Choose one symbol in each row and column. Each letter and each digit appears twice. Every row and column has three symbols."
@@ -803,6 +803,18 @@ const catalogue = {
       "pdf": "../papers/short-memory.pdf",
       "record": "",
       "context": "The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product."
+    },
+    {
+      "slug": "density",
+      "title": "Density bounds for finitely dependent hard-core processes on the line",
+      "group": "entropy",
+      "claim": "How dense can a stationary sequence of ones and zeros be with no consecutive ones and independence beyond a fixed range? At range two the maximum lies in [0.360423, 0.3616). At range three it lies in [0.3817, 0.4).",
+      "status": "<b>Lean</b> checks the polynomial estimates, conditional equality from recurrence inequalities and an induction step. The process constructions, finite certificates and completeness argument use written proofs and exact computations.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/76389cc035d073ce5ce579278495c23e0f57b198/density/Density.lean",
+      "lean": true,
+      "pdf": "../papers/density.pdf",
+      "record": "",
+      "context": "At range two, knowing the first site is occupied can change the chance that the third is occupied. It cannot change the chance for the fourth."
     },
     {
       "slug": "renewal",
