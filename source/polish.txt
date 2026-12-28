@@ -1974,8 +1974,8 @@ Mamy n grup po 2d elementów. Każdy element jest w konflikcie z co najwyżej d 
 The previous denominator was 6.455. The proof limits how often the same item has to help with a change elsewhere.
 Poprzedni mianownik wynosił 6,455. Dowód ogranicza liczbę sytuacji, w których ten sam element musi pomóc przy zmianie w innej grupie.
 
-<b>Written proof, not in Lean:</b> the bound with denominator 5.973. <b>Computation:</b> rational bounds for the integral.
-<b>Dowód na piśmie, nie w Leanie:</b> oszacowanie z mianownikiem 5,973. <b>Obliczenia:</b> oszacowania całki za pomocą liczb wymiernych.
+<b>Lean:</b> the count given the initial bound and the agreement estimates. <b>Written proof, not in Lean:</b> the bound with denominator 5.973. <b>Computation:</b> rational bounds for the integral.
+<b>Lean:</b> wyprowadzenie wyniku z oszacowania początkowego i nierówności dla zgodności. <b>Dowód na piśmie, nie w Leanie:</b> oszacowanie z mianownikiem 5,973. <b>Obliczenia:</b> oszacowania całki za pomocą liczb wymiernych.
 
 @Projection laws on weighted row forests
 Rozkłady rzutów w ważonych lasach wierszy
@@ -1992,11 +1992,8 @@ Połączmy grupy, jeśli ich elementy są w konflikcie. Załóżmy, że połącz
 The groups we observe may lie far apart. The proof allows unequal probabilities and removes an earlier restriction on individual links.
 Obserwowane grupy mogą leżeć daleko od siebie. Dowód dopuszcza nierówne prawdopodobieństwa i usuwa wcześniejsze ograniczenie dotyczące poszczególnych połączeń.
 
-<b>Written proof, not in Lean:</b> the forest theorem. <b>Computation:</b> an exact polynomial inequality for hidden groups.
-<b>Dowód na piśmie, nie w Leanie:</b> twierdzenie o lasach. <b>Obliczenia:</b> dokładne sprawdzenie nierówności wielomianowej dla ukrytych grup.
+<b>Lean:</b> the recursion given local inequalities. <b>Written proof, not in Lean:</b> the forest theorem. <b>Computation:</b> an exact polynomial inequality for hidden groups.
+<b>Lean:</b> krok rekurencyjny przy założeniu lokalnych nierówności. <b>Dowód na piśmie, nie w Leanie:</b> twierdzenie o lasach. <b>Obliczenia:</b> dokładne sprawdzenie nierówności wielomianowej dla ukrytych grup.
 
-Source e6e26bd
-Źródło e6e26bd
-
-Source 0a95e65
-Źródło 0a95e65
+Source 4bc29f6
+Źródło 4bc29f6

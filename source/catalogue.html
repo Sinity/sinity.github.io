@@ -737,11 +737,12 @@
         <h3>Counting independent transversals with three helpers</h3>
         <p class="claim">Take n groups of 2d items. Each item clashes with at most d others. Start with any choice of one item per group without clashes. By changing one group at a time and avoiding clashes throughout, you can reach more than (d/5.973)ⁿ choices, counting the starting one.</p>
         <p class="more">The previous denominator was 6.455. The proof limits how often the same item has to help with a change elsewhere.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the bound with denominator 5.973. <b>Computation:</b> rational bounds for the integral.</p>
+        <p class="status"><b>Lean:</b> the count given the initial bound and the agreement estimates. <b>Written proof, not in Lean:</b> the bound with denominator 5.973. <b>Computation:</b> rational bounds for the integral.</p>
         <p class="links">
           <a href="papers/helper-bounds.pdf" aria-label="Paper (PDF): Counting independent transversals with three helpers">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/e6e26bd91f9f3d2346c924d3b6f80273d347a6da/paper/helper-bounds.tex" aria-label="Source e6e26bd: Counting independent transversals with three helpers">Source e6e26bd</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/e6e26bd91f9f3d2346c924d3b6f80273d347a6da/computations/helper-bounds" aria-label="Exact checks: Counting independent transversals with three helpers">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/paper/helper-bounds.tex" aria-label="Source 4bc29f6: Counting independent transversals with three helpers">Source 4bc29f6</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/computations/helper-bounds" aria-label="Exact checks: Counting independent transversals with three helpers">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/lean-energy/Bounds" aria-label="Lean code: Counting independent transversals with three helpers">Lean code</a>
         </p>
       </div>
     </article>
@@ -751,11 +752,12 @@
         <h3>Projection laws on weighted row forests</h3>
         <p class="claim">Join groups whenever their items clash. Suppose these links form no cycle. With 2d items per group and at most d clashes per item, one sampling rule gives legal choices whose independent draws agree on any k specified groups with probability at most 1/(2d<sup>k</sup>) for k ≥ 1.</p>
         <p class="more">The groups we observe may lie far apart. The proof allows unequal probabilities and removes an earlier restriction on individual links.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the forest theorem. <b>Computation:</b> an exact polynomial inequality for hidden groups.</p>
+        <p class="status"><b>Lean:</b> the recursion given local inequalities. <b>Written proof, not in Lean:</b> the forest theorem. <b>Computation:</b> an exact polynomial inequality for hidden groups.</p>
         <p class="links">
           <a href="papers/forest-laws.pdf" aria-label="Paper (PDF): Projection laws on weighted row forests">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/0a95e65e13cfaea6b35bc576860ef64460a8ece3/paper/forest-laws.tex" aria-label="Source 0a95e65: Projection laws on weighted row forests">Source 0a95e65</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/0a95e65e13cfaea6b35bc576860ef64460a8ece3/computations/forest-laws" aria-label="Exact checks: Projection laws on weighted row forests">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/paper/forest-laws.tex" aria-label="Source 4bc29f6: Projection laws on weighted row forests">Source 4bc29f6</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/computations/forest-laws" aria-label="Exact checks: Projection laws on weighted row forests">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/4bc29f62ee2d7dde93d28abdd0cb61e6fc2b64f0/lean-energy/Bounds" aria-label="Lean code: Projection laws on weighted row forests">Lean code</a>
         </p>
       </div>
     </article>
