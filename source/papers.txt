@@ -118,3 +118,5 @@ extraction determinantal-entropy extraction/extraction.pdf
 biclique dense-matchings biclique/biclique.pdf
 faces tilings papers/faces/faces.pdf
 columns odd-upper-counts columns/columns.pdf
+halin hamilton-cycles halin/halin.pdf
+johnson hamilton-cycles johnson/johnson.pdf

@@ -1099,3 +1099,23 @@ Of the six ways to choose the two numbers on the left, just two give alternating
 Spośród sześciu sposobów wyboru dwóch liczb po lewej tylko dwa dają naprzemienne końce. To pary 1, 3 oraz 2, 4.
 Each choice allows four orders within the columns. Thus eight fillings have an odd total and sixteen have an even total.
 Każdy wybór pozwala na cztery uporządkowania wewnątrz kolumn. Osiem układów daje więc sumę nieparzystą, a szesnaście parzystą.
+
+halin
+Why do three counts describe a branch?
+Dlaczego do opisu gałęzi wystarczą trzy liczby?
+3
+3
+Cut the edge leading to the parent. Two rim edges also leave the branch. A tour must cross the cut a positive even number of times.
+Przetnij krawędź prowadzącą do rodzica. Z gałęzi wychodzą też dwie krawędzie obręczy. Cykl Hamiltona musi przekroczyć przekrój dodatnią parzystą liczbę razy.
+That forces exactly two of the three edges. For each possible pair we count paths visiting the whole branch.
+Cykl używa więc dokładnie dwóch z trzech krawędzi. Dla każdej możliwej pary liczymy ścieżki odwiedzające całą gałąź.
+
+johnson
+What happens in the disputed six-deletion example?
+Co się dzieje w spornym przykładzie z sześcioma usunięciami?
+17 008
+17 008
+Remove 123, 134, 146, 345, 356 and 456 from the triples on six elements. Lü and Liu report no spanning path from 235 to 245. The count above gives the number of such paths.
+Usuń 123, 134, 146, 345, 356 i 456 spośród trójek na sześciu elementach. Według Lü i Liu nie ma wtedy ścieżki Hamiltona od 235 do 245. Powyższa liczba podaje, ile jest takich ścieżek.
+One path is 235 125 124 126 136 135 145 156 256 236 234 346 246 245. Check that each consecutive pair shares two elements.
+Jedna ze ścieżek to 235 125 124 126 136 135 145 156 256 236 234 346 246 245. Sprawdź, że każde dwie kolejne trójki mają dwa wspólne elementy.

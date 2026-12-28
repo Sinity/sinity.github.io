@@ -505,6 +505,30 @@ const catalogue = {
       "context": "In each exception a collection costing 62 covers every legal word at least twice. Take half of every pattern and the cost drops to 31."
     },
     {
+      "slug": "johnson",
+      "title": "The sharp vertex deletion bound for Hamilton paths in Johnson graphs",
+      "group": "choices",
+      "claim": "For 2 ≤ k ≤ n − 2, list the k-element subsets of an n-element set, exchanging one element per step. Even if any k(n − k) − 3 subsets are forbidden, you can still visit every remaining subset exactly once with any two distinct prescribed ends.",
+      "status": "The proof uses finite cases. Two independent programs each construct and check 21,380 paths. No Lean proof.",
+      "source": "https://github.com/Sinity/hamilton-cycles/blob/dd301929f3366568d3643ce83ee84be7d8e65837/johnson/johnson.tex",
+      "lean": false,
+      "pdf": "../papers/johnson.pdf",
+      "record": "",
+      "context": "Remove 123, 134, 146, 345, 356 and 456 from the triples on six elements. Lü and Liu report no spanning path from 235 to 245. The count above gives the number of such paths."
+    },
+    {
+      "slug": "halin",
+      "title": "How many Hamilton cycles can a Halin graph have?",
+      "group": "choices",
+      "claim": "Join the leaves of a plane tree in order around its rim. Among trees without degree-two vertices, which give the most Hamilton cycles? A recurrence gives the maximum and a tree attaining it for every order from four onward.",
+      "status": "The proof uses 164 exact checks. Direct enumeration agrees on 988 trees through order twelve. No Lean proof.",
+      "source": "https://github.com/Sinity/hamilton-cycles/blob/90aa5323a58186706721ad3e3416d664161dad31/halin/halin.tex",
+      "lean": false,
+      "pdf": "../papers/halin.pdf",
+      "record": "",
+      "context": "Cut the edge leading to the parent. Two rim edges also leave the branch. A tour must cross the cut a positive even number of times."
+    },
+    {
       "slug": "unequal-cycle-links",
       "title": "A product bound for conflicts on a cycle",
       "group": "choices",

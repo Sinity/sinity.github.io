@@ -185,6 +185,8 @@
       <li><a href="#row-orders"><span class="plate sky"><img src="../figures/row-orders.svg" alt=""></span><span>When the next row depends on a coin</span></a><span class="pdf"><a href="papers/row-orders.pdf" aria-label="PDF: When the next row depends on a coin">PDF</a></span></li>
       <li><a href="#ordered-laws"><span class="plate sky"><img src="../figures/ordered-laws.svg" alt=""></span><span>Sampling independent transversals in a prescribed order</span></a><span class="pdf"><a href="papers/ordered-laws.pdf" aria-label="PDF: Sampling independent transversals in a prescribed order">PDF</a></span></li>
       <li><a href="#cylinder-packing"><span class="plate sky"><img src="../figures/cylinder-packing.svg" alt=""></span><span>Packing and covering independent transversals by cylinders</span></a><span class="pdf"><a href="papers/cylinder-packing.pdf" aria-label="PDF: Packing and covering independent transversals by cylinders">PDF</a></span></li>
+      <li><a href="#johnson"><span class="plate sea"><img src="../figures/johnson.svg" alt=""></span><span>The sharp vertex deletion bound for Hamilton paths in Johnson graphs</span></a><span class="pdf"><a href="papers/johnson.pdf" aria-label="PDF: The sharp vertex deletion bound for Hamilton paths in Johnson graphs">PDF</a></span></li>
+      <li><a href="#halin"><span class="plate sea"><img src="../figures/halin.svg" alt=""></span><span>How many Hamilton cycles can a Halin graph have?</span></a><span class="pdf"><a href="papers/halin.pdf" aria-label="PDF: How many Hamilton cycles can a Halin graph have?">PDF</a></span></li>
       <li><a href="#unequal-cycle-links"><span class="plate sky"><img src="../figures/unequal-cycle-links.svg" alt=""></span><span>A product bound for conflicts on a cycle</span></a><span class="pdf"><a href="papers/unequal-cycle-links.pdf" aria-label="PDF: A product bound for conflicts on a cycle">PDF</a></span></li>
       <li><a href="#more-transversals"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>More independent transversals</span></a><span class="pdf"><a href="papers/more-transversals.pdf" aria-label="PDF: More independent transversals">PDF</a></span></li>
       <li><a href="#partial-transversals"><span class="plate sea"><img src="../figures/partial-ring.svg" alt=""></span><span>Partial independent transversals and the ring</span></a><span class="pdf"><a href="papers/partial-transversals.pdf" aria-label="PDF: Partial independent transversals and the ring">PDF</a></span></li>
@@ -986,6 +988,37 @@
           <a href="https://github.com/Sinity/independent-transversals/blob/79928f84e3368bfa0f0cfa4269962a79724dc9a4/paper/cylinder-packing.tex" aria-label="Source 79928f8: Packing and covering independent transversals by cylinders">Source 79928f8</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/79928f84e3368bfa0f0cfa4269962a79724dc9a4/computations/cylinder-packing" aria-label="Exact checks: Packing and covering independent transversals by cylinders">Exact checks</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/79928f84e3368bfa0f0cfa4269962a79724dc9a4/lean-energy/CylinderPacking" aria-label="Lean code: Packing and covering independent transversals by cylinders">Lean code</a>
+        </p>
+      </div>
+    </article>
+    <article id="johnson">
+      <figure><div class="plate sea"><img src="../figures/johnson.svg" alt="A path from 235 to 245 runs along two rows of seven triples."></div><figcaption>Read the top row to the right, then the bottom row to the left. Each step exchanges one element.</figcaption></figure>
+      <div>
+        <h3>The sharp vertex deletion bound for Hamilton paths in Johnson graphs</h3>
+        <p class="claim">For 2 ≤ k ≤ n − 2, list the k-element subsets of an n-element set, exchanging one element per step. Even if any k(n − k) − 3 subsets are forbidden, you can still visit every remaining subset exactly once with any two distinct prescribed ends.</p>
+        <p class="more">This is best possible. One more deletion can force a vertex to have just two neighbours, blocking a spanning path between them.</p>
+        <p class="status">The proof uses finite cases. Two independent programs each construct and check 21,380 paths. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/johnson.pdf" aria-label="Paper (PDF): The sharp vertex deletion bound for Hamilton paths in Johnson graphs">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/blob/dd301929f3366568d3643ce83ee84be7d8e65837/johnson/johnson.tex" aria-label="Source dd30192: The sharp vertex deletion bound for Hamilton paths in Johnson graphs">Source dd30192</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/blob/dd301929f3366568d3643ce83ee84be7d8e65837/johnson/example.py" aria-label="example.py: The sharp vertex deletion bound for Hamilton paths in Johnson graphs">example.py</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/blob/dd301929f3366568d3643ce83ee84be7d8e65837/johnson/check.py" aria-label="check.py: The sharp vertex deletion bound for Hamilton paths in Johnson graphs">check.py</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/blob/dd301929f3366568d3643ce83ee84be7d8e65837/johnson/bitsets.py" aria-label="bitsets.py: The sharp vertex deletion bound for Hamilton paths in Johnson graphs">bitsets.py</a>
+        </p>
+      </div>
+    </article>
+    <article id="halin">
+      <figure><div class="plate sea"><img src="../figures/halin.svg" alt="Five leaves of a star joined in order by an orange cycle."></div><figcaption>This graph has five tours. Replace any rim edge by a visit to the centre.</figcaption></figure>
+      <div>
+        <h3>How many Hamilton cycles can a Halin graph have?</h3>
+        <p class="claim">Join the leaves of a plane tree in order around its rim. Among trees without degree-two vertices, which give the most Hamilton cycles? A recurrence gives the maximum and a tree attaining it for every order from four onward.</p>
+        <p class="more">The exponential growth rate is the square root of the golden ratio, about 1.272 per vertex.</p>
+        <p class="status">The proof uses 164 exact checks. Direct enumeration agrees on 988 trees through order twelve. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/halin.pdf" aria-label="Paper (PDF): How many Hamilton cycles can a Halin graph have?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/blob/90aa5323a58186706721ad3e3416d664161dad31/halin/halin.tex" aria-label="Source 90aa532: How many Hamilton cycles can a Halin graph have?">Source 90aa532</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/blob/90aa5323a58186706721ad3e3416d664161dad31/halin/halin.py" aria-label="halin.py: How many Hamilton cycles can a Halin graph have?">halin.py</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/blob/90aa5323a58186706721ad3e3416d664161dad31/halin/check_halin.py" aria-label="check_halin.py: How many Hamilton cycles can a Halin graph have?">check_halin.py</a>
         </p>
       </div>
     </article>

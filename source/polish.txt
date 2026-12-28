@@ -2819,3 +2819,60 @@ Criterion.lean
 
 Deficit.lean
 Deficit.lean
+
+@How many Hamilton cycles can a Halin graph have?
+Ile cykli Hamiltona może mieć graf Halina?
+
+Five leaves of a star joined in order by an orange cycle.
+Pięć liści gwiazdy połączonych po kolei pomarańczowym cyklem.
+
+This graph has five tours. Replace any rim edge by a visit to the centre.
+Ten graf ma pięć cykli Hamiltona. Wystarczy zastąpić dowolną krawędź obręczy przejściem przez środek.
+
+Join the leaves of a plane tree in order around its rim. Among trees without degree-two vertices, which give the most Hamilton cycles? A recurrence gives the maximum and a tree attaining it for every order from four onward.
+Połącz liście drzewa płaskiego w kolejności na jego obwodzie. Które drzewa bez wierzchołków stopnia dwa dają najwięcej cykli Hamiltona? Rekurencja wyznacza maksimum i drzewo, które je osiąga, dla każdej liczby wierzchołków od czterech wzwyż.
+
+The exponential growth rate is the square root of the golden ratio, about 1.272 per vertex.
+Wykładnicze tempo wzrostu to pierwiastek ze złotej liczby, około 1,272 na wierzchołek.
+
+The proof uses 164 exact checks. Direct enumeration agrees on 988 trees through order twelve. No Lean proof.
+Dowód korzysta ze 164 dokładnych obliczeń. Bezpośrednie zliczanie daje zgodne wyniki dla 988 drzew do dwunastu wierzchołków. Brak dowodu w Leanie.
+
+Source 90aa532
+Źródło 90aa532
+
+@The sharp vertex deletion bound for Hamilton paths in Johnson graphs
+Dokładna granica liczby usuniętych wierzchołków dla ścieżek Hamiltona w grafach Johnsona
+
+A path from 235 to 245 runs along two rows of seven triples.
+Ścieżka od 235 do 245 biegnie przez dwa rzędy po siedem trójek.
+
+Read the top row to the right, then the bottom row to the left. Each step exchanges one element.
+Czytaj górny rząd w prawo, a dolny w lewo. Każdy krok wymienia jeden element.
+
+For 2 ≤ k ≤ n − 2, list the k-element subsets of an n-element set, exchanging one element per step. Even if any k(n − k) − 3 subsets are forbidden, you can still visit every remaining subset exactly once with any two distinct prescribed ends.
+Dla 2 ≤ k ≤ n − 2 wypisz k-elementowe podzbiory zbioru n-elementowego, wymieniając po jednym elemencie. Nawet jeśli zabronimy dowolnych k(n − k) − 3 podzbiorów, można odwiedzić każdy pozostały dokładnie raz, z dowolnymi dwoma różnymi ustalonymi końcami.
+
+This is best possible. One more deletion can force a vertex to have just two neighbours, blocking a spanning path between them.
+To najlepsza możliwa granica. Jeszcze jedno usunięcie może zostawić wierzchołek z dwoma sąsiadami i uniemożliwić ścieżkę Hamiltona między nimi.
+
+The proof uses finite cases. Two independent programs each construct and check 21,380 paths. No Lean proof.
+Dowód korzysta ze sprawdzenia skończonych przypadków. Każdy z dwóch niezależnych programów buduje i sprawdza 21 380 ścieżek. Brak dowodu w Leanie.
+
+Source dd30192
+Źródło dd30192
+
+example.py
+example.py
+
+check.py
+check.py
+
+bitsets.py
+bitsets.py
+
+halin.py
+halin.py
+
+check_halin.py
+check_halin.py
