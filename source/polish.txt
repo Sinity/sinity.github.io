@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Fifty-five papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Pięćdziesiąt pięć prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Fifty-six papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Pięćdziesiąt sześć prac o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -1832,3 +1832,24 @@ Macierz rzędu dwa o sześciu wierszach i siedmiu kolumnach. Jasne wyrazy, a jes
 
 A grid of squares, about half of them bright.
 Siatka kwadratów, około połowa z nich jest jasna.
+
+@Deleting one of seven rows
+Usunięcie jednego z siedmiu wierszy
+
+Take seven groups of 2d items in which every item clashes with at most d others. Leave out one group and count the choices without clashes from the other six, divided by d⁶. Do this for each group in turn. The reciprocals of the seven numbers add up to at most 1. This also holds for items with weights. It was known for up to six groups.
+Weźmy siedem grup po 2d elementów, w których każdy element jest w konflikcie z co najwyżej d innymi. Pomiń jedną grupę, policz wybory bez konfliktów z pozostałych sześciu i podziel wynik przez d⁶. Zrób tak po kolei dla każdej grupy. Suma odwrotności tych siedmiu liczb wynosi najwyżej 1. Jest tak również dla elementów z wagami. Wcześniej było to wiadome dla co najwyżej sześciu grup.
+
+The sum is exactly 1 only if the numbers are seven times 7, or 6, 6, 6, 8, 8, 8, 8, or 4, 4 and five times 10, or 2 and six times 12. For six groups the paper finds every linear lower bound for the six numbers. For eight groups the eight numbers add up to at least 64, and this cannot be improved.
+Suma jest równa dokładnie 1 tylko wtedy, gdy są to liczby: siedem razy 7, albo 6, 6, 6, 8, 8, 8, 8, albo 4, 4 i pięć razy 10, albo 2 i sześć razy 12. Dla sześciu grup praca podaje wszystkie liniowe oszacowania z dołu dla sześciu takich liczb. Dla ośmiu grup suma ośmiu liczb wynosi co najmniej 64 i nie da się tego poprawić.
+
+<b>Lean:</b> the inequality for seven groups. <b>Written proof, not in Lean:</b> the four cases of equality and the full list of bounds for six groups. <b>Computation:</b> exact certificates for these two results and for the bound 64 for eight groups. <b>Open:</b> the inequality for eight or more groups in general, and five further bounds that would complete the list for seven.
+<b>Lean:</b> nierówność dla siedmiu grup. <b>Dowód na piśmie, nie w Leanie:</b> cztery przypadki równości i pełna lista oszacowań dla sześciu grup. <b>Obliczenia:</b> dokładne certyfikaty dla tych dwóch wyników i dla oszacowania 64 dla ośmiu grup. <b>Otwarte:</b> nierówność dla ośmiu i więcej grup w ogólnym przypadku oraz pięć dalszych oszacowań, które uzupełniłyby listę dla siedmiu.
+
+The four cases of equality, with two items in each group. A dot is a group, and lines join groups with clashes. The number says how many choices without clashes remain when this group is left out. In each drawing the seven reciprocals add up to exactly 1.
+Cztery przypadki równości, po dwa elementy w każdej grupie. Kropka to grupa, a linie łączą grupy, między którymi są konflikty. Liczba mówi, ile wyborów bez konfliktów zostaje po pominięciu tej grupy. Na każdym rysunku suma siedmiu odwrotności jest równa dokładnie 1.
+
+Four drawings of seven numbered dots: a ring of seven, and rings of four, five and six around rings of three, two and one.
+Cztery rysunki po siedem ponumerowanych kropek: krąg siedmiu oraz kręgi czterech, pięciu i sześciu wokół kręgów trzech, dwóch i jednej.
+
+Source 13d2d8a
+Źródło 13d2d8a

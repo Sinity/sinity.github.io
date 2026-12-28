@@ -547,6 +547,23 @@ def binary():
     body = ['<path class="p" d="M' + "L".join(f"{f(P[v][0])} {f(P[v][1])}" for v in tri) + 'Z"/>', line(*P[0], *P[5], "q", 1.8)]
     body += [line(*P[u], *P[v], "k", 4) for u, v in sorted(E)]
     save("binary", SEA, -118, -118, 236, 236, body + [dot(*x, 11, "c" if k < 5 else "a") for k, x in enumerate(P)])
+def seven_deletions():
+    """The four systems of seven groups of two items in which the reciprocals of the counts without one group add up to 1."""
+    body = []
+    for sizes, x, y in (((7,), -59, -59), ((3, 4), 59, -59), ((2, 5), -59, 59), ((1, 6), 59, 59)):
+        start = [sum(sizes[:i]) for i in range(len(sizes))]; ring = [[(s + i, s + (i + 1) % k) for i in range(k) if k > 1] for s, k in zip(start, sizes)]
+        E = [e for r in ring for e in r]                    # item 0 of a group clashes with item 1 of the next group in its ring
+        ways = [sum(not any(u != g != v and c[u] == 0 and c[v] == 1 for u, v in E) for c in product((0, 1), repeat=7) if c[g] == 0) for g in range(7)]
+        assert sum(Fraction(1, w) for w in ways) == 1 and ways == [k * (2 if len(sizes) > 1 else 1) for k in sizes for _ in range(k)]
+        P = []
+        for j, k in enumerate(sizes):
+            r = 44 if j == len(sizes) - 1 else (0, 0, 15, 18)[k]; turn = math.pi / 4 if k == 4 else math.pi / 2 if k == 2 else 0
+            if k == 4: r = 50
+            P += [(x + r * math.sin(2 * math.pi * i / k + turn), y - r * math.cos(2 * math.pi * i / k + turn)) for i in range(k)]
+        assert all(math.dist(p, q) > 25 for p, q in combinations(P, 2))
+        body += [line(*P[u], *P[v], "q", 3) for u, v in E]
+        for g, p in enumerate(P): body += [dot(*p, 11.5, "b" if len(sizes) > 1 and g < sizes[0] else "a"), num(*p, 14, ways[g], "t")]
+    save("seven-deletions", SKY, -118, -118, 236, 236, body)
 def cacti():
     """The complete graph on five groups with one further group on every edge."""
     P = [(92 * math.sin(math.radians(72 * k)), 8 - 92 * math.cos(math.radians(72 * k))) for k in range(5)]; E = list(combinations(range(5), 2)); k, m = 5, len(E)
@@ -908,7 +925,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

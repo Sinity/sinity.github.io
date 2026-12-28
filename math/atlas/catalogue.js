@@ -205,6 +205,18 @@ const catalogue = {
       "context": "Here T is the value of one term. If a term has correction factors in at most two groups, this inequality holds for it. So it would hold for a sum of such terms too."
     },
     {
+      "slug": "seven-deletions",
+      "title": "Deleting one of seven rows",
+      "group": "choices",
+      "claim": "Take seven groups of 2d items in which every item clashes with at most d others. Leave out one group and count the choices without clashes from the other six, divided by d⁶. Do this for each group in turn. The reciprocals of the seven numbers add up to at most 1. This also holds for items with weights. It was known for up to six groups.",
+      "status": "<b>Lean:</b> the inequality for seven groups. <b>Written proof, not in Lean:</b> the four cases of equality and the full list of bounds for six groups. <b>Computation:</b> exact certificates for these two results and for the bound 64 for eight groups. <b>Open:</b> the inequality for eight or more groups in general, and five further bounds that would complete the list for seven.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/13d2d8a1b87ed5b0d149c7a44b7064aef6d6456e/lean-two-inequalities/SevenRows",
+      "lean": true,
+      "pdf": "../papers/seven-deletions.pdf",
+      "record": "",
+      "context": "Z<sub>1</sub> and Z<sub>2</sub> are the numbers left without group 1 and without group 2. If one of them is close to its minimum 2, the other must be at least about 12. The proof for seven groups uses five bounds of this kind, and a short calculation then gives the sum of the reciprocals."
+    },
+    {
       "slug": "cacti",
       "title": "Deleting a row of a cactus or of a long subdivision",
       "group": "choices",

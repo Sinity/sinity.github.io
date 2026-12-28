@@ -639,3 +639,13 @@ Here B is the number of bases among the sets of r out of M elements. A random ba
 B oznacza tu liczbę baz wśród zbiorów r spośród M elementów. Losową bazę wybieramy element po elemencie za pomocą macierzy rzutu. Na początku wszystkie elementy są jednakowo prawdopodobne.
 Every choice changes the matrix. The proof shows that the probabilities stay nearly equal for most of the steps, as long as the entries off the diagonal are small at the start. So the choice has almost as much entropy as a free one.
 Każdy wybór zmienia macierz. Dowód pokazuje, że przez większość kroków prawdopodobieństwa pozostają prawie równe, jeśli na początku wyrazy poza przekątną są małe. Wybór ma więc prawie tyle entropii co wybór swobodny.
+
+seven-deletions
+A few linear bounds are enough
+Wystarczy kilka oszacowań liniowych
+4 · Z<sub>1</sub> + Z<sub>2</sub> &nbsp;≥&nbsp; 20
+4 · Z<sub>1</sub> + Z<sub>2</sub> &nbsp;≥&nbsp; 20
+Z<sub>1</sub> and Z<sub>2</sub> are the numbers left without group 1 and without group 2. If one of them is close to its minimum 2, the other must be at least about 12. The proof for seven groups uses five bounds of this kind, and a short calculation then gives the sum of the reciprocals.
+Z<sub>1</sub> i Z<sub>2</sub> to liczby, które zostają bez grupy 1 i bez grupy 2. Jeśli jedna z nich jest bliska minimum równego 2, druga musi wynosić co najmniej około 12. Dowód dla siedmiu grup korzysta z pięciu takich oszacowań, a krótki rachunek daje potem sumę odwrotności.
+For each bound a computer search found an exact certificate, a sum of terms that cannot be negative. The search is not part of the proof. Lean expands the five certificates again and derives the inequality from the definitions.
+Dla każdego oszacowania program znalazł dokładny certyfikat, czyli sumę składników, które nie mogą być ujemne. Samo szukanie nie jest częścią dowodu. Lean rozwija pięć certyfikatów od nowa i wyprowadza nierówność z definicji.

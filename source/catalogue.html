@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Fifty-five papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Fifty-six papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -160,6 +160,7 @@
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
       <li><a href="#four-rows"><span class="plate sky"><img src="../figures/four-rows.svg" alt=""></span><span>Four rows: stability of the ring</span></a><span class="pdf"><a href="papers/four-rows.pdf" aria-label="PDF: Four rows: stability of the ring">PDF</a></span></li>
       <li><a href="#three-marked-rows"><span class="plate sky"><img src="../figures/three-marked-rows.svg" alt=""></span><span>Eight rows need three marked rows</span></a><span class="pdf"><a href="papers/three-marked-rows.pdf" aria-label="PDF: Eight rows need three marked rows">PDF</a></span></li>
+      <li><a href="#seven-deletions"><span class="plate sky"><img src="../figures/seven-deletions.svg" alt=""></span><span>Deleting one of seven rows</span></a><span class="pdf"><a href="papers/seven-deletions.pdf" aria-label="PDF: Deleting one of seven rows">PDF</a></span></li>
       <li><a href="#cacti"><span class="plate sky"><img src="../figures/cacti.svg" alt=""></span><span>Deleting a row of a cactus or of a long subdivision</span></a><span class="pdf"><a href="papers/cacti.pdf" aria-label="PDF: Deleting a row of a cactus or of a long subdivision">PDF</a></span></li>
       <li><a href="#classes"><span class="plate sky"><img src="../figures/classes.svg" alt=""></span><span>When are there at least 2dⁿ independent transversals?</span></a><span class="pdf"><a href="papers/special-classes.pdf" aria-label="PDF: When are there at least 2dⁿ independent transversals?">PDF</a></span></li>
       <li><a href="#two-inequalities"><span class="plate sky"><img src="../figures/left-out.svg" alt=""></span><span>Two inequalities for counting independent transversals</span></a><span class="pdf"><a href="papers/two-inequalities.pdf" aria-label="PDF: Two inequalities for counting independent transversals">PDF</a></span></li>
@@ -546,6 +547,21 @@
           <a href="papers/three-marked-rows.pdf" aria-label="Paper (PDF): Eight rows need three marked rows">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/7f7698f21233cf6bc42143d6c8eb94a8be49be69/paper/three-marked-rows.tex" aria-label="Source 7f7698f: Eight rows need three marked rows">Source 7f7698f</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/7f7698f21233cf6bc42143d6c8eb94a8be49be69/computations/three-marked-rows" aria-label="Exact checks: Eight rows need three marked rows">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="seven-deletions">
+      <figure><div class="plate sky"><img src="../figures/seven-deletions.svg" alt="Four drawings of seven numbered dots: a ring of seven, and rings of four, five and six around rings of three, two and one."></div><figcaption>The four cases of equality, with two items in each group. A dot is a group, and lines join groups with clashes. The number says how many choices without clashes remain when this group is left out. In each drawing the seven reciprocals add up to exactly 1.</figcaption></figure>
+      <div>
+        <h3>Deleting one of seven rows</h3>
+        <p class="claim">Take seven groups of 2d items in which every item clashes with at most d others. Leave out one group and count the choices without clashes from the other six, divided by d⁶. Do this for each group in turn. The reciprocals of the seven numbers add up to at most 1. This also holds for items with weights. It was known for up to six groups.</p>
+        <p class="more">The sum is exactly 1 only if the numbers are seven times 7, or 6, 6, 6, 8, 8, 8, 8, or 4, 4 and five times 10, or 2 and six times 12. For six groups the paper finds every linear lower bound for the six numbers. For eight groups the eight numbers add up to at least 64, and this cannot be improved.</p>
+        <p class="status"><b>Lean:</b> the inequality for seven groups. <b>Written proof, not in Lean:</b> the four cases of equality and the full list of bounds for six groups. <b>Computation:</b> exact certificates for these two results and for the bound 64 for eight groups. <b>Open:</b> the inequality for eight or more groups in general, and five further bounds that would complete the list for seven.</p>
+        <p class="links">
+          <a href="papers/seven-deletions.pdf" aria-label="Paper (PDF): Deleting one of seven rows">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/13d2d8a1b87ed5b0d149c7a44b7064aef6d6456e/paper/seven-deletions.tex" aria-label="Source 13d2d8a: Deleting one of seven rows">Source 13d2d8a</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/13d2d8a1b87ed5b0d149c7a44b7064aef6d6456e/lean-two-inequalities/SevenRows" aria-label="Lean code: Deleting one of seven rows">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/13d2d8a1b87ed5b0d149c7a44b7064aef6d6456e/computations/deletions" aria-label="Exact checks: Deleting one of seven rows">Exact checks</a>
         </p>
       </div>
     </article>

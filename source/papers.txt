@@ -65,3 +65,4 @@ greedy-hypertrees          hypertrees                greedy.pdf
 collapsible                hypertrees                collapsible.pdf
 exchange                   hypertrees                exchange.pdf
 bases                      hypertrees                bases.pdf
+seven-deletions            independent-transversals  paper/seven-deletions.pdf
