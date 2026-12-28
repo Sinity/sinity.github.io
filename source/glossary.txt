@@ -82,7 +82,7 @@ Transwersala niezależna
 An independent set choosing exactly one vertex in every row of a partition. A partial transversal may skip rows.
 Zbiór niezależny zawierający dokładnie jeden wierzchołek z każdego wiersza podziału. Transwersala częściowa może pomijać wiersze.
 
-one-half
+half-load
 Load
 Obciążenie
 At a fixed outcome of one variable, sum the probabilities that each other independent variable conflicts with this outcome. The events need not be disjoint.

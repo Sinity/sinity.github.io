@@ -66,7 +66,8 @@ for(const [url,rec] of Object.entries(index)){
       const audit=await page.locator('a[href$="audits/five-tests.html"]').first().getAttribute("href");
       assert.equal(new URL(audit,base).pathname,"/math/audits/five-tests.html");
       assert.equal(await get('[data-slug="perfect-matchings"]').getAttribute('data-coverage'),'partial');
-      assert.equal(await get('[data-slug="perfect-matchings"]').isVisible(),false);
+      assert.equal(await get('[data-slug="perfect-matchings"]').isVisible(),true);
+      assert.equal(await get('[data-slug="pool"]').isVisible(),false);
       await get('#kind').selectOption('draft');assert.equal(await page.locator('.entries li:visible').count(),1);
       await click('#clear');await click('.stats a[href="#working"]');
       assert.ok(await get('#working').evaluate(el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().top<innerHeight));

@@ -10,19 +10,10 @@
     "source": "https://github.com/Sinity/odd-upper-counts/blob/921d9926fe9e9979e3d10219eab0816233a8d5b1/families/Coins.lean"
   },
   "pairs": {
-    "level": "partial",
-    "sha256": "883512f3294909787a7673a6ef6bbbb92a819ae271a49e6e54821f61c0f1f653",
-    "source": "https://github.com/Sinity/odd-upper-counts/blob/15958d430836cfab50a13138cf4380f658d94fad/pairs/Criterion.lean"
-  },
-  "partial-counts": {
-    "level": "partial",
-    "sha256": "d5e18ebe756b9fc7882680da5673eada3bd152c7773d76c00fe293885e15fe34",
-    "source": "https://github.com/Sinity/independent-transversals/blob/8e8657b1dc13856f77b946ffb6d826122fe0b8ff/lean-partial-counts/CheckTotal.lean"
-  },
-  "partial-transversals": {
-    "level": "partial",
-    "sha256": "9ff70f3e0d003dcdf802d76ccbdd16a6469c582b42c15fa9489cd8f0b8785abe",
-    "source": "https://github.com/Sinity/independent-transversals/blob/8e8657b1dc13856f77b946ffb6d826122fe0b8ff/lean-partial-counts/CheckTotal.lean"
+    "level": "complete",
+    "sha256": "a623838ee8fa9a10f3268669a86fad4def0d61914a6cd764b140a40755a8ce61",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/87a0c7ca91f1432937afd9c0f60480613fb1c058/pairs/Statement.lean",
+    "audit": "math/audits/pairs.html"
   },
   "races": {
     "level": "partial",
@@ -39,11 +30,6 @@
     "sha256": "21069579bc35a7348f9754f9cec395742414fe38429b8ab08443b780faf79dd1",
     "source": "https://github.com/Sinity/independent-transversals/blob/98311fdd44b7761c3bca377e0a40574a9ba3c67b/lean-three-marked-rows/CheckMarks.lean"
   },
-  "helper-bounds": {
-    "level": "partial",
-    "sha256": "38cdc7dd4b6410c60ab8dc52852699c8b70849fae91aa4f5f24adf59bdba0874",
-    "source": "https://github.com/Sinity/independent-transversals/tree/3c4a71198bcc3105698abd3d1a4d320bfa377ee1/lean-helper-bounds"
-  },
   "six-tests": {
     "level": "partial",
     "sha256": "131fe28315248442cd0ff7406bbec64554f74b26e7245693c8dbc2ce0d9913c2",
@@ -58,11 +44,6 @@
     "level": "partial",
     "sha256": "e543e9acc1432d37c9e0da98ff4796b10d4657a812e4a07b690f1f9908ef4179",
     "source": "https://github.com/Sinity/independent-sets/tree/2bd458650b299b1823037514a5dc8b7ffb927125/fluctuations"
-  },
-  "soft-ring": {
-    "level": "partial",
-    "sha256": "52c7ce51eb7d0d6cab02153c7ff2811c1276a98a991652c4a2584f070c0cd8f9",
-    "source": "https://github.com/Sinity/independent-transversals/tree/8f0ed37e5bd42a47abf09400ac9a73da42b2f2c1/lean-soft-conflicts"
   },
   "edits": {
     "level": "partial",
@@ -106,8 +87,8 @@
   },
   "perfect-matchings": {
     "level": "partial",
-    "sha256": "448c9e6365e0bd108d7b8e023d6eff1b9b35b3f35269fed61c1b08ce4cfeeea8",
-    "source": "https://github.com/Sinity/dense-matchings/blob/6e738adf9e491bae115856797a00a87e11dc21de/perfect-matchings/README.md#what-lean-proves"
+    "sha256": "5348e8e3518bce6c6f3b5e0e241058b4ee4ea5d78d06233c45201de07c1711d6",
+    "source": "https://github.com/Sinity/dense-matchings/blob/9fc3b24d53692c72f3a167355ba6325d762effb5/perfect-matchings/README.md#what-lean-proves"
   },
   "words-lists": {
     "level": "partial",
@@ -131,8 +112,8 @@
   },
   "collapsible-hypertrees": {
     "level": "partial",
-    "sha256": "21ffe3546329a03b0b0a93058ef0e8769574c2f013bccc7cf8034059c3f51fa4",
-    "source": "https://github.com/Sinity/hypertrees/blob/046b5a87bbffb4e5edd950e2d450e2f7b9de1b9e/README.md#proof-status"
+    "sha256": "e40a2299f6691f987a4bf1ebed60c7f4eb6205145065376916a9604f9f900d7e",
+    "source": "https://github.com/Sinity/hypertrees/blob/675505a9be089a4eb06df1be394381166e40ac7a/README.md#proof-status"
   },
   "one-law": {
     "level": "partial",
@@ -168,5 +149,25 @@
     "level": "partial",
     "sha256": "c6c145751320526e28b5da2508f815497d5c83372701c10dbd3da6fa58109026",
     "source": "https://github.com/Sinity/odd-upper-counts/blob/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/README.md#proof-status"
+  },
+  "ring-sums": {
+    "level": "partial",
+    "sha256": "c2c84a15ced333558d490d80265ab7788e7ab8ef733991197c97d6626d7fc26c",
+    "source": "https://github.com/Sinity/independent-transversals/tree/c929e1343e940a5d09716e0cbbc9338d2bf02322/lean-soft-conflicts"
+  },
+  "half-load": {
+    "level": "partial",
+    "sha256": "f97a51a2d0d8be02862746ca65620be43d36aab5f8c24c56bdb834371ce34b67",
+    "source": "https://github.com/Sinity/independent-transversals/tree/c929e1343e940a5d09716e0cbbc9338d2bf02322/lean-half-load"
+  },
+  "few-agreements": {
+    "level": "partial",
+    "sha256": "30ddc27cb8e3dba75998618eef0611a27b5d04e5aa485ba1a9ba2ab71aeb6e79",
+    "source": "https://github.com/Sinity/independent-transversals/tree/c929e1343e940a5d09716e0cbbc9338d2bf02322/lean-helper-bounds"
+  },
+  "pool": {
+    "level": "partial",
+    "sha256": "e1642131e2ece8976184a86217fef5405a7203d8496663aebc4e0dd503aa7263",
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/6cb349597d2857e29c163e039b32386d561f32d9/pool/lean"
   }
 }

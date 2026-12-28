@@ -276,9 +276,6 @@ Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymal
 Take <i>n</i> groups of 2<i>d</i> items, where every item clashes with at most <i>d</i> others. There are at least (<i>d</i>/10)<sup><i>n</i></sup> ways to choose one item from each group without a clash.
 Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Po jednym elemencie z każdej grupy można wybrać bez konfliktu na co najmniej (<i>d</i>/10)<sup><i>n</i></sup> sposobów.
 
-Penny Haxell proved that there is always one. For <i>d</i> up to 10 our bound says no more than that theorem. For <i>d</i> below 197, the <a>general bound of Cames van Batenburg, Haxell, Kang and Wdowinski</a> is larger than ours. Ours has the full growth in <i>d</i>, as <i>d</i><sup><i>n</i></sup>, and is better from <i>d</i>~=~197 on. In <a>a later paper</a> we improve <i>d</i>/10 to <i>d</i>/9, also checked in Lean.
-Penny Haxell udowodniła, że co najmniej jeden taki wybór zawsze istnieje. Dla <i>d</i> nie większego niż 10 nasze oszacowanie nie mówi nic ponad to twierdzenie. Gdy <i>d</i> jest mniejsze niż 197, większe od naszego jest <a>ogólne oszacowanie, które podali Cames van Batenburg, Haxell, Kang i Wdowinski</a>. Nasze rośnie z <i>d</i> w pełnym tempie, jak <i>d</i><sup><i>n</i></sup>, i jest lepsze od <i>d</i>~=~197. W <a>późniejszej pracy</a> poprawiamy <i>d</i>/10 na <i>d</i>/9, również sprawdzone w Leanie.
-
 <b>Lean:</b> every theorem in the main table of the paper.
 <b>Lean:</b> wszystkie twierdzenia z głównej tabeli pracy.
 
@@ -350,18 +347,6 @@ Osiem osób wokół stołu, przy każdej strzałka w lewo lub w prawo. Dwie pary
 
 Everyone at a table looks left or right at random. Two neighbours who look at each other are in conflict (red).
 Każdy przy stole patrzy losowo w lewo albo w prawo. Dwoje sąsiadów, którzy patrzą na siebie, jest w konflikcie (czerwone).
-
-@Avoiding conflicts up to load one half
-Unikanie konfliktów przy obciążeniu nie większym niż jedna druga
-
-Make <i>n</i> random choices independently. If for every possible outcome of each choice the probabilities of a conflict with the others add up to at most 1/2, then there is no conflict at all with probability at least 1/18<sup><i>n</i></sup>.
-Dokonujemy niezależnie <i>n</i> losowych wyborów. Jeśli dla każdego wyboru i każdego jego możliwego wyniku suma prawdopodobieństw konfliktu z pozostałymi wyborami nie przekracza 1/2, to z prawdopodobieństwem co najmniej 1/18<sup><i>n</i></sup> nie ma żadnego konfliktu.
-
-If more than 1/2 is allowed, a conflict can be certain. For at most seven choices the probability is at least 1/2<sup><i>n</i>−1</sup>, and that cannot be improved. If only the averages are bounded, by 1/4, it is at least 0.82<sup><i>n</i></sup>.
-Jeśli dopuścimy więcej niż 1/2, konflikt może być pewny. Przy najwyżej siedmiu wyborach prawdopodobieństwo wynosi co najmniej 1/2<sup><i>n</i>−1</sup> i tego nie da się poprawić. Gdy tylko średnie są ograniczone, i to liczbą 1/4, prawdopodobieństwo wynosi co najmniej 0,82<sup><i>n</i></sup>.
-
-<b>Lean:</b> the main theorem (with 18<sup>−<i>n</i></sup>, and also with 20<sup>−<i>n</i></sup>), the bound 1/2<sup><i>n</i>−1</sup> for at most seven choices, and the limits beyond which the main theorem fails. <b>Written proofs, not in Lean:</b> the bound 0.82<sup><i>n</i></sup> for averages, Theorem 9, and Section 7.
-<b>Lean:</b> główne twierdzenie (z 18<sup>−<i>n</i></sup>, a także z 20<sup>−<i>n</i></sup>), oszacowanie 1/2<sup><i>n</i>−1</sup> dla co najwyżej siedmiu wyborów oraz granice, poza którymi główne twierdzenie zawodzi. <b>Dowody na piśmie, nie w Leanie:</b> oszacowanie 0,82<sup><i>n</i></sup> dla średnich, twierdzenie 9 i rozdział 7.
 
 The sixteen subsets of a four-element set as a diagram; nine are marked, with the counts 1, 3, 5 and 9.
 Diagram szesnastu podzbiorów zbioru czteroelementowego; dziewięć jest zaznaczonych, z liczbami 1, 3, 5 i 9.
@@ -456,9 +441,6 @@ U góry krąg trzech grup: 16 wyborów bez konfliktów. U dołu za każdym razem
 Palomar (version 2)
 Palomar (wersja 2)
 
-Palomar (version 4)
-Palomar (wersja 4)
-
 Palomar (version 5)
 Palomar (wersja 5)
 
@@ -506,9 +488,6 @@ Kiedy pierścień daje dokładne oszacowanie
 
 A bound for any number of groups
 Oszacowanie dla dowolnej liczby grup
-
-From a tenth to a ninth
-Od jednej dziesiątej do jednej dziewiątej
 
 Which other cases are settled?
 Jakie inne przypadki rozstrzygnięto?
@@ -626,9 +605,6 @@ Wersje 1–3 obejmowały <a>do siedmiu wierszy</a>. Wersja 4 dodała <a>maksymal
 
 The papers on <a>the best reply</a> and <a>the rotation race</a> in the permutation Penney game are now together in <a>Races between order patterns</a>.
 Prace o <a>najlepszej odpowiedzi</a> i o <a>wyścigu rotacji</a> w permutacyjnej grze Penneya są teraz razem w pracy <a>Wyścigi wzorców porządkowych</a>.
-
-The <a>general counting paper</a> gives a tenth of the degree as the base. Version 7 of <a>Avoiding conflicts</a> improves it to a ninth, with 18 in place of 20 in the probability bound.
-<a>Ogólna praca o zliczaniu</a> daje jako podstawę jedną dziesiątą stopnia. Wersja 7 pracy <a>Unikanie konfliktów</a> poprawia ją do jednej dziewiątej, z 18 zamiast 20 w oszacowaniu prawdopodobieństwa.
 
 Earlier papers
 Wcześniejsze prace
@@ -834,24 +810,6 @@ Każdy wiersz ma masę 2, a łączna masa etykiet w konflikcie z daną etykietą
 <a>Partial choices at positive activity</a> · <a>Lean</a>
 <a>Wybory częściowe przy dodatniej aktywności</a> · <a>Lean</a>
 
-@More independent transversals
-Więcej transwersal niezależnych
-
-With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/7.629)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row.
-Dla n wierszy po 2d wierzchołków i co najwyżej d sąsiadów każdego wierzchołka w innych wierszach każda składowa grafu rekonfiguracji zawiera co najmniej (d/7,629)ⁿ poprawnych wyborów. W tym grafie wybory sąsiadują, gdy różnią się w jednym wierszu.
-
-<b>Lean:</b> the main inequality, and the count with divisor 6.5 by a later proof. <b>Written proofs, not in Lean:</b> this paper’s own route to 7.629, the degree-specific bounds and the limit of the method. <b>Computation:</b> the numerical steps use exact arithmetic.
-<b>Lean:</b> główna nierówność oraz ograniczenie z dzielnikiem 6,5, udowodnione później inną drogą. <b>Dowody na piśmie, nie w Leanie:</b> droga tej pracy do 7,629, oszacowania zależne od stopnia i granica metody. <b>Obliczenia:</b> kroki numeryczne wykorzystują dokładną arytmetykę.
-
-The ring gives the conjectured minimum. The new general lower bound still leaves an exponential gap.
-Pierścień osiąga przewidywane minimum. Pomiędzy nim a nowym dolnym ograniczeniem wciąż pozostaje wykładnicza różnica.
-
-A second bound uses the degree more closely. Its base exceeds 5.01 for d = 10 and 185.7 for d = 1000. The associated probability estimate at load one half improves from 18⁻ⁿ to 15.258⁻ⁿ. Version 2 also shows a limit of the method: if such an inequality is to work from a share 1/a of the groups on, its constant must grow almost exponentially with a.
-Drugie oszacowanie dokładniej uwzględnia stopień. Podstawa przekracza 5,01 dla d = 10 oraz 185,7 dla d = 1000. Przy obciążeniu równym połowie oszacowanie prawdopodobieństwa poprawia się z 18⁻ⁿ do 15,258⁻ⁿ. Wersja 2 pokazuje też granicę tej metody: jeśli taka nierówność ma działać już od ułamka 1/a wszystkich grup, jej stała musi rosnąć z a prawie wykładniczo.
-
-Source 4430e5b
-Źródło 4430e5b
-
 Exact checks
 Dokładne obliczenia
 
@@ -861,27 +819,6 @@ Obliczenia numeryczne
 The five independent sets of a three-vertex path. Gold marks the chosen vertices. The shaded band covers these vertices and their neighbours.
 Pięć zbiorów niezależnych w ścieżce na trzech wierzchołkach. Wybrane wierzchołki oznaczono złotem. Pasek obejmuje je wraz z sąsiadami.
 
-Lean 22abdfe
-Lean 22abdfe
-
-@Partial independent transversals and the ring
-Częściowe transwersale niezależne i pierścień
-
-We may now skip rows. Each row has 2d vertices and each vertex has at most d neighbours in other rows. A legal choice of k vertices has weight (t/d)ᵏ. For 0 &lt; t ≤ 4.54 the ring has the smallest total weight. For at least three rows it is the only minimizer up to relabelling.
-Można teraz pomijać wiersze. W każdym jest 2d wierzchołków, a każdy wierzchołek ma najwyżej d sąsiadów w innych wierszach. Poprawny wybór k wierzchołków ma wagę (t/d)ᵏ. Dla 0 &lt; t ≤ 4,54 pierścień ma najmniejszą sumę wag. Przy co najmniej trzech wierszach osiąga minimum jako jedyny z dokładnością do zmiany oznaczeń.
-
-<b>Lean</b> verifies both comparisons through the threshold near 3.07087, failure of the single-row bound beyond it and the split-ring formulas for n ≥ 2. For n ≥ 3 up to that threshold only one ring minimizes the total after removing zero masses. The extension to 4.54 and the full single-row formula have written proofs.
-<b>Lean</b> potwierdza oba porównania do progu około 3,07087, zawodność ograniczenia dla jednego wiersza powyżej progu i wzory dla pierścieni przy n ≥ 2. Dla n ≥ 3 do tego progu po usunięciu etykiet o zerowej masie sumę wag minimalizuje wyłącznie pojedynczy pierścień. Rozszerzenie do 4,54 i pełny wzór dla jednego wiersza mają dowody na papierze.
-
-A ring of three rows with two vertices each. Dashed lines mark conflicts. The two gold vertices form a legal partial choice.
-Pierścień trzech wierszy po dwa wierzchołki. Przerywane linie oznaczają konflikty. Dwa złote wierzchołki tworzą poprawny wybór częściowy.
-
-The worst possible probability of using one specified row drops from above 0.67 to below 0.19 at an activity near 4.5373. The global comparison survives this drop.
-Najmniejsze możliwe w granicy prawdopodobieństwo użycia wskazanego wiersza spada z ponad 0,67 do poniżej 0,19 przy aktywności około 4,5373. Globalne porównanie pozostaje w mocy mimo tego spadku.
-
-Source 22abdfe
-Źródło 22abdfe
-
 For triangles: the share of edges in exactly 1, 2, 3, … triangles. Gold is the uniform choice, white the torsion-weighted one. An edge lies in just one triangle with probability 16.1% against 13.5%.
 Dla trójkątów: odsetek krawędzi należących do dokładnie 1, 2, 3, … trójkątów. Złote słupki to wybór jednostajny, białe to wybór ważony torsją. Krawędź należy do jednego trójkąta z prawdopodobieństwem 16,1% wobec 13,5%.
 
@@ -890,27 +827,6 @@ Pary słupków dla od jednego do siedmiu trójkątów przy krawędzi. Obie serie
 
 Mészáros
 Mészáros
-
-@Minimizing agreements between independent transversals
-Najmniejsza zgodność między transwersalami niezależnymi
-
-With n rows of 2d vertices and at most d neighbours per vertex in other rows, every component of the reconfiguration graph contains at least (d/6.455)ⁿ legal choices. Two choices are adjacent in this graph when they differ in a single row. The previous paper had 7.629 in place of 6.455.
-Dla n wierszy po 2d wierzchołków i co najwyżej d sąsiadów każdego wierzchołka w innych wierszach każda składowa grafu rekonfiguracji zawiera co najmniej (d/6,455)ⁿ poprawnych wyborów. W tym grafie wybory sąsiadują, gdy różnią się w jednym wierszu. Poprzednia praca miała 7,629 zamiast 6,455.
-
-For a given degree the base is larger: above 5.29 for d = 10 and above 218.8 for d = 1000. At load one half independent variables avoid all conflicts with probability at least 12.91⁻ⁿ. Another question is how rarely two independent samples can be made to agree, and whether the ring is the hardest case. The paper confirms this for systems made from pairs of rows by splitting rows.
-Dla konkretnego stopnia podstawa jest większa: ponad 5,29 dla d = 10 i ponad 218,8 dla d = 1000. Przy obciążeniu jedna druga niezależne zmienne unikają wszystkich konfliktów z prawdopodobieństwem co najmniej 12,91⁻ⁿ. Inne pytanie brzmi: jak rzadko mogą się zgadzać dwie niezależne próbki i czy pierścień jest najtrudniejszym przypadkiem. Praca potwierdza to dla układów powstających z par wierszy przez dzielenie wierszy.
-
-<b>Lean:</b> for every component the count with divisor 6.5, and larger bases for single degrees (5.02 for d = 10 and 34 for d = 100). Also Theorem 2, which is the main inequality behind them, and parts of a supplement on two independent samples. <b>Written proofs, not in Lean:</b> the count with divisor 6.455 and the other new results. <b>Computation:</b> the numerical steps and a five-row example use exact arithmetic.
-<b>Lean:</b> dla każdej składowej ograniczenie z dzielnikiem 6,5 oraz większe podstawy dla poszczególnych stopni (5,02 dla d = 10 i 34 dla d = 100). Także twierdzenie 2, czyli ich główna nierówność, i części dodatku o dwóch niezależnych próbkach. <b>Dowody na piśmie, nie w Leanie:</b> ograniczenie z dzielnikiem 6,455 i pozostałe nowe wyniki. <b>Obliczenia:</b> kroki numeryczne i przykład z pięcioma wierszami korzystają z dokładnej arytmetyki.
-
-The proven base divided by d, for d = 10, 50, 100 and 1000. Dark bars show the previous paper, red bars the new one. The conjecture asks for a base of at least d.
-Udowodniona podstawa podzielona przez d, dla d = 10, 50, 100 i 1000. Ciemne słupki to poprzednia praca, czerwone to nowa. Według hipotezy podstawa wynosi co najmniej d.
-
-Four pairs of bars, falling from about one half at d = 10 to about one fifth at d = 1000. The red bar is higher in every pair.
-Cztery pary słupków, malejące od około jednej drugiej przy d = 10 do około jednej piątej przy d = 1000. Czerwony słupek jest wyższy w każdej parze.
-
-Source 326a3e2
-Źródło 326a3e2
 
 Total weight of all choices in the ring of six groups, as u grows from 0 to 1. The solid part is where the ring is proved to be the minimum. The dashed part is open.
 Łączna waga wszystkich wyborów w kręgu sześciu grup, gdy u rośnie od 0 do 1. Na odcinku ciągłym udowodniono, że krąg daje minimum. Odcinek przerywany jest otwarty.
@@ -987,29 +903,11 @@ Dziesięć kropek w pięciu parach na okręgu. Każda para jest połączona z ob
 Source e93dfdb
 Źródło e93dfdb
 
-@Partial independent transversals of a fixed size
-Częściowe transwersale niezależne ustalonej wielkości
-
-Choose one item in each of k groups and leave the other groups empty. Take all systems of n groups with 2d items in which every item has at most d clashes. The ring allows the fewest such choices without clashes, for every k from 3 to about 0.407 n. For k = 6 this holds for every n.
-Wybierz po jednym elemencie z k grup, a pozostałe grupy zostaw puste. Weź wszystkie układy n grup po 2d elementów, w których każdy element ma najwyżej d konfliktów. Krąg dopuszcza najmniej takich wyborów bez konfliktów, dla każdego k od 3 do około 0,407 n. Dla k = 6 jest tak przy każdym n.
-
-Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.
-Do 0,407 n minimum osiągają tylko kręgi, kilka kręgów obok siebie oraz pary grup z pełnymi konfliktami, o ile każda część ma więcej niż k/2 grup. Dowód pokazuje też, o ile większa jest liczba wyborów w układzie, który się od nich różni.
-
-<b>Lean</b> verifies split-ring counts, a general bound under a stricter conflict limit and the bounds with all equality cases for k = 3 at n ≥ 3 and k = 4 at n ≥ 5. Rings of length at least three may occur in both cases. Saturated pairs are allowed only for k = 3. The full range and general stability results have written proofs.
-<b>Lean</b> potwierdza liczby wyborów w pierścieniu, ogólne oszacowanie przy ostrzejszym ograniczeniu konfliktów oraz oszacowania ze wszystkimi przypadkami równości dla k = 3 przy n ≥ 3 i k = 4 przy n ≥ 5. W obu przypadkach mogą wystąpić pierścienie długości co najmniej trzy. Pary nasycone są dozwolone tylko dla k = 3. Pełny zakres i ogólne wyniki o stabilności mają dowody na papierze.
-
 A ring of 30 groups with d = 1. Each bar shows how many choices use exactly k groups, for k from 1 to 30, on a logarithmic scale. For the red bars the ring is proved to be the minimum.
 Krąg 30 grup z d = 1. Każdy słupek pokazuje, ile wyborów używa dokładnie k grup, dla k od 1 do 30, w skali logarytmicznej. Dla czerwonych słupków udowodniono, że krąg daje minimum.
 
 Thirty bars that rise and fall like a hill. The first fourteen are red.
 Trzydzieści słupków, które rosną i maleją jak wzgórze. Pierwszych czternaście jest czerwonych.
-
-Source 92b1da5
-Źródło 92b1da5
-
-Supplement with Lean
-Dodatek z Leanem
 
 Eight neighbouring bits of the discrete sine process at density one half. A wider arc means that two bits tell more about each other. Bits at even distance tell nothing.
 Osiem sąsiednich bitów dyskretnego procesu sinusowego o gęstości jedna druga. Szerszy łuk oznacza, że dwa bity mówią o sobie więcej. Bity w parzystej odległości nie mówią nic.
@@ -1167,9 +1065,6 @@ Pięć dużych kropek w pięciokącie ze wszystkimi dziesięcioma połączeniami
 Source c376a7b
 Źródło c376a7b
 
-Lean code for single degrees
-Kod w Leanie dla poszczególnych stopni
-
 Eleven squares lead to colour 5. The squares with colours 1 and 2 come first, then 3, 4 and 5. Only a part of the last square is shown.
 Jedenaście kwadratów prowadzi do koloru 5. Najpierw kładzie się kwadraty w kolorach 1 i 2, potem 3, 4 i 5. Ostatni kwadrat widać tylko częściowo.
 
@@ -1254,9 +1149,6 @@ Dwa paski po cztery trójkąty z ponumerowanymi wierzchołkami. Każdy pasek wra
 Identify equal numbers and add the triangle with vertices 0, 1 and 2. These two strips and the extra triangle give a pattern of 9 triangles on 7 vertices.
 Utożsammy wierzchołki o tych samych numerach i dodajmy trójkąt o wierzchołkach 0, 1 i 2. Oba paski wraz z dodatkowym trójkątem tworzą układ 9 trójkątów na 7 wierzchołkach.
 
-@Counting independent transversals with three helpers
-Liczenie transwersal niezależnych z trzema pomocnikami
-
 Three dark points block the red choice. Each has a free alternative to its right.
 Trzy ciemne punkty blokują czerwony wybór. Na prawo od każdego leży wolny punkt.
 
@@ -1302,26 +1194,11 @@ Kwadrat z szesnastu poprzednich bitów w czterech rzędach po cztery. Za nim jed
 A range of four and a window of sixteen
 Zasięg czterech miejsc i okno długości szesnastu
 
-@A product bound for conflicts on a cycle
-Oszacowanie iloczynowe dla konfliktów na cyklu
-
 Four sites around a square. The probabilities of red are 1/4, 1/4, 1/8 and 1/8 in cyclic order.
 Cztery miejsca na kwadracie. Prawdopodobieństwa koloru czerwonego wynoszą kolejno 1/4, 1/4, 1/8 i 1/8.
 
 Two adjacent reds make a conflict.
 Dwa sąsiednie czerwone pola dają konflikt.
-
-Choose one label independently in each row around a cycle. For each row, find the chance of avoiding a conflict with both neighbours. Multiply these chances.
-W każdym wierszu na cyklu niezależnie losujemy jedną etykietę. Dla każdego wiersza obliczamy prawdopodobieństwo uniknięcia konfliktu z oboma sąsiadami. Mnożymy te prawdopodobieństwa.
-
-The product bounds the probability of avoiding every conflict from below if each label forbids total neighbour mass at most 1/2 and each link has conflict probability at most 12/49. The links may differ.
-Iloczyn jest dolnym oszacowaniem prawdopodobieństwa uniknięcia wszystkich konfliktów, gdy każda etykieta wyklucza u sąsiadów łączną masę co najwyżej 1/2, a na każdej krawędzi prawdopodobieństwo konfliktu nie przekracza 12/49. Krawędzie mogą się różnić.
-
-<b>Lean</b> proves the product bound from inequalities for rows and paths. A written argument derives those inequalities from the random choices.
-<b>Lean</b> dowodzi oszacowania iloczynowego na podstawie nierówności dla wierszy i ścieżek. Dowód na piśmie wyprowadza te nierówności z reguł losowania.
-
-Source 9e9ae4e
-Źródło 9e9ae4e
 
 The word 2012 with three possible internal insertions marked above its gaps.
 Słowo 2012 z trzema możliwymi wstawieniami zaznaczonymi nad przerwami między literami.
@@ -1398,12 +1275,6 @@ Czy można z góry zadać spadki permutacji i jej odwrotności? O istnieniu taki
 The missing fraction divided by n(3/4)ⁿ tends to 8/9. This answers Conjecture 5.1 and the asymptotic question in Conjecture 3.8 of Jandhyala.
 Odsetek brakujących par podzielony przez n(3/4)ⁿ dąży do 8/9. To rozstrzyga hipotezę 5.1 i pytanie asymptotyczne z hipotezy 3.8 Jandhyali.
 
-<b>Lean</b> proves both conjectures for permutations and their inverses. It verifies the criterion in both directions and bounds the normalized missing fraction between 2/27 and 8 for all sufficiently large n. The limit 8/9 and the sharper expansion have written proofs.
-<b>Lean</b> dowodzi obu hipotez dla permutacji i ich odwrotności. Sprawdza oba kierunki kryterium oraz ogranicza unormowany odsetek brakujących par od dołu przez 2/27 i od góry przez 8 dla dostatecznie dużych n. Granica 8/9 i dokładniejsze rozwinięcie mają dowody pisemne.
-
-Source 74df2e0
-Źródło 74df2e0
-
 @Stacking distinct squares in strips of width 1 through 61
 Układanie różnych kwadratów w pasach o szerokości od 1 do 61
 
@@ -1437,23 +1308,11 @@ Drugie losowanie wybiera podzbiór pierwszej próby. Liczba wybranych punktów m
 Can a discrete draw approximate a continuous point process? Draw independent candidate locations, then select points using the correlation matrix on that sample.
 Czy losowanie dyskretne może przybliżyć ciągły proces punktowy? Najpierw losujemy niezależnie możliwe położenia, a potem wybieramy punkty za pomocą macierzy korelacji tej próby.
 
-For determinantal processes with the stated spectral representation, the averaged law converges in total variation. With a square-integrable diagonal, a correction using five groups gives error O(1/m) for m candidates.
-Dla procesów determinantalnych o opisanej reprezentacji spektralnej uśredniony rozkład jest zbieżny w wariacji całkowitej. Gdy przekątna jest całkowalna z kwadratem, poprawka oparta na pięciu grupach daje błąd O(1/m) dla m kandydatów.
-
-Written proofs. A separate explicit bound assumes access to the resolvent and the eigenspace at one. No Lean proof.
-Dowody pisemne. Osobne jawne oszacowanie wymaga dostępu do rezolwenty i przestrzeni własnej dla wartości jeden. Brak dowodu w Lean.
-
-Source c369600
-Źródło c369600
-
 Two triangles sharing a diagonal of a cyclic quadrilateral. Their opposite angles sum to 180 degrees.
 Dwa trójkąty mające wspólną przekątną czworokąta wpisanego w okrąg. Ich przeciwległe kąty dają w sumie 180 stopni.
 
 If two tiles share a whole side, their opposite angles must add up to 180°.
 Gdy dwa trójkąty mają wspólny cały bok, suma kątów leżących naprzeciw tego boku musi wynosić 180°.
-
-Lean ring formulas
-Wzory dla pierścienia w Leanie
 
 Six disjoint groups of four vertices, each with all six edges.
 Sześć rozłącznych grup po cztery wierzchołki, w każdej wszystkie sześć krawędzi.
@@ -1487,12 +1346,6 @@ Po wycentrowaniu i przeskalowaniu liczba rzutów i rozmiar rodziny mają łączn
 
 Source 921d992
 Źródło 921d992
-
-Lean total equality
-Lean — równość dla sumy wag
-
-Lean components
-Lean — składowe
 
 Two columns of five vertices. The middle vertex on the left has no neighbours.
 Dwie kolumny po pięć wierzchołków. Środkowy wierzchołek po lewej nie ma sąsiadów.
@@ -1547,12 +1400,6 @@ Nota objaśniająca. Trzy sposoby liczenia dają zgodne wyniki w 29 przykładach
 
 Source 64a0d99
 Źródło 64a0d99
-
-Criterion.lean
-Criterion.lean
-
-Deficit.lean
-Deficit.lean
 
 @How many Hamilton cycles can a Halin graph have?
 Ile cykli Hamiltona może mieć graf Halina?
@@ -1610,18 +1457,6 @@ halin.py
 
 check_halin.py
 check_halin.py
-
-Take n groups of 2d items. Each item clashes with at most d others. Start with any choice of one item per group without clashes. By changing one group at a time and avoiding clashes throughout, you can reach more than (d/4.71)ⁿ choices, counting the starting one.
-Weźmy n grup po 2d elementów. Każdy element koliduje z co najwyżej d innymi. Zacznij od dowolnego bezkolizyjnego wyboru po jednym elemencie z każdej grupy. Zmieniając po jednej grupie i stale unikając kolizji, można dojść do ponad (d/4,71)ⁿ wyborów, licząc początkowy.
-
-The first edition had 5.973 in place of 4.71. The proof measures how often the choices agree with a fixed one. Changes that need up to three helpers in other groups keep this number under control.
-W pierwszym wydaniu było 5,973 zamiast 4,71. Dowód mierzy, jak często wybory zgadzają się z jednym ustalonym. Kontrolują to zmiany, które wymagają najwyżej trzech pomocników w innych grupach.
-
-<b>Lean:</b> the bound for every closed family and for all choices. <b>Written proof, not in Lean:</b> the version with weights. <b>Open:</b> the conjectured count 2dⁿ.
-<b>Lean:</b> oszacowanie dla każdej rodziny zamkniętej na takie zmiany i dla wszystkich wyborów. <b>Dowód na piśmie, nie w Leanie:</b> wersja z wagami. <b>Otwarte:</b> przypuszczalna liczba 2dⁿ.
-
-Source 3c4a711
-Źródło 3c4a711
 
 First edition
 Pierwsze wydanie
@@ -1682,24 +1517,6 @@ Prace o <a>trzech nieparzystych kwadratach</a> i o <a>oszczędnym zapasie parzys
 
 The papers on <a>the variance of the size</a>, on <a>other statistics</a> and on <a>score deficits of matchings</a> are now together in <a>Fluctuations of random independent sets and matchings</a>.
 Prace o <a>wariancji liczebności</a>, o <a>innych statystykach</a> i o <a>deficytach punktowych skojarzeń</a> są teraz razem w pracy <a>Wahania losowych zbiorów niezależnych i skojarzeń</a>.
-
-@The ring bound for soft conflicts
-Oszacowanie przez krąg dla miękkich konfliktów
-
-Every clash multiplies the weight of a choice by 1 − u instead of being forbidden. For every u above 0 and up to 0.72 the total weight of all choices is smallest for the ring, and only for the ring.
-Każdy konflikt mnoży wagę wyboru przez 1 − u, zamiast być zakazany. Dla każdego u większego od 0 i nie większego niż 0,72 łączna waga wszystkich wyborów jest najmniejsza dla kręgu i tylko dla niego.
-
-This holds for three or more groups of 2d items with at most d clashes per item, for every d. The conjecture of Buys, Kang and Ozeki is the case u = 1 and is still open. The paper also shows an obstacle on the way there: in one system with 456 groups the ratio to the ring falls when u is very close to 1. If groups may also stay empty, each with a small positive weight, the ring is the minimum for every u up to 1.
-Wynik obejmuje co najmniej trzy grupy po 2d elementów i najwyżej d konfliktów na element, dla każdego d. Hipoteza Buysa, Kanga i Ozekiego to przypadek u = 1 i pozostaje otwarta. Praca pokazuje też przeszkodę na tej drodze: w pewnym układzie 456 grup stosunek do kręgu maleje, gdy u jest bardzo bliskie 1. Jeśli grupy mogą też pozostać puste, każda z małą dodatnią wagą, krąg daje minimum dla każdego u do 1.
-
-<b>Lean:</b> the bound and its case of equality for u up to 1/220, a stability estimate for u up to 1/100, and every u up to 1 if each empty group counts with a weight of at least ud/2. <b>Written proof, not in Lean:</b> the bound up to 18/25 without empty groups, and smaller weights for larger u. <b>Computation:</b> an exact interval computation is part of that proof. <b>Open:</b> every u above 18/25 without empty groups, the conjecture included.
-<b>Lean:</b> oszacowanie z przypadkiem równości dla u do 1/220, oszacowanie stabilności dla u do 1/100 oraz każde u do 1, jeśli każda pusta grupa liczy się z wagą co najmniej ud/2. <b>Dowód na piśmie, nie w Leanie:</b> ograniczenie do 18/25 bez pustych grup oraz mniejsze wagi przy większych u. <b>Obliczenia:</b> częścią tego dowodu jest dokładny rachunek na przedziałach. <b>Otwarte:</b> każde u większe niż 18/25 bez pustych grup, łącznie z hipotezą.
-
-Source 8f0ed37
-Źródło 8f0ed37
-
-The papers on <a>weak conflicts</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>) and on <a>soft conflicts up to strength 18/25</a> are now together in <a>The ring bound for soft conflicts</a>.
-Prace o <a>słabych konfliktach</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>) i o <a>miękkich konfliktach o sile do 18/25</a> są teraz razem w pracy <a>Oszacowanie przez krąg dla miękkich konfliktów</a>.
 
 Source b152969
 Źródło b152969
@@ -1863,12 +1680,6 @@ Jeśli w hipergrafie o krawędziach rozmiaru k każde d wierzchołków należy d
 In a random bipartite graph with a given number of edges, an isolated vertex is essentially the only way to have far fewer perfect matchings than expected. For random matrices of zeros and ones, the leading binary digits of the permanent keep a slow rhythm and have no limiting distribution.
 W losowym grafie dwudzielnym o danej liczbie krawędzi izolowany wierzchołek jest w zasadzie jedynym sposobem, by skojarzeń doskonałych było znacznie mniej niż oczekiwano. Dla losowych macierzy zer i jedynek początkowe cyfry dwójkowe permanentu zachowują powolny rytm i nie mają rozkładu granicznego.
 
-<b>Lean:</b> the coupling lemma in the proof for hypergraphs. <b>Written proof, not in Lean:</b> all theorems. The one for hypergraphs uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend.
-<b>Lean:</b> lemat o sprzężeniu z dowodu dla hipergrafów. <b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. Twierdzenie o hipergrafach korzysta z opublikowanych twierdzeń Kwana, Safaviego i Wanga oraz Kühn, Osthusa i Townsenda.
-
-Source 6e738ad
-Źródło 6e738ad
-
 @Constant lists leave the fewest power-free words
 Stałe listy zostawiają najmniej słów bez powtórzeń
 
@@ -1952,9 +1763,6 @@ Hiperdrzewo z trójkątów jest zapadalne, jeśli można je rozebrać, za każdy
 
 The paper answers further questions of Linial and Peled. You can reach every collapsible hypertree made of triangles from every other one by exchanging one triangle at a time. If you go through all triangles in any order and accept those that keep the family collapsible, you end up with almost the maximum. In dimension three and higher some orders lose a fixed share. For trees made of faces of a cube the chance of collapse is exponentially small from dimension three on, but for squares it falls more slowly.
 Praca odpowiada też na inne pytania Liniala i Peleda. Od każdego hiperdrzewa zapadalnego z trójkątów można dojść do każdego innego, wymieniając po jednym trójkącie. Gdy przejrzy się wszystkie trójkąty w dowolnej kolejności i przyjmie te, z którymi rodzina pozostaje zapadalna, wychodzi prawie maksimum. W wymiarze trzy i wyższych niektóre kolejności tracą stały ułamek. Dla drzew ze ścian kostki szansa zapadnięcia jest wykładniczo mała od wymiaru trzy, ale dla kwadratów maleje wolniej.
-
-<b>Lean:</b> the exponentially small probability in every fixed dimension d ≥ 2, a conjecture of Linial and Peled, the bound c ≤ 0.797, the exchanges for triangles and the answer for triangles in any order. <b>Written proofs, not in Lean:</b> the other theorems, among them the existence of the constant and the results on cubes. <b>Open:</b> the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly.
-<b>Lean:</b> wykładniczo małe prawdopodobieństwo w każdym ustalonym wymiarze d ≥ 2, czyli hipoteza Liniala i Peleda, ograniczenie c ≤ 0,797, wymiany dla trójkątów i wynik dla trójkątów w dowolnej kolejności. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe twierdzenia, w tym istnienie stałej i wyniki o kostkach. <b>Otwarte:</b> dokładna wartość stałej, wymiany w wymiarze trzy i wyższych przy więcej niż d + 3 punktach oraz to, czy losowe wymiany szybko mieszają.
 
 @Torsion and finite coefficients in sparse random complexes
 Torsja i współczynniki skończone w rzadkich kompleksach losowych
@@ -2132,3 +1940,93 @@ Cztery prace są teraz razem w pracy <a>Ile pamięci potrzebuje ciąg jednozale�
 
 Four papers are now together in <a>How often is a descent statistic odd?</a> They treat <a>odd descent sets</a>, <a>two cyclotomic factors</a>, <a>the Euler parity of induced subcomplexes</a> and <a>even totals in two rows</a>.
 Cztery prace są teraz razem w pracy <a>Jak często statystyka spadków jest nieparzysta?</a> Dotyczą one <a>nieparzystych zbiorów spadków</a>, <a>dwóch czynników cyklotomicznych</a>, <a>parzystości charakterystyki Eulera podkompleksów indukowanych</a> i <a>parzystych sum w dwóch wierszach</a>.
+
+@The ring minimizes weighted sums
+Krąg minimalizuje sumy ważone
+
+Take one item from each group of 2d. Each item clashes with at most d others, and every clash multiplies the weight of a choice by 1 − u. When is the total weight of all choices smallest for the ring, in which each group clashes with its two neighbours? For three or more groups this holds for every u up to 0.72, and for larger u if groups may stay empty with a small weight.
+Z każdej grupy 2d elementów wybieramy jeden. Każdy element koliduje z co najwyżej d innymi, a każda kolizja mnoży wagę wyboru przez 1 − u. Kiedy łączna waga wszystkich wyborów jest najmniejsza dla kręgu, w którym każda grupa koliduje z dwiema sąsiednimi? Dla co najmniej trzech grup zachodzi to dla każdego u do 0,72, a dla większych u wtedy, gdy grupy mogą z małą wagą pozostać puste.
+
+For forbidden clashes the ring also has the fewest choices that use exactly k groups, for every k from 3 to about 0.407 n and for k = 6. The bounds come with estimates of how far a system is from the ring. The conjecture of Buys, Kang and Ozeki is the case u = 1 without empty groups. It stays open.
+Dla zakazanych kolizji krąg ma też najmniej wyborów używających dokładnie k grup, dla każdego k od 3 do około 0,407 n oraz dla k = 6. Szacujemy też, jak bardzo układ różni się od kręgu. Hipoteza Buysa, Kanga i Ozekiego to przypadek u = 1 bez pustych grup. Pozostaje otwarta.
+
+<b>Written proofs</b> with exact interval computations. <b>Lean</b> has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups.
+<b>Dowody na piśmie</b> z dokładnymi obliczeniami przedziałowymi. <b>Lean</b> ma to oszacowanie dla każdego u, gdy puste grupy mają wagę co najmniej ud/2, dla zakazanych kolizji, gdy puste grupy mają wagę co najmniej d/3,0708, dla u do 1/220 bez pustych grup, dla k = 3 oraz dla k = 4 przy co najmniej pięciu grupach.
+
+Source c929e13
+Źródło c929e13
+
+Lean for forbidden clashes
+Lean dla zakazanych kolizji
+
+Lean for k groups
+Lean dla k grup
+
+@Independent choices with load one half
+Niezależne wybory przy obciążeniu jedna druga
+
+Make n random choices independently. If for every possible outcome of each choice the probabilities of a conflict with the others add up to at most 1/2, then there is no conflict at all with probability at least 1/9.42ⁿ. If more than 1/2 is allowed, a conflict can be certain.
+Dokonujemy niezależnie n losowych wyborów. Jeśli dla każdego wyboru i każdego jego możliwego wyniku suma prawdopodobieństw konfliktu z pozostałymi wyborami nie przekracza 1/2, to z prawdopodobieństwem co najmniej 1/9,42ⁿ nie ma żadnego konfliktu. Jeśli dopuścimy więcej niż 1/2, konflikt może być pewny.
+
+The conjectured bound is 1/2ⁿ⁻¹. It holds for at most seven choices, and for any number if no single conflict is likely. If only the averages are bounded, by 1/4, the bound is 0.82ⁿ. On a cycle the probability is at least the product of the chances of the single choices, if every link has conflict probability at most 12/49 or if no two neighbours can both have conflicts on two sides. Consequences for list colourings and rainbow matchings are included.
+Hipoteza mówi o 1/2ⁿ⁻¹. To oszacowanie zachodzi dla co najwyżej siedmiu wyborów, a dla dowolnej ich liczby wtedy, gdy żaden pojedynczy konflikt nie jest prawdopodobny. Gdy tylko średnie są ograniczone, i to liczbą 1/4, prawdopodobieństwo wynosi co najmniej 0,82ⁿ. Na cyklu jest ono co najmniej iloczynem szans pojedynczych wyborów, jeśli na każdej krawędzi prawdopodobieństwo konfliktu nie przekracza 12/49 albo jeśli żadne dwa sąsiednie wybory nie mogą mieć konfliktów po obu stronach. Praca zawiera też wnioski o kolorowaniach z list i tęczowych skojarzeniach.
+
+<b>Lean:</b> the main theorem, the bounds for at most seven choices and for unlikely conflicts, the bounds for lists and matchings, and the limits beyond which the main theorem fails. For cycles Lean proves the first case from inequalities for rows and paths. <b>Written proofs, not in Lean:</b> those inequalities, the second case for cycles, the bound 0.82ⁿ and Theorem 6.1.
+<b>Lean:</b> główne twierdzenie, oszacowania dla co najwyżej siedmiu wyborów i dla mało prawdopodobnych konfliktów, oszacowania dla list i skojarzeń oraz granice, poza którymi główne twierdzenie zawodzi. Dla cykli Lean dowodzi pierwszego przypadku na podstawie nierówności dla wierszy i ścieżek. <b>Dowody na piśmie, nie w Leanie:</b> te nierówności, drugi przypadek dla cykli, oszacowanie 0,82ⁿ i twierdzenie 6.1.
+
+@Independent transversals with few agreements
+Wybory bez konfliktów, które rzadko się zgadzają
+
+Take n groups of 2d items. Each item clashes with at most d others. Start with any choice of one item per group without clashes. By changing one group at a time and avoiding clashes throughout, you can reach more than (d/4.71)ⁿ choices. More is true. Among them one can pick a choice at random so that it seldom agrees with any choice fixed in advance.
+Weź n grup po 2d elementów. Każdy element jest w konflikcie z najwyżej d innymi. Zacznij od dowolnego wyboru po jednym elemencie z każdej grupy bez konfliktów. Zmieniając po jednej grupie i cały czas unikając konfliktów, można dojść do ponad (d/4,71)ⁿ wyborów. Prawdą jest więcej. Można spośród nich losować tak, by wynik rzadko zgadzał się z jakimkolwiek wyborem ustalonym z góry.
+
+The best possible number should be 2dⁿ. This conjecture of Buys, Kang and Ozeki stays open. It would follow from a sharp bound on how often two random choices agree, and the paper proves this bound for a class of graphs that is closed under splitting groups. There are better numbers for single d up to 1700, for example 5.449ⁿ for d = 10, and a bound for groups that are a little too small. The results also count colourings from lists and rainbow matchings, and they bound the probability that independent random variables avoid all conflicts.
+Najlepszą możliwą liczbą powinno być 2dⁿ. Ta hipoteza Buysa, Kanga i Ozekiego pozostaje otwarta. Wynikałaby z ostrego oszacowania tego, jak często zgadzają się dwa losowe wybory, a praca dowodzi tego oszacowania dla klasy grafów zamkniętej na dzielenie grup. Dla poszczególnych d do 1700 są lepsze liczby, na przykład 5,449ⁿ dla d = 10, a także oszacowanie dla grup trochę za małych. Wyniki pozwalają też liczyć kolorowania z list i tęczowe skojarzenia oraz szacują prawdopodobieństwo, że niezależne zmienne losowe unikną wszystkich konfliktów.
+
+<b>Lean:</b> the count with 4.71 and the bound on agreements for every weight and every parameter (Theorem 1), and the bound for groups that are too small with a weaker constant. <b>Written proofs, not in Lean:</b> the numbers for single d, the class with the sharp bound, the consequences for colourings, matchings and random variables, and the limit of the method. <b>Computation:</b> the numerical steps and the examples use exact arithmetic. <b>Open:</b> 2dⁿ.
+<b>Lean:</b> liczba ze stałą 4,71 i oszacowanie zgodności dla każdej wagi i każdego parametru (twierdzenie 1) oraz oszacowanie dla za małych grup ze słabszą stałą. <b>Dowody na piśmie, nie w Leanie:</b> liczby dla poszczególnych d, klasa z ostrym oszacowaniem, wnioski o kolorowaniach, skojarzeniach i zmiennych losowych oraz granica metody. <b>Obliczenia:</b> kroki liczbowe i przykłady w arytmetyce dokładnej. <b>Otwarte:</b> 2dⁿ.
+
+Penny Haxell proved that there is always one. For <i>d</i> up to 10 our bound says no more than that theorem. For <i>d</i> below 197, the <a>general bound of Cames van Batenburg, Haxell, Kang and Wdowinski</a> is larger than ours. Ours has the full growth in <i>d</i>, as <i>d</i><sup><i>n</i></sup>, and is better from <i>d</i>~=~197 on. A <a>newer paper</a> has <i>d</i>/4.71 in place of <i>d</i>/10, also checked in Lean.
+Penny Haxell udowodniła, że co najmniej jeden taki wybór zawsze istnieje. Dla <i>d</i> nie większego niż 10 nasze oszacowanie nie mówi nic ponad to twierdzenie. Gdy <i>d</i> jest mniejsze niż 197, większe od naszego jest <a>ogólne oszacowanie, które podali Cames van Batenburg, Haxell, Kang i Wdowinski</a>. Nasze rośnie z <i>d</i> w pełnym tempie, jak <i>d</i><sup><i>n</i></sup>, i jest lepsze od <i>d</i>~=~197. W <a>nowszej pracy</a> jest <i>d</i>/4,71 zamiast <i>d</i>/10, co również sprawdzono w Leanie.
+
+For determinantal processes with the stated spectral representation, the averaged law converges in total variation. With a square-integrable diagonal, a correction using five groups gives error O(1/m) for m candidates. A third rule, which uses the resolvent and the eigenspace at one, has an explicit error bound.
+Dla procesów determinantalnych o opisanej reprezentacji spektralnej uśredniony rozkład jest zbieżny w wariacji całkowitej. Gdy przekątna jest całkowalna z kwadratem, poprawka oparta na pięciu grupach daje błąd O(1/m) dla m kandydatów. Trzecia reguła, która korzysta z rezolwenty i przestrzeni własnej dla wartości jeden, ma jawne oszacowanie błędu.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> counting steps behind the explicit bound, for finite tables. <b>Computation:</b> exact checks in small cases.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Lean:</b> kroki zliczania w dowodzie jawnego oszacowania, dla skończonych tabel. <b>Obliczenia:</b> dokładne sprawdzenia w małych przypadkach.
+
+Source 6cb3495
+Źródło 6cb3495
+
+<b>Lean</b> proves all results of the paper: the criterion, both conjectures of Jandhyala, and the limit 8/9 of the missing fraction divided by n(3/4)ⁿ. It also proves the next term of the expansion, 4/(25φ⁶)·n³(φ²/4)ⁿ with error O(n²(φ²/4)ⁿ), where φ is the golden ratio.
+<b>Lean</b> dowodzi wszystkich wyników pracy: kryterium, obu hipotez Jandhyali i granicy 8/9 dla odsetka brakujących par podzielonego przez n(3/4)ⁿ. Dowodzi też następnego wyrazu rozwinięcia, 4/(25φ⁶)·n³(φ²/4)ⁿ z błędem O(n²(φ²/4)ⁿ), gdzie φ to złota liczba.
+
+Source 87a0c7c
+Źródło 87a0c7c
+
+<b>Lean:</b> the exponentially small probability in every fixed dimension d ≥ 2, a conjecture of Linial and Peled, the bound c ≤ 0.797, the exchanges for triangles and for at most d + 3 points, and the answer for triangles in any order. <b>Written proofs, not in Lean:</b> the other theorems, among them the existence of the constant and the results on cubes. <b>Open:</b> the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly.
+<b>Lean:</b> wykładniczo małe prawdopodobieństwo w każdym ustalonym wymiarze d ≥ 2, czyli hipoteza Liniala i Peleda, ograniczenie c ≤ 0,797, wymiany dla trójkątów oraz przy co najwyżej d + 3 punktach i wynik dla trójkątów w dowolnej kolejności. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe twierdzenia, w tym istnienie stałej i wyniki o kostkach. <b>Otwarte:</b> dokładna wartość stałej, wymiany w wymiarze trzy i wyższych przy więcej niż d + 3 punktach oraz to, czy losowe wymiany szybko mieszają.
+
+Source 675505a
+Źródło 675505a
+
+<b>Lean:</b> the theorem on hypergraphs of large minimum degree, in full and without further assumptions, by a different proof. <b>Written proof, not in Lean:</b> the other theorems, and the shorter proof in the paper, which uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend.
+<b>Lean:</b> twierdzenie o hipergrafach o dużym stopniu minimalnym, w całości i bez dodatkowych założeń, innym dowodem. <b>Dowód na piśmie, nie w Leanie:</b> pozostałe twierdzenia oraz krótszy dowód z pracy, który korzysta z opublikowanych twierdzeń Kwana, Safaviego i Wanga oraz Kühn, Osthusa i Townsenda.
+
+Source 9fc3b24
+Źródło 9fc3b24
+
+From a tenth to more than a fifth
+Od jednej dziesiątej do ponad jednej piątej
+
+Four papers are now together in <a>The ring minimizes weighted sums</a>. They treat <a>weak conflicts</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>), <a>soft conflicts up to strength 18/25</a> (<a>first edition</a>), <a>choices that may skip groups</a> and <a>choices that use a fixed number of groups</a>.
+Cztery prace są teraz razem w pracy <a>Krąg minimalizuje sumy ważone</a>. Dotyczą one <a>słabych konfliktów</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>), <a>miękkich konfliktów o sile do 18/25</a> (<a>pierwsze wydanie</a>), <a>wyborów, które mogą pomijać grupy</a>, i <a>wyborów używających ustalonej liczby grup</a>.
+
+<a>Independent choices with load one half</a> contains the papers <a>Avoiding conflicts up to load one half</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>, <a>Lean</a>) and <a>A product bound for conflicts on a cycle</a>.
+<a>Niezależne wybory przy obciążeniu jedna druga</a> obejmuje prace <a>Unikanie konfliktów przy obciążeniu do jednej drugiej</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>, <a>Palomar</a>, <a>Lean</a>) i <a>Oszacowanie iloczynem dla konfliktów na cyklu</a>.
+
+Three papers are now together in <a>Independent transversals with few agreements</a>. They treat <a>moves with three helpers</a> (<a>first edition</a>), <a>the choice with the fewest agreements</a> and <a>an earlier count with 7.629 in place of 4.71</a>.
+Trzy prace są teraz razem w pracy <a>Wybory bez konfliktów, które rzadko się zgadzają</a>. Dotyczą one <a>zmian z trzema pomocnikami</a> (<a>pierwsze wydanie</a>), <a>wyboru, który zgadza się najrzadziej</a>, i <a>wcześniejszej liczby z 7,629 zamiast 4,71</a>.
+
+The <a>general counting paper</a> gives a tenth of the degree as the base. Version 7 of <a>Avoiding conflicts</a> improved it to a ninth, with 18 in place of 20 in the probability bound. The current papers have <a>4.71</a> in place of 9 and <a>9.42</a> in place of 18.
+<a>Ogólna praca o zliczaniu</a> daje jako podstawę jedną dziesiątą stopnia. Wersja 7 pracy <a>Unikanie konfliktów</a> poprawiła ją do jednej dziewiątej, z 18 zamiast 20 w oszacowaniu prawdopodobieństwa. W obecnych pracach jest <a>4,71</a> zamiast 9 i <a>9,42</a> zamiast 18.

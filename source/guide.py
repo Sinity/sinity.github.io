@@ -237,13 +237,13 @@ def make(base,pl):
         ('weighted','Weight the vertices|Zmień wagi wierzchołków'),('variance-choices','Count independent sets|Policz zbiory niezależne'),('threshold','Compare cycle covers|Porównaj pokrycia cyklami'),('gain','Compare counting bounds|Porównaj dolne ograniczenia'),('extend','Count extensions|Policz rozszerzenia'),('partition','Skip some rows|Pomiń część wierszy')]
     top+='<div id="experiments">'+det(L(f'All {len(experiments)} experiments',f'Wszystkie eksperymenty ({len(experiments)})'),'<div class="exlist">'+''.join(a('#'+k,f'<i>{i+1:02}</i> {T(title)}') for i,(k,title) in enumerate(experiments))+'</div>')+'</div></section>'
     highlights=[
-        ('helper-bounds','Full choices|Pełne wybory','The general lower bound is now (d/4.71)ⁿ, proved in Lean. The conjectured 2dⁿ remains open.|Ogólna dolna granica wynosi teraz (d/4,71)ⁿ i ma dowód w Leanie. Hipoteza 2dⁿ pozostaje otwarta.'),
+        ('few-agreements','Full choices|Pełne wybory','The general lower bound is now (d/4.71)ⁿ, proved in Lean. The conjectured 2dⁿ remains open.|Ogólna dolna granica wynosi teraz (d/4,71)ⁿ i ma dowód w Leanie. Hipoteza 2dⁿ pozostaje otwarta.'),
         ('covers','Random triangles|Losowe trójkąty','Random triangles that cover every edge almost never form a hypertree. This answers a question of Gil Kalai from 2008.|Losowe trójkąty, które pokrywają każdą krawędź, prawie nigdy nie tworzą hiperdrzewa. To odpowiedź na pytanie Gila Kalaia z 2008 roku.'),
-        ('one-law','One rule for all groups|Jedna reguła dla wszystkich grup','One random rule controls the agreements in every set of groups at once. New cases with a proof in Lean: cacti for d = 2, and bounded blocks of forests with thin links.|Jedna losowa reguła kontroluje zgodność we wszystkich zbiorach grup naraz. Nowe przypadki z dowodem w Leanie: kaktusy dla d = 2 oraz ograniczone bloki lasów z cienkimi połączeniami.'),
+        ('perfect-matchings','Perfect matchings|Skojarzenia doskonałe','A hypergraph in which all small sets of points have many edges has at least about as many perfect matchings as a random one. Lean now proves this in full.|Hipergraf, w którym wszystkie małe zbiory punktów mają wiele krawędzi, ma co najmniej mniej więcej tyle skojarzeń doskonałych co losowy. Lean dowodzi tego teraz w całości.'),
         ('hard-core','Marks without neighbours|Punkty bez sąsiadów','If groups of sites more than 2 apart are independent, the largest share of marked sites lies between 0.361275 and 0.3615. Holroyd and Liggett had asked whether it is 1/3.|Jeśli grupy miejsc odległe o więcej niż 2 są niezależne, największy udział zaznaczonych miejsc leży między 0,361275 a 0,3615. Holroyd i Liggett pytali, czy wynosi 1/3.'),
     ]
     news=''.join(a('#'+k,'<strong>'+T(h)+' ↗</strong><span>'+T(t)+'</span>') for k,h,t in highlights)
-    top+='<section id="recent"><div class="subhead"><h2>'+L('New results','Nowe wyniki')+'</h2>'+label(L('28 December 2026','28 grudnia 2026'))+'</div><div class="news">'+news+'</div></section>'
+    top+='<section id="recent"><div class="subhead"><h2>'+L('New results','Nowe wyniki')+'</h2>'+label(L('29 December 2026','29 grudnia 2026'))+'</div><div class="news">'+news+'</div></section>'
     series=[r.split('|') for r in (ROOT/'source/collections.txt').read_text().splitlines() if r]
     members=[s for _,_,ss,_,_ in series for s in ss.split()]
     assert len(set(members))==len(members) and set(members)==set(records), set(members)^set(records)
@@ -329,7 +329,7 @@ def make(base,pl):
         if any('Lean' in t and ('github.com' in h or '.lean' in h) for h,t in links(body)):
             badge=f'<span class="coverage {level}">{badges[level]}</span>'
             if level=='complete':
-                badge+=a(root+audits[slug]['audit'],L('Claim audit','Zakres audytu'))
+                badge+=' '+a(root+audits[slug]['audit'],L('Claim audit','Zakres audytu'))
             body=body.replace('</h3>','</h3>'+badge,1)
         body=body.replace('</h3>','</h3><p class="fine">'+proof_labels[proof_scope(slug)]+'</p>',1)
         sections=contents(pdf)

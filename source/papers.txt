@@ -148,3 +148,6 @@ hard-core determinantal-entropy hard-core/hard-core.pdf
 continuity determinantal-entropy continuity/continuity.pdf
 one-dependent-memory determinantal-entropy one-dependent/one-dependent.pdf
 descent-parity odd-upper-counts descent-parity/descent-parity.pdf
+ring-sums independent-transversals paper/ring-sums.pdf
+half-load independent-transversals paper/half-load.pdf
+few-agreements independent-transversals paper/few-agreements.pdf

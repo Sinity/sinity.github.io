@@ -55,8 +55,8 @@ From probability to a count
 Od prawdopodobieństwa do liczby wyborów
 (2d)ⁿ · 20⁻ⁿ = (d/10)ⁿ
 (2d)ⁿ · 20⁻ⁿ = (d/10)ⁿ
-Choose independently and uniformly in each row. Every complete choice has the same probability. A lower bound on the chance of avoiding all conflicts therefore gives a counting bound by multiplication. The improvement from 20 to 18 is recorded in <a href="#one-half">the later paper</a>.
-Losuj niezależnie i jednostajnie w każdym wierszu. Każdy pełny wybór ma to samo prawdopodobieństwo. Mnożenie przekształca więc dolne ograniczenie szansy uniknięcia konfliktów w ograniczenie liczby wyborów. Poprawę z 20 do 18 opisuje <a href="#one-half">późniejsza praca</a>.
+Choose independently and uniformly in each row. Every complete choice has the same probability. A lower bound on the chance of avoiding all conflicts therefore gives a counting bound by multiplication. A <a href="#half-load">later paper</a> improves 20 to 9.42.
+Losuj niezależnie i jednostajnie w każdym wierszu. Każdy pełny wybór ma to samo prawdopodobieństwo. Mnożenie przekształca więc dolne ograniczenie szansy uniknięcia konfliktów w ograniczenie liczby wyborów. <a href="#half-load">Późniejsza praca</a> poprawia 20 na 9,42.
 
 degree-two
 An extremal example
@@ -102,7 +102,7 @@ Załóżmy, że w konkretnym losowaniu dokładnie C wierszy nie uczestniczy w ko
 Inspecting all but one row catches every conflict, because a conflict has two ends. This explains why the far end of the sequence recovers the full counting conjecture.
 Sprawdzenie wszystkich wierszy poza jednym wykrywa każdy konflikt, bo ma on dwa końce. Dlatego koniec tego ciągu odpowiada pełnej hipotezie o liczbie wyborów.
 
-soft-ring
+ring-sums
 Two terms from one ring
 Dwa składniki z jednego kręgu
 W(u) = (1 + s)<sup>n</sup> + (1 − s)<sup>n</sup> &nbsp; · &nbsp; s = √(1 − u)
@@ -113,14 +113,18 @@ The proof removes the groups one at a time and follows how the total weight chan
 Dowód usuwa grupy po jednej i śledzi zmiany łącznej wagi. Końcową nierówność sprawdza komputer w dokładnej arytmetyce przedziałowej, małymi krokami po u.
 Lean covers an interval near zero, and the written proof reaches 0.72. Continuing all the way to one would settle the conjecture.
 Lean obejmuje przedział blisko zera, a dowód na piśmie sięga 0,72. Dojście aż do jedynki rozstrzygnęłoby hipotezę.
+How many choices in the ring use exactly k groups? The answer is 2n / (2n − k) · C(2n − k, k) · dᵏ. Going around the ring you meet 2n halves of d items. Two neighbouring halves belong to the same group or clash, so you cannot use both. The formula counts the ways to pick k halves with no two next to each other. For n = 3, k = 3 and d = 1 it gives 2.
+Ile wyborów w kręgu używa dokładnie k grup? Odpowiedź to 2n / (2n − k) · C(2n − k, k) · dᵏ. Idąc wokół kręgu, mijasz 2n połówek po d elementów. Dwie sąsiednie połówki należą do tej samej grupy albo są w konflikcie, więc nie można użyć obu. Wzór zlicza sposoby wyboru k połówek tak, by żadne dwie nie leżały obok siebie. Dla n = 3, k = 3 i d = 1 daje 2.
 
-one-half
+half-load
 The bound at each label
 Ograniczenie dla każdej etykiety
-d / (2d) = ½ &nbsp; · &nbsp; (2d)ⁿ · 18⁻ⁿ = (d/9)ⁿ
-d / (2d) = ½ &nbsp; · &nbsp; (2d)ⁿ · 18⁻ⁿ = (d/9)ⁿ
+d / (2d) = ½ &nbsp; · &nbsp; (2d)ⁿ · 9.42⁻ⁿ = (d/4.71)ⁿ
+d / (2d) = ½ &nbsp; · &nbsp; (2d)ⁿ · 9,42⁻ⁿ = (d/4,71)ⁿ
 Condition on one label. Each conflicting label has probability 1/(2d) under uniform choice in its own row. Summing at most d of these terms gives the half-load hypothesis. This application uses a bound for every possible label.
 Ustal jedną etykietę. Każda skonfliktowana z nią etykieta ma prawdopodobieństwo 1/(2d) przy jednostajnym losowaniu w swoim wierszu. Suma co najwyżej d takich składników daje warunek obciążenia połową. Ograniczenie musi zachodzić dla każdej możliwej etykiety.
+On a cycle the bound is a product. In the square, each diagonal joins a site with red probability 1/4 to one with probability 1/8. Both ends avoid red with probability 21/32. There is no conflict if at least one diagonal has no red, which has probability 2 × 21/32 − (21/32)² = 903/1024. Each red site sees a red neighbour with probability 11/32, so the product is (117/128 × 245/256)², about 0.765.
+Na cyklu oszacowanie jest iloczynem. Na każdej przekątnej kwadratu prawdopodobieństwo czerwieni wynosi 1/4 na jednym końcu i 1/8 na drugim. Z prawdopodobieństwem 21/32 żaden z końców nie jest czerwony. Konfliktu nie ma, gdy co najmniej jedna przekątna jest bez czerwieni, a szansa na to wynosi 2 × 21/32 − (21/32)² = 903/1024. Każde czerwone pole ma czerwonego sąsiada z prawdopodobieństwem 11/32, więc iloczyn wynosi (117/128 × 245/256)², czyli około 0,765.
 
 odd-upper-sets
 Normalize by the number of subsets
@@ -226,26 +230,6 @@ Wybór bez konfliktów w kręgu korzysta w każdej grupie z tej samej połowy. P
 For a forest of groups the proof adds one group at a time. It counts every item of the new group that extends some surviving choice. Following a single surviving choice would lose too much.
 Dla lasu grup dowód dodaje grupy po jednej. Liczy wszystkie elementy nowej grupy, które przedłużają jakiś ocalały wybór. Śledzenie tylko jednego ocalałego wyboru dawałoby za mało.
 
-energy-transversals
-A target that is hard to hit
-Cel, w który trudno trafić
-V(σ) = E (1 + dt)<sup>a(σ,τ)</sup> &nbsp; · &nbsp; a = number of agreements
-V(σ) = E (1 + dt)<sup>a(σ,τ)</sup> &nbsp; · &nbsp; a = liczba zgodności
-Draw a legal choice τ at random and let σ be the legal choice for which V is smallest. This σ agrees with τ as rarely as possible. Every legal change of σ then makes V larger or keeps it equal. That is a strong condition, and it can be used for one, two or three rows at a time.
-Wylosuj poprawny wybór τ i niech σ będzie poprawnym wyborem o najmniejszej wartości V. Taki σ zgadza się z τ możliwie rzadko. Każda poprawna zmiana σ zwiększa V albo go nie zmienia. To mocny warunek, który można wykorzystać dla jednego, dwóch lub trzech wierszy naraz.
-As t grows, V is dominated by the event that τ equals σ. Its probability is one divided by the number of legal choices. So an upper bound for the smallest V at large t gives a lower bound for the count.
-Gdy t rośnie, o wartości V decyduje zdarzenie, że τ jest równe σ. Jego prawdopodobieństwo to jeden przez liczbę poprawnych wyborów. Górne oszacowanie najmniejszego V przy dużym t daje więc dolne oszacowanie liczby wyborów.
-
-more-transversals
-A gain in the exponential base
-Poprawa podstawy potęgi
-(d / 7.629)ⁿ ÷ (d / 9)ⁿ = (9 / 7.629)ⁿ
-(d / 7,629)ⁿ ÷ (d / 9)ⁿ = (9 / 7,629)ⁿ
-At fixed degree the ratio grows by about 18 percent with each added row. This is a comparison of two lower bounds on the same count. It makes no prediction about how many selections a particular graph actually has.
-Przy ustalonym stopniu iloraz rośnie o około 18 procent z każdym dodatkowym wierszem. To porównanie dwóch dolnych ograniczeń tej samej liczby. Nie przewiduje ono liczby wyborów w konkretnym grafie.
-The component statement means the bound survives even when you start from one legal choice and can change just one row at a time, keeping every intermediate choice legal. A large number of possible choices need not make all of them reachable from the same starting point.
-Wynik dla składowej obowiązuje nawet wtedy, gdy zaczynasz od jednego poprawnego wyboru i zmieniasz po jednym wierszu, zachowując poprawność na każdym kroku. Duża liczba możliwych wyborów nie gwarantuje, że wszystkie są osiągalne z tego samego punktu.
-
 fluctuations
 Fluctuations beyond size
 Wahania inne niż zmiany liczebności
@@ -257,16 +241,6 @@ The variance changes from 2/5 to 6/5. Both are above the same floor, 41/144. Why
 Wariancja rośnie z 2/5 do 6/5. Obie wartości przekraczają wspólną dolną granicę 41/144. Dlaczego możemy liczyć pokryte wierzchołki? Wierzchołek, który można dodać, nie ma wybranego sąsiada, więc zbiór pokrytych wierzchołków powiększy się co najmniej o niego samego.
 Now score matchings. Give each side of a square one point. There are two perfect matchings and two edges to remove from each. Each of the four remaining single edges scores one point below perfection.
 Teraz punkty za skojarzenia. Przyznaj każdemu bokowi kwadratu jeden punkt. Są dwa skojarzenia doskonałe i z każdego można usunąć jedną z dwóch krawędzi. Każdej z czterech pojedynczych krawędzi brakuje jednego punktu do wyniku skojarzenia doskonałego.
-
-partial-transversals
-When a nearly empty row is compatible with a large total
-Jak prawie pusty wiersz może współistnieć z dużą sumą wag
-Q₃(t) = 1 + 6t + 9t² + 2t³
-Q₃(t) = 1 + 6t + 9t² + 2t³
-Take the three rows in the diagram, with d = 1. There is one empty choice and there are six singletons. Each pair of rows allows three of the four possible pairs. Filling all three rows forces the same direction around the ring, leaving just two choices.
-Weź trzy wiersze z rysunku, gdzie d = 1. Jest jeden wybór pusty i sześć jednoelementowych. Każda para wierszy dopuszcza trzy z czterech możliwych par. Wypełnienie wszystkich trzech wierszy wymusza ten sam kierunek wokół pierścienia, więc zostają tylko dwa wybory.
-At t = 1 this gives 18 choices. A large value of t puts more weight on larger choices. To isolate the count with no skipped rows, one would need control of the leading coefficient. A comparison on a bounded interval alone cannot do that.
-Przy t = 1 otrzymujemy 18 wyborów. Duże t mocniej premiuje większe wybory. Aby wyodrębnić liczbę wyborów bez pominiętych wierszy, trzeba kontrolować współczynnik wiodący. Samo porównanie na ograniczonym przedziale do tego nie wystarcza.
 
 perfect-matchings
 As few as chance would give
@@ -289,16 +263,6 @@ The sum runs over all colourings f, the first product over the edges and the sec
 Suma obejmuje wszystkie kolorowania f, pierwszy iloczyn krawędzie, a drugi wierzchołki. Wagi H są antyferromagnetyczne, jeśli ich macierz ma najwyżej jedną dodatnią wartość własną. Wielomiany lorentzowskie spełniają ten sam warunek dla drugich pochodnych na każdym etapie różniczkowania.
 The proof chooses the weights as products of vectors in a space with one time direction. Moving two of the vectors apart tests one edge at a time. If the ends of an edge have different numbers of neighbours, the test fails.
 W dowodzie wagi są iloczynami wektorów w przestrzeni z jednym kierunkiem czasowym. Rozsuwanie dwóch wektorów sprawdza po jednej krawędzi. Jeśli końce krawędzi mają różną liczbę sąsiadów, warunek się załamuje.
-
-partial-counts
-A formula for the ring
-Wzór dla kręgu
-R(n, k) = 2n / (2n − k) · C(2n − k, k) · dᵏ
-R(n, k) = 2n / (2n − k) · C(2n − k, k) · dᵏ
-Going around the ring you meet 2n halves of d items. Two neighbouring halves belong to the same group or clash, so you cannot use both. The formula counts the ways to pick k halves with no two next to each other. For n = 3, k = 3 and d = 1 it gives 2.
-Idąc wokół kręgu, mijasz 2n połówek po d elementów. Dwie sąsiednie połówki należą do tej samej grupy albo są w konflikcie, więc nie można użyć obu. Wzór zlicza sposoby wyboru k połówek tak, by żadne dwie nie leżały obok siebie. Dla n = 3, k = 3 i d = 1 daje 2.
-All systems have the same number of choices from one group and the ring has the fewest from two. For larger k the proof writes the count as an integral over a circle and compares the two integrands. This works as long as k is not too large compared with n.
-Wszystkie układy mają tyle samo wyborów z jednej grupy, a krąg ma najmniej wyborów z dwóch. Dla większych k dowód zapisuje liczbę wyborów jako całkę po okręgu i porównuje funkcje podcałkowe. Działa to, dopóki k nie jest zbyt duże w stosunku do n.
 
 pairs-entropy
 Look at two bits at a time
@@ -474,13 +438,15 @@ Prześledźmy biały zygzak na każdym pasku. Wartość przypisana pierwszej ski
 The strips give the three sides of the extra triangle the same value in cyclic order. Its boundary imposes the equation x + x + x = 0. Longer systems of equations use repeated addition to obtain other orders.
 Dzięki paskom trzy boki dodatkowego trójkąta, czytane wzdłuż jego obwodu, mają jednakową wartość. Brzeg trójkąta narzuca równanie x + x + x = 0. Dłuższe układy równań pozwalają przez wielokrotne dodawanie uzyskać inne rzędy.
 
-helper-bounds
-How much does one change cost?
-Ile kosztuje jedna zmiana?
-(6.455/4.71)ⁿ
-(6,455/4,71)ⁿ
-This is the factor gained over the agreement method. Each extra group multiplies the gain by about 1.37.
-Tyle razy wzrasta oszacowanie z metody zgodności. Każda kolejna grupa zwiększa ten mnożnik około 1,37 raza.
+few-agreements
+A target that is hard to hit
+Cel, w który trudno trafić
+V(σ) = E (1 + dt)<sup>a(σ,τ)</sup> &nbsp; · &nbsp; a = number of agreements
+V(σ) = E (1 + dt)<sup>a(σ,τ)</sup> &nbsp; · &nbsp; a = liczba zgodności
+Draw a legal choice τ at random and let σ be the legal choice for which V is smallest. This σ agrees with τ as rarely as possible. Every legal change of σ then makes V larger or keeps it equal. That is a strong condition, and it can be used for one, two or three rows at a time.
+Wylosuj poprawny wybór τ i niech σ będzie poprawnym wyborem o najmniejszej wartości V. Taki σ zgadza się z τ możliwie rzadko. Każda poprawna zmiana σ zwiększa V albo go nie zmienia. To mocny warunek, który można wykorzystać dla jednego, dwóch lub trzech wierszy naraz.
+As t grows, V is dominated by the event that τ equals σ. Its probability is one divided by the number of legal choices. So an upper bound for the smallest V at large t gives a lower bound for the count.
+Gdy t rośnie, o wartości V decyduje zdarzenie, że τ jest równe σ. Jego prawdopodobieństwo to jeden przez liczbę poprawnych wyborów. Górne oszacowanie najmniejszego V przy dużym t daje więc dolne oszacowanie liczby wyborów.
 A blocked item may need several helpers before it can enter. A random order of the items gives a good start. Changes with up to three helpers, and then with two, control how often the choices agree with a fixed one.
 Zanim wybierzemy zablokowany element, możemy potrzebować kilku pomocników. Dobry początek daje losowa kolejność elementów. Zmiany z najwyżej trzema pomocnikami, a potem z dwoma, kontrolują, jak często wybory zgadzają się z ustalonym.
 
@@ -539,16 +505,6 @@ Score every site by the extra log loss from using only the last w bits instead o
 Dla każdego miejsca mierzymy dodatkową stratę logarytmiczną, gdy znamy tylko ostatnie w bitów zamiast całej przeszłości. W tym zakresie największa średnia strata na skończonym przedziale jest rzędu b²/w².
 One well-chosen site can keep a long memory. Packing many such sites into a short interval is harder. The lower examples allow the kernel to vary along the line.
 Jedno dobrze wybrane miejsce może długo zachowywać pamięć. Trudniej zmieścić wiele takich miejsc na krótkim przedziale. W przykładach dających dolną granicę jądro może się zmieniać wzdłuż prostej.
-
-unequal-cycle-links
-A square with unequal risks
-Kwadrat z różnymi prawdopodobieństwami konfliktu
-2 × 21/32 − (21/32)² = 903/1024
-2 × 21/32 − (21/32)² = 903/1024
-In the square, each diagonal joins a site with red probability 1/4 to one with probability 1/8. Both ends avoid red with probability 21/32.
-Na każdej przekątnej kwadratu prawdopodobieństwo czerwieni wynosi 1/4 na jednym końcu i 1/8 na drugim. Z prawdopodobieństwem 21/32 żaden z końców nie jest czerwony.
-No conflict means at least one diagonal has no red. Subtract the overlap once. Each red site sees a red neighbour with probability 11/32, so the product bound is (117/128 × 245/256)², about 0.765.
-Konfliktu nie ma, gdy co najmniej jedna przekątna jest bez czerwieni. Część wspólną odejmujemy raz. Każde czerwone pole ma czerwonego sąsiada z prawdopodobieństwem 11/32, więc dolne oszacowanie wynosi (117/128 × 245/256)², czyli około 0,765.
 
 rainbow
 Six colours fall short

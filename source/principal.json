@@ -19,16 +19,6 @@
     "level": "component",
     "evidence": "Lean checks the final sum for subdivisions given the partition, the deletion estimates and the budget bound. The proofs of those inputs and the cactus results are written. Computation covers finitely many cases for the first class. The inequality remains open for all cacti and for general systems."
   },
-  "helper-bounds": {
-    "sha256": "38cdc7dd4b6410c60ab8dc52852699c8b70849fae91aa4f5f24adf59bdba0874",
-    "level": "main-proved",
-    "evidence": "Lean: the bound for every closed family and for all choices. Written proof, not in Lean: the version with weights. Open: the conjectured count 2dⁿ."
-  },
-  "energy-transversals": {
-    "sha256": "ccc32d89423e04133de160a5912ffe6c081e8a613d50c92c32f8f0b41a884c7b",
-    "level": "component",
-    "evidence": "Lean: for every component the count with divisor 6.5, and larger bases for single degrees (5.02 for d = 10 and 34 for d = 100). Also Theorem 2, which is the main inequality behind them, and parts of a supplement on two independent samples. Written proofs, not in Lean: the count with divisor 6.455 and the other new results. Computation: the numerical steps and a five-row example use exact arithmetic."
-  },
   "johnson": {
     "sha256": "597051e17ce09dd933aa3d46cc539a2fbb5dfb6b7d852ff520ac845980e500ea",
     "level": "written",
@@ -39,15 +29,10 @@
     "level": "written",
     "evidence": "The proof uses 164 exact checks. Direct enumeration agrees on 988 trees through order twelve. No Lean proof."
   },
-  "unequal-cycle-links": {
-    "sha256": "c1516782dd7873b5c006c730075f324b5ef6971368fff7762e618e95107dd65f",
-    "level": "conditional",
-    "evidence": "Lean proves the product bound from inequalities for rows and paths. A written argument derives those inequalities from the random choices."
-  },
   "pairs": {
-    "sha256": "883512f3294909787a7673a6ef6bbbb92a819ae271a49e6e54821f61c0f1f653",
+    "sha256": "a623838ee8fa9a10f3268669a86fad4def0d61914a6cd764b140a40755a8ce61",
     "level": "main-proved",
-    "evidence": "Lean proves both conjectures for permutations and their inverses. It verifies the criterion in both directions and bounds the normalized missing fraction between 2/27 and 8 for all sufficiently large n. The limit 8/9 and the sharper expansion have written proofs."
+    "evidence": "Lean proves all results of the paper: the criterion, both conjectures of Jandhyala, and the limit 8/9 of the missing fraction divided by n(3/4)ⁿ. It also proves the next term of the expansion, 4/(25φ⁶)·n³(φ²/4)ⁿ with error O(n²(φ²/4)ⁿ), where φ is the golden ratio."
   },
   "rainbow": {
     "sha256": "60b90d0a4781f5c5e6b34298574be0f683a0edfd9a2e71e7384da1faef6ce5aa",
@@ -75,9 +60,9 @@
     "evidence": "Written proof. Exact calculations cover all pairs of ranks for three points with constant weight on the unit interval. No Lean proof of this classification."
   },
   "pool": {
-    "sha256": "e9ee7132f2c510db78db7ab780e98aacc894bb0a904841796d695bc27bf6ad1a",
-    "level": "written",
-    "evidence": "Written proofs. A separate explicit bound assumes access to the resolvent and the eigenspace at one. No Lean proof."
+    "sha256": "e1642131e2ece8976184a86217fef5405a7203d8496663aebc4e0dd503aa7263",
+    "level": "component",
+    "evidence": "Written proofs, not in Lean: all theorems. Lean: counting steps behind the explicit bound, for finite tables. Computation: exact checks in small cases."
   },
   "races": {
     "sha256": "f0c27c6b600c030a25b9a2d528ccae4bf2687e16489935d5299dd7ccd25d2e33",
@@ -98,11 +83,6 @@
     "sha256": "e543e9acc1432d37c9e0da98ff4796b10d4657a812e4a07b690f1f9908ef4179",
     "level": "main-proved",
     "evidence": "Lean: equal steps, claw-free graphs, the corrected bound, the size, the mean, the partition function and the two largest sizes, with all cases of equality. Written proof, not in Lean: the exact ratio two, with an integer interval computation, and matchings with one edge missing."
-  },
-  "soft-ring": {
-    "sha256": "52c7ce51eb7d0d6cab02153c7ff2811c1276a98a991652c4a2584f070c0cd8f9",
-    "level": "component",
-    "evidence": "Lean: the bound and its case of equality for u up to 1/220, a stability estimate for u up to 1/100, and every u up to 1 if each empty group counts with a weight of at least ud/2. Written proof, not in Lean: the bound up to 18/25 without empty groups, and smaller weights for larger u. Computation: an exact interval computation is part of that proof. Open: every u above 18/25 without empty groups, the conjecture included."
   },
   "edits": {
     "sha256": "de60e0bd2f724105ab9993048173702e0d253b47205309f8d1c4e296616a4c70",
@@ -145,9 +125,9 @@
     "evidence": "Lean: the theorem for families of sets, completely. Written proof, not in Lean: powers of other posets and the stricter count."
   },
   "perfect-matchings": {
-    "sha256": "448c9e6365e0bd108d7b8e023d6eff1b9b35b3f35269fed61c1b08ce4cfeeea8",
-    "level": "component",
-    "evidence": "Lean: the coupling lemma in the proof for hypergraphs. Written proof, not in Lean: all theorems. The one for hypergraphs uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend."
+    "sha256": "5348e8e3518bce6c6f3b5e0e241058b4ee4ea5d78d06233c45201de07c1711d6",
+    "level": "main-proved",
+    "evidence": "Lean: the theorem on hypergraphs of large minimum degree, in full and without further assumptions, by a different proof. Written proof, not in Lean: the other theorems, and the shorter proof in the paper, which uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend."
   },
   "words-lists": {
     "sha256": "d324051c73f21d3f78333e10fedbb068fa81788a6a24cf7711afdae832f73095",
@@ -185,9 +165,9 @@
     "evidence": "Lean: the lower bound for the number of hypertrees, the finite inequality behind the upper bound, and the rank of the boundary matrix. Written proofs, not in Lean: the upper bound as a limit, the local limits, the forests and the core. Open: the narrow window around the threshold density."
   },
   "collapsible-hypertrees": {
-    "sha256": "21ffe3546329a03b0b0a93058ef0e8769574c2f013bccc7cf8034059c3f51fa4",
+    "sha256": "e40a2299f6691f987a4bf1ebed60c7f4eb6205145065376916a9604f9f900d7e",
     "level": "component",
-    "evidence": "Lean: the exponentially small probability in every fixed dimension d ≥ 2, a conjecture of Linial and Peled, the bound c ≤ 0.797, the exchanges for triangles and the answer for triangles in any order. Written proofs, not in Lean: the other theorems, among them the existence of the constant and the results on cubes. Open: the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly."
+    "evidence": "Lean: the exponentially small probability in every fixed dimension d ≥ 2, a conjecture of Linial and Peled, the bound c ≤ 0.797, the exchanges for triangles and for at most d + 3 points, and the answer for triangles in any order. Written proofs, not in Lean: the other theorems, among them the existence of the constant and the results on cubes. Open: the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly."
   },
   "one-law": {
     "sha256": "16807d3af0b59f523d102507a1c8f6a36fb670be5fbca1fce6d784d35df918b6",
@@ -228,5 +208,20 @@
     "sha256": "c6c145751320526e28b5da2508f815497d5c83372701c10dbd3da6fa58109026",
     "level": "component",
     "evidence": "Lean: the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. Written proofs, not in Lean: all main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs."
+  },
+  "ring-sums": {
+    "sha256": "c2c84a15ced333558d490d80265ab7788e7ab8ef733991197c97d6626d7fc26c",
+    "level": "component",
+    "evidence": "Written proofs with exact interval computations. Lean has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups."
+  },
+  "half-load": {
+    "sha256": "f97a51a2d0d8be02862746ca65620be43d36aab5f8c24c56bdb834371ce34b67",
+    "level": "main-proved",
+    "evidence": "Lean: the main theorem, the bounds for at most seven choices and for unlikely conflicts, the bounds for lists and matchings, and the limits beyond which the main theorem fails. For cycles Lean proves the first case from inequalities for rows and paths. Written proofs, not in Lean: those inequalities, the second case for cycles, the bound 0.82ⁿ and Theorem 6.1."
+  },
+  "few-agreements": {
+    "sha256": "30ddc27cb8e3dba75998618eef0611a27b5d04e5aa485ba1a9ba2ab71aeb6e79",
+    "level": "main-proved",
+    "evidence": "Lean: the count with 4.71 and the bound on agreements for every weight and every parameter (Theorem 1), and the bound for groups that are too small with a weaker constant. Written proofs, not in Lean: the numbers for single d, the class with the sharp bound, the consequences for colourings, matchings and random variables, and the limit of the method. Computation: the numerical steps and the examples use exact arithmetic. Open: 2dⁿ."
   }
 }

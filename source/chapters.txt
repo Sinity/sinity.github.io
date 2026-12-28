@@ -157,8 +157,8 @@ gain
 <strong>Co daje mniejszy mianownik?</strong>
 Compare the three general estimates on a logarithmic scale. Each bar shows the base-ten logarithm of a bound. A difference of one on this scale is a factor of ten. Both the vertical gap and the row count matter.
 Porównaj trzy ogólne oszacowania w skali logarytmicznej. Wykres przedstawia logarytm dziesiętny dolnego ograniczenia. Różnica o jeden oznacza mnożnik dziesięć. Znaczenie ma zarówno odległość między wynikami, jak i liczba wierszy.
-The <a href="#energy-transversals">agreement method</a> gave 6.455 in the denominator. Lean verifies a variant with 6.5. The <a href="#helper-bounds">three-helper argument</a> gives 4.71, also in Lean. The comparison omits improvements for individual degrees.
-W <a href="#energy-transversals">metodzie zgodności</a> mianownik wynosił 6,455. W Leanie sprawdzono wariant z 6,5. <a href="#helper-bounds">Dowód z trzema pomocnikami</a> daje 4,71, także w Leanie. Porównanie pomija ulepszenia dla poszczególnych stopni.
+An earlier version of the <a href="#few-agreements">agreement method</a> gave 6.455 in the denominator. Lean verifies a variant with 6.5. With three helpers the method gives 4.71, also in Lean. The comparison omits improvements for individual degrees.
+We wcześniejszej wersji <a href="#few-agreements">metody zgodności</a> mianownik wynosił 6,455. W Leanie sprawdzono wariant z 6,5. Z trzema pomocnikami metoda daje 4,71, także w Leanie. Porównanie pomija ulepszenia dla poszczególnych stopni.
 
 extend
 <strong>What happens when the size is fixed?</strong>
@@ -175,5 +175,5 @@ Keep two labels per row. Compare a single ring (green) with rows grouped into se
 Zostaw po dwie etykiety w wierszu. Porównaj jeden pierścień (zieleń) z wierszami połączonymi w osobne pary (pomarańcz). W każdej parze prawa etykieta jednego wiersza jest w konflikcie z lewą etykietą drugiego i odwrotnie. Każda etykieta ma jeden konflikt w obu układach.
 Column k gives the number of choices using k rows, multiplied by tᵏ. At t = 1 read off the counts. Move t up to give larger choices more influence. The two horizontal bars add the weights across all columns. The ratio divides the total for pairs by the total for the ring.
 Kolumna k przedstawia liczbę wyborów zajmujących k wierszy pomnożoną przez tᵏ. Przy t = 1 widać same liczebności. Zwiększenie t daje większym wyborom większy wpływ. Dwa poziome paski sumują wagi ze wszystkich kolumn. Iloraz dzieli sumę dla par przez sumę dla pierścienia.
-The <a href="#partial-transversals">proof for general conflicts</a> reaches t = 4.54. You can move past it in this example. The last column alone answers the question about full choices for these two graphs.
-<a href="#partial-transversals">Dowód dla dowolnych konfliktów</a> sięga t = 4,54. W tym przykładzie można przekroczyć tę granicę. Dla tych dwóch grafów wystarczy ostatnia kolumna, aby odpowiedzieć na pytanie o pełne wybory.
+The <a href="#ring-sums">proof for general conflicts</a> reaches t = 4.54. You can move past it in this example. The last column alone answers the question about full choices for these two graphs.
+<a href="#ring-sums">Dowód dla dowolnych konfliktów</a> sięga t = 4,54. W tym przykładzie można przekroczyć tę granicę. Dla tych dwóch grafów wystarczy ostatnia kolumna, aby odpowiedzieć na pytanie o pełne wybory.
