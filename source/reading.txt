@@ -1059,3 +1059,13 @@ Take all k cyclic shifts of a perfect matching between two sets of k points. The
 Weźmy wszystkie k cyklicznych przesunięć skojarzenia doskonałego między dwoma zbiorami po k punktów. Nie mają wspólnych krawędzi, ale razem tworzą pełny graf dwudzielny, który ma k! skojarzeń doskonałych.
 The construction discards every partition that shares a block with another survivor. No mixture of the remaining blocks can give an extra matching.
 W konstrukcji odrzucamy każdy podział, który ma wspólny blok z innym podziałem po filtrowaniu. Z pozostałych bloków nie da się ułożyć dodatkowego skojarzenia.
+
+extraction
+How can a small matrix rule out a kernel?
+Jak mała macierz może wykluczyć istnienie jądra?
+5 × 5
+5 × 5
+Fix all but two selected points. Evaluate their remaining pair density at five choices for each coordinate.
+Ustalamy wszystkie wybrane punkty oprócz dwóch. Dla każdej z dwóch współrzędnych wybieramy pięć wartości i obliczamy gęstość pary.
+A scalar kernel would force this matrix to have rank at most four. The proof finds choices for which all five rows are independent.
+Istnienie skalarnego jądra wymuszałoby rząd macierzy co najwyżej cztery. W dowodzie znajdujemy wartości, dla których wszystkie pięć wierszy jest liniowo niezależnych.

@@ -1614,8 +1614,8 @@ Potnij słowo na kawałki i złóż je w innej kolejności. Jeśli można w ten 
 Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this and gives a formula for large k whose error, before rounding up, tends to zero. For k = 6, 7 and 8 the number is 5 or 6.
 Dębski, Grytczuk, Pawlik, Przybyło i Śleszyńska-Nowak zapytali, czy wystarczy stała nadwyżka. Praca odpowiada na to pytanie i podaje dla dużych k wzór, którego błąd przed zaokrągleniem w górę dąży do zera. Dla k = 6, 7 i 8 liczba ta wynosi 5 lub 6.
 
-<b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound, and four letters are not enough for k ≥ 6. <b>Written proof, not in Lean:</b> the formula, and six letters for k = 6, 7 and 8. <b>Computation:</b> part of the proof for these k. <b>Open:</b> whether five letters are enough for them.
-<b>Lean:</b> żadna stała nadwyżka nie wystarcza (z nieco słabszym dolnym ograniczeniem), a dla k ≥ 6 cztery litery to za mało. <b>Dowód na piśmie, nie w Leanie:</b> wzór oraz sześć liter dla k = 6, 7 i 8. <b>Obliczenia:</b> część dowodu dla tych k. <b>Otwarte:</b> czy wystarcza dla nich pięć liter.
+<b>Lean</b> rules out a constant surplus and proves that the longest avoiding word on four letters has length 15 for every k ≥ 6. The full formula and the six-letter construction for k = 6, 7 and 8 have written proofs with finite checks. Whether five letters suffice for those budgets is open.
+<b>Lean</b> wyklucza stałą nadwyżkę i dowodzi, że dla każdego k ≥ 6 najdłuższe słowo na czterech literach unikające takich tangramów ma długość 15. Pełny wzór i konstrukcja na sześciu literach dla k = 6, 7 i 8 mają dowody pisemne z obliczeniami. Nie wiadomo, czy dla tych wartości wystarczy pięć liter.
 
 Each colour is a letter. Two cuts divide the upper word into three pieces. In another order they give the same word of two letters twice.
 Każdy kolor to litera. Dwa cięcia dzielą górne słowo na trzy kawałki. W innej kolejności dają dwa razy to samo słowo z dwóch liter.
@@ -2726,3 +2726,27 @@ Dowód pisemny. Dokładne obliczenia obejmują 120 małych przykładów filtrowa
 
 Source e14a860
 Źródło e14a860
+
+@Which order statistics preserve a determinantal law?
+Które statystyki pozycyjne zachowują rozkład determinantalny?
+
+Six points in increasing order. The second, fourth and sixth are filled.
+Sześć punktów w porządku rosnącym. Zaznaczono drugi, czwarty i szósty.
+
+Keeping the even ranks of six ordered eigenvalues destroys the determinantal structure in the Gaussian unitary ensemble.
+Zachowanie punktów o parzystych numerach spośród sześciu uporządkowanych wartości własnych w gaussowskim zespole unitarnym niszczy strukturę determinantalną.
+
+Sort N points from an orthogonal polynomial ensemble on an interval and keep a fixed set of ranks. With a continuous positive weight and finite moments through order 2N − 2, the unordered result has a scalar correlation kernel exactly when we keep none, one or all.
+Porządkujemy N punktów z zespołu wielomianów ortogonalnych na przedziale i wybieramy ustalone pozycje. Dla ciągłej dodatniej wagi o skończonych momentach do rzędu 2N − 2 otrzymany zbiór ma skalarne jądro korelacji dokładnie wtedy, gdy zachowujemy zero punktów, jeden albo wszystkie.
+
+Even complex nonsymmetric kernels fail for the other selections. A single rank has a classical formula in terms of the number of points above a threshold.
+Dla pozostałych wyborów nie istnieje nawet zespolone niesymetryczne jądro. Dla jednej pozycji klasyczny wzór wykorzystuje liczbę punktów powyżej progu.
+
+Written proof. Exact calculations cover all pairs of ranks for three points with constant weight on the unit interval. No Lean proof of this classification.
+Dowód pisemny. Dokładne obliczenia obejmują wszystkie pary pozycji dla trzech punktów ze stałą wagą na przedziale jednostkowym. Brak dowodu tej klasyfikacji w Leanie.
+
+Source f9e409d
+Źródło f9e409d
+
+Sharp.lean
+Sharp.lean

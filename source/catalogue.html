@@ -221,6 +221,7 @@
       <li><a href="#sine-variance"><span class="plate sky"><img src="../figures/sine-variance.svg" alt=""></span><span>The discrete sine process maximizes entropy among processes with the same count variances</span></a><span class="pdf"><a href="papers/sine-variance.pdf" aria-label="PDF: The discrete sine process maximizes entropy among processes with the same count variances">PDF</a></span></li>
       <li><a href="#random-sampling"><span class="plate sky"><img src="../figures/random-sampling.svg" alt=""></span><span>Random exponentials at critical density and the words of a determinantal process</span></a><span class="pdf"><a href="papers/random-sampling.pdf" aria-label="PDF: Random exponentials at critical density and the words of a determinantal process">PDF</a></span></li>
       <li><a href="#short-memory"><span class="plate sky"><img src="../figures/short-memory.svg" alt=""></span><span>The price of a short memory for one-dependent bits</span></a><span class="pdf"><a href="papers/short-memory.pdf" aria-label="PDF: The price of a short memory for one-dependent bits">PDF</a></span></li>
+      <li><a href="#extraction"><span class="plate sea"><img src="../figures/extraction.svg" alt=""></span><span>Which order statistics preserve a determinantal law?</span></a><span class="pdf"><a href="papers/extraction.pdf" aria-label="PDF: Which order statistics preserve a determinantal law?">PDF</a></span></li>
       <li><a href="#pool"><span class="plate sea"><img src="../figures/pool.svg" alt=""></span><span>One discrete draw for a continuous determinantal process</span></a><span class="pdf"><a href="papers/pool.pdf" aria-label="PDF: One discrete draw for a continuous determinantal process">PDF</a></span></li>
       <li><a href="#density"><span class="plate sea"><img src="../figures/density.svg" alt=""></span><span>Density bounds for finitely dependent hard-core processes on the line</span></a><span class="pdf"><a href="papers/density.pdf" aria-label="PDF: Density bounds for finitely dependent hard-core processes on the line">PDF</a></span></li>
       <li><a href="#renewal"><span class="plate sky"><img src="../figures/renewal.svg" alt=""></span><span>The densest two-dependent hard-core renewal process</span></a><span class="pdf"><a href="papers/renewal.pdf" aria-label="PDF: The densest two-dependent hard-core renewal process">PDF</a></span></li>
@@ -579,12 +580,13 @@
         <h3>Words that avoid tangrams</h3>
         <p class="claim">Cut a word into pieces and put them together in another order. If this can give the same word twice in a row, the original is a tangram. How many letters do you need for arbitrarily long words in which no block is a tangram with at most k cuts? A little more than log₂ k, and the surplus grows without bound.</p>
         <p class="more">Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this and gives a formula for large k whose error, before rounding up, tends to zero. For k = 6, 7 and 8 the number is 5 or 6.</p>
-        <p class="status"><b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound, and four letters are not enough for k ≥ 6. <b>Written proof, not in Lean:</b> the formula, and six letters for k = 6, 7 and 8. <b>Computation:</b> part of the proof for these k. <b>Open:</b> whether five letters are enough for them.</p>
+        <p class="status"><b>Lean</b> rules out a constant surplus and proves that the longest avoiding word on four letters has length 15 for every k ≥ 6. The full formula and the six-letter construction for k = 6, 7 and 8 have written proofs with finite checks. Whether five letters suffice for those budgets is open.</p>
         <p class="links">
           <a href="papers/tangrams.pdf" aria-label="Paper (PDF): Words that avoid tangrams">Paper (PDF)</a>
           <a href="https://github.com/Sinity/words-from-lists/blob/3faf93703556ad297563a0c78575280ca1488b3d/papers/tangrams/words-that-avoid-tangrams.tex" aria-label="Source 3faf937: Words that avoid tangrams">Source 3faf937</a>
           <a href="https://github.com/Sinity/words-from-lists/blob/3faf93703556ad297563a0c78575280ca1488b3d/lean/Check/Tangrams.lean" aria-label="Lean code: Words that avoid tangrams">Lean code</a>
           <a href="https://github.com/Sinity/words-from-lists/tree/3faf93703556ad297563a0c78575280ca1488b3d/computations/tangrams" aria-label="Exact checks: Words that avoid tangrams">Exact checks</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/25e4be2391659b4789054caed634584e40761c3d/lean/TangramSix/Sharp.lean" aria-label="Sharp.lean: Words that avoid tangrams">Sharp.lean</a>
         </p>
       </div>
     </article>
@@ -1540,6 +1542,20 @@
           <a href="papers/short-memory.pdf" aria-label="Paper (PDF): The price of a short memory for one-dependent bits">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/short-memory.tex" aria-label="Source ade1868: The price of a short memory for one-dependent bits">Source ade1868</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/ade1868c9b948b364509b146e2b0e7e7e4476f10/enclose.py" aria-label="Exact checks: The price of a short memory for one-dependent bits">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="extraction">
+      <figure><div class="plate sea"><img src="../figures/extraction.svg" alt="Six points in increasing order. The second, fourth and sixth are filled."></div><figcaption>Keeping the even ranks of six ordered eigenvalues destroys the determinantal structure in the Gaussian unitary ensemble.</figcaption></figure>
+      <div>
+        <h3>Which order statistics preserve a determinantal law?</h3>
+        <p class="claim">Sort N points from an orthogonal polynomial ensemble on an interval and keep a fixed set of ranks. With a continuous positive weight and finite moments through order 2N − 2, the unordered result has a scalar correlation kernel exactly when we keep none, one or all.</p>
+        <p class="more">Even complex nonsymmetric kernels fail for the other selections. A single rank has a classical formula in terms of the number of points above a threshold.</p>
+        <p class="status">Written proof. Exact calculations cover all pairs of ranks for three points with constant weight on the unit interval. No Lean proof of this classification.</p>
+        <p class="links">
+          <a href="papers/extraction.pdf" aria-label="Paper (PDF): Which order statistics preserve a determinantal law?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/f9e409d6498557a1ac6c731acfc1781ea3fe9c77/extraction/extraction.tex" aria-label="Source f9e409d: Which order statistics preserve a determinantal law?">Source f9e409d</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/f9e409d6498557a1ac6c731acfc1781ea3fe9c77/extraction/check.py" aria-label="Exact checks: Which order statistics preserve a determinantal law?">Exact checks</a>
         </p>
       </div>
     </article>

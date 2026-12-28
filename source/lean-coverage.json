@@ -121,6 +121,11 @@
     "sha256": "498051fe9cb0b12f171ae407fe5a8a6351f38a94d9e22f8a16ab3882356f1162",
     "source": "https://github.com/Sinity/independent-transversals/blob/fd4e95632143f5d00fa0fb7d1f92eb4f386111af/lean-five-tests/CheckSix.lean"
   },
+  "tangrams": {
+    "level": "partial",
+    "sha256": "4d25c81b909da42ae3ec087279f9d9e8c61fa8e5cacdaff4e7fbbff497a2a593",
+    "source": "https://github.com/Sinity/words-from-lists/blob/25e4be2391659b4789054caed634584e40761c3d/lean/TangramSix/Sharp.lean"
+  },
   "three-marked-rows": {
     "level": "partial",
     "sha256": "21069579bc35a7348f9754f9cec395742414fe38429b8ab08443b780faf79dd1",

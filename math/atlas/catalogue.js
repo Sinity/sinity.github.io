@@ -209,7 +209,7 @@ const catalogue = {
       "title": "Words that avoid tangrams",
       "group": "words",
       "claim": "Cut a word into pieces and put them together in another order. If this can give the same word twice in a row, the original is a tangram. How many letters do you need for arbitrarily long words in which no block is a tangram with at most k cuts? A little more than log₂ k, and the surplus grows without bound.",
-      "status": "<b>Lean:</b> no constant surplus is enough, with a slightly weaker lower bound, and four letters are not enough for k ≥ 6. <b>Written proof, not in Lean:</b> the formula, and six letters for k = 6, 7 and 8. <b>Computation:</b> part of the proof for these k. <b>Open:</b> whether five letters are enough for them.",
+      "status": "<b>Lean</b> rules out a constant surplus and proves that the longest avoiding word on four letters has length 15 for every k ≥ 6. The full formula and the six-letter construction for k = 6, 7 and 8 have written proofs with finite checks. Whether five letters suffice for those budgets is open.",
       "source": "https://github.com/Sinity/words-from-lists/blob/3faf93703556ad297563a0c78575280ca1488b3d/lean/Check/Tangrams.lean",
       "lean": true,
       "pdf": "../papers/tangrams.pdf",
@@ -935,6 +935,18 @@ const catalogue = {
       "pdf": "../papers/short-memory.pdf",
       "record": "",
       "context": "The last w products determine the hidden signs up to flipping all of them at once. If plus is more frequent than minus, the majority suggests which of the two versions is right. That tells you something about the next product."
+    },
+    {
+      "slug": "extraction",
+      "title": "Which order statistics preserve a determinantal law?",
+      "group": "entropy",
+      "claim": "Sort N points from an orthogonal polynomial ensemble on an interval and keep a fixed set of ranks. With a continuous positive weight and finite moments through order 2N − 2, the unordered result has a scalar correlation kernel exactly when we keep none, one or all.",
+      "status": "Written proof. Exact calculations cover all pairs of ranks for three points with constant weight on the unit interval. No Lean proof of this classification.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/f9e409d6498557a1ac6c731acfc1781ea3fe9c77/extraction/extraction.tex",
+      "lean": false,
+      "pdf": "../papers/extraction.pdf",
+      "record": "",
+      "context": "Fix all but two selected points. Evaluate their remaining pair density at five choices for each coordinate."
     },
     {
       "slug": "pool",
