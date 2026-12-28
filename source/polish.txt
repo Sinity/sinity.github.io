@@ -107,8 +107,8 @@ Trójkąty wszystkich wielkości, każda dokładnie dwa razy.
 The small squares cannot stay together.
 Małe kwadraty nie mogą trzymać się razem.
 
-Fifty-two papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
-Pięćdziesiąt dwie prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
+Fifty-three papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.
+Pięćdziesiąt trzy prace o parkietażach, słowach, transwersalach niezależnych, rodzinach zbiorów, hiperdrzewach, entropii i zbiorach niezależnych. Dowody znalazły, a programy i teksty napisały systemy AI działające pod kierunkiem Sinity. Prace są po angielsku.
 
 <a>Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.
 Program <a>Lean</a> sprawdza każdy krok formalnego dowodu. Większość głównych wyników ma taki dowód. Przy każdej pracy wskazujemy, które wyniki opierają się na dowodzie na piśmie lub obliczeniach. Nie twierdzimy, że prace przeszły recenzję matematyczną wykonaną przez człowieka.
@@ -783,8 +783,8 @@ Każdy zbiór w rodzinie ma być podzbiorem nieparzystej liczby jej członków, 
 Rational hypertrees
 Hiperdrzewa nad ciałem liczb wymiernych
 
-Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Nine papers.
-Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Dziewięć prac.
+Can you peel away every triangle, one edge at a time? What surrounds a typical edge? Ten papers.
+Czy da się usunąć wszystkie trójkąty, zaczynając za każdym razem od jednej krawędzi? Co otacza typową krawędź? Dziesięć prac.
 
 What replaces a leaf in higher dimensions?
 Co zastępuje liść w wyższych wymiarach?
@@ -858,8 +858,8 @@ Source 9c3bbd8
 How fast does the chance of collapse fall?
 Jak szybko maleje prawdopodobieństwo zapadania?
 
-For a uniformly chosen <a>rational hypertree</a> the exponential bound leaves the exact decay rate open, even in dimension two.
-Dla wybranego jednostajnie <a>hiperdrzewa nad ciałem liczb wymiernych</a> znamy oszacowanie wykładnicze. Dokładne tempo spadku pozostaje nieznane nawet w wymiarze dwa.
+For a uniformly chosen <a>rational hypertree</a> in dimension two the chance is <a>exponentially small in n²</a>. The rate κ lies between 0.054 and 0.099, but its exact value is open.
+Dla wybranego jednostajnie <a>hiperdrzewa nad ciałem liczb wymiernych</a> w wymiarze dwa ta szansa jest <a>wykładniczo mała względem n²</a>. Tempo κ leży między 0,054 a 0,099, ale jego dokładna wartość pozostaje nieznana.
 
 Two sites with symbol <i>h</i>(<i>t</i>) = 1/4 + cos(2π<i>t</i>)/5
 Dwa punkty dla symbolu <i>h</i>(<i>t</i>) = 1/4 + cos(2π<i>t</i>)/5
@@ -930,8 +930,8 @@ Prace w wersji roboczej
 How much prediction accuracy does each extra read buy? The answer depends on the structure of the source. The main rate has a written proof.
 O ile poprawia się prognoza po każdym dodatkowym odczycie? Zależy to od struktury źródła. Główny wynik ma dowód pisemny.
 
-<a>Small cuts in the weighted independent transversal problem</a> · <a>TeX</a> · <a>Follow-up (PDF)</a>
-<a>Małe przekroje w problemie ważonych transwersal niezależnych</a> · <a>TeX</a> · <a>Ciąg dalszy (PDF)</a>
+<a>Small cuts in the weighted independent transversal problem</a> · <a>TeX</a> · <a>Follow-up (PDF)</a> · <a>Note on its lemma (PDF)</a>
+<a>Małe przekroje w problemie ważonych transwersal niezależnych</a> · <a>TeX</a> · <a>Ciąg dalszy (PDF)</a> · <a>Notatka o lemacie (PDF)</a>
 
 A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open. The follow-up of 28 December shows that this case needs many further groups with many conflicts among them, but does not exclude it.
 W najmniejszym kontrprzykładzie do hipotezy ważonej każdy przekrój musi zawierać wiele konfliktów. W dowodzie pozostaje otwarty jeden przypadek graniczny. Ciąg dalszy z 28 grudnia pokazuje, że ten przypadek wymaga wielu dalszych grup z wieloma konfliktami między nimi, ale go nie wyklucza.
@@ -1769,3 +1769,24 @@ Krzywa, która stromo rośnie, a potem wypłaszcza się tuż pod linią przerywa
 
 Source 8ea1984
 Źródło 8ea1984
+
+@The number of collapsible hypertrees
+Liczba hiperdrzew zapadalnych
+
+A hypertree made of triangles is collapsible if it can be taken apart by always removing a triangle that has an edge of its own. How many collapsible hypertrees are there on n points? The number grows like cn to the power n²/2, with a constant c between 0.762 and 0.797. For all hypertrees this constant is about 0.841.
+Hiperdrzewo z trójkątów jest zapadalne, jeśli można je rozebrać, za każdym razem usuwając trójkąt, który ma krawędź tylko dla siebie. Ile jest hiperdrzew zapadalnych na n punktach? Ich liczba rośnie jak cn do potęgi n²/2, ze stałą c między 0,762 a 0,797. Dla wszystkich hiperdrzew ta stała wynosi około 0,841.
+
+Linial and Peled had asked for a better lower bound for this number. Theirs gave c ≥ 0.606. The new bounds also say how rare collapsible hypertrees are among all: the probability is exp(−κn²/2) up to smaller terms in the exponent, with κ between 0.054 and 0.099. A constant of this kind exists in every dimension.
+Linial i Peled pytali o lepsze dolne ograniczenie tej liczby. Ich wynik dawał c ≥ 0,606. Nowe ograniczenia mówią też, jak rzadkie są hiperdrzewa zapadalne wśród wszystkich: prawdopodobieństwo wynosi exp(−κn²/2) z dokładnością do mniejszych wyrazów w wykładniku, gdzie κ leży między 0,054 a 0,099. Taka stała istnieje w każdym wymiarze.
+
+<b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> the exact constant. The paper describes it as the solution of an optimization problem.
+<b>Dowód na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Otwarte:</b> dokładna wartość stałej. Praca opisuje ją jako rozwiązanie pewnego zadania optymalizacyjnego.
+
+The constant c as a length. Top: all hypertrees. Middle: collapsible ones, where the exact value lies in the dark end. Bottom: the earlier lower bound for collapsible ones.
+Stała c jako długość. U góry wszystkie hiperdrzewa. Pośrodku zapadalne, a dokładna wartość leży w ciemnym końcu. Na dole wcześniejsze dolne ograniczenie dla zapadalnych.
+
+Three horizontal bars. The top one is the longest, the bottom one the shortest, and the middle one has a dark end.
+Trzy poziome paski. Górny jest najdłuższy, dolny najkrótszy, a środkowy ma ciemny koniec.
+
+Source 465b609
+Źródło 465b609

@@ -611,3 +611,13 @@ Build the accepted triangles in the reverse order of taking them apart. A step l
 Zbuduj przyjęte trójkąty w kolejności odwrotnej do rozbierania. Krok przynosi stratę, jeśli zużywa więcej niż jedną nową krawędź. Dowód śledzi małe klasy krawędzi i pokazuje, że duża strata prowadzi do wielu szczególnych trójkątów bez wspólnych krawędzi, które są uporządkowane w czasie.
 If there are many of them, Szemerédi’s regularity lemma finds very many further triangles that could still have been accepted. At the end of the process there are none. In dimension three this argument fails, and there are orders with a real loss.
 Jeśli jest ich dużo, lemat Szemerédiego o regularności znajduje bardzo wiele dalszych trójkątów, które można by jeszcze przyjąć. Na końcu procesu nie ma już żadnego. W wymiarze trzy ten argument zawodzi i istnieją kolejności z prawdziwą stratą.
+
+collapsible
+Read the collapse backwards
+Czytaj rozbieranie od końca
+collapsible hypertrees &nbsp;=&nbsp; (cn + o(n))<sup>(n − 1)(n − 2)/2</sup>
+hiperdrzewa zapadalne &nbsp;=&nbsp; (cn + o(n))<sup>(n − 1)(n − 2)/2</sup>
+Start with n − 1 active edges and activate the others one after another. Every other edge has a random threshold. It may become active as soon as enough triangles at this edge have their other two edges active. The chance that all edges become active gives the count.
+Zacznij od n − 1 aktywnych krawędzi i aktywuj kolejno pozostałe. Każda z nich ma losowy próg. Może stać się aktywna, gdy przy dostatecznie wielu trójkątach na tej krawędzi obie pozostałe krawędzie są już aktywne. Szansa, że aktywne staną się wszystkie krawędzie, wyznacza szukaną liczbę.
+Success requires unusual thresholds, and this has a price. For large n the cheapest profile of thresholds and times determines the constant. An explicit profile gives the lower bound for c, and an inequality for all profiles gives the upper one.
+Powodzenie wymaga nietypowych progów, a to ma swoją cenę. Dla dużych n o stałej decyduje najtańszy profil progów i czasów. Jawnie podany profil daje dolne ograniczenie c, a nierówność dla wszystkich profili daje górne.

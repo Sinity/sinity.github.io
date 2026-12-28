@@ -421,6 +421,18 @@ const catalogue = {
       "context": "For fixed dimension d ≥ 2 and sufficiently many vertices, a positive constant c<sub>d</sub> works. Here T counts all labelled rational hypertrees and C counts the collapsible ones. Each hypertree has s top faces. The scale of the exponent is therefore quadratic in n for triangles."
     },
     {
+      "slug": "collapsible",
+      "title": "The number of collapsible hypertrees",
+      "group": "hypertrees",
+      "claim": "A hypertree made of triangles is collapsible if it can be taken apart by always removing a triangle that has an edge of its own. How many collapsible hypertrees are there on n points? The number grows like cn to the power n²/2, with a constant c between 0.762 and 0.797. For all hypertrees this constant is about 0.841.",
+      "status": "<b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> the exact constant. The paper describes it as the solution of an optimization problem.",
+      "source": "https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/collapsible.tex",
+      "lean": false,
+      "pdf": "../papers/collapsible.pdf",
+      "record": "",
+      "context": "Start with n − 1 active edges and activate the others one after another. Every other edge has a random threshold. It may become active as soon as enough triangles at this edge have their other two edges active. The chance that all edges become active gives the count."
+    },
+    {
       "slug": "greedy-hypertrees",
       "title": "Greedy collapsible complexes",
       "group": "hypertrees",

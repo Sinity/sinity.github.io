@@ -62,3 +62,4 @@ cacti                      independent-transversals  paper/cacti-and-subdivision
 greedy-colours             tilings                   papers/greedy-colours/greedy-colours.pdf
 fresh-reads                determinantal-entropy     fresh-reads.pdf
 greedy-hypertrees          hypertrees                greedy.pdf
+collapsible                hypertrees                collapsible.pdf

@@ -599,6 +599,19 @@ def greedy_hypertrees():
     path = f"M{f(X(0))} {f(Y(0))}" + "".join(f"L{f(X(i))} {f(Y(count[i]))}" for i in jumps) + f"H{f(X(len(T)))}"
     body = [line(X(0), Y(0), X(len(T)), Y(0), "k", 2.4), line(X(0), Y(top), X(len(T)), Y(top), "q", 2.4, ' stroke-dasharray="7 7"')]
     save("greedy-hypertrees", SEA, -118, -118, 236, 236, body + [f'<path fill="none" stroke="#f3d58a" d="{path}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>']); return len(F)
+def collapsible():
+    """The growth constants of all hypertrees and of collapsible ones, with their bounds, as lengths."""
+    from math import exp, expm1, log
+    lo, hi = 1.0, 3.0
+    for _ in range(80):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if 1 / m - 1 / expm1(m) > 1 / 3 else (lo, m)
+    every = exp(-log(lo / -expm1(-lo)) + lo / 3); phi = lambda b: 1 - b * log(1 + 1 / b)
+    low = exp(-(32 / 75 * phi(.5) + 2 * (64 / 225 - 16 / 135) * phi(1.75) + (128 / 675 - 64 / 405 + 1 / 27) * phi(3))); high = 16 * exp(-3); old = exp(-.5)
+    assert [round(x, 3) for x in (old, low, high, every)] == [.607, .763, .797, .841]
+    bar = lambda y, u, v, c: f'<rect fill="{c}" x="{f(-100 + 230 * u)}" y="{f(y - 19)}" width="{f(230 * (v - u))}" height="38"/>'
+    body = [bar(-58, 0, every, "#ffffff"), bar(0, 0, low, "#f3d58a"), bar(0, low, high, "#a99b63"), bar(58, 0, old, "#8fc9bd")]
+    save("collapsible", SEA, -118, -118, 236, 236, body)
 def classes():
     """One group of 2d = 12 items and four others. One item of these clashes with at most 3, 2, 2 and 1 items of the group; 3 + 2 + 2 + 1 <= 1.47 d."""
     d, D = 6, [3, 2, 2, 1]; assert sum(D) <= 1.47 * d and max(D) <= d
@@ -854,7 +867,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, greedy_colours, fresh_reads, greedy_hypertrees, rates, variance): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, rates, variance): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

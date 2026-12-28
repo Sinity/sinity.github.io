@@ -38,7 +38,7 @@
       <div class="tile ochre" style="--s:1;--x:24;--y:22;padding:0"></div>
   </div>
   <div class="about">
-    <p>Fifty-two papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
+    <p>Fifty-three papers on tilings, words, independent transversals, families of sets, hypertrees, entropy and independent sets. AI systems, directed by Sinity, found the proofs and wrote the programs and the text.</p>
     <p><a href="https://lean-lang.org/">Lean</a> checks each step of a formal proof. Most main results have such a proof. Each entry says which results rely on a written argument or computation. No human mathematical review is claimed.</p>
     <p><a href="#working">Five working papers</a></p>
     <nav class="research" aria-label="Subjects">
@@ -66,7 +66,7 @@
   <section id="working"><h2>Working papers</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1.75rem 3rem;margin-top:1.5rem">
     <p id="history-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/history/path.pdf">The cost of limited history on a determinantal path</a> · <a href="/math/preprints/history/path.tex">TeX</a><br>How much prediction accuracy does each extra read buy? The answer depends on the structure of the source. The main rate has a written proof.</p>
-    <p id="weighted-cuts-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/weighted-cuts/weighted-cuts.pdf">Small cuts in the weighted independent transversal problem</a> · <a href="/math/preprints/weighted-cuts/weighted-cuts.tex">TeX</a> · <a href="https://github.com/Sinity/independent-transversals/blob/2b1342e62bf477dd0e72a8b981278e78169fddcc/paper/star-cut.pdf">Follow-up (PDF)</a><br>A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open. The follow-up of 28 December shows that this case needs many further groups with many conflicts among them, but does not exclude it.</p>
+    <p id="weighted-cuts-paper"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/weighted-cuts/weighted-cuts.pdf">Small cuts in the weighted independent transversal problem</a> · <a href="/math/preprints/weighted-cuts/weighted-cuts.tex">TeX</a> · <a href="https://github.com/Sinity/independent-transversals/blob/2b1342e62bf477dd0e72a8b981278e78169fddcc/paper/star-cut.pdf">Follow-up (PDF)</a> · <a href="https://github.com/Sinity/independent-transversals/blob/832193be9bfadd935f18a6506b092b4398ed6e65/paper/forbidden-pairs.pdf">Note on its lemma (PDF)</a><br>A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open. The follow-up of 28 December shows that this case needs many further groups with many conflicts among them, but does not exclude it.</p>
     <p id="cycle-covers"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/covers/thresholds.pdf">Exact thresholds for cycle covers of Cartesian products</a> · <a href="/math/preprints/covers/thresholds.tex">TeX</a><br>How many factors force disjoint cycles to cover every vertex? This draft treats two definitions of a cycle cover. The proofs have no Lean or human review.</p>
     <p id="hamilton-products"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/products/hamilton-products.pdf">How many factors make a Cartesian product Hamiltonian?</a> · <a href="/math/preprints/products/hamilton-products.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/blob/822edaa35e44914705dea130555bc8f92fc2e993/products/StarProduct.lean">Lean</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/822edaa35e44914705dea130555bc8f92fc2e993/products">Source 822edaa</a><br>Combine connected graphs with 2 to m vertices each into a Cartesian product. If every factor is bipartite with parts of different sizes, no Hamilton cycle exists. Otherwise one exists as soon as there are enough factors. In the worst case the number needed is ½ m log m + (log 2) m + o(m), with natural logarithms. The exact number is open. Lean verifies the inequality behind the lower bound. The upper bound is a written proof without human review.</p>
     <p id="hypercube"><b>Working paper · 27 December 2026</b><br><a href="/math/preprints/hypercube/hamilton-cubes.pdf">Counting Hamilton cycles in the hypercube up to a bounded additive term</a> · <a href="/math/preprints/hypercube/hamilton-cubes.tex">TeX</a> · <a href="https://github.com/Sinity/hamilton-cycles/tree/2cb6a3297085bdd0dead50356924561c16a6d178/cube">Source 2cb6a32</a><br>How many ways are there to visit all words of d bits by flipping one bit at a time and return to the start? Written as a power with one factor per word, the factor lies between (d − 0.2105)/e and d/e + O(d<sup>−1/10</sup>) for all large d. This answers problem P12 of Mütze’s survey, which had asked for the leading multiplier. The proof is written and has no Lean or human review. The constant uses a short exact computation.</p>
@@ -178,6 +178,7 @@
       <li><a href="#odd-powers"><span class="plate oxblood"><img src="../figures/odd-powers.svg" alt=""></span><span>Odd upper counts in powers of a poset</span></a><span class="pdf"><a href="papers/odd-powers.pdf" aria-label="PDF: Odd upper counts in powers of a poset">PDF</a></span></li>
       <li><a href="#dense-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>The number of perfect matchings in hypergraphs of large minimum degree</span></a><span class="pdf"><a href="papers/dense-matchings.pdf" aria-label="PDF: The number of perfect matchings in hypergraphs of large minimum degree">PDF</a></span></li>
       <li><a href="#collapse"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Counting labelled rational hypertrees and the exponential cost of collapsibility</span></a><span class="pdf"><a href="papers/collapse.pdf" aria-label="PDF: Counting labelled rational hypertrees and the exponential cost of collapsibility">PDF</a></span></li>
+      <li><a href="#collapsible"><span class="plate sea"><img src="../figures/collapsible.svg" alt=""></span><span>The number of collapsible hypertrees</span></a><span class="pdf"><a href="papers/collapsible.pdf" aria-label="PDF: The number of collapsible hypertrees">PDF</a></span></li>
       <li><a href="#greedy-hypertrees"><span class="plate sea"><img src="../figures/greedy-hypertrees.svg" alt=""></span><span>Greedy collapsible complexes</span></a><span class="pdf"><a href="papers/greedy-hypertrees.pdf" aria-label="PDF: Greedy collapsible complexes">PDF</a></span></li>
       <li><a href="#local-limit"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>The local limit of uniform rational hypertrees</span></a><span class="pdf"><a href="papers/local-limit.pdf" aria-label="PDF: The local limit of uniform rational hypertrees">PDF</a></span></li>
       <li><a href="#simplicial-forests"><span class="plate sea"><img src="../figures/forests.svg" alt=""></span><span>Uniform simplicial forests beyond the homology threshold</span></a><span class="pdf"><a href="papers/forests.pdf" aria-label="PDF: Uniform simplicial forests beyond the homology threshold">PDF</a></span></li>
@@ -234,7 +235,7 @@
           <p class="links"><a href="papers/union-transversals.pdf" aria-label="Paper (PDF): Independent transversals under a union condition">Paper (PDF)</a></p></li>
         <li><h3>How many extra squares does it take to complete the squares 1 to <i>n</i>?</h3><p>For every large <i>n</i>, some large square can be cut into the squares of sides 1 to <i>n</i> and further, larger ones, all different. For <i>n</i>&nbsp;&gt;&nbsp;1 at least one further square is needed; our proof uses up to 4000<i>n</i><sup>0.95</sup>. We do not know whether some fixed number is always enough.</p>
           <p class="links"><a href="papers/one-square-of-each-size.pdf" aria-label="Paper (PDF): One square of each size, and other tilings by different squares">Paper (PDF)</a></p></li>
-        <li><h3>How fast does the chance of collapse fall?</h3><p>For a uniformly chosen <a href="#collapse">rational hypertree</a> the exponential bound leaves the exact decay rate open, even in dimension two.</p></li>
+        <li><h3>How fast does the chance of collapse fall?</h3><p>For a uniformly chosen <a href="#collapse">rational hypertree</a> in dimension two the chance is <a href="#collapsible">exponentially small in n²</a>. The rate κ lies between 0.054 and 0.099, but its exact value is open.</p></li>
       </ul>
     </details>
   </section>
@@ -858,6 +859,20 @@
           <a href="https://arxiv.org/abs/1801.02423v1" aria-label="Linial and Peled: Counting labelled rational hypertrees and the exponential cost of collapsibility">Linial and Peled</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+    <article id="collapsible">
+      <figure><div class="plate sea"><img src="../figures/collapsible.svg" alt="Three horizontal bars. The top one is the longest, the bottom one the shortest, and the middle one has a dark end."></div><figcaption>The constant c as a length. Top: all hypertrees. Middle: collapsible ones, where the exact value lies in the dark end. Bottom: the earlier lower bound for collapsible ones.</figcaption></figure>
+      <div>
+        <h3>The number of collapsible hypertrees</h3>
+        <p class="claim">A hypertree made of triangles is collapsible if it can be taken apart by always removing a triangle that has an edge of its own. How many collapsible hypertrees are there on n points? The number grows like cn to the power n²/2, with a constant c between 0.762 and 0.797. For all hypertrees this constant is about 0.841.</p>
+        <p class="more">Linial and Peled had asked for a better lower bound for this number. Theirs gave c ≥ 0.606. The new bounds also say how rare collapsible hypertrees are among all: the probability is exp(−κn²/2) up to smaller terms in the exponent, with κ between 0.054 and 0.099. A constant of this kind exists in every dimension.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> all theorems. <b>Open:</b> the exact constant. The paper describes it as the solution of an optimization problem.</p>
+        <p class="links">
+          <a href="papers/collapsible.pdf" aria-label="Paper (PDF): The number of collapsible hypertrees">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/465b6096e680c9451de671672ea16feb50c0017b/collapsible.tex" aria-label="Source 465b609: The number of collapsible hypertrees">Source 465b609</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/465b6096e680c9451de671672ea16feb50c0017b/computations/collapsible" aria-label="Exact checks: The number of collapsible hypertrees">Exact checks</a>
+        </p>
       </div>
     </article>
     <article id="greedy-hypertrees">
