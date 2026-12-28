@@ -979,3 +979,13 @@ Each of five proposed inequalities fails on its own example.
 Każdą z pięciu proponowanych nierówności obala odpowiadający jej przykład.
 No graph can refute two of these particular inequalities. A collection of four graphs must therefore miss at least one.
 Żaden graf nie obala dwóch spośród tych nierówności. Zestaw czterech grafów musi więc pominąć co najmniej jedną.
+
+memory
+How far back must we look?
+Jak daleko trzeba się cofnąć?
+BAAAB
+BAAAB
+For this example, read backwards until the entire pattern is visible.
+W tym przykładzie czytamy od końca, aż zobaczymy cały wzorzec.
+Every additional letter to the left then leaves the prediction unchanged. A string of A’s alone never suffices.
+Kolejne litery po lewej stronie już nie zmieniają prognozy. Same litery A nigdy nie wystarczą.

@@ -217,6 +217,7 @@
       <li><a href="#pool"><span class="plate sea"><img src="../figures/pool.svg" alt=""></span><span>One discrete draw for a continuous determinantal process</span></a><span class="pdf"><a href="papers/pool.pdf" aria-label="PDF: One discrete draw for a continuous determinantal process">PDF</a></span></li>
       <li><a href="#density"><span class="plate sea"><img src="../figures/density.svg" alt=""></span><span>Density bounds for finitely dependent hard-core processes on the line</span></a><span class="pdf"><a href="papers/density.pdf" aria-label="PDF: Density bounds for finitely dependent hard-core processes on the line">PDF</a></span></li>
       <li><a href="#renewal"><span class="plate sky"><img src="../figures/renewal.svg" alt=""></span><span>The densest two-dependent hard-core renewal process</span></a><span class="pdf"><a href="papers/renewal.pdf" aria-label="PDF: The densest two-dependent hard-core renewal process">PDF</a></span></li>
+      <li><a href="#memory"><span class="plate sea"><img src="../figures/memory.svg" alt=""></span><span>How long until the first memory word?</span></a><span class="pdf"><a href="papers/memory.pdf" aria-label="PDF: How long until the first memory word?">PDF</a></span></li>
       <li><a href="#one-dependent"><span class="plate sky"><img src="../figures/one-dependent.svg" alt=""></span><span>Finite memory under one-dependence and its loss under every merger</span></a><span class="pdf"><a href="papers/one-dependent.pdf" aria-label="PDF: Finite memory under one-dependence and its loss under every merger">PDF</a></span></li>
       <li><a href="#fresh-reads"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>The exact price of predicting from a few fresh reads</span></a><span class="pdf"><a href="papers/fresh-reads.pdf" aria-label="PDF: The exact price of predicting from a few fresh reads">PDF</a></span></li>
       <li><a href="#pair-information"><span class="plate sky"><img src="../figures/pair-information.svg" alt=""></span><span>Pair information of determinantal processes</span></a><span class="pdf"><a href="papers/pair-information.pdf" aria-label="PDF: Pair information of determinantal processes">PDF</a></span></li>
@@ -982,11 +983,12 @@
         <h3>Partial independent transversals and the ring</h3>
         <p class="claim">We may now skip rows. Each row has 2d vertices and each vertex has at most d neighbours in other rows. A legal choice of k vertices has weight (t/d)ᵏ. For 0 &lt; t ≤ 4.54 the ring has the smallest total weight. For at least three rows it is the only minimizer up to relabelling.</p>
         <p class="more">The worst possible probability of using one specified row drops from above 0.67 to below 0.19 at an activity near 4.5373. The global comparison survives this drop.</p>
-        <p class="status"><b>Lean:</b> up to the threshold near 3.07087, a ring of the same size gives the least total weight and uses each row least often. The single-row statement fails beyond the threshold. <b>Written proof, not in Lean:</b> the equality cases, the comparison from there to 4.54 and the full single-row formula, with exact computations.</p>
+        <p class="status"><b>Lean</b> verifies both comparisons up to the threshold near 3.07087 and failure of the single-row bound beyond it. A separate proof computes the total and empty-row probability for split rings with at least two rows. Equality cases, the extension to 4.54 and the full single-row formula have written proofs with exact computations.</p>
         <p class="links">
           <a href="papers/partial-transversals.pdf">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/22abdfe8c82eab55edeb95f4c7c1cb6780142f11/computations/partial-transversals">Source 22abdfe</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/22abdfe8c82eab55edeb95f4c7c1cb6780142f11/lean-two-inequalities/CheckActivity.lean">Lean 22abdfe</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/c89a926fa5484442863b0a53cbb797f000c3aee1/lean-partial-counts/CheckRing.lean" aria-label="Lean ring formulas: Partial independent transversals and the ring">Lean ring formulas</a>
         </p>
       </div>
     </article>
@@ -996,12 +998,13 @@
         <h3>Partial independent transversals of a fixed size</h3>
         <p class="claim">Choose one item in each of k groups and leave the other groups empty. Take all systems of n groups with 2d items in which every item has at most d clashes. The ring allows the fewest such choices without clashes, for every k from 3 to about 0.407 n. For k = 6 this holds for every n.</p>
         <p class="more">Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.</p>
-        <p class="status"><b>Lean</b> verifies the lower bound for k = 3 and for general k under a stricter bound on conflicts. The full range, equality and stability have written proofs with exact certificates. The case of k close to n remains open.</p>
+        <p class="status"><b>Lean</b> verifies the exact split-ring count, the lower bound for k = 3 and the general lower bound under a stricter conflict limit. The full range, equality and stability have written proofs with exact certificates. The case of k close to n remains open.</p>
         <p class="links">
           <a href="papers/partial-counts.pdf" aria-label="Paper (PDF): Partial independent transversals of a fixed size">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/3a14a0f50100141ed598bff23ca8614ac587ff3d/lean-partial-counts/ExactRows.lean" aria-label="Lean code: Partial independent transversals of a fixed size">Lean code</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/92b1da5d2afb43d230f39db26673902c7590f08b/paper/partial-counts.tex" aria-label="Source 92b1da5: Partial independent transversals of a fixed size">Source 92b1da5</a>
           <a href="https://github.com/Sinity/independent-transversals/tree/92b1da5d2afb43d230f39db26673902c7590f08b/computations/partial-counts" aria-label="Exact checks: Partial independent transversals of a fixed size">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/c89a926fa5484442863b0a53cbb797f000c3aee1/lean-partial-counts/CheckRing.lean" aria-label="Lean ring formulas: Partial independent transversals of a fixed size">Lean ring formulas</a>
         </p>
       </div>
     </article>
@@ -1045,11 +1048,11 @@
         <h3>Which pairs of descent sets occur?</h3>
         <p class="claim">Can we prescribe the drops of both a permutation and its inverse? A single comparison of sorted run lengths decides whether such a permutation exists.</p>
         <p class="more">The missing fraction divided by n(3/4)ⁿ tends to 8/9. This answers Conjecture 5.1 and the asymptotic question in Conjecture 3.8 of Jandhyala.</p>
-        <p class="status"><b>Lean</b> proves necessity for permutations, the equivalent test for failure and the separation of the two orientations. It also checks the common shape under prefix bounds. Sufficiency and the asymptotic estimate have written proofs.</p>
+        <p class="status"><b>Lean</b> proves necessity for permutations, the failure criterion, disjointness of the two failures and the common shape directly from the cuts under the dominance condition. Sufficiency and the asymptotic estimate have written proofs.</p>
         <p class="links">
           <a href="papers/pairs.pdf" aria-label="Paper (PDF): Which pairs of descent sets occur?">Paper (PDF)</a>
           <a href="https://github.com/Sinity/odd-upper-counts/blob/74df2e06f4b80e2753b2a6bf653f7a5ca4122b39/pairs/pairs.tex" aria-label="Source 74df2e0: Which pairs of descent sets occur?">Source 74df2e0</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/aa244d05e2b0a0a8c2ff1cd26d4820e4d6e96d68/pairs/Runs.lean" aria-label="Lean code: Which pairs of descent sets occur?">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/063cf5a49afb2193e22798644e4d12c6c3f33aa3/pairs/Prefix.lean" aria-label="Lean code: Which pairs of descent sets occur?">Lean code</a>
         </p>
       </div>
     </article>
@@ -1468,6 +1471,20 @@
           <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal.tex" aria-label="Source 2012238: The densest two-dependent hard-core renewal process">Source 2012238</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/Renewal.lean" aria-label="Lean code: The densest two-dependent hard-core renewal process">Lean code</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal/check.py" aria-label="Exact checks: The densest two-dependent hard-core renewal process">Exact checks</a>
+        </p>
+      </div>
+    </article>
+    <article id="memory">
+      <figure><div class="plate sea"><img src="../figures/memory.svg" alt="Five letters in a row, B A A A B."></div><figcaption>For L = 5, a word erases the influence of the earlier past exactly when it contains BAAAB.</figcaption></figure>
+      <div>
+        <h3>How long until the first memory word?</h3>
+        <p class="claim">A memory word makes the next letter independent of how the word was reached. For processes of finite Hankel rank, we give an exact criterion for almost every past to end with such a word.</p>
+        <p class="more">Even at rank three, the first such word can be arbitrarily long. The same binary rule reads two consecutive independent inputs. Only the probabilities of the 24 input symbols change.</p>
+        <p class="status">Written proof. Exact checks compare predictions, matrix ranks and pattern occurrences through length 12 for L from 3 to 12. No Lean proof.</p>
+        <p class="links">
+          <a href="papers/memory.pdf" aria-label="Paper (PDF): How long until the first memory word?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/55f17cdbb4306fca76a530568bd831ca19edc1ce/papers/memory/memory.tex" aria-label="Source 55f17cd: How long until the first memory word?">Source 55f17cd</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/55f17cdbb4306fca76a530568bd831ca19edc1ce/papers/memory/memory.py" aria-label="Exact checks: How long until the first memory word?">Exact checks</a>
         </p>
       </div>
     </article>

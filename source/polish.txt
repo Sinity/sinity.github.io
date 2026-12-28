@@ -1092,8 +1092,8 @@ Częściowe transwersale niezależne i pierścień
 We may now skip rows. Each row has 2d vertices and each vertex has at most d neighbours in other rows. A legal choice of k vertices has weight (t/d)ᵏ. For 0 &lt; t ≤ 4.54 the ring has the smallest total weight. For at least three rows it is the only minimizer up to relabelling.
 Można teraz pomijać wiersze. W każdym jest 2d wierzchołków, a każdy wierzchołek ma najwyżej d sąsiadów w innych wierszach. Poprawny wybór k wierzchołków ma wagę (t/d)ᵏ. Dla 0 &lt; t ≤ 4,54 pierścień ma najmniejszą sumę wag. Przy co najmniej trzech wierszach osiąga minimum jako jedyny z dokładnością do zmiany oznaczeń.
 
-<b>Lean:</b> up to the threshold near 3.07087, a ring of the same size gives the least total weight and uses each row least often. The single-row statement fails beyond the threshold. <b>Written proof, not in Lean:</b> the equality cases, the comparison from there to 4.54 and the full single-row formula, with exact computations.
-<b>Lean:</b> do progu w pobliżu 3,07087 pierścień tej samej wielkości ma najmniejszą sumę wag i najrzadziej używa każdego wiersza. Powyżej progu wynik dla pojedynczego wiersza zawodzi. <b>Dowód na piśmie, nie w Leanie:</b> przypadki równości, porównanie od progu do 4,54 i pełny wzór dla pojedynczego wiersza, z dokładnymi obliczeniami.
+<b>Lean</b> verifies both comparisons up to the threshold near 3.07087 and failure of the single-row bound beyond it. A separate proof computes the total and empty-row probability for split rings with at least two rows. Equality cases, the extension to 4.54 and the full single-row formula have written proofs with exact computations.
+<b>Lean</b> potwierdza oba porównania do progu w pobliżu 3,07087 oraz zawodność ograniczenia dla pojedynczego wiersza powyżej tego progu. Osobny dowód wyznacza sumę wag i prawdopodobieństwo pominięcia wiersza w pierścieniach mających co najmniej dwa wiersze podzielone na połówki. Przypadki równości, rozszerzenie do 4,54 i pełny wzór dla jednego wiersza mają dowody pisemne z dokładnymi obliczeniami.
 
 A ring of three rows with two vertices each. Dashed lines mark conflicts. The two gold vertices form a legal partial choice.
 Pierścień trzech wierszy po dwa wierzchołki. Przerywane linie oznaczają konflikty. Dwa złote wierzchołki tworzą poprawny wybór częściowy.
@@ -1380,8 +1380,8 @@ Wybierz po jednym elemencie z k grup, a pozostałe grupy zostaw puste. Weź wszy
 Up to 0.407 n the minimum is attained only by rings, by several rings side by side and by pairs of groups with full conflicts, as long as each part has more than k/2 groups. The proof also shows how much larger the count is for a system that differs from these.
 Do 0,407 n minimum osiągają tylko kręgi, kilka kręgów obok siebie oraz pary grup z pełnymi konfliktami, o ile każda część ma więcej niż k/2 grup. Dowód pokazuje też, o ile większa jest liczba wyborów w układzie, który się od nich różni.
 
-<b>Lean</b> verifies the lower bound for k = 3 and for general k under a stricter bound on conflicts. The full range, equality and stability have written proofs with exact certificates. The case of k close to n remains open.
-<b>Lean</b> sprawdza dolne oszacowanie dla k = 3 i dla ogólnego k przy silniejszym ograniczeniu konfliktów. Pełny zakres, równość i stabilność mają dowody na piśmie z dokładnymi certyfikatami. Przypadek k bliskiego n pozostaje otwarty.
+<b>Lean</b> verifies the exact split-ring count, the lower bound for k = 3 and the general lower bound under a stricter conflict limit. The full range, equality and stability have written proofs with exact certificates. The case of k close to n remains open.
+<b>Lean</b> potwierdza dokładną liczbę wyborów w pierścieniu o dwóch połówkach w każdym rzędzie, dolne ograniczenie dla k = 3 i ogólne ograniczenie przy ostrzejszym limicie konfliktów. Pełny zakres, przypadki równości i stabilność mają dowody pisemne z dokładnymi certyfikatami. Przypadek k bliskiego n pozostaje otwarty.
 
 A ring of 30 groups with d = 1. Each bar shows how many choices use exactly k groups, for k from 1 to 30, on a logarithmic scale. For the red bars the ring is proved to be the minimum.
 Krąg 30 grup z d = 1. Każdy słupek pokazuje, ile wyborów używa dokładnie k grup, dla k od 1 do 30, w skali logarytmicznej. Dla czerwonych słupków udowodniono, że krąg daje minimum.
@@ -2463,8 +2463,8 @@ Czy można z góry zadać spadki permutacji i jej odwrotności? O istnieniu taki
 The missing fraction divided by n(3/4)ⁿ tends to 8/9. This answers Conjecture 5.1 and the asymptotic question in Conjecture 3.8 of Jandhyala.
 Odsetek brakujących par podzielony przez n(3/4)ⁿ dąży do 8/9. To rozstrzyga hipotezę 5.1 i pytanie asymptotyczne z hipotezy 3.8 Jandhyali.
 
-<b>Lean</b> proves necessity for permutations, the equivalent test for failure and the separation of the two orientations. It also checks the common shape under prefix bounds. Sufficiency and the asymptotic estimate have written proofs.
-<b>Lean</b> potwierdza konieczność warunku dla permutacji, równoważne kryterium jego niespełnienia i rozłączność przypadków niepowodzenia w obu orientacjach. Sprawdza też wspólny kształt przy założonych ograniczeniach sum początkowych. Wystarczalność warunku i oszacowanie asymptotyczne mają dowody pisemne.
+<b>Lean</b> proves necessity for permutations, the failure criterion, disjointness of the two failures and the common shape directly from the cuts under the dominance condition. Sufficiency and the asymptotic estimate have written proofs.
+<b>Lean</b> potwierdza konieczność warunku dla permutacji, kryterium jego niespełnienia i rozłączność przypadków niepowodzenia w obu orientacjach. Z warunku dominacji dla zadanych cięć wyprowadza wspólny kształt. Wystarczalność warunku i oszacowanie asymptotyczne mają dowody pisemne.
 
 Source 74df2e0
 Źródło 74df2e0
@@ -2555,3 +2555,27 @@ Lean obejmuje wzór na liczbę wyborów, wszystkie oszacowania, pięć przykład
 
 Source ebdccf7
 Źródło ebdccf7
+
+@How long until the first memory word?
+Jak długie jest najkrótsze słowo pamięci?
+
+Five letters in a row, B A A A B.
+Pięć liter w rzędzie, B A A A B.
+
+For L = 5, a word erases the influence of the earlier past exactly when it contains BAAAB.
+Dla L = 5 słowo usuwa wpływ wcześniejszej przeszłości dokładnie wtedy, gdy zawiera BAAAB.
+
+A memory word makes the next letter independent of how the word was reached. For processes of finite Hankel rank, we give an exact criterion for almost every past to end with such a word.
+Po słowie pamięci rozkład następnej litery nie zależy od tego, co je poprzedzało. Dla procesów o skończonym rzędzie macierzy Hankela podajemy warunek konieczny i wystarczający, by prawie każda przeszłość kończyła się takim słowem.
+
+Even at rank three, the first such word can be arbitrarily long. The same binary rule reads two consecutive independent inputs. Only the probabilities of the 24 input symbols change.
+Nawet przy rzędzie trzy najkrótsze takie słowo może być dowolnie długie. Ta sama reguła o dwóch możliwych wynikach odczytuje dwa kolejne niezależne symbole. Zmieniają się tylko prawdopodobieństwa 24 symboli wejściowych.
+
+Written proof. Exact checks compare predictions, matrix ranks and pattern occurrences through length 12 for L from 3 to 12. No Lean proof.
+Dowód pisemny. Dla L od 3 do 12 dokładne obliczenia porównują prognozy, rzędy macierzy i wystąpienia wzorca w słowach długości do 12. Brak dowodu w Leanie.
+
+Source 55f17cd
+Źródło 55f17cd
+
+Lean ring formulas
+Wzory dla pierścienia w Leanie
