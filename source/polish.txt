@@ -2436,8 +2436,8 @@ Rząd miejsc bez sąsiadujących zajętych miejsc.
 Occupied sites cannot touch. Far enough apart, groups of sites must behave independently.
 Zajęte miejsca nie mogą ze sobą sąsiadować. Dostatecznie odległe grupy miejsc muszą być niezależne.
 
-How dense can a stationary sequence of ones and zeros be with no consecutive ones and independence beyond a fixed range? At range two the maximum lies in [0.360423, 0.3616). At range three it lies in [0.3817, 0.4).
-Jak gęsto można rozmieścić jedynki w stacjonarnym ciągu binarnym bez kolejnych jedynek, przy niezależności poza ustalonym zasięgiem? Dla zasięgu dwa maksimum leży w przedziale [0,360423, 0,3616), a dla zasięgu trzy w [0,3817, 0,4).
+How dense can a stationary sequence of ones and zeros be with no consecutive ones and independence beyond a fixed range? At range two the maximum lies in [0.360423, 0.3615). At range three it lies in [0.3817, 0.4).
+Jak gęsto można rozmieścić jedynki w stacjonarnym ciągu binarnym bez kolejnych jedynek, przy niezależności poza ustalonym zasięgiem? Dla zasięgu dwa maksimum leży w przedziale [0,360423, 0,3615), a dla zasięgu trzy w [0,3817, 0,4).
 
 Both exact maxima remain open. With a constant continuation probability after the first alternating step, the range-two maximum is about 0.357758 and the maximizing law is unique.
 Oba dokładne maksima pozostają nieznane. Przy stałym prawdopodobieństwie kontynuacji po pierwszym kroku naprzemiennym maksimum dla zasięgu dwa wynosi około 0,357758 i osiąga je dokładnie jeden rozkład.
@@ -2445,8 +2445,8 @@ Oba dokładne maksima pozostają nieznane. Przy stałym prawdopodobieństwie kon
 <b>Lean</b> checks the polynomial estimates, conditional equality from recurrence inequalities and an induction step. The process constructions, finite certificates and completeness argument use written proofs and exact computations.
 <b>Lean</b> sprawdza oszacowania wielomianowe, warunkową równość wynikającą z nierówności rekurencyjnych i krok indukcyjny. Konstrukcje procesów, skończone certyfikaty i dowód zupełności opierają się na argumentach pisemnych oraz dokładnych obliczeniach.
 
-Source 76389cc
-Źródło 76389cc
+Source 5219824
+Źródło 5219824
 
 @Which pairs of descent sets occur?
 Które pary zbiorów spadków są możliwe?

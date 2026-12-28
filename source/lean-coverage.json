@@ -21,8 +21,8 @@
   },
   "density": {
     "level": "partial",
-    "sha256": "a46bd4f600b241207c4c5cb3d5e53aef73e5b30ada3ca84cdd7990ad284ce03d",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/76389cc035d073ce5ce579278495c23e0f57b198/density/Density.lean"
+    "sha256": "6259e4f7a689c069c172e255c05e13eca8e6283661664742681b25c6dee57837",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/521982403cf245af9ec087522a2035c8bf76e11f/density/Density.lean"
   },
   "fresh-reads": {
     "level": "partial",
