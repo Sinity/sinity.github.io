@@ -745,6 +745,18 @@ const catalogue = {
       "context": "D is the total dependence: how far the process is from independent bits with the same densities. I₂ adds up the information that each pair shares, and s is the sum of the variances of the bits. C is the same constant for all processes."
     },
     {
+      "slug": "quasilocality",
+      "title": "Finite-range determinantal processes on the line are quasi-local",
+      "group": "entropy",
+      "claim": "Hide one bit of a stationary determinantal process on the line. If the kernel has finite range, changing distant observations has a vanishing effect on the prediction for every pattern. This holds whether you see both sides, only the past or any selection of sites.",
+      "status": "<b>Written proof, not in Lean:</b> the continuity and decay theorems. <b>Lean:</b> the abstract commutator argument in Lemma 5. <b>Computation:</b> exact checks on finite windows.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/SpectralSeparation.lean",
+      "lean": true,
+      "pdf": "../papers/quasilocality.pdf",
+      "record": "",
+      "context": "Take the symbol (1 + cos θ)/2. Observe n bits on either side of the hole. When they are all ones, two long tails of zeros and two long tails of ones give the largest possible gap in the limit. With n = 3 the gap is 1/7."
+    },
+    {
       "slug": "finite-range",
       "title": "Determinantal processes of finite range forget exponentially fast",
       "group": "entropy",

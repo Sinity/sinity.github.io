@@ -719,3 +719,13 @@ Pick two groups at opposite ends of a path. Each has four items. The chance of m
 Wybierz dwie grupy na końcach ścieżki. Każda ma cztery elementy. Szansa zgodności na obu końcach w dwóch niezależnych losowaniach wynosi co najwyżej 1/8.
 The groups between them can correlate the ends. The proof sums over the hidden choices while keeping the original sampling rule.
 Grupy pośrednie mogą uzależniać wyniki na końcach od siebie. Dowód sumuje po ukrytych wyborach bez zmiany reguły losowania.
+
+quasilocality
+A word that keeps the most influence
+Słowo, przy którym wpływ otoczenia jest największy
+max Dₙ = 1 / (2n + 1)
+maks. Dₙ = 1 / (2n + 1)
+Take the symbol (1 + cos θ)/2. Observe n bits on either side of the hole. When they are all ones, two long tails of zeros and two long tails of ones give the largest possible gap in the limit. With n = 3 the gap is 1/7.
+Weźmy symbol (1 + cos θ)/2. Obserwujemy po n bitów z każdej strony luki. Jeśli widzimy same jedynki, największą różnicę w granicy uzyskamy, porównując dwa długie ciągi zer po obu stronach z dwoma ciągami jedynek. Dla n = 3 różnica wynosi 1/7.
+Theorem 7 gives continuity in any dimension when the symbol and its complement approach zero like positive powers of distance at finitely many isolated points and stay bounded away from zero elsewhere. The exponential estimate concerns finite range on the line.
+Twierdzenie 7 daje ciągłość w dowolnym wymiarze, gdy symbol i jego dopełnienie zbliżają się do zera jak dodatnie potęgi odległości w skończenie wielu izolowanych punktach, a poza ich otoczeniami są oddzielone od zera. Oszacowanie wykładnicze dotyczy skończonego zasięgu na prostej.

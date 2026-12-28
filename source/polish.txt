@@ -1997,3 +1997,27 @@ Obserwowane grupy mogą leżeć daleko od siebie. Dowód dopuszcza nierówne pra
 
 Source 4bc29f6
 Źródło 4bc29f6
+
+@Finite-range determinantal processes on the line are quasi-local
+Procesy determinantalne o skończonym zasięgu na prostej są quasi-lokalne
+
+Two rows agree on three bits to each side of the missing bit. The outer bits differ.
+W obu rzędach po trzy bity z każdej strony brakującego bitu są takie same. Dalsze bity się różnią.
+
+Keep the six middle neighbours fixed. How far apart can the two predictions be?
+Ustalmy sześć najbliższych bitów. Jak bardzo mogą się różnić obie prognozy?
+
+Hide one bit of a stationary determinantal process on the line. If the kernel has finite range, changing distant observations has a vanishing effect on the prediction for every pattern. This holds whether you see both sides, only the past or any selection of sites.
+Ukryjmy jeden bit stacjonarnego procesu determinantalnego na prostej. Gdy jądro ma skończony zasięg, wpływ zmian w odległych obserwacjach na prognozę zanika dla każdego układu bitów. Możemy obserwować obie strony, samą przeszłość lub dowolnie wybrane miejsca.
+
+For each observed word, take the largest change over all distant continuations. The average of these changes falls exponentially with the radius. The worst word can be much slower. This gives sufficient conditions for Question 9.8 of Lyons and Steif.
+Dla każdego zaobserwowanego słowa wybieramy największą zmianę spośród wszystkich odległych kontynuacji. Średnia tych zmian maleje wykładniczo wraz z promieniem. Dla najgorszego słowa spadek może być znacznie wolniejszy. To daje warunki wystarczające w pytaniu 9.8 Lyonsa i Steifa.
+
+<b>Written proof, not in Lean:</b> the continuity and decay theorems. <b>Lean:</b> the abstract commutator argument in Lemma 5. <b>Computation:</b> exact checks on finite windows.
+<b>Dowód na piśmie, nie w Leanie:</b> twierdzenia o ciągłości i tempie zaniku. <b>Lean:</b> abstrakcyjny argument z komutatorem w lemacie 5. <b>Obliczenia:</b> dokładne sprawdzenie skończonych okien.
+
+Source 5c2caaa
+Źródło 5c2caaa
+
+Checks with gaps
+Obliczenia z lukami

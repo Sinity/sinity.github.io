@@ -205,6 +205,7 @@
       <li><a href="#short-memory"><span class="plate sky"><img src="../figures/short-memory.svg" alt=""></span><span>The price of a short memory for one-dependent bits</span></a><span class="pdf"><a href="papers/short-memory.pdf" aria-label="PDF: The price of a short memory for one-dependent bits">PDF</a></span></li>
       <li><a href="#fresh-reads"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>The exact price of predicting from a few fresh reads</span></a><span class="pdf"><a href="papers/fresh-reads.pdf" aria-label="PDF: The exact price of predicting from a few fresh reads">PDF</a></span></li>
       <li><a href="#pair-information"><span class="plate sky"><img src="../figures/pair-information.svg" alt=""></span><span>Pair information of determinantal processes</span></a><span class="pdf"><a href="papers/pair-information.pdf" aria-label="PDF: Pair information of determinantal processes">PDF</a></span></li>
+      <li><a href="#quasilocality"><span class="plate sky"><img src="../figures/quasilocality.svg" alt=""></span><span>Finite-range determinantal processes on the line are quasi-local</span></a><span class="pdf"><a href="papers/quasilocality.pdf" aria-label="PDF: Finite-range determinantal processes on the line are quasi-local">PDF</a></span></li>
       <li><a href="#finite-range"><span class="plate sky"><img src="../figures/finite-range.svg" alt=""></span><span>Determinantal processes of finite range forget exponentially fast</span></a><span class="pdf"><a href="papers/finite-range.pdf" aria-label="PDF: Determinantal processes of finite range forget exponentially fast">PDF</a></span></li>
       <li><a href="#variance"><span class="plate sea"><img src="../figures/variance.svg" alt=""></span><span>A degree-sequence lower bound for hard-core variance</span></a><span class="pdf"><a href="papers/hard-core-variance.pdf" aria-label="PDF: A degree-sequence lower bound for hard-core variance">PDF</a></span></li>
       <li><a href="#fixed-size"><span class="plate sea"><img src="../figures/fixed-size.svg" alt=""></span><span>Extending independent sets of a fixed size in graphs of maximum degree eight</span></a><span class="pdf"><a href="papers/fixed-size.pdf" aria-label="PDF: Extending independent sets of a fixed size in graphs of maximum degree eight">PDF</a></span></li>
@@ -1266,6 +1267,22 @@
         <p class="links">
           <a href="papers/pair-information.pdf" aria-label="Paper (PDF): Pair information of determinantal processes">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/47919c9e38cd1f9b305972c350e0bca8e399ed0e/pair-information.tex" aria-label="Source 47919c9: Pair information of determinantal processes">Source 47919c9</a>
+        </p>
+      </div>
+    </article>
+    <article id="quasilocality">
+      <figure><div class="plate sky"><img src="../figures/quasilocality.svg" alt="Two rows agree on three bits to each side of the missing bit. The outer bits differ."></div><figcaption>Keep the six middle neighbours fixed. How far apart can the two predictions be?</figcaption></figure>
+      <div>
+        <h3>Finite-range determinantal processes on the line are quasi-local</h3>
+        <p class="claim">Hide one bit of a stationary determinantal process on the line. If the kernel has finite range, changing distant observations has a vanishing effect on the prediction for every pattern. This holds whether you see both sides, only the past or any selection of sites.</p>
+        <p class="more">For each observed word, take the largest change over all distant continuations. The average of these changes falls exponentially with the radius. The worst word can be much slower. This gives sufficient conditions for Question 9.8 of Lyons and Steif.</p>
+        <p class="status"><b>Written proof, not in Lean:</b> the continuity and decay theorems. <b>Lean:</b> the abstract commutator argument in Lemma 5. <b>Computation:</b> exact checks on finite windows.</p>
+        <p class="links">
+          <a href="papers/quasilocality.pdf" aria-label="Paper (PDF): Finite-range determinantal processes on the line are quasi-local">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/quasilocality.tex" aria-label="Source 5c2caaa: Finite-range determinantal processes on the line are quasi-local">Source 5c2caaa</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/SpectralSeparation.lean" aria-label="Lean code: Finite-range determinantal processes on the line are quasi-local">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/exteriors.py" aria-label="Exact checks: Finite-range determinantal processes on the line are quasi-local">Exact checks</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/masks.py" aria-label="Checks with gaps: Finite-range determinantal processes on the line are quasi-local">Checks with gaps</a>
         </p>
       </div>
     </article>
