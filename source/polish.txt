@@ -1908,15 +1908,6 @@ Zapisz liczby od 1 do n w dowolnej kolejności i zaznacz miejsca, po których na
 Not exactly, but almost. The share depends only on the number of ones in the binary form of n, and it tends to one half extremely fast as this number grows. The same method works for remainders modulo prime powers. It explains two factors of the descent set polynomial for n = 14 that Ehrenborg and Fox had found but could not explain: they return at every length 14 · 2<sup>h</sup>.
 Nie dokładnie, ale prawie. Udział zależy tylko od liczby jedynek w zapisie dwójkowym n i bardzo szybko dąży do jednej drugiej, gdy ta liczba rośnie. Ta sama metoda działa dla reszt modulo potęgi liczb pierwszych. Wyjaśnia dwa czynniki wielomianu zbiorów spadków dla n = 14, które Ehrenborg i Fox znaleźli, ale nie umieli wyjaśnić: wracają one przy każdej długości 14 · 2<sup>h</sup>.
 
-The question is a special case of another one: when do exactly half of the induced subcomplexes of a simplicial complex have odd Euler characteristic? The paper answers it for several classes. A last part counts fillings of two rows by the parity of their number of descents. There even always wins.
-To pytanie jest szczególnym przypadkiem innego: kiedy dokładnie połowa podkompleksów indukowanych kompleksu symplicjalnego ma nieparzystą charakterystykę Eulera? Praca odpowiada na nie dla kilku klas. Ostatnia część liczy wypełnienia dwóch wierszy według parzystości liczby spadków. Tam zawsze wygrywają parzyste.
-
-<b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. <b>Written proofs, not in Lean:</b> all main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.
-<b>Lean:</b> sprowadzenie do liczby jedynek dla każdego n, liczby dla n = 14 z rekurencji oraz sumy ze znakami dla łańcuchów i cykli trójkątów. <b>Dowody na piśmie, nie w Leanie:</b> wszystkie główne twierdzenia. Tabelę reszt modulo cztery obliczyły dwa programy, a udział dla siedmiu jedynek dwa niezależne programy.
-
-Source 76af2c8
-Źródło 76af2c8
-
 <a>One law for every projection of an independent transversal</a> contains its <a>first edition</a> and the paper on <a>weighted row forests</a>.
 <a>Jeden rozkład dla wszystkich rzutów transwersali niezależnej</a> obejmuje <a>pierwsze wydanie</a> tej pracy i pracę o <a>ważonych lasach grup</a>.
 
@@ -2030,3 +2021,75 @@ Trzy prace są teraz razem w pracy <a>Wybory bez konfliktów, które rzadko się
 
 The <a>general counting paper</a> gives a tenth of the degree as the base. Version 7 of <a>Avoiding conflicts</a> improved it to a ninth, with 18 in place of 20 in the probability bound. The current papers have <a>4.71</a> in place of 9 and <a>9.42</a> in place of 18.
 <a>Ogólna praca o zliczaniu</a> daje jako podstawę jedną dziesiątą stopnia. Wersja 7 pracy <a>Unikanie konfliktów</a> poprawiła ją do jednej dziewiątej, z 18 zamiast 20 w oszacowaniu prawdopodobieństwa. W obecnych pracach jest <a>4,71</a> zamiast 9 i <a>9,42</a> zamiast 18.
+
+@What does a random word or permutation contain?
+Co zawiera losowe słowo albo losowa permutacja?
+
+Eight dots. A line joins four of them and always rises.
+Osiem punktów. Linia łączy cztery z nich i stale się wznosi.
+
+The permutation 3 1 4 6 2 5 8 7 as points. Its longest increasing subsequences have four entries. One of the ten is marked.
+Permutacja 3 1 4 6 2 5 8 7 jako punkty. Jej najdłuższe podciągi rosnące mają cztery wyrazy. Zaznaczono jeden z dziesięciu.
+
+Four questions about random words and permutations. How much do the numbers of squares and cubes in a random word vary? In how many words does no pair of neighbouring letters occur twice? How many longest increasing subsequences does a random permutation have? And is the number of alternating sets that it keeps alternating even as often as odd?
+Cztery pytania o losowe słowa i permutacje. Jak bardzo wahają się liczby kwadratów i sześcianów w losowym słowie? W ilu słowach żadna para sąsiednich liter nie występuje dwa razy? Ile najdłuższych podciągów rosnących ma losowa permutacja? I czy liczba zbiorów naprzemiennych, które po jej zastosowaniu pozostają naprzemienne, jest tak samo często parzysta jak nieparzysta?
+
+For the first two questions the paper gives exact formulas and limits. Almost every permutation of n numbers has at least e<sup>c√n</sup> longest increasing subsequences, with a constant c &gt; 0. The answer to the last question is no: the number is odd with probability close to 0.58.
+Na dwa pierwsze pytania praca podaje dokładne wzory i granice. Prawie każda permutacja n liczb ma co najmniej e<sup>c√n</sup> najdłuższych podciągów rosnących, ze stałą c &gt; 0. Odpowiedź na ostatnie pytanie brzmi: nie. Ta liczba jest nieparzysta z prawdopodobieństwem bliskim 0,58.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> one numerical bound, in integer arithmetic.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> jedno oszacowanie liczbowe, w arytmetyce całkowitej.
+
+Source 3b209cf
+Źródło 3b209cf
+
+@Orders from ballots, polynomials and a shuffle
+Porządki z głosowań, wielomianów i tasowania
+
+Four columns of nine dots. Curved lines follow each candidate from column to column.
+Cztery kolumny po dziewięć punktów. Krzywe prowadzą każdego kandydata z kolumny do kolumny.
+
+Four rankings of nine candidates, one per column. No two rankings keep everything on which all four agree and together contain every comparison made in at least two of them.
+Cztery rankingi dziewięciu kandydatów, po jednym w kolumnie. Żadne dwa rankingi nie zachowują wszystkiego, w czym te cztery są zgodne, zawierając zarazem łącznie każde porównanie dokonane w co najmniej dwóch z nich.
+
+Several voters rank the same candidates. Are there always two rankings that keep everything on which all voters agree, and that together contain every comparison made by at least half of the voters?
+Kilku wyborców układa rankingi tych samych kandydatów. Czy zawsze istnieją dwa rankingi, które zachowują wszystko, w czym wyborcy są jednomyślni, i razem zawierają każde porównanie dokonane przez co najmniej połowę wyborców?
+
+No. Four voters and nine candidates are enough for a counterexample, and with fewer candidates there is none. The paper also finds how many rankings are needed in general.
+Nie. Do kontrprzykładu wystarczy czterech wyborców i dziewięciu kandydatów, a przy mniejszej liczbie kandydatów kontrprzykładu nie ma. Praca podaje też, ile rankingów potrzeba w ogólnym przypadku.
+
+Two further parts answer other questions about orders. Polynomials with coefficients 0 and 1 can put their values at suitable numbers into any order. A recursive shuffle that takes first the odd and then the even positions restores a word of length 2<sup>b</sup> + 1 with odd b after 2<sup>b</sup> steps.
+Dwie dalsze części odpowiadają na inne pytania o porządki. Wartości wielomianów o współczynnikach 0 i 1 w odpowiednio dobranych punktach mogą być ustawione w dowolnej kolejności. Rekurencyjne tasowanie, które bierze najpierw pozycje nieparzyste, a potem parzyste, przywraca słowo długości 2<sup>b</sup> + 1 dla nieparzystego b po 2<sup>b</sup> krokach.
+
+<b>Lean:</b> the counterexamples, the number of rankings that are needed, the polynomials at explicit numbers, and the number of repetitions of the shuffle. <b>Written proofs, not in Lean:</b> the bounds for the degree of the polynomials, and the lists of all cycles of the shuffle. <b>Computation:</b> an exact search shows that eight candidates are not enough.
+<b>Lean:</b> kontrprzykłady, liczba potrzebnych rankingów, wielomiany w jawnie podanych punktach oraz liczba powtórzeń tasowania. <b>Dowody na piśmie, nie w Leanie:</b> oszacowania stopnia wielomianów oraz wykazy wszystkich cykli tasowania. <b>Obliczenia:</b> dokładne przeszukiwanie pokazuje, że ośmiu kandydatów nie wystarcza.
+
+Source 10ab67a
+Źródło 10ab67a
+
+@Domino tilings of bent strips and Latin squares with several symbols in a cell
+Parkietaże dominowe zgiętych pasów i kwadraty łacińskie z kilkoma symbolami w polu
+
+A two by six rectangle and an L, each covered with six dominoes.
+Prostokąt dwa na sześć i litera L, każde pokryte sześcioma kostkami domina.
+
+Three squares of side 2, covered with dominoes. The straight strip has 13 tilings, the L has 12.
+Trzy kwadraty o boku 2 pokryte kostkami domina. Prosty pas ma 13 parkietaży, a litera L 12.
+
+Three equal squares form a straight strip or an L. Which shape has more tilings by dominoes? And how many square tables have two different symbols in each cell, so that every symbol occurs exactly twice in each row and column?
+Trzy jednakowe kwadraty tworzą prosty pas albo literę L. Który kształt ma więcej parkietaży kostkami domina? I ile jest tablic kwadratowych z dwoma różnymi symbolami w każdym polu, w których każdy symbol występuje dokładnie dwa razy w każdym wierszu i w każdej kolumnie?
+
+The straight strip has more, and the ratio falls like n to the power −1/18 when the squares have side 2n. Longer bent strips of even width also have fewer tilings than the straight strip of the same area if all their inner corners have the same colour on a chessboard. The number of tables of order n exceeds the number of pairs of Latin squares by a factor of about 2<sup>n²</sup>. The paper gives the main terms for any fixed number of symbols in a cell.
+Prosty pas ma ich więcej, a dla kwadratów o boku 2n iloraz maleje jak n do potęgi −1/18. Dłuższe zgięte pasy o parzystej szerokości też mają mniej parkietaży niż prosty pas o tym samym polu, jeśli wszystkie ich wewnętrzne rogi mają na szachownicy ten sam kolor. Tablic rzędu n jest około 2<sup>n²</sup> razy więcej niż par kwadratów łacińskich. Praca podaje główne wyrazy dla każdej ustalonej liczby symboli w polu.
+
+<b>Written proofs, not in Lean:</b> all theorems.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia.
+
+Source 3378c8a
+Źródło 3378c8a
+
+The question is a special case of another one: when do exactly half of the induced subcomplexes of a simplicial complex have odd Euler characteristic? The paper answers it for several classes. A last part counts fillings of several rows by the parity of their number of descents. For an even number of rows even always wins, and a simple rule shows why.
+To pytanie jest szczególnym przypadkiem innego: kiedy dokładnie połowa podkompleksów indukowanych kompleksu symplicjalnego ma nieparzystą charakterystykę Eulera? Praca odpowiada na nie dla kilku klas. Ostatnia część liczy wypełnienia kilku wierszy według parzystości liczby spadków. Przy parzystej liczbie wierszy zawsze wygrywają parzyste, a prosta reguła pokazuje dlaczego.
+
+<b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, the signed sums for chains and cycles of triangles, and the sign of the difference for fillings of any number of rows. <b>Written proofs, not in Lean:</b> the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.
+<b>Lean:</b> sprowadzenie do liczby jedynek dla każdego n, liczby dla n = 14 z rekurencji, sumy ze znakami dla łańcuchów i cykli trójkątów oraz znak różnicy dla wypełnień o dowolnej liczbie wierszy. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe główne twierdzenia. Tabelę reszt modulo cztery obliczyły dwa programy, a udział dla siedmiu jedynek dwa niezależne programy.

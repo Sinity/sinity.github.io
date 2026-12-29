@@ -147,6 +147,7 @@
       <li><a href="#words-lists"><span class="plate ochre"><img src="../figures/words-three.svg" alt=""></span><span>Constant lists leave the fewest power-free words</span></a><span class="pdf"><a href="papers/lists.pdf" aria-label="PDF: Constant lists leave the fewest power-free words">PDF</a></span></li>
       <li><a href="#edits"><span class="plate ochre"><img src="../figures/words-deletions.svg" alt=""></span><span>Deleting and restoring letters in square-free words</span></a><span class="pdf"><a href="papers/edits.pdf" aria-label="PDF: Deleting and restoring letters in square-free words">PDF</a></span></li>
       <li><a href="#races"><span class="plate ochre"><img src="../figures/best-reply.svg" alt=""></span><span>Races between order patterns</span></a><span class="pdf"><a href="papers/races.pdf" aria-label="PDF: Races between order patterns">PDF</a></span></li>
+      <li><a href="#random-words"><span class="plate ochre"><img src="../figures/random-words.svg" alt=""></span><span>What does a random word or permutation contain?</span></a><span class="pdf"><a href="papers/random-words.pdf" aria-label="PDF: What does a random word or permutation contain?">PDF</a></span></li>
       <li><a href="#tangrams"><span class="plate ochre"><img src="../figures/tangrams.svg" alt=""></span><span>Words that avoid tangrams</span></a><span class="pdf"><a href="papers/tangrams.pdf" aria-label="PDF: Words that avoid tangrams">PDF</a></span></li>
       <li><a href="#transversals"><span class="plate sky"><img src="../figures/transversals.svg" alt=""></span><span>Counting independent transversals at twice the maximum degree</span></a><span class="pdf"><a href="papers/independent-transversals.pdf" aria-label="PDF: Counting independent transversals at twice the maximum degree">PDF</a></span></li>
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
@@ -171,8 +172,10 @@
       <li><a href="#odd-upper-sets"><span class="plate sky"><img src="../figures/odd-counts.svg" alt=""></span><span>Counting subsets with odd upper counts</span></a><span class="pdf"><a href="papers/odd-upper-sets.pdf" aria-label="PDF: Counting subsets with odd upper counts">PDF</a></span></li>
       <li><a href="#pairs"><span class="plate sky"><img src="../figures/pairs.svg" alt=""></span><span>Which pairs of descent sets occur?</span></a><span class="pdf"><a href="papers/pairs.pdf" aria-label="PDF: Which pairs of descent sets occur?">PDF</a></span></li>
       <li><a href="#descent-parity"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How often is a descent statistic odd?</span></a><span class="pdf"><a href="papers/descent-parity.pdf" aria-label="PDF: How often is a descent statistic odd?">PDF</a></span></li>
+      <li><a href="#making-orders"><span class="plate sky"><img src="../figures/making-orders.svg" alt=""></span><span>Orders from ballots, polynomials and a shuffle</span></a><span class="pdf"><a href="papers/making-orders.pdf" aria-label="PDF: Orders from ballots, polynomials and a shuffle">PDF</a></span></li>
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
       <li><a href="#perfect-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>How many perfect matchings? Comparison with the random count</span></a><span class="pdf"><a href="papers/perfect-matchings.pdf" aria-label="PDF: How many perfect matchings? Comparison with the random count">PDF</a></span></li>
+      <li><a href="#bent-strips"><span class="plate oxblood"><img src="../figures/bent-strips.svg" alt=""></span><span>Domino tilings of bent strips and Latin squares with several symbols in a cell</span></a><span class="pdf"><a href="papers/bent-strips.pdf" aria-label="PDF: Domino tilings of bent strips and Latin squares with several symbols in a cell">PDF</a></span></li>
       <li><a href="#collapsible-hypertrees"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Collapsible hypertrees</span></a><span class="pdf"><a href="papers/collapsible-hypertrees.pdf" aria-label="PDF: Collapsible hypertrees">PDF</a></span></li>
       <li><a href="#bases"><span class="plate sea"><img src="../figures/bases.svg" alt=""></span><span>Entropy bounds for the number of bases</span></a><span class="pdf"><a href="papers/bases.pdf" aria-label="PDF: Entropy bounds for the number of bases">PDF</a></span></li>
       <li><a href="#uniform-hypertrees"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>Uniform hypertrees and simplicial forests</span></a><span class="pdf"><a href="papers/uniform-hypertrees.pdf" aria-label="PDF: Uniform hypertrees and simplicial forests">PDF</a></span></li>
@@ -426,6 +429,21 @@
           <a href="https://github.com/Sinity/words-from-lists/tree/3550bdcd9c1ed33f94a5c53908e5625fcfb969d3/papers/races/programs/lean" aria-label="Lean code: Races between order patterns">Lean code</a>
           <a href="https://github.com/Sinity/words-from-lists/blob/3550bdcd9c1ed33f94a5c53908e5625fcfb969d3/papers/races/races.tex" aria-label="Source 3550bdc: Races between order patterns">Source 3550bdc</a>
           <a href="https://github.com/Sinity/words-from-lists/tree/3550bdcd9c1ed33f94a5c53908e5625fcfb969d3/papers/races/programs" aria-label="Exact checks: Races between order patterns">Exact checks</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="random-words">
+      <figure><div class="plate ochre"><img src="../figures/random-words.svg" alt="Eight dots. A line joins four of them and always rises."></div><figcaption>The permutation 3 1 4 6 2 5 8 7 as points. Its longest increasing subsequences have four entries. One of the ten is marked.</figcaption></figure>
+      <div>
+        <h3>What does a random word or permutation contain?</h3>
+        <p class="claim">Four questions about random words and permutations. How much do the numbers of squares and cubes in a random word vary? In how many words does no pair of neighbouring letters occur twice? How many longest increasing subsequences does a random permutation have? And is the number of alternating sets that it keeps alternating even as often as odd?</p>
+        <p class="more">For the first two questions the paper gives exact formulas and limits. Almost every permutation of n numbers has at least e<sup>c√n</sup> longest increasing subsequences, with a constant c &gt; 0. The answer to the last question is no: the number is odd with probability close to 0.58.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> one numerical bound, in integer arithmetic.</p>
+        <p class="links">
+          <a href="papers/random-words.pdf" aria-label="Paper (PDF): What does a random word or permutation contain?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/3b209cf0b417de0bcf1cb80157dddc5bbcbbf2df/papers/random-words/random-words.tex" aria-label="Source 3b209cf: What does a random word or permutation contain?">Source 3b209cf</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/3b209cf0b417de0bcf1cb80157dddc5bbcbbf2df/papers/random-words/programs" aria-label="Exact checks: What does a random word or permutation contain?">Exact checks</a>
         </p>
       </div>
     </article>
@@ -836,13 +854,31 @@
         <h3>How often is a descent statistic odd?</h3>
         <p class="claim">Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets?</p>
         <p class="more">Not exactly, but almost. The share depends only on the number of ones in the binary form of n, and it tends to one half extremely fast as this number grows. The same method works for remainders modulo prime powers. It explains two factors of the descent set polynomial for n = 14 that Ehrenborg and Fox had found but could not explain: they return at every length 14 · 2<sup>h</sup>.</p>
-        <p class="more">The question is a special case of another one: when do exactly half of the induced subcomplexes of a simplicial complex have odd Euler characteristic? The paper answers it for several classes. A last part counts fillings of two rows by the parity of their number of descents. There even always wins.</p>
-        <p class="status"><b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. <b>Written proofs, not in Lean:</b> all main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.</p>
+        <p class="more">The question is a special case of another one: when do exactly half of the induced subcomplexes of a simplicial complex have odd Euler characteristic? The paper answers it for several classes. A last part counts fillings of several rows by the parity of their number of descents. For an even number of rows even always wins, and a simple rule shows why.</p>
+        <p class="status"><b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, the signed sums for chains and cycles of triangles, and the sign of the difference for fillings of any number of rows. <b>Written proofs, not in Lean:</b> the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.</p>
         <p class="links">
           <a href="papers/descent-parity.pdf" aria-label="Paper (PDF): How often is a descent statistic odd?">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/descent-parity.tex" aria-label="Source 76af2c8: How often is a descent statistic odd?">Source 76af2c8</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/blob/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/README.md#proof-status" aria-label="Lean code: How often is a descent statistic odd?">Lean code</a>
-          <a href="https://github.com/Sinity/odd-upper-counts/tree/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/programs" aria-label="Exact checks: How often is a descent statistic odd?">Exact checks</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/descent-parity/descent-parity.tex" aria-label="Source 10ab67a: How often is a descent statistic odd?">Source 10ab67a</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/descent-parity/README.md#proof-status" aria-label="Lean code: How often is a descent statistic odd?">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/tree/10ab67a90860c3267f9c2a63167c973dd887087e/descent-parity/programs" aria-label="Exact checks: How often is a descent statistic odd?">Exact checks</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/87a0c7ca91f1432937afd9c0f60480613fb1c058/descent-parity/descent-parity.pdf?raw=true" aria-label="First edition: How often is a descent statistic odd?">First edition</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="making-orders">
+      <figure><div class="plate sky"><img src="../figures/making-orders.svg" alt="Four columns of nine dots. Curved lines follow each candidate from column to column."></div><figcaption>Four rankings of nine candidates, one per column. No two rankings keep everything on which all four agree and together contain every comparison made in at least two of them.</figcaption></figure>
+      <div>
+        <h3>Orders from ballots, polynomials and a shuffle</h3>
+        <p class="claim">Several voters rank the same candidates. Are there always two rankings that keep everything on which all voters agree, and that together contain every comparison made by at least half of the voters?</p>
+        <p class="more">No. Four voters and nine candidates are enough for a counterexample, and with fewer candidates there is none. The paper also finds how many rankings are needed in general.</p>
+        <p class="more">Two further parts answer other questions about orders. Polynomials with coefficients 0 and 1 can put their values at suitable numbers into any order. A recursive shuffle that takes first the odd and then the even positions restores a word of length 2<sup>b</sup> + 1 with odd b after 2<sup>b</sup> steps.</p>
+        <p class="status"><b>Lean:</b> the counterexamples, the number of rankings that are needed, the polynomials at explicit numbers, and the number of repetitions of the shuffle. <b>Written proofs, not in Lean:</b> the bounds for the degree of the polynomials, and the lists of all cycles of the shuffle. <b>Computation:</b> an exact search shows that eight candidates are not enough.</p>
+        <p class="links">
+          <a href="papers/making-orders.pdf" aria-label="Paper (PDF): Orders from ballots, polynomials and a shuffle">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/making-orders/making-orders.tex" aria-label="Source 10ab67a: Orders from ballots, polynomials and a shuffle">Source 10ab67a</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/making-orders/README.md#proof-status" aria-label="Lean code: Orders from ballots, polynomials and a shuffle">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/tree/10ab67a90860c3267f9c2a63167c973dd887087e/making-orders/programs" aria-label="Exact checks: Orders from ballots, polynomials and a shuffle">Exact checks</a>
         </p>
       </div>
     </article>
@@ -875,6 +911,21 @@
           <a href="https://github.com/Sinity/dense-matchings/blob/9fc3b24d53692c72f3a167355ba6325d762effb5/perfect-matchings/perfect-matchings.tex" aria-label="Source 9fc3b24: How many perfect matchings? Comparison with the random count">Source 9fc3b24</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/9fc3b24d53692c72f3a167355ba6325d762effb5/perfect-matchings/README.md#what-lean-proves" aria-label="Lean code: How many perfect matchings? Comparison with the random count">Lean code</a>
           <a href="https://github.com/Sinity/dense-matchings/tree/9fc3b24d53692c72f3a167355ba6325d762effb5/perfect-matchings/programs" aria-label="Exact checks: How many perfect matchings? Comparison with the random count">Exact checks</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="bent-strips">
+      <figure><div class="plate oxblood"><img src="../figures/bent-strips.svg" alt="A two by six rectangle and an L, each covered with six dominoes."></div><figcaption>Three squares of side 2, covered with dominoes. The straight strip has 13 tilings, the L has 12.</figcaption></figure>
+      <div>
+        <h3>Domino tilings of bent strips and Latin squares with several symbols in a cell</h3>
+        <p class="claim">Three equal squares form a straight strip or an L. Which shape has more tilings by dominoes? And how many square tables have two different symbols in each cell, so that every symbol occurs exactly twice in each row and column?</p>
+        <p class="more">The straight strip has more, and the ratio falls like n to the power −1/18 when the squares have side 2n. Longer bent strips of even width also have fewer tilings than the straight strip of the same area if all their inner corners have the same colour on a chessboard. The number of tables of order n exceeds the number of pairs of Latin squares by a factor of about 2<sup>n²</sup>. The paper gives the main terms for any fixed number of symbols in a cell.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems.</p>
+        <p class="links">
+          <a href="papers/bent-strips.pdf" aria-label="Paper (PDF): Domino tilings of bent strips and Latin squares with several symbols in a cell">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/3378c8a6b397ade3a41cead0a00caf2d0583285b/bent-strips/bent-strips.tex" aria-label="Source 3378c8a: Domino tilings of bent strips and Latin squares with several symbols in a cell">Source 3378c8a</a>
+          <a href="https://github.com/Sinity/dense-matchings/tree/3378c8a6b397ade3a41cead0a00caf2d0583285b/bent-strips/programs" aria-label="Exact checks: Domino tilings of bent strips and Latin squares with several symbols in a cell">Exact checks</a>
         </p>
       </div>
     </article>

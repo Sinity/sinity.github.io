@@ -627,3 +627,37 @@ Remove 123, 134, 146, 345, 356 and 456 from the triples on six elements. Lü and
 Usuń 123, 134, 146, 345, 356 i 456 spośród trójek na sześciu elementach. Według Lü i Liu nie ma wtedy ścieżki Hamiltona od 235 do 245. Powyższa liczba podaje, ile jest takich ścieżek.
 One path is 235 125 124 126 136 135 145 156 256 236 234 346 246 245. Check that each consecutive pair shares two elements.
 Jedna ze ścieżek to 235 125 124 126 136 135 145 156 256 236 234 346 246 245. Sprawdź, że każde dwie kolejne trójki mają dwa wspólne elementy.
+
+random-words
+Most pairs do occur
+Większość par jednak występuje
+words without a repeated pair = 2n · (n!)ⁿ · (1 + √π / (6√n) + O(1/n))
+słowa bez powtórzonej pary = 2n · (n!)ⁿ · (1 + √π / (6√n) + O(1/n))
+Take an alphabet of n letters and forbid that the same two neighbouring letters occur twice in the same order. With two letters 25 words remain, counting the empty one. The longest of them have five letters and contain each of the four pairs once.
+Weźmy alfabet o n literach i zakażmy, by te same dwie sąsiednie litery wystąpiły dwa razy w tej samej kolejności. Przy dwóch literach zostaje 25 słów, licząc puste. Najdłuższe z nich mają pięć liter i zawierają każdą z czterech par dokładnie raz.
+A random word of this kind is almost as long as possible. For large n about √(πn) of the n² pairs are missing on average. For 100 letters this is about 18 pairs.
+Losowe słowo tego rodzaju jest prawie tak długie, jak to możliwe. Przy dużym n brakuje w nim średnio około √(πn) spośród n² par. Dla 100 liter to około 18 par.
+The last question leads to a square table of zeros and ones. The number of alternating sets that stay alternating is odd exactly if this table is singular modulo 2. For large random permutations that happens about as often as for a random symmetric table with an even number of rows and zeros on its diagonal. So the probability tends to 0.5805…, and not to 1/2.
+Ostatnie pytanie prowadzi do kwadratowej tablicy zer i jedynek. Liczba zbiorów naprzemiennych, które pozostają naprzemienne, jest nieparzysta dokładnie wtedy, gdy ta tablica jest osobliwa modulo 2. Dla dużych losowych permutacji zdarza się to mniej więcej tak często jak dla losowej tablicy symetrycznej o parzystej liczbie wierszy i z zerami na przekątnej. Prawdopodobieństwo dąży więc do 0,5805…, a nie do 1/2.
+
+making-orders
+How many rankings are enough
+Ile rankingów wystarczy
+rankings needed = K − h + 1
+potrzebne rankingi = K − h + 1
+There are K voters, and we want to keep every comparison made by at least h of them. Take any K − h + 1 of their own rankings. At most K − h voters disagree with such a comparison, so one of the chosen rankings contains it. All of them keep what is unanimous.
+Jest K wyborców i chcemy zachować każde porównanie, którego dokonało co najmniej h z nich. Weźmy dowolne K − h + 1 spośród ich własnych rankingów. Z takim porównaniem nie zgadza się najwyżej K − h wyborców, więc zawiera je któryś z wybranych rankingów. Wszystkie zachowują to, w czym wyborcy są jednomyślni.
+For four voters and h = 2 this gives three rankings, and the example with nine candidates shows that two are not always enough. For all K and h there are examples in which no smaller number than K − h + 1 works.
+Dla czterech wyborców i h = 2 daje to trzy rankingi, a przykład z dziewięcioma kandydatami pokazuje, że dwa nie zawsze wystarczą. Dla wszystkich K i h są przykłady, w których liczba mniejsza niż K − h + 1 nie wystarcza.
+The shuffle turns abcdefghi into aiecgbfdh. The letters in odd positions, a, c, e, g, i, come first and are shuffled by the same rule, then b, d, f, h. After eight steps the word is back.
+Tasowanie zamienia abcdefghi w aiecgbfdh. Najpierw idą litery z pozycji nieparzystych, a, c, e, g, i, potasowane według tej samej reguły, a potem b, d, f, h. Po ośmiu krokach słowo wraca.
+
+bent-strips
+Thirteen against twelve
+Trzynaście do dwunastu
+tilings of the L / tilings of the strip = n<sup>−1/18 + o(1)</sup>
+parkietaże litery L / parkietaże pasa = n<sup>−1/18 + o(1)</sup>
+For three squares of side 2 the strip has 13 tilings and the L has 12, so the ratio is about 0.92. For side 2n it falls very slowly. At n = 1280 it is still about 0.61.
+Dla trzech kwadratów o boku 2 pas ma 13 parkietaży, a litera L 12, więc iloraz wynosi około 0,92. Przy boku 2n maleje bardzo wolno. Dla n = 1280 wynosi wciąż około 0,61.
+Now put two different symbols in each cell of a square table, so that every symbol occurs exactly twice in each row and column. For order 3 one symbol is missing in each cell, and the missing symbols form a Latin square. So there are only 12 such tables, against 144 pairs of Latin squares. For large n the tables win, by a factor of about 2<sup>n²</sup>.
+Teraz w każdym polu kwadratowej tablicy umieśćmy dwa różne symbole tak, by każdy symbol wystąpił dokładnie dwa razy w każdym wierszu i w każdej kolumnie. W tablicy rzędu 3 w każdym polu brakuje jednego symbolu, a brakujące symbole tworzą kwadrat łaciński. Takich tablic jest więc tylko 12, a par kwadratów łacińskich 144. Dla dużych n tablic jest więcej, około 2<sup>n²</sup> razy.

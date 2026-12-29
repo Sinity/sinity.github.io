@@ -147,8 +147,8 @@
   },
   "descent-parity": {
     "level": "partial",
-    "sha256": "c6c145751320526e28b5da2508f815497d5c83372701c10dbd3da6fa58109026",
-    "source": "https://github.com/Sinity/odd-upper-counts/blob/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/README.md#proof-status"
+    "sha256": "b237e2a3cf0e10b35fa6d4d0880dc7e2f7d0961ed00a95ec673bc8d913bda8bd",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/descent-parity/README.md#proof-status"
   },
   "ring-sums": {
     "level": "partial",
@@ -169,5 +169,10 @@
     "level": "partial",
     "sha256": "e1642131e2ece8976184a86217fef5405a7203d8496663aebc4e0dd503aa7263",
     "source": "https://github.com/Sinity/determinantal-entropy/tree/6cb349597d2857e29c163e039b32386d561f32d9/pool/lean"
+  },
+  "making-orders": {
+    "level": "partial",
+    "sha256": "8c2e24435ca940e140b5afcf068a58314f1c4902b76856225e92d16da4f2ba8d",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/making-orders/README.md#proof-status"
   }
 }

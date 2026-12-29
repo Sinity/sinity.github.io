@@ -205,9 +205,9 @@
     "evidence": "Lean: the exact largest loss for any alphabet, any number of reads at each place and any weights, complete. Written proofs, not in Lean: everything else. Computation: the constant 0.3459 with exact bounds, and finite examples. Open: the best constant for all stationary one-dependent bits."
   },
   "descent-parity": {
-    "sha256": "c6c145751320526e28b5da2508f815497d5c83372701c10dbd3da6fa58109026",
+    "sha256": "b237e2a3cf0e10b35fa6d4d0880dc7e2f7d0961ed00a95ec673bc8d913bda8bd",
     "level": "component",
-    "evidence": "Lean: the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. Written proofs, not in Lean: all main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs."
+    "evidence": "Lean: the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, the signed sums for chains and cycles of triangles, and the sign of the difference for fillings of any number of rows. Written proofs, not in Lean: the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs."
   },
   "ring-sums": {
     "sha256": "c2c84a15ced333558d490d80265ab7788e7ab8ef733991197c97d6626d7fc26c",
@@ -223,5 +223,20 @@
     "sha256": "30ddc27cb8e3dba75998618eef0611a27b5d04e5aa485ba1a9ba2ab71aeb6e79",
     "level": "main-proved",
     "evidence": "Lean: the count with 4.71 and the bound on agreements for every weight and every parameter (Theorem 1), and the bound for groups that are too small with a weaker constant. Written proofs, not in Lean: the numbers for single d, the class with the sharp bound, the consequences for colourings, matchings and random variables, and the limit of the method. Computation: the numerical steps and the examples use exact arithmetic. Open: 2dⁿ."
+  },
+  "random-words": {
+    "sha256": "78b09d3bdca4f73ee3748e537681b5318534b9013860c4b0181c92e0a678b919",
+    "level": "written",
+    "evidence": "Written proofs, not in Lean: all theorems. Computation: one numerical bound, in integer arithmetic."
+  },
+  "making-orders": {
+    "sha256": "8c2e24435ca940e140b5afcf068a58314f1c4902b76856225e92d16da4f2ba8d",
+    "level": "main-proved",
+    "evidence": "Lean: the counterexamples, the number of rankings that are needed, the polynomials at explicit numbers, and the number of repetitions of the shuffle. Written proofs, not in Lean: the bounds for the degree of the polynomials, and the lists of all cycles of the shuffle. Computation: an exact search shows that eight candidates are not enough."
+  },
+  "bent-strips": {
+    "sha256": "d5fd6d6ccbbe03dda4e9daeb240f358b0d290826a05a67ecf85cc4e0b5950dfe",
+    "level": "written",
+    "evidence": "Written proofs, not in Lean: all theorems."
   }
 }

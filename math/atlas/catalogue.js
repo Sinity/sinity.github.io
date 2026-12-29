@@ -109,6 +109,18 @@ const catalogue = {
       "context": "The last three ranks of the reply increase, just like the first three of the opening pattern. Both can occur in five observations, with the reply first."
     },
     {
+      "slug": "random-words",
+      "title": "What does a random word or permutation contain?",
+      "group": "words",
+      "claim": "Four questions about random words and permutations. How much do the numbers of squares and cubes in a random word vary? In how many words does no pair of neighbouring letters occur twice? How many longest increasing subsequences does a random permutation have? And is the number of alternating sets that it keeps alternating even as often as odd?",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> one numerical bound, in integer arithmetic.",
+      "source": "https://github.com/Sinity/words-from-lists/blob/3b209cf0b417de0bcf1cb80157dddc5bbcbbf2df/papers/random-words/random-words.tex",
+      "lean": false,
+      "pdf": "../papers/random-words.pdf",
+      "record": "",
+      "context": "Take an alphabet of n letters and forbid that the same two neighbouring letters occur twice in the same order. With two letters 25 words remain, counting the empty one. The longest of them have five letters and contain each of the four pairs once."
+    },
+    {
       "slug": "tangrams",
       "title": "Words that avoid tangrams",
       "group": "words",
@@ -389,12 +401,24 @@ const catalogue = {
       "title": "How often is a descent statistic odd?",
       "group": "families",
       "claim": "Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets?",
-      "status": "<b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. <b>Written proofs, not in Lean:</b> all main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.",
-      "source": "https://github.com/Sinity/odd-upper-counts/blob/76af2c82cbee0eb47b6d6e4a95813c5b016eb8a5/descent-parity/README.md#proof-status",
+      "status": "<b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, the signed sums for chains and cycles of triangles, and the sign of the difference for fillings of any number of rows. <b>Written proofs, not in Lean:</b> the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/descent-parity/README.md#proof-status",
       "lean": true,
       "pdf": "../papers/descent-parity.pdf",
       "record": "",
       "context": "Here k ≥ 4 is the number of ones in the binary form of n, and N is the largest binomial coefficient in row k. So the bound falls doubly exponentially in k."
+    },
+    {
+      "slug": "making-orders",
+      "title": "Orders from ballots, polynomials and a shuffle",
+      "group": "families",
+      "claim": "Several voters rank the same candidates. Are there always two rankings that keep everything on which all voters agree, and that together contain every comparison made by at least half of the voters?",
+      "status": "<b>Lean:</b> the counterexamples, the number of rankings that are needed, the polynomials at explicit numbers, and the number of repetitions of the shuffle. <b>Written proofs, not in Lean:</b> the bounds for the degree of the polynomials, and the lists of all cycles of the shuffle. <b>Computation:</b> an exact search shows that eight candidates are not enough.",
+      "source": "https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/making-orders/README.md#proof-status",
+      "lean": true,
+      "pdf": "../papers/making-orders.pdf",
+      "record": "",
+      "context": "There are K voters, and we want to keep every comparison made by at least h of them. Take any K − h + 1 of their own rankings. At most K − h voters disagree with such a comparison, so one of the chosen rankings contains it. All of them keep what is unanimous."
     },
     {
       "slug": "rainbow",
@@ -419,6 +443,18 @@ const catalogue = {
       "pdf": "../papers/perfect-matchings.pdf",
       "record": "",
       "context": "Nine points can be split into three blocks of three in 280 ways. If each block is allowed with probability 2/3, the expected number of allowed splittings is 280 · (2/3)³, about 83. The theorem says that for many points no list with the degree condition falls far below this expectation, measured per point."
+    },
+    {
+      "slug": "bent-strips",
+      "title": "Domino tilings of bent strips and Latin squares with several symbols in a cell",
+      "group": "families",
+      "claim": "Three equal squares form a straight strip or an L. Which shape has more tilings by dominoes? And how many square tables have two different symbols in each cell, so that every symbol occurs exactly twice in each row and column?",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/3378c8a6b397ade3a41cead0a00caf2d0583285b/bent-strips/bent-strips.tex",
+      "lean": false,
+      "pdf": "../papers/bent-strips.pdf",
+      "record": "",
+      "context": "For three squares of side 2 the strip has 13 tilings and the L has 12, so the ratio is about 0.92. For side 2n it falls very slowly. At n = 1280 it is still about 0.61."
     },
     {
       "slug": "collapsible-hypertrees",

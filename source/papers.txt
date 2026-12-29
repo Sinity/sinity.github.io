@@ -151,3 +151,6 @@ descent-parity odd-upper-counts descent-parity/descent-parity.pdf
 ring-sums independent-transversals paper/ring-sums.pdf
 half-load independent-transversals paper/half-load.pdf
 few-agreements independent-transversals paper/few-agreements.pdf
+random-words words-from-lists papers/random-words/random-words.pdf
+making-orders odd-upper-counts making-orders/making-orders.pdf
+bent-strips dense-matchings bent-strips/bent-strips.pdf

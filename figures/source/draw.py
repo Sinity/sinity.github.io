@@ -1005,6 +1005,47 @@ def opening(x, y, side):
         out.append(f'<div style="left:{x + u * k}px;top:{y + v * k}px;width:{q}px;height:{q}px;background:{c}">' + (f'<img src="{(OUT / fig).as_uri()}.svg" style="left:8%;top:8%;width:84%;height:84%;object-fit:contain">' if fig else "") + "</div>")
     return "".join(out)
 
+def random_words():
+    """A permutation as points. The chain is one of its longest increasing subsequences."""
+    w = (3, 1, 4, 6, 2, 5, 8, 7); chain = (1, 2, 5, 8); up = [c for k in range(9) for c in combinations(w, k) if list(c) == sorted(c)]
+    best = max(map(len, up)); assert best == 4 and sum(len(c) == best for c in up) == 10 and chain in up
+    at = {v: (-91 + 26 * i, 91 - 26 * (v - 1)) for i, v in enumerate(w)}
+    out = [line(*at[u], *at[v], "r", 9) for u, v in zip(chain, chain[1:])] + [dot(*at[v], 12, "b" if v in chain else "a") for v in w]
+    save("random-words", OCHRE, -118, -118, 236, 236, out)
+
+def making_orders():
+    """The four orders of nine candidates. Exact search over the orders that keep the unanimous comparisons: no two of them suffice."""
+    B = [w.split() for w in ("u1 u2 u3 t o v1 v2 v3 c", "u1 o v1 c u2 v2 u3 t v3", "u2 o v2 c u3 v3 u1 t v1", "u3 o v3 c u1 v1 u2 t v2")]
+    votes = Counter((x, y) for b in B for x, y in combinations(b, 2)); every = {q for q, n in votes.items() if n == 4}; half = {q for q, n in votes.items() if n >= 2}
+    def orders(left):
+        if not left: yield (); return
+        for x in sorted(left):
+            if not any((y, x) in every for y in left): yield from ((x, *r) for r in orders(left - {x}))
+    have = {frozenset(half & set(combinations(r, 2))) for r in orders(frozenset(B[0]))}
+    assert not any(half - a <= b for a in have for b in have)
+    y = lambda b, x: -96 + 24 * B[b].index(x); X = lambda b: -90 + 60 * b; out = []
+    for x in B[0]:
+        k = {"u": "k", "v": "r"}.get(x[0], "q")
+        for b in range(3): out.append(f'<path class="{k}" d="M{X(b)} {y(b, x)}C{X(b) + 30} {y(b, x)} {X(b) + 30} {y(b + 1, x)} {X(b + 1)} {y(b + 1, x)}" stroke-width="{6 if k != "q" else 4}"/>')
+    out += [dot(X(b), y(b, x), 9, {"u": "a", "v": "b"}.get(x[0], "c")) for b in range(4) for x in B[b]]
+    save("making-orders", SKY, -118, -118, 236, 236, out)
+
+def bent_strips():
+    """Three squares of side 2 as a strip and as an L, with one domino tiling each."""
+    I = frozenset(product(range(6), range(2))); L = frozenset(p for p in product(range(4), range(4)) if p[0] < 2 or p[1] > 1)
+    def tilings(R):
+        if not R: yield (); return
+        x, y = min(R)
+        for q in ((x + 1, y), (x, y + 1)):
+            if q in R: yield from ((((x, y), q), *r) for r in tilings(R - {(x, y), q}))
+    TI, TL = list(tilings(I)), list(tilings(L)); assert (len(TI), len(TL)) == (13, 12)
+    mixed = lambda T: max(T, key=lambda t: (-abs(sum(a[0] == b[0] for a, b in t) * 2 - len(t)), str(t)))
+    s, out = 33, []
+    for T, ox, oy in ((mixed(TI), -99, -112), (mixed(TL), -66, -28)):
+        for (x, y), (u, v) in T:
+            out.append(f'<rect class="{"a" if x == u else "c"}" x="{ox + x * s + 2}" y="{oy + y * s + 2}" width="{(u - x + 1) * s - 4}" height="{(v - y + 1) * s - 4}" rx="5"/>')
+    save("bent-strips", OXBLOOD, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1019,7 +1060,7 @@ def count_papers():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)
