@@ -445,6 +445,18 @@ const catalogue = {
       "context": "For three squares of side 2 the strip has 13 tilings and the L has 12, so the ratio is about 0.92. For side 2n it falls very slowly. At n = 1280 it is still about 0.61."
     },
     {
+      "slug": "matchings-and-factors",
+      "title": "Perfect matchings in random graphs and in cubic graphs, and edge colourings",
+      "group": "families",
+      "claim": "Three questions about perfect matchings. Is a sum in the classic proof of Erdős and Rényi as small as they write? Which cycle lengths can all 2-factors of a cubic graph share? And are partitions into vertex covers rarer than edge colourings?",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> Section 3 uses computations for the census, residue list and Coxeter rank. A note on Left to Solve found the failure of the displayed bound earlier, and it was then proved there in Lean. A graph with the cycle lengths 14, 14 and 30 also has an earlier Lean proof there.",
+      "source": "https://github.com/Sinity/dense-matchings/blob/06e56917d89eca21763af4dbfe367b07c54d1372/matchings-and-factors/matchings-and-factors.tex",
+      "lean": false,
+      "pdf": "../papers/matchings-and-factors.pdf",
+      "record": "",
+      "context": "Take any perfect matching out of the Petersen graph. Two cycles with 5 vertices each remain. Choose four vertices of which no two are neighbours, like the yellow ones in the picture. Each of the two cycles always contains exactly 2 of them."
+    },
+    {
       "slug": "collapsible-hypertrees",
       "title": "Collapsible hypertrees",
       "group": "hypertrees",
@@ -563,6 +575,18 @@ const catalogue = {
       "pdf": "../papers/markov-and-ruin.pdf",
       "record": "",
       "context": "A machine works for an hour and then fails. Half of the failures are small and cost 1 for one hour. The others are large and cost 4 per hour, and after each such hour the repair is finished with probability 1/2. In the long run this costs 9/5 per hour."
+    },
+    {
+      "slug": "two-copies",
+      "title": "Two independent copies of a Markov chain: right spectral gaps and point-start variance",
+      "group": "entropy",
+      "claim": "Two questions about Markov chains. Suppose that for every quantity the correlation between its value now and one step later stays below a fixed number smaller than 1. Is this also true for two independent copies of the chain that move at the same time? And if the chain starts at a fixed state, does the variance of an eigenfunction always grow?",
+      "status": "<b>Lean:</b> the example with four states, in discrete time. <b>Written proofs, not in Lean:</b> all theorems, that four states are necessary, and everything in continuous time.",
+      "source": "https://github.com/Sinity/determinantal-entropy/tree/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/lean",
+      "lean": true,
+      "pdf": "../papers/two-copies.pdf",
+      "record": "",
+      "context": "Take a clock whose hand moves on by one hour in every step. Two such clocks can show different times, but the difference never changes. So the pair keeps a quantity forever, although a single clock keeps none except the constants. The theorem says that this is the only way: if one chain has a positive gap and the pair has none, then the states carry such a clock."
     },
     {
       "slug": "extraction",

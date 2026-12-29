@@ -258,5 +258,15 @@
     "sha256": "2f7f33ab22ae187ee952522981f43764ee49b388cc737b36bb8598464227ce1e",
     "level": "written",
     "evidence": "Written proofs, not in Lean: all theorems. Computation: the example with four variables, exactly. The claim for two merged states and the certainty of ruin were proved earlier in Lean on Left to Solve. Open: whether the iteration converges from every positive starting point."
+  },
+  "two-copies": {
+    "sha256": "4cdd60da38998a64522ad2c36254f522189b0f8c293ac35d0e30cb776398b60c",
+    "level": "component",
+    "evidence": "Lean: the example with four states, in discrete time. Written proofs, not in Lean: all theorems, that four states are necessary, and everything in continuous time."
+  },
+  "matchings-and-factors": {
+    "sha256": "1176e16ba6c68856f6b43b4a8485d5b70053d7af90003ed79bea762dd5dbb3f4",
+    "level": "written",
+    "evidence": "Written proofs, not in Lean: all theorems. Computation: Section 3 uses computations for the census, residue list and Coxeter rank. A note on Left to Solve found the failure of the displayed bound earlier, and it was then proved there in Lean. A graph with the cycle lengths 14, 14 and 30 also has an earlier Lean proof there."
   }
 }

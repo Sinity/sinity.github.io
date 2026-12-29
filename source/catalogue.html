@@ -168,6 +168,7 @@
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
       <li><a href="#perfect-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>How many perfect matchings? Comparison with the random count</span></a><span class="pdf"><a href="papers/perfect-matchings.pdf" aria-label="PDF: How many perfect matchings? Comparison with the random count">PDF</a></span></li>
       <li><a href="#bent-strips"><span class="plate oxblood"><img src="../figures/bent-strips.svg" alt=""></span><span>Domino tilings of bent strips and Latin squares with several symbols in a cell</span></a><span class="pdf"><a href="papers/bent-strips.pdf" aria-label="PDF: Domino tilings of bent strips and Latin squares with several symbols in a cell">PDF</a></span></li>
+      <li><a href="#matchings-and-factors"><span class="plate oxblood"><img src="../figures/equal-cycles.svg" alt=""></span><span>Perfect matchings in random graphs and in cubic graphs, and edge colourings</span></a><span class="pdf"><a href="papers/matchings-and-factors.pdf" aria-label="PDF: Perfect matchings in random graphs and in cubic graphs, and edge colourings">PDF</a></span></li>
       <li><a href="#collapsible-hypertrees"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Collapsible hypertrees</span></a><span class="pdf"><a href="papers/collapsible-hypertrees.pdf" aria-label="PDF: Collapsible hypertrees">PDF</a></span></li>
       <li><a href="#bases"><span class="plate sea"><img src="../figures/bases.svg" alt=""></span><span>Entropy bounds for the number of bases</span></a><span class="pdf"><a href="papers/bases.pdf" aria-label="PDF: Entropy bounds for the number of bases">PDF</a></span></li>
       <li><a href="#uniform-hypertrees"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>Uniform hypertrees and simplicial forests</span></a><span class="pdf"><a href="papers/uniform-hypertrees.pdf" aria-label="PDF: Uniform hypertrees and simplicial forests">PDF</a></span></li>
@@ -178,6 +179,7 @@
       <li><a href="#word-probabilities"><span class="plate sky"><img src="../figures/common-words.svg" alt=""></span><span>Word probabilities of determinantal processes</span></a><span class="pdf"><a href="papers/word-probabilities.pdf" aria-label="PDF: Word probabilities of determinantal processes">PDF</a></span></li>
       <li><a href="#one-dependent-memory"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>How much memory does a one-dependent sequence need?</span></a><span class="pdf"><a href="papers/one-dependent-memory.pdf" aria-label="PDF: How much memory does a one-dependent sequence need?">PDF</a></span></li>
       <li><a href="#markov-and-ruin"><span class="plate ochre"><img src="../figures/ruin.svg" alt=""></span><span>Merged Markov chains, a Markov-like system, moving averages and ruin</span></a><span class="pdf"><a href="papers/markov-and-ruin.pdf" aria-label="PDF: Merged Markov chains, a Markov-like system, moving averages and ruin">PDF</a></span></li>
+      <li><a href="#two-copies"><span class="plate sea"><img src="../figures/pair-clocks.svg" alt=""></span><span>Two independent copies of a Markov chain: right spectral gaps and point-start variance</span></a><span class="pdf"><a href="papers/two-copies.pdf" aria-label="PDF: Two independent copies of a Markov chain: right spectral gaps and point-start variance">PDF</a></span></li>
       <li><a href="#extraction"><span class="plate sea"><img src="../figures/extraction.svg" alt=""></span><span>Which order statistics preserve a determinantal law?</span></a><span class="pdf"><a href="papers/extraction.pdf" aria-label="PDF: Which order statistics preserve a determinantal law?">PDF</a></span></li>
       <li><a href="#pool"><span class="plate sky"><img src="../figures/pool.svg" alt=""></span><span>One discrete draw for a continuous determinantal process</span></a><span class="pdf"><a href="papers/pool.pdf" aria-label="PDF: One discrete draw for a continuous determinantal process">PDF</a></span></li>
       <li><a href="#hard-core"><span class="plate sky"><img src="../figures/density.svg" alt=""></span><span>How dense can a finitely dependent hard-core process be?</span></a><span class="pdf"><a href="papers/hard-core.pdf" aria-label="PDF: How dense can a finitely dependent hard-core process be?">PDF</a></span></li>
@@ -922,6 +924,22 @@
         </p>
       </div>
     </article>
+
+    <article id="matchings-and-factors">
+      <figure><div class="plate oxblood"><img src="../figures/equal-cycles.svg" alt="A five-pointed star inside a pentagon. A white and a pink line each run through five dots, dotted lines join the two. Four dots are large and yellow."></div><figcaption>The Petersen graph. Without the dotted matching two cycles with five vertices each remain. Each of them contains two of the four yellow vertices.</figcaption></figure>
+      <div>
+        <h3>Perfect matchings in random graphs and in cubic graphs, and edge colourings</h3>
+        <p class="claim">Three questions about perfect matchings. Is a sum in the classic proof of Erdős and Rényi as small as they write? Which cycle lengths can all 2-factors of a cubic graph share? And are partitions into vertex covers rarer than edge colourings?</p>
+        <p class="more">The sum is larger than displayed but still tends to zero, so the proof stands. The paper finds its exact size for large graphs. In a cubic graph every vertex has three edges, and a 2-factor is the set of cycles that is left when a perfect matching is taken out. Cubic graphs whose 2-factors all have the same cycle lengths exist with three even lengths, with a symmetry of every odd order (a known family), and with two equal lengths for infinitely many lengths, among them Catalan numbers.</p>
+        <p class="more">In a bipartite graph in which every vertex has d ≥ 3 edges, one can split one side into d sets that each reach every vertex of the other side. Such partitions are exponentially rarer than colourings of the edges with d colours in which edges of the same colour never meet.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> Section 3 uses computations for the census, residue list and Coxeter rank. A note on Left to Solve found the failure of the displayed bound earlier, and it was then proved there in Lean. A graph with the cycle lengths 14, 14 and 30 also has an earlier Lean proof there.</p>
+        <p class="links">
+          <a href="papers/matchings-and-factors.pdf" aria-label="Paper (PDF): Perfect matchings in random graphs and in cubic graphs, and edge colourings">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/06e56917d89eca21763af4dbfe367b07c54d1372/matchings-and-factors/matchings-and-factors.tex" aria-label="Source 06e5691: Perfect matchings in random graphs and in cubic graphs, and edge colourings">Source 06e5691</a>
+          <a href="https://github.com/Sinity/dense-matchings/tree/06e56917d89eca21763af4dbfe367b07c54d1372/matchings-and-factors/programs" aria-label="Exact checks: Perfect matchings in random graphs and in cubic graphs, and edge colourings">Exact checks</a>
+        </p>
+      </div>
+    </article>
   </section>
 
   <section class="subject" id="hypertrees">
@@ -1095,6 +1113,24 @@
           <a href="papers/markov-and-ruin.pdf" aria-label="Paper (PDF): Merged Markov chains, a Markov-like system, moving averages and ruin">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/markov-and-ruin/markov-and-ruin.tex" aria-label="Source f8f2a4c: Merged Markov chains, a Markov-like system, moving averages and ruin">Source f8f2a4c</a>
           <a href="https://github.com/Sinity/determinantal-entropy/tree/f8f2a4c34353a232eca007bd1516dd7e0505192e/markov-and-ruin/programs" aria-label="Exact checks: Merged Markov chains, a Markov-like system, moving averages and ruin">Exact checks</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="two-copies">
+      <figure><div class="plate sea"><img src="../figures/pair-clocks.svg" alt="Two clocks with seven marks each. Their hands point to different marks, and both move on by one mark."></div><figcaption>Two copies of a chain that moves on by one place in every step. The distance between the two hands never changes.</figcaption>
+        <div class="plate ochre"><img src="../figures/variance-falls.svg" alt="A curve rises steeply for two steps, then falls slowly towards a dotted line."></div><figcaption>The variance in the example with four states. It starts at 0, is largest after two steps, and then falls towards 1/3.</figcaption></figure>
+      <div>
+        <h3>Two independent copies of a Markov chain: right spectral gaps and point-start variance</h3>
+        <p class="claim">Two questions about Markov chains. Suppose that for every quantity the correlation between its value now and one step later stays below a fixed number smaller than 1. Is this also true for two independent copies of the chain that move at the same time? And if the chain starts at a fixed state, does the variance of an eigenfunction always grow?</p>
+        <p class="more">Both answers are no, and both were known. The paper finds out when it happens. For two copies the property is lost exactly when the states can be labelled like the hours of a clock, so that every step moves the label on by one. If such a labelling fails only in a small share of the steps, the correlation can come close to 1 for the pair. Further copies change nothing.</p>
+        <p class="more">For random walks on sequences of signs, under a condition on the eigenvalues, the paper finds exactly when the variance grows from every start for all eigenfunctions of the largest eigenvalue below 1. A reversible chain with four states and positive eigenvalues has such an eigenfunction that is 0 at the start, and yet its variance falls again after two steps. With fewer states this cannot happen.</p>
+        <p class="status"><b>Lean:</b> the example with four states, in discrete time. <b>Written proofs, not in Lean:</b> all theorems, that four states are necessary, and everything in continuous time.</p>
+        <p class="links">
+          <a href="papers/two-copies.pdf" aria-label="Paper (PDF): Two independent copies of a Markov chain: right spectral gaps and point-start variance">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/two-copies.tex" aria-label="Source 7de2e55: Two independent copies of a Markov chain: right spectral gaps and point-start variance">Source 7de2e55</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/tree/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/lean" aria-label="Lean code: Two independent copies of a Markov chain: right spectral gaps and point-start variance">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/check.py" aria-label="Exact checks: Two independent copies of a Markov chain: right spectral gaps and point-start variance">Exact checks</a>
         </p>
       </div>
     </article>

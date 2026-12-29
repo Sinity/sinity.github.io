@@ -1093,6 +1093,67 @@ def ruin():
     out += [line(X(32), Y(path[-2]), X(33), Y(path[-1]), "r", 5), dot(X(33), Y(path[-1]), 9, "b")]
     save("ruin", OCHRE, -118, -118, 236, 236, out)
 
+def pair_clocks():
+    """Two copies of a chain that moves one place on a circle of seven in every step. The distance between them never changes."""
+    n, a, b = 7, 1, 4; assert len({(b + t - a - t) % n for t in range(3 * n)}) == 1 and math.gcd(n, b - a) == 1
+    out = []
+    for cx, cy, k in ((-52, -44, a), (52, 44, b)):
+        at = lambda i, r=50: (cx + r * math.sin(2 * math.pi * i / n), cy - r * math.cos(2 * math.pi * i / n))
+        x, y = at(k, 34); u, v = at(k + 1); w, z = at(k)
+        out += [f'<circle class="p" cx="{cx}" cy="{cy}" r="62"/>'] + [dot(*at(i), 7, "a") for i in range(n) if i != k]
+        out += [line(cx, cy, x, y, "k", 5), dot(cx, cy, 5, "c"), dot(w, z, 11, "c")]
+        g = [at(k + .22 + .5 * j / 12, 50) for j in range(13)]
+        out.append(f'<path class="k" d="M{" L".join(f"{f(q)} {f(r)}" for q, r in g)}" stroke-width="3" stroke-linecap="round"/>')
+    save("pair-clocks", SEA, -118, -118, 236, 236, out)
+
+def variance_falls():
+    """The variance of f = (1, -1, 0, 0) from the third state of a reversible chain with four states, in exact arithmetic."""
+    F = Fraction; r = F(77, 120)
+    P = [[r, 0, F(1, 40), F(1, 3)], [0, r, F(1, 40), F(1, 3)], [F(1, 4), F(1, 4), F(1, 2), 0], [F(10, 117), F(10, 117), 0, F(97, 117)]]
+    law, V = [0, 0, 1, 0], []
+    for _ in range(17): V.append(law[0] + law[1] - (law[0] - law[1]) ** 2); law = [sum(law[i] * P[i][j] for i in range(4)) for j in range(4)]
+    assert V[:4] == [0, F(1, 2), F(137, 240), F(590831, 1123200)] and V[2] == max(V) and all(x > y > F(1, 3) for x, y in zip(V[2:], V[3:])) and V[16] - F(1, 3) < F(3, 100)
+    X = lambda t: -96 + 12 * t; Y = lambda v: float(84 - 290 * v)
+    out = [line(-104, Y(F(1, 3)), 104, Y(F(1, 3)), "q", 2.5, ' stroke-dasharray="1 7"')]
+    out.append(f'<path class="k" d="M{" L".join(f"{X(t)} {f(Y(v))}" for t, v in enumerate(V))}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>')
+    out += [dot(X(t), Y(v), 10 if t == 2 else 5.5, "b" if t == 2 else "a") for t, v in enumerate(V)]
+    save("variance-falls", OCHRE, -118, -118, 236, 236, out)
+
+def equal_cycles():
+    """The Petersen graph with one of its six perfect matchings taken out, and four vertices that become copies of K(2,3)."""
+    E = [(i, (i + 1) % 5) for i in range(5)] + [(i, i + 5) for i in range(5)] + [(5 + i, 5 + (i + 2) % 5) for i in range(5)]
+    def matchings(E, V):
+        if not V: yield (); return
+        v = min(V)
+        for e in E:
+            if v in e and set(e) <= V: yield from ((e, *m) for m in matchings(E, V - set(e)))
+    def lengths(E, V, M):
+        left = {v: [] for v in V}; out = []
+        for a, b in E:
+            if (a, b) not in M: left[a].append(b); left[b].append(a)
+        V = set(V)
+        while V:
+            stack, seen = [min(V)], set()
+            while stack:
+                v = stack.pop()
+                if v not in seen: seen.add(v); stack += left[v]
+            V -= seen; out.append(len(seen))
+        return sorted(out)
+    V = set(range(10)); Ms = list(matchings(E, V)); assert len(Ms) == 6 and all(lengths(E, V, set(m)) == [5, 5] for m in Ms)
+    I = (0, 2, 8, 9); assert not any(set(e) <= set(I) for e in E)
+    G, W = list(E), set(V)
+    for s in I:
+        near = [i for i, e in enumerate(G) if s in e]; k = max(W) + 1; assert len(near) == 3
+        for j, i in enumerate(near): G[i] = tuple(k + j if v == s else v for v in G[i])
+        G += [(q, k + j) for q in (k + 3, k + 4) for j in range(3)]; W = (W - {s}) | set(range(k, k + 5))
+    assert len(W) == 26 and all(lengths(G, W, set(m)) == [13, 13] for m in matchings(G, W))
+    M = next(set(m) for m in Ms if any(e[1] - e[0] != 5 for e in m)); at = lambda v: ((98 if v < 5 else 48) * math.sin(2 * math.pi * v / 5), 8 - (98 if v < 5 else 48) * math.cos(2 * math.pi * v / 5))
+    out = [line(*at(a), *at(b), "q", 2.5, ' stroke-dasharray="1 7"') for a, b in E if (a, b) in M]
+    left = [e for e in E if e not in M]; one = {min(V)}
+    for _ in range(10): one |= {v for e in left for v in e if one & set(e)}
+    out += [line(*at(a), *at(b), "k" if a in one else "n", 6) for a, b in left]
+    save("equal-cycles", OXBLOOD, -118, -118, 236, 236, out + [dot(*at(v), 11 if v in I else 7, "c" if v in I else "b") for v in V])
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1132,7 +1193,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

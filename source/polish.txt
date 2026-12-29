@@ -2147,3 +2147,57 @@ Lean do dodatku
 
 <b>Lean:</b> the maximum for independent gaps, complete, steps for the second class, and the finite certificate behind 0.3615, but not the step from processes to it. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.
 <b>Lean:</b> maksimum dla niezależnych odstępów, w całości, kroki dla drugiej klasy oraz skończony certyfikat, na którym opiera się liczba 0,3615, ale bez przejścia od procesów do certyfikatu. <b>Dowody na piśmie, nie w Leanie:</b> oszacowania i dwie pozostałe klasy, z dokładnymi obliczeniami. <b>Otwarte:</b> dokładne maksimum dla k = 2 i dla k = 3.
+
+@Two independent copies of a Markov chain: right spectral gaps and point-start variance
+Dwie niezależne kopie łańcucha Markowa: prawe przerwy spektralne i wariancja z ustalonego startu
+
+Two clocks with seven marks each. Their hands point to different marks, and both move on by one mark.
+Dwa zegary z siedmioma znakami na każdym. Ich wskazówki pokazują różne znaki i obie przesuwają się o jeden znak.
+
+Two copies of a chain that moves on by one place in every step. The distance between the two hands never changes.
+Dwie kopie łańcucha, który w każdym kroku przesuwa się o jedno miejsce. Odległość między wskazówkami nigdy się nie zmienia.
+
+A curve rises steeply for two steps, then falls slowly towards a dotted line.
+Krzywa stromo rośnie przez dwa kroki, a potem powoli opada ku kropkowanej linii.
+
+The variance in the example with four states. It starts at 0, is largest after two steps, and then falls towards 1/3.
+Wariancja w przykładzie z czterema stanami. Zaczyna od 0, jest największa po dwóch krokach, a potem opada ku 1/3.
+
+Two questions about Markov chains. Suppose that for every quantity the correlation between its value now and one step later stays below a fixed number smaller than 1. Is this also true for two independent copies of the chain that move at the same time? And if the chain starts at a fixed state, does the variance of an eigenfunction always grow?
+Dwa pytania o łańcuchy Markowa. Załóżmy, że dla każdej wielkości korelacja między jej wartością teraz a wartością o krok później nie przekracza ustalonej liczby mniejszej niż 1. Czy jest tak również dla dwóch niezależnych kopii łańcucha, które poruszają się równocześnie? A jeśli łańcuch startuje z ustalonego stanu, czy wariancja funkcji własnej zawsze rośnie?
+
+Both answers are no, and both were known. The paper finds out when it happens. For two copies the property is lost exactly when the states can be labelled like the hours of a clock, so that every step moves the label on by one. If such a labelling fails only in a small share of the steps, the correlation can come close to 1 for the pair. Further copies change nothing.
+Obie odpowiedzi brzmią: nie, i obie były znane. Praca ustala, kiedy tak się dzieje. Dwie kopie tracą tę własność dokładnie wtedy, gdy stany można oznaczyć jak godziny na zegarze tak, by każdy krok przesuwał oznaczenie o jeden. Jeśli takie oznaczenie zawodzi tylko w małej części kroków, korelacja dla pary może być bliska 1. Dalsze kopie niczego nie zmieniają.
+
+For random walks on sequences of signs, under a condition on the eigenvalues, the paper finds exactly when the variance grows from every start for all eigenfunctions of the largest eigenvalue below 1. A reversible chain with four states and positive eigenvalues has such an eigenfunction that is 0 at the start, and yet its variance falls again after two steps. With fewer states this cannot happen.
+Dla błądzeń losowych po ciągach znaków praca ustala, przy pewnym warunku na wartości własne, kiedy dokładnie wariancja rośnie z każdego startu dla wszystkich funkcji własnych największej wartości własnej mniejszej niż 1. Pewien odwracalny łańcuch o czterech stanach i dodatnich wartościach własnych ma taką funkcję własną, równą 0 na starcie, a jednak jej wariancja po dwóch krokach znów maleje. Przy mniejszej liczbie stanów jest to niemożliwe.
+
+<b>Lean:</b> the example with four states, in discrete time. <b>Written proofs, not in Lean:</b> all theorems, that four states are necessary, and everything in continuous time.
+<b>Lean:</b> przykład z czterema stanami, w czasie dyskretnym. <b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia, konieczność czterech stanów i wszystko w czasie ciągłym.
+
+Source 7de2e55
+Źródło 7de2e55
+
+@Perfect matchings in random graphs and in cubic graphs, and edge colourings
+Skojarzenia doskonałe w grafach losowych i w grafach sześciennych oraz kolorowania krawędzi
+
+A five-pointed star inside a pentagon. A white and a pink line each run through five dots, dotted lines join the two. Four dots are large and yellow.
+Pięcioramienna gwiazda w pięciokącie. Biała i różowa linia biegną każda przez pięć kropek, a kropkowane linie łączą je ze sobą. Cztery kropki są duże i żółte.
+
+The Petersen graph. Without the dotted matching two cycles with five vertices each remain. Each of them contains two of the four yellow vertices.
+Graf Petersena. Bez kropkowanego skojarzenia zostają dwa cykle po pięć wierzchołków. Każdy z nich zawiera dwa z czterech żółtych wierzchołków.
+
+Three questions about perfect matchings. Is a sum in the classic proof of Erdős and Rényi as small as they write? Which cycle lengths can all 2-factors of a cubic graph share? And are partitions into vertex covers rarer than edge colourings?
+Trzy pytania o skojarzenia doskonałe. Czy pewna suma w klasycznym dowodzie Erdősa i Rényiego jest tak mała, jak piszą? Jakie długości cykli mogą mieć wspólne wszystkie 2-faktory grafu sześciennego? I czy podziałów na pokrycia wierzchołkowe jest mniej niż kolorowań krawędzi?
+
+The sum is larger than displayed but still tends to zero, so the proof stands. The paper finds its exact size for large graphs. In a cubic graph every vertex has three edges, and a 2-factor is the set of cycles that is left when a perfect matching is taken out. Cubic graphs whose 2-factors all have the same cycle lengths exist with three even lengths, with a symmetry of every odd order (a known family), and with two equal lengths for infinitely many lengths, among them Catalan numbers.
+Suma jest większa, niż napisano, ale nadal dąży do zera, więc dowód pozostaje poprawny. Praca podaje jej dokładną wielkość dla dużych grafów. W grafie sześciennym każdy wierzchołek ma trzy krawędzie, a 2-faktor to zbiór cykli, który zostaje po usunięciu skojarzenia doskonałego. Grafy sześcienne, których wszystkie 2-faktory mają te same długości cykli, istnieją z trzema parzystymi długościami, z symetrią dowolnego nieparzystego rzędu (znana rodzina) oraz z dwiema równymi długościami dla nieskończenie wielu długości, wśród nich liczb Catalana.
+
+In a bipartite graph in which every vertex has d ≥ 3 edges, one can split one side into d sets that each reach every vertex of the other side. Such partitions are exponentially rarer than colourings of the edges with d colours in which edges of the same colour never meet.
+W grafie dwudzielnym, w którym każdy wierzchołek ma d ≥ 3 krawędzi, można dzielić jedną stronę na d zbiorów, z których każdy sięga do wszystkich wierzchołków drugiej strony. Takich podziałów jest wykładniczo mniej niż kolorowań krawędzi d kolorami, w których krawędzie tego samego koloru nigdy się nie stykają.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> Section 3 uses computations for the census, residue list and Coxeter rank. A note on Left to Solve found the failure of the displayed bound earlier, and it was then proved there in Lean. A graph with the cycle lengths 14, 14 and 30 also has an earlier Lean proof there.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> w części 3 do klasyfikacji małych grafów, sporządzenia listy reszt i obliczenia rzędu macierzy dla grafu Coxetera użyto obliczeń komputerowych. Fałszywość podanego oszacowania zauważono wcześniej w notatce w serwisie Left to Solve, a potem udowodniono ją tam w Leanie. Także dla grafu o długościach cykli 14, 14 i 30 jest tam wcześniejszy dowód w Leanie.
+
+Source 06e5691
+Źródło 06e5691

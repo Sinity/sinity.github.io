@@ -669,3 +669,25 @@ Merging the two kinds means that every failure is small, which costs 1/2 per hou
 Scalenie obu rodzajów oznacza, że każda awaria jest mała, co kosztuje 1/2 na godzinę, albo że każda jest duża, co kosztuje 8/3. Prawdziwy koszt leży między nimi. Twierdzenie mówi, że jest tak zawsze, także przy scalaniu więcej niż dwóch stanów.
 In the last part large claims have infinite mean, so every reserve is ruined at some time. If it has survived for long, the average claim was probably just below the premium. That is an effect of the survival and not a property of a typical claim.
 W ostatniej części duże roszczenia mają nieskończoną wartość oczekiwaną, więc każda rezerwa kiedyś upada. Jeśli przetrwała długo, średnie roszczenie było prawdopodobnie tuż poniżej składki. To skutek samego przetrwania, a nie cecha typowego roszczenia.
+
+two-copies
+Two clocks
+Dwa zegary
+0 → 1/2 → 137/240 → 0.526 → … → 1/3
+0 → 1/2 → 137/240 → 0,526 → … → 1/3
+Take a clock whose hand moves on by one hour in every step. Two such clocks can show different times, but the difference never changes. So the pair keeps a quantity forever, although a single clock keeps none except the constants. The theorem says that this is the only way: if one chain has a positive gap and the pair has none, then the states carry such a clock.
+Weźmy zegar, którego wskazówka w każdym kroku przesuwa się o jedną godzinę. Dwa takie zegary mogą pokazywać różne godziny, ale różnica nigdy się nie zmienia. Para zachowuje więc na zawsze pewną wielkość, choć pojedynczy zegar nie zachowuje żadnej poza stałymi. Twierdzenie mówi, że to jedyna możliwość: jeśli jeden łańcuch ma dodatnią przerwę, a para nie ma żadnej, to na stanach istnieje taki zegar.
+The numbers above are the variances in the example with four states. From the start the chain can only stay or go to the two states where the function is 1 or −1. Later it collects in the fourth state, where the function is 0. So the variance first rises and then falls again.
+Liczby powyżej to wariancje w przykładzie z czterema stanami. Ze stanu początkowego łańcuch może tylko zostać na miejscu albo przejść do dwóch stanów, w których funkcja ma wartość 1 lub −1. Później gromadzi się w czwartym stanie, w którym funkcja jest równa 0. Dlatego wariancja najpierw rośnie, a potem znów maleje.
+
+matchings-and-factors
+One vertex becomes five
+Jeden wierzchołek zmienia się w pięć
+5 + 2 · 4 = 13
+5 + 2 · 4 = 13
+Take any perfect matching out of the Petersen graph. Two cycles with 5 vertices each remain. Choose four vertices of which no two are neighbours, like the yellow ones in the picture. Each of the two cycles always contains exactly 2 of them.
+Usuńmy z grafu Petersena dowolne skojarzenie doskonałe. Zostają dwa cykle po 5 wierzchołków. Wybierzmy cztery wierzchołki, z których żadne dwa nie sąsiadują, jak żółte na rysunku. Każdy z dwóch cykli zawiera zawsze dokładnie 2 z nich.
+Now replace each chosen vertex by 5 new ones, joined in such a way that a cycle through the old vertex has to pass through all 5. Both cycles become longer by 2 · 4 and have 13 vertices, whichever matching is taken out. Further rounds give longer cycles, for example two with 429 vertices. That is a Catalan number.
+Teraz zastąpmy każdy wybrany wierzchołek 5 nowymi, połączonymi tak, że cykl przechodzący przez stary wierzchołek musi przejść przez wszystkie 5. Oba cykle wydłużają się o 2 · 4 i mają po 13 wierzchołków, niezależnie od usuniętego skojarzenia. Dalsze rundy dają dłuższe cykle, na przykład dwa po 429 wierzchołków. To liczba Catalana.
+For the colourings take the graph with 3 vertices on each side and all 9 edges. One side can be split into 3 labelled covers in 6 ways, and the edges can be coloured with 3 colours in 12 ways. In larger graphs with the same number of edges at each vertex the ratio becomes exponentially small.
+W sprawie kolorowań weźmy graf z 3 wierzchołkami po każdej stronie i wszystkimi 9 krawędziami. Jedną stronę można podzielić na 3 oznaczone pokrycia na 6 sposobów, a krawędzie można pokolorować 3 kolorami na 12 sposobów. W większych grafach o tej samej liczbie krawędzi przy każdym wierzchołku iloraz staje się wykładniczo mały.

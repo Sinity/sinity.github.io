@@ -184,5 +184,10 @@
     "level": "partial",
     "sha256": "d936ce708f2e907a95e0537cf78980070bed351e0b0c8b7f41c5b01729e9d902",
     "source": "https://github.com/Sinity/independent-transversals/tree/490decb0972911a5b5d4e48c38121f4e76310745/lean-weighted-classes"
+  },
+  "two-copies": {
+    "level": "partial",
+    "sha256": "4cdd60da38998a64522ad2c36254f522189b0f8c293ac35d0e30cb776398b60c",
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/lean"
   }
 }
