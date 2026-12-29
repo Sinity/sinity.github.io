@@ -220,9 +220,9 @@
     "evidence": "Lean: the count with 4.71 and the bound on agreements for every weight and every parameter (Theorem 1), and the bound for groups that are too small with a weaker constant. Written proofs, not in Lean: the numbers for single d, the class with the sharp bound, the consequences for colourings, matchings and random variables, and the limit of the method. Computation: the numerical steps and the examples use exact arithmetic. Open: 2dⁿ."
   },
   "random-words": {
-    "sha256": "2bc83181c7acd1470e74928153c2ad52c46738ba8ce3f63c621cbabafc9b1d14",
+    "sha256": "5c9b534f7a4ea3f5439e67878b0ffc3cfe498ae598494e64501d9227521aeb66",
     "level": "component",
-    "evidence": "Lean: the covariances of the numbers of squares, cubes and higher powers in a random word, with sharp bounds for the variances, the leading term 2n(n!)ⁿ for the number of words without a repeated pair, and that almost every permutation of n numbers has between ec√n and e3√n longest increasing subsequences. Written proofs, not in Lean: the central limit theorem for powers, the second term and the exact formula for words without a repeated pair, the sharper upper bound for longest increasing subsequences, and the answers to the last two questions. Computation: two numerical bounds and one table, in integer arithmetic."
+    "evidence": "Lean: Theorems 2.1, 2.2, 2.3, 3.1 and 4.1, completely. Written proofs, not in Lean: Theorem 4.2 and Sections 5 and 6."
   },
   "making-orders": {
     "sha256": "df9b869c315d1b4980a59a6e82ffbd84f618d2f334154aeb00661f6aa42858b7",

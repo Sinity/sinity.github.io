@@ -137,7 +137,7 @@ const catalogue = {
       "title": "What does a random word or permutation contain?",
       "group": "words",
       "claim": "Five questions about random words and permutations. How much do the numbers of squares and cubes in a random word vary? In how many words does no pair of neighbouring letters occur twice? How many longest increasing subsequences does a random permutation have? Is the number of alternating sets that it keeps alternating even as often as odd? And how can one count the permutations that avoid the pattern 321 and keep the parity of every position?",
-      "status": "<b>Lean:</b> the covariances of the numbers of squares, cubes and higher powers in a random word, with sharp bounds for the variances, the leading term 2n(n!)ⁿ for the number of words without a repeated pair, and that almost every permutation of n numbers has between e<sup>c√n</sup> and e<sup>3√n</sup> longest increasing subsequences. <b>Written proofs, not in Lean:</b> the central limit theorem for powers, the second term and the exact formula for words without a repeated pair, the sharper upper bound for longest increasing subsequences, and the answers to the last two questions. <b>Computation:</b> two numerical bounds and one table, in integer arithmetic.",
+      "status": "<b>Lean:</b> Theorems 2.1, 2.2, 2.3, 3.1 and 4.1, completely. <b>Written proofs, not in Lean:</b> Theorem 4.2 and Sections 5 and 6.",
       "source": "https://github.com/Sinity/words-from-lists/tree/ed5927b611cf60927a5ff7788c157adf68325315/papers/random-words/lean",
       "lean": true,
       "pdf": "../papers/random-words.pdf",

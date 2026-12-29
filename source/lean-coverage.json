@@ -237,8 +237,8 @@
   },
   "random-words": {
     "level": "partial",
-    "sha256": "2bc83181c7acd1470e74928153c2ad52c46738ba8ce3f63c621cbabafc9b1d14",
-    "source": "https://github.com/Sinity/words-from-lists/tree/ed5927b611cf60927a5ff7788c157adf68325315/papers/random-words/lean"
+    "sha256": "5c9b534f7a4ea3f5439e67878b0ffc3cfe498ae598494e64501d9227521aeb66",
+    "source": "https://github.com/Sinity/words-from-lists/blob/41a8129d5124af235046cbc70cdf1f0eb2016170/papers/random-words/README.md"
   },
   "johnson": {
     "level": "partial",
