@@ -227,7 +227,8 @@ def make(base,pl):
         ('divide','Change the gcd|Zmień NWD'),('writer','Write a square-free word|Ułóż słowo bez kwadratów'),('offers','Choose the alphabet|Wybierz alfabet'),
         ('tangent','Cut a tangram|Potnij tangram'),('ring','Open the ring|Otwórz pierścień'),('arrange','Edit conflicts|Zmień konflikty'),
         ('family','Test a family|Sprawdź rodzinę'),('peel','Peel a hypertree|Redukuj hiperdrzewo'),('moments','Compare two moments|Porównaj momenty'),
-        ('weighted','Weight the vertices|Zmień wagi wierzchołków'),('variance-choices','Count independent sets|Policz zbiory niezależne'),('threshold','Compare cycle covers|Porównaj pokrycia cyklami'),('gain','Compare counting bounds|Porównaj dolne ograniczenia'),('extend','Count extensions|Policz rozszerzenia'),('partition','Skip some rows|Pomiń część wierszy')]
+        ('weighted','Weight the vertices|Zmień wagi wierzchołków'),('variance-choices','Count independent sets|Policz zbiory niezależne'),('threshold','Compare cycle covers|Porównaj pokrycia cyklami'),('gain','Compare counting bounds|Porównaj dolne ograniczenia'),('extend','Count extensions|Policz rozszerzenia'),('partition','Skip some rows|Pomiń część wierszy'),
+        ('parity-links','Restore the missing link|Przywróć brakujące połączenie')]
     top+='<div id="experiments">'+det(L(f'All {len(experiments)} experiments',f'Wszystkie eksperymenty ({len(experiments)})'),'<div class="exlist">'+''.join(a('#'+k,f'<i>{i+1:02}</i> {T(title)}') for i,(k,title) in enumerate(experiments))+'</div>')+'</div></section>'
     highlights=[
         ('few-agreements','Full choices|Pełne wybory','The general lower bound is now (d/4.71)ⁿ, proved in Lean. The conjectured 2dⁿ remains open.|Ogólna dolna granica wynosi teraz (d/4,71)ⁿ i ma dowód w Leanie. Hipoteza 2dⁿ pozostaje otwarta.'),
@@ -294,8 +295,8 @@ def make(base,pl):
     extra={'tiles':take('tilings','grow'),'squared':take('tilings','square'),'words':take('words','offers'),
            'choices':take('choices','clashes'),'families':family,'hypertrees':'','entropy':'','independent-sets':'','codes':''}
     names=dict(experiments)
-    def experiment(key,box=''):
-        attr='' if f'id="{key}"' in box else f' id="{key}"'
+    def experiment(key,box='',*,anchor=True):
+        attr='' if not anchor or f'id="{key}"' in box else f' id="{key}"'
         return f'<div class="exercise"{attr}><div class="exercisehead">{label(L("Experiment","Eksperyment"))}<h3>{T(names[key])}</h3></div>{box or f"""<div class="mount" data-viz="{key}"></div>"""}</div>'
     def contents(pdf,extra=False):
         info=pdfs.get(pdf.split('math/')[-1])
@@ -339,7 +340,9 @@ def make(base,pl):
             calc='gain' if k=='choices' else 'extend'
             intro+='<div class="explainer"><div class="prose">'+paras(blocks(guide,calc))+'</div>'+experiment(calc)+'</div>'
         if k=='choices':
-            intro+='<div class="explainer"><div class="prose">'+paras(blocks(guide,'partition'))+'</div>'+experiment('partition')+'</div>'
+            for key in ('partition','parity-links'):
+                # Keep the linked explanation visible even with scripts switched off.
+                intro+=f'<div class="explainer" id="{key}"><div class="prose">'+paras(blocks(guide,key))+'</div>'+experiment(key,anchor=False)+'</div>'
         if k=='codes':
             intro+='<div class="explainer"><div class="prose">'+paras(blocks(guide,'threshold'))+'</div>'+experiment('threshold')+'</div>'
         if k in ['tiles','words','choices']:

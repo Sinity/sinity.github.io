@@ -13,7 +13,7 @@ for(const [url,rec] of Object.entries(index)){
   const browser=await chromium.launch({executablePath:process.env.CHROME||undefined,headless:true});
   const errors=[];
   try{
-    const cases=[['en',1440,true],['pl',390,true],['en',360,false],['pl',1280,false]];
+    const cases=[['en',1440,true],['pl',390,true],['pl',320,true],['en',360,false],['pl',1280,false]];
     for (const [lang,width,scripts] of cases){
       const page=await browser.newPage({viewport:{width,height:900},javaScriptEnabled:scripts});
       const base=root+(lang==='pl'?'/pl':'')+'/math/';
@@ -41,6 +41,16 @@ for(const [url,rec] of Object.entries(index)){
       assert.equal(table.length,Object.values(index).reduce((n,x)=>n+x.sections.length,0));
       for(const [path,p] of table)assert.ok(index[path] && 1<=p && p<=index[path].pages.length);
       assert.equal(await page.locator('#recent a').count(),4);
+      for(const id of ['partition','parity-links']){
+        assert.ok(await page.locator('#'+id+' .prose').isVisible());
+        assert.equal(await page.locator('#'+id+' .mount').isVisible(),scripts);
+      }
+      const ring=page.locator('#ring-sums');
+      assert.equal(await ring.locator('figcaption a[href="#degree-two"]').count(),1);
+      assert.equal(await ring.locator('a[href="#activity"]').count(),1);
+      assert.ok((await ring.innerText()).includes('130k ≤ 53n + 260'));
+      assert.ok((await page.locator('#partition .prose').innerText()).includes('(t/d)ᵏ'));
+      assert.ok((await ring.locator('.read').innerText()).includes('(d/t)ⁿ⁻ᵏ'));
       if(!scripts){await page.close();continue}
       const get=s=>page.locator(s).first();
       const click=async s=>get(s).click();
@@ -90,7 +100,56 @@ for(const [url,rec] of Object.entries(index)){
       await click('#partition [data-id="4"]');await slide('#activity-t',1);
       assert.match(await read('#partition .bar b'),/^47$/);
       assert.match(await read('#partition .bar.alt b'),/^49$/);
-      await click('#partition [data-id="high"]');assert.equal(await get('#activity-t').inputValue(),'4.54');
+      await slide('#activity-t',0);
+      assert.equal(await read('#partition .bar b'),'1');
+      assert.equal(await read('#partition .bar.alt b'),'1');
+      assert.match(await read('#ring-sums .status'),/6300\/1369/);
+      assert.equal(await page.locator('#partition button').filter({hasText:'6300/1369'}).count(),1);
+      for(const [id,x,shown] of [['two',2,'2'],['high',6300/1369,'6300/1369']]){
+        const preset=get('#partition [data-id="'+id+'"]');
+        await preset.click();
+        assert.ok(Math.abs(Number(await get('#activity-t').inputValue())-x)<1e-12);
+        assert.equal(await read('#partition label span'),shown);
+        assert.equal(await get('#activity-t').getAttribute('aria-valuetext'),shown);
+        assert.equal(await preset.innerText(),'t = '+shown);
+        assert.equal(await preset.getAttribute('aria-pressed'),'true');
+        assert.equal(await page.locator('#partition button[aria-pressed=true]').count(),2);
+        // At t = 2 the ring weighs 4⁴ + 1, each pair weighs 17.
+        const pairs=(1+4*x+2*x*x)**2;
+        const display=y=>y.toLocaleString(lang==='pl'?'pl-PL':'en-US',{maximumFractionDigits:3});
+        assert.equal(await read('#partition .bar b'),display(x===2?4**4+1:pairs-2*x**4));
+        assert.equal(await read('#partition .bar.alt b'),display(pairs));
+      }
+      await click('#partition [data-id="6"]');
+      assert.equal(await read('#partition label span'),'6300/1369');
+      assert.equal(await get('#partition [data-id="high"]').getAttribute('aria-pressed'),'true');
+      await slide('#activity-t',5);
+      assert.equal(await get('#partition [data-id="high"]').getAttribute('aria-pressed'),'false');
+      const switches=page.locator('#parity-links .link-board button');
+      assert.equal(await switches.count(),6);
+      assert.ok(await switches.evaluateAll(buttons=>{
+        const boxes=buttons.map(b=>b.getBoundingClientRect());
+        return boxes.every((r,i)=>r.width>=44 && r.height>=44 && boxes.slice(i+1).every(b=>
+          r.right<=b.left || r.left>=b.right || r.bottom<=b.top || r.top>=b.bottom));
+      }));
+      const pairCounts=()=>page.locator('#parity-links output b').evaluateAll(bs=>
+        bs.map(b=>Number(b.textContent.replace(/\D/g,''))));
+      const bd=get('#parity-links [data-id="BD"]');
+      assert.equal(await bd.getAttribute('aria-pressed'),'false');
+      await bd.press('Space');
+      assert.equal(await bd.getAttribute('aria-pressed'),'true');
+      assert.deepEqual(await pairCounts(),[6552,6528]);
+      assert.match(await read('#parity-links output strong'),/24$/);
+      for(const link of ['AB','AC','AD','BC','BD','CD']){
+        await click('#parity-links [data-id="'+link+'"]');
+        const [even,odd]=await pairCounts();
+        assert.ok(even===odd && even>6552);
+        assert.equal(await page.locator('#parity-links path.off').count(),1);
+        await click('#parity-links [data-id="all"]');
+        assert.deepEqual(await pairCounts(),[6552,6528]);
+      }
+      await click('#parity-links [data-id="none"]');
+      assert.deepEqual(await pairCounts(),[12**4,12**4]);
       await click('#weighted [data-id="covered"]');assert.match(await read('#weighted .bar.alt b'),/^1[.,]2$/);
       await click('#weighted [data-id="signed"]');assert.match(await read('#weighted .bar.alt b'),/^1[.,]04$/);
       await click('#weighted [data-id="count"]');
@@ -103,7 +162,7 @@ for(const [url,rec] of Object.entries(index)){
       await click('.switch a');assert.ok(page.url().endsWith('#variance-choices'));
       assert.notEqual(await page.locator('html').getAttribute('lang'),lang);
       await page.close();
-      console.log('Navigation, PDF search and all 17 experiments passed.');
+      console.log('Navigation, PDF search and all 18 experiments passed.');
     }
     const atlas=await browser.newPage();
     atlas.on('pageerror',e=>errors.push(String(e)));

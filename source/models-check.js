@@ -77,6 +77,29 @@ for(let n=1;n<=6;n++)for(let i=0;i<3**n;i++){
   assert.deepEqual(r.pieces.slice().sort(),r.order.flat().sort());
  }
 }
+// Appendix A.3, independently by colour. Each tested same-colour pair
+// halves the 4⁴ bit assignments until all six links test the same colour.
+const {links,linkCounts}=require('../math/guide/experiments.js');
+assert.deepEqual(links,['AB','AC','AD','BC','BD','CD']);
+const allEven=linkCounts(false),oddFirst=linkCounts(true);
+assert.equal(allEven.length,64);
+assert.equal(oddFirst.length,64);
+for(let on=0;on<64;on++){
+  let common=0,monochrome=0;
+  for(let i=0;i<81;i++){
+    const colours=i.toString(3).padStart(4,'0');
+    let tested=0,bit=1;
+    for(let a=0;a<4;a++)for(let b=a+1;b<4;b++,bit*=2){
+      if((on&bit)&&colours[a]===colours[b])tested++;
+    }
+    if(tested===6)monochrome+=8;
+    else common+=256/2**tested;
+  }
+  assert.equal(allEven[on],common+monochrome);
+  assert.equal(oddFirst[on],common);
+}
+assert.deepEqual([allEven[63],oddFirst[63]],[6552,6528]);
+console.log('Verified both parity blocks for all 64 sets of links.');
 // Enumerate all partial choices with 0 = omitted, 1 = left, 2 = right.
 for(let n=2;n<=12;n+=2){
   for(const pairs of [false,true]){

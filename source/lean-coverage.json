@@ -142,8 +142,8 @@
   },
   "ring-sums": {
     "level": "partial",
-    "sha256": "b6ac110e210cb4a63628240ac334da49c22f880b13e6c04edf01200060c9ca9e",
-    "source": "https://github.com/Sinity/independent-transversals/tree/8a6793379a43424a58c67305944624f541796809/lean-soft-conflicts"
+    "sha256": "476b0cb0535ece40ffbf49b20f5924e9f5628c61ee1ff88d4c15329a39cf0cd0",
+    "source": "https://github.com/Sinity/independent-transversals/blob/520d0a47d4dd1c234cbe2f41c401323b22cf1593/lean-partial-counts/README.md#total-weight-and-row-probabilities"
   },
   "half-load": {
     "level": "partial",
@@ -212,8 +212,8 @@
   },
   "bond-deletion": {
     "level": "partial",
-    "sha256": "3f697b482b0c707d54999c1c4bfed7e1c8311296914dc41511d772d3ca5cc074",
-    "source": "https://github.com/Sinity/determinantal-entropy/tree/483308ff4489152a195aea7c2e1890efb8eb5d34/bond-deletion/lean"
+    "sha256": "04a119cab613ec6c9272007187803f71848c74eb91aee1fd4901a22ddd216dc6",
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/4694fc0240ae53c81e04f4023f42fbf6033786d6/bond-deletion/read-product"
   },
   "cheap-dances": {
     "level": "partial",
@@ -224,5 +224,10 @@
     "level": "partial",
     "sha256": "066262f49e5b794dbebcb407f53b5288344890bc09542973d79186f6a5796800",
     "source": "https://github.com/Sinity/dense-matchings/tree/0d201ab00c9be2c1172c8a390a3b088559f748a5/tripartite-submatrices/lean"
+  },
+  "rooted-factorizations": {
+    "level": "partial",
+    "sha256": "bc962b53fa8bda46787ee8bc95436e668cef08bccf9ba559d50aaa1d98aabd9a",
+    "source": "https://github.com/Sinity/odd-upper-counts/tree/4e40e7b138bc74b6ca31793527e8c3cef60fcf08/rooted-factorizations/lean"
   }
 }

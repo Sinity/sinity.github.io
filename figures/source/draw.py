@@ -1360,6 +1360,24 @@ def three_edges():
         for v, (a, b) in at.items(): out.append(dot(a, b, 9, "g") + '<circle cx="%s" cy="%s" r="8" fill="none" stroke="%s" stroke-width="3" stroke-dasharray="4.2 4.18"/>' % (f(a), f(b), INK) if at is B and v == 1 else dot(a, b, 9, c[v]))
     save("three-edges", OCHRE, -118, -118, 236, 236, out)
 
+def rooted_cycles():
+    """Two permutations of 1, ..., 8 as cycles. Every cycle contains exactly one of the roots 1, 2, 3 (red). The upper one followed by the lower one is (1 2 3)(4 5 6 7 8)."""
+    first, then = [(1, 4), (2, 6, 8), (3, 5, 7)], [(1, 5), (2, 4), (3, 8, 7, 6)]
+    step = lambda C, x: next(c[(c.index(x) + 1) % len(c)] for c in C if x in c)
+    assert all(sum(x < 4 for x in c) == 1 for c in first + then) and all(sorted(x for c in C for x in c) == list(range(1, 9)) for C in (first, then))
+    assert [step(then, step(first, x)) for x in range(1, 9)] == [2, 3, 1, 5, 6, 7, 8, 4]
+    out = []
+    for C, y in ((first, -54), (then, 54)):
+        for c, x in zip(C, (-74, 0, 74)):
+            n = len(c); r = {2: 21, 3: 24, 4: 27}[n]; T = [2 * math.pi * i / n - math.pi / 2 for i in range(n)]
+            out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{INK}" stroke-width="2.6"/>')
+            for t in T:
+                m = t + math.pi / n; a, b = x + r * math.cos(m), y + r * math.sin(m); u, v = -math.sin(m), math.cos(m)
+                out.append(f'<path d="M{f(a + 5 * u)} {f(b + 5 * v)}L{f(a - 4 * u + 4.4 * v)} {f(b - 4 * v - 4.4 * u)}L{f(a - 4 * u - 4.4 * v)} {f(b - 4 * v + 4.4 * u)}Z" fill="{INK}"/>')
+            for t, e in zip(T, c):
+                a, b = x + r * math.cos(t), y + r * math.sin(t); out += [dot(a, b, 10.5, "b" if e < 4 else "c"), num(a, b, 14, e, "t" if e < 4 else "u")]
+    save("rooted-cycles", OCHRE, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1399,7 +1417,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods, deleted_bonds, cheapest_dance, cancelling_sums, three_edges): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods, deleted_bonds, cheapest_dance, cancelling_sums, three_edges, rooted_cycles): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

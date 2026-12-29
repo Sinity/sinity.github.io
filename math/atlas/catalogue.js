@@ -256,13 +256,13 @@ const catalogue = {
       "slug": "ring-sums",
       "title": "The ring minimizes weighted sums",
       "group": "choices",
-      "claim": "Take one item from each group of 2d. Each item clashes with at most d others, and every clash multiplies the weight of a choice by 1 − u. When is the total weight of all choices smallest for the ring, in which each group clashes with its two neighbours? For three or more groups this holds for every u up to 0.72, and for larger u if groups may stay empty with a small weight.",
-      "status": "<b>Written proofs</b> with exact interval computations. <b>Lean</b> has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups. For the appendix <b>Lean</b> has only counting steps.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/8a6793379a43424a58c67305944624f541796809/lean-soft-conflicts",
+      "claim": "Choose at most one item from each of n groups of 2d. Each item clashes with at most d items in other groups. Every clash multiplies the weight of a choice by 1 − u. When does the ring, in which each group clashes with its two neighbours, give the smallest total weight? For n ≥ 3 and 0 ≤ u ≤ 0.72, any nonnegative weight for empty groups works. For larger u up to 1, a weight of at least 0.9d(u − 0.72) per empty group suffices.",
+      "status": "For forbidden clashes, <b>Lean</b> verifies the total bound through t = 6300/1369 and the equality case for n ≥ 3 and t > 0 in this range. For every t > 0 it gives the infimum of the probability of using one group over all finite weighted systems. The extension to fractional costs and the full stability table have <b>written proofs</b>. Lean also covers every u when empty groups have weight at least ud/2, u up to 1/220 without empty groups, k = 3, and k = 4 with at least five groups. In the appendix Lean checks only the parity counts.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/520d0a47d4dd1c234cbe2f41c401323b22cf1593/lean-partial-counts/README.md#total-weight-and-row-probabilities",
       "lean": true,
       "pdf": "../papers/ring-sums.pdf",
       "record": "",
-      "context": "This is the total weight of the ring if each group has total weight 2. At u = 0 it is 2ⁿ, since clashes cost nothing. At u = 1 it is 2, one for each direction around the ring. The theorem says that no other system has a smaller total for u up to 0.72."
+      "context": "Here every group has mass 2 and we choose one item from every group. At u = 0 the ring has total weight 2ⁿ, since clashes cost nothing. At u = 1 the total is 2, one for each direction around the ring. The theorem says that no other system has a smaller total for u up to 0.72."
     },
     {
       "slug": "half-load",
@@ -431,6 +431,18 @@ const catalogue = {
       "pdf": "../papers/cheap-dances.pdf",
       "record": "",
       "context": "One schedule of exchanges is simple. The first dancer stays. The third dancer, the fourth and so on walk one after the other to the second place. On the way each of them passes and meets the dancers in between, and at the end stands next to the first one. This takes 1 + 2 + … + (n − 2) exchanges, and each exchange costs 2."
+    },
+    {
+      "slug": "rooted-factorizations",
+      "title": "Rooted factorizations of permutations",
+      "group": "families",
+      "claim": "Some elements of a finite set are marked, and a permutation maps marked elements to marked elements. When is it a product of two permutations whose cycles each contain exactly one marked element? A question on MathOverflow, asked under the name Marcel, is about all such pairs.",
+      "status": "<b>Lean:</b> the criterion for existence. <b>Written proofs, not in Lean:</b> NP-completeness, the formula for one cycle of marked elements, and the numbers for at most three marked elements. <b>Open:</b> in the other cases the paper has only a sum over characters for the number.",
+      "source": "https://github.com/Sinity/odd-upper-counts/tree/4e40e7b138bc74b6ca31793527e8c3cef60fcf08/rooted-factorizations/lean",
+      "lean": true,
+      "pdf": "../papers/rooted-factorizations.pdf",
+      "record": "",
+      "context": "Join two elements if one of the two factors carries one to the other. The set then falls into parts, and each part consists of whole cycles of the product. Let λ run over the lengths of its marked cycles and μ over those of the other cycles in it. Glue a disc to every cycle of the two factors and of the product. This gives a closed surface with g handles, and counting discs gives the formula. So the number on the left is even and not negative."
     },
     {
       "slug": "rainbow",
@@ -689,8 +701,8 @@ const catalogue = {
       "title": "The cost of deleting bonds in planar percolation",
       "group": "entropy",
       "claim": "Open every edge of the square grid independently with probability p. An infinite open path appears when p passes 1/2. Another random process, independent of the first, now deletes a share d of the edges, and no two deleted edges share a vertex. How much larger must p be? On MathOverflow user507474 asked whether it must be larger at all.",
-      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> only finite steps, namely an identity and two inequalities for finitely many edges and calculations on a given tree, under explicit assumptions. <b>Open:</b> the exact smallest increase, and the exact largest d for each r.",
-      "source": "https://github.com/Sinity/determinantal-entropy/tree/483308ff4489152a195aea7c2e1890efb8eb5d34/bond-deletion/lean",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> a lemma that compares dependent events with independent ones, for finitely many inputs with finitely many values. Also an identity and two inequalities for finitely many edges, and calculations on a given tree, under explicit assumptions. <b>Open:</b> the exact smallest increase, and the exact largest d for each r.",
+      "source": "https://github.com/Sinity/determinantal-entropy/tree/4694fc0240ae53c81e04f4023f42fbf6033786d6/bond-deletion/read-product",
       "lean": true,
       "pdf": "../papers/bond-deletion.pdf",
       "record": "",

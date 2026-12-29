@@ -40,6 +40,31 @@ const mathModels=(()=>{
     }
     return current;
   }
+  // Appendix A.3. Each bit points to one of the other rows in alphabetical order.
+  const links=['AB','AC','AD','BC','BD','CD'];
+  function linkCounts(oddA){
+    const even=['000','011','101','110'],odd=['001','010','100','111'];
+    const labels=row=>{
+      const others=[...'ABCD'].filter(r=>r!==row);
+      const patterns=row==='A' && oddA?odd:even;
+      return [0,1,2].flatMap(colour=>patterns.map(bits=>({
+        colour,bit:Object.fromEntries(others.map((r,i)=>[r,bits[i]]))
+      })));
+    };
+    const [as,bs,cs,ds]=[...'ABCD'].map(labels);
+    // Enumerate 12⁴ choices once per system, then count the survivors for each switch setting.
+    const histogram=Array(1<<links.length).fill(0);
+    for(const A of as)for(const B of bs)for(const C of cs)for(const D of ds){
+      const choice={A,B,C,D};
+      let clash=0;
+      for(const [i,[u,v]] of links.entries()){
+        const x=choice[u],y=choice[v];
+        if(x.colour===y.colour && x.bit[v]===y.bit[u])clash|=1<<i;
+      }
+      histogram[clash]++;
+    }
+    return histogram.map((_,on)=>histogram.reduce((sum,n,clash)=>sum+((clash&on)?0:n),0));
+  }
   function scores(m,closed,kind){
     const base=weights(m,closed);
     const ys=kind==='covered'?[0,closed?3:2,3,closed?3:2,3]:kind==='signed'?[0,1,-1,1,2]:[0,1,1,1,2];
@@ -83,7 +108,7 @@ const mathModels=(()=>{
     }
     return null;
   }
-  return {gray,incidence,cone,projective,moments,weights,threshold,tangram,ringProfile,scores};
+  return {gray,incidence,cone,projective,moments,weights,threshold,tangram,ringProfile,scores,links,linkCounts};
 })();
 if(typeof module!=='undefined')module.exports=mathModels;
 if(typeof document!=='undefined')(()=>{
@@ -238,12 +263,20 @@ if(typeof document!=='undefined')(()=>{
   for(const b of moment.querySelectorAll('button'))b.onclick=()=>{get('q').value=b.dataset.id;showMoment()};
   get('q').oninput=showMoment;showMoment();
   const partial=mount('partition');
-  partial.innerHTML='<div class="keys">'+[4,6,8,10,12].map(n=>btn('n = '+n,n)).join('')+'</div><div class="plot"></div><label for="activity-t">'+t('Activity','Aktywność')+' t <span></span></label><input id="activity-t" type="range" min="0" max="6" step=".01" value="1"><div class="keys">'+btn('t = 1','one')+btn('t = '+fmt(3.07),'low')+btn('t = '+fmt(4.54),'high')+'</div><div class="bars"></div><output></output>';
-  let nr=6;
+  const activities={one:1,two:2,high:6300/1369};
+  const activityText=x=>x===activities.high?'6300/1369':fmt(x,5);
+  const presets=Object.entries(activities).map(([id,x])=>btn('t = '+activityText(x),id)).join('');
+  partial.innerHTML='<div class="keys">'+[4,6,8,10,12].map(n=>btn('n = '+n,n)).join('')+'</div><div class="plot"></div><label for="activity-t">'+t('Activity','Aktywność')+' t <span></span></label><input id="activity-t" type="range" min="0" max="6" step="any" value="1"><div class="keys">'+presets+'</div><div class="bars"></div><output></output>';
+  const activitySlider=get('activity-t');
+  let nr=6, activity=activities.one;
   function showPartition(){
-    const x=+get('activity-t').value;
-    for(const b of partial.querySelectorAll('button'))if(+b.dataset.id)b.setAttribute('aria-pressed',+b.dataset.id===nr);
-    partial.querySelector('label span').textContent=fmt(x);
+    const x=activity;
+    for(const b of partial.querySelectorAll('button')){
+      const id=b.dataset.id;
+      b.setAttribute('aria-pressed',id in activities ? activities[id]===x : +id===nr);
+    }
+    partial.querySelector('label span').textContent=activityText(x);
+    activitySlider.setAttribute('aria-valuetext',activityText(x));
     const lists=[false,true].map(pairs=>ringProfile(nr,pairs).map((v,k)=>v*x**k));
     const total=lists.map(list=>list.reduce((a,b)=>a+b,0));
     const peak=Math.max(...lists.flat()),step=320/(nr+1);
@@ -263,10 +296,57 @@ if(typeof document!=='undefined')(()=>{
   }
   for(const b of partial.querySelectorAll('button'))b.onclick=()=>{
     if(+b.dataset.id)nr=+b.dataset.id;
-    else get('activity-t').value=({one:1,low:3.07,high:4.54})[b.dataset.id];
+    else {
+      // A range input can round the fraction when it serializes its value.
+      activity=activities[b.dataset.id];
+      activitySlider.value=activity;
+    }
     showPartition();
   };
-  get('activity-t').oninput=showPartition;showPartition();
+  activitySlider.oninput=()=>{activity=+activitySlider.value;showPartition()};
+  showPartition();
+  function showParityBlock(block){
+    const {links,linkCounts}=mathModels;
+    const totals=[linkCounts(false),linkCounts(true)];
+    const nodes={A:[30,26],B:[270,26],C:[270,184],D:[30,184]};
+    const diagram=links.map(([u,v])=>'<path d="'+paths(nodes[u],nodes[v])+'"/>').join('')+
+      Object.entries(nodes).map(([row,[x,y]])=>'<g transform="translate('+x+' '+y+')"><circle r="16"/><text y="6">'+row+'</text></g>').join('');
+    const switches=links.map(link=>btn(link,link)).join('');
+    block.innerHTML='<div class="link-board" role="group" aria-label="'+t('Active links','Aktywne połączenia')+'">'+
+      '<svg viewBox="0 0 300 210" aria-hidden="true">'+diagram+'</svg>'+switches+'</div>'+
+      '<div class="keys">'+btn(t('All six','Wszystkie'),'all')+btn(t('None','Żadne'),'none')+'</div>'+
+      '<output aria-live="polite"><span>'+t('Even throughout','Wszędzie parzyste')+'<b></b></span>'+
+      '<span>'+t('Odd in A','Nieparzyste w A')+'<b></b></span><strong></strong></output>';
+    const edges=block.querySelectorAll('path'),counts=block.querySelectorAll('output b');
+    const allLinks=(1<<links.length)-1;
+    let active=allLinks^(1<<links.indexOf('BD'));
+    function showLinks(){
+      links.forEach((link,i)=>{
+        const on=!!(active&(1<<i));
+        pointed(block,link).setAttribute('aria-pressed',on);
+        edges[i].classList.toggle('off',!on);
+      });
+      const [a,b]=totals.map(row=>row[active]);
+      counts[0].textContent=fmt(a);
+      counts[1].textContent=fmt(b);
+      block.querySelector('output strong').textContent=a===b?t('Same count','Wyniki są równe'):
+        t('Difference','Różnica')+' = '+fmt(a-b);
+    }
+    links.forEach((link,i)=>{
+      const [u,v]=link, [x,y]=nodes[u], [xx,yy]=nodes[v];
+      const button=pointed(block,link);
+      // Separate the two diagonal switches above the crossing.
+      const f=x!==xx && y!==yy ? .25 : .5;
+      button.style.left=100*(x+f*(xx-x))/300+'%';
+      button.style.top=100*(y+f*(yy-y))/210+'%';
+      button.setAttribute('aria-label',t('Link ','Połączenie ')+link);
+      button.onclick=()=>{active^=1<<i;showLinks()};
+    });
+    pointed(block,'all').onclick=()=>{active=allLinks;showLinks()};
+    pointed(block,'none').onclick=()=>{active=0;showLinks()};
+    showLinks();
+  }
+  showParityBlock(mount('parity-links'));
   const wt=mount('weighted');
   wt.innerHTML='<div class="keys">'+btn(t('Path','Ścieżka'),'path')+btn(t('Triangle','Trójkąt'),'triangle')+'</div><div class="plot"></div><label for="middle">'+t('Centre weight','Waga środka')+'<span></span></label><input type="range" id="middle" min="0" max="5" value="1" step=".1"><div class="keys measure">'+btn(t('Size','Rozmiar'),'count')+btn(t('Covered','Pokrycie'),'covered')+btn('(+1, −1, +1)','signed')+'</div><div class="bars"></div><output></output>';
   let complete=false,measure='count';

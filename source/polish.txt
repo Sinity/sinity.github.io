@@ -768,8 +768,8 @@ Pary słupków dla od jednego do siedmiu trójkątów przy krawędzi. Obie serie
 Mészáros
 Mészáros
 
-Total weight of all choices in the ring of six groups, as u grows from 0 to 1. The solid part is where the ring is proved to be the minimum. The dashed part is open.
-Łączna waga wszystkich wyborów w kręgu sześciu grup, gdy u rośnie od 0 do 1. Na odcinku ciągłym udowodniono, że krąg daje minimum. Odcinek przerywany jest otwarty.
+Total weight for a ring of six groups, choosing one item from each. The solid line marks the range proved for any number of groups, up to u = 0.72. At u = 1 a <a>separate theorem</a> gives the minimum for six groups.
+Łączna waga wyborów po jednym elemencie z każdej z sześciu grup w kręgu. Linia ciągła oznacza zakres udowodniony dla dowolnej liczby grup, aż do u = 0,72. Dla u = 1 minimum dla sześciu grup wynika z <a>osobnego twierdzenia</a>.
 
 A falling curve, solid over almost three quarters of the width and dashed after that.
 Malejąca krzywa, ciągła na prawie trzech czwartych szerokości, a dalej przerywana.
@@ -1806,11 +1806,14 @@ Cztery prace są teraz razem w pracy <a>Jak często statystyka spadków jest nie
 @The ring minimizes weighted sums
 Krąg minimalizuje sumy ważone
 
-Take one item from each group of 2d. Each item clashes with at most d others, and every clash multiplies the weight of a choice by 1 − u. When is the total weight of all choices smallest for the ring, in which each group clashes with its two neighbours? For three or more groups this holds for every u up to 0.72, and for larger u if groups may stay empty with a small weight.
-Z każdej grupy 2d elementów wybieramy jeden. Każdy element koliduje z co najwyżej d innymi, a każda kolizja mnoży wagę wyboru przez 1 − u. Kiedy łączna waga wszystkich wyborów jest najmniejsza dla kręgu, w którym każda grupa koliduje z dwiema sąsiednimi? Dla co najmniej trzech grup zachodzi to dla każdego u do 0,72, a dla większych u wtedy, gdy grupy mogą z małą wagą pozostać puste.
+Choose at most one item from each of n groups of 2d. Each item clashes with at most d items in other groups. Every clash multiplies the weight of a choice by 1 − u. When does the ring, in which each group clashes with its two neighbours, give the smallest total weight? For n ≥ 3 and 0 ≤ u ≤ 0.72, any nonnegative weight for empty groups works. For larger u up to 1, a weight of at least 0.9d(u − 0.72) per empty group suffices.
+Z każdej z n grup po 2d elementów wybieramy co najwyżej jeden. Każdy element koliduje z co najwyżej d elementami z innych grup. Każda kolizja mnoży wagę wyboru przez 1 − u. Kiedy krąg, w którym każda grupa koliduje z dwiema sąsiednimi, daje najmniejszą sumę wag? Dla n ≥ 3 i 0 ≤ u ≤ 0,72 wystarczy dowolna nieujemna waga pustej grupy. Dla większych u aż do 1 wystarczy waga co najmniej 0,9d(u − 0,72) za każdą pustą grupę.
 
-For forbidden clashes the ring also has the fewest choices that use exactly k groups, for every k from 3 to about 0.407 n and for k = 6. The bounds come with estimates of how far a system is from the ring. The conjecture of Buys, Kang and Ozeki is the case u = 1 without empty groups. It stays open.
-Dla zakazanych kolizji krąg ma też najmniej wyborów używających dokładnie k grup, dla każdego k od 3 do około 0,407 n oraz dla k = 6. Szacujemy też, jak bardzo układ różni się od kręgu. Hipoteza Buysa, Kanga i Ozekiego to przypadek u = 1 bez pustych grup. Pozostaje otwarta.
+When clashes are forbidden, give each empty group weight d/t, with t > 0. The ring minimizes the total up to t = 6300/1369, just above 4.6. Does it also minimize the chance of using a given group? Draw a choice in proportion to its weight. In the <a>weighted model</a> every group is used at least as often as in a ring of the same size up to τ ≈ 3.07087. For every larger t some system violates this bound.
+Gdy kolizje są zakazane, nadajmy każdej pustej grupie wagę d/t, gdzie t > 0. Krąg daje najmniejszą sumę wag aż do t = 6300/1369, czyli nieco powyżej 4,6. Czy minimalizuje też szansę zajęcia danej grupy? Losujemy wybór z prawdopodobieństwem proporcjonalnym do jego wagi. W <a>modelu ważonym</a> aż do progu τ ≈ 3,07087 każda grupa jest zajęta co najmniej tak często jak w kręgu tej samej wielkości. Dla każdego większego t istnieje układ, który narusza to ograniczenie.
+
+For 3 ≤ k ≤ n, the ring also has the fewest clash-free choices using exactly k groups if 130k ≤ 53n + 260 or k = 6. For example, with 30 groups this covers k through 14. The paper bounds how far a system near equality can be from a ring. The conjecture of Buys, Kang and Ozeki asks about k = n and remains open in general.
+Dla 3 ≤ k ≤ n krąg ma też najmniej wyborów bez kolizji zajmujących dokładnie k grup, jeśli 130k ≤ 53n + 260 lub k = 6. Na przykład dla 30 grup wynik obejmuje k aż do 14. Praca podaje, jak bardzo układ bliski równości może odbiegać od kręgu. Hipoteza Buysa, Kanga i Ozekiego dotyczy k = n i w ogólności pozostaje otwarta.
 
 Source c929e13
 Źródło c929e13
@@ -2076,11 +2079,17 @@ Source cd59686
 The appendix asks what smaller experiments reveal about the number of choices without a clash. Let the groups form a cycle with clashes only between neighbours, and suppose that two systems agree whenever the clashes between at least one pair of neighbouring groups are ignored. Then their numbers differ by at most 4(d/2)<sup>n</sup>, and for d = 2 this difference occurs.
 Dodatek pyta, co mniejsze eksperymenty mówią o liczbie wyborów bez kolizji. Niech grupy tworzą cykl z kolizjami tylko między sąsiadami i niech dwa układy dają te same liczby zawsze, gdy pominiemy kolizje między co najmniej jedną parą sąsiednich grup. Wtedy ich pełne liczby różnią się najwyżej o 4(d/2)<sup>n</sup>, a dla d = 2 taka różnica występuje.
 
-<b>Written proofs</b> with exact interval computations. <b>Lean</b> has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups. For the appendix <b>Lean</b> has only counting steps.
-<b>Dowody na piśmie</b> z dokładnymi obliczeniami przedziałowymi. <b>Lean</b> ma to oszacowanie dla każdego u, gdy puste grupy mają wagę co najmniej ud/2, dla zakazanych kolizji, gdy puste grupy mają wagę co najmniej d/3,0708, dla u do 1/220 bez pustych grup, dla k = 3 oraz dla k = 4 przy co najmniej pięciu grupach. Do dodatku <b>Lean</b> ma tylko kroki zliczania.
+For forbidden clashes, <b>Lean</b> verifies the total bound through t = 6300/1369 and the equality case for n ≥ 3 and t > 0 in this range. For every t > 0 it gives the infimum of the probability of using one group over all finite weighted systems. The extension to fractional costs and the full stability table have <b>written proofs</b>. Lean also covers every u when empty groups have weight at least ud/2, u up to 1/220 without empty groups, k = 3, and k = 4 with at least five groups. In the appendix Lean checks only the parity counts.
+Dla zakazanych kolizji <b>Lean</b> potwierdza oszacowanie sumy wag aż do t = 6300/1369 oraz warunki równości dla n ≥ 3 i t > 0 w tym zakresie. Dla każdego t > 0 podaje też kres dolny prawdopodobieństwa zajęcia jednej grupy po wszystkich skończonych układach ważonych. Rozszerzenie na koszty ułamkowe i pełna tabela oszacowań stabilności mają <b>dowody na piśmie</b>. Lean obejmuje też każde u przy wadze pustej grupy co najmniej ud/2, wartości u do 1/220 bez pustych grup, k = 3 oraz k = 4 przy co najmniej pięciu grupach. W dodatku Lean sprawdza tylko zliczenia oparte na parzystości.
 
-Source 8a67933
-Źródło 8a67933
+Source 520d0a4
+Źródło 520d0a4
+
+Lean for totals and single groups
+Suma wag i pojedyncze grupy w Leanie
+
+Second edition
+Drugie wydanie
 
 Lean for the appendix
 Lean do dodatku
@@ -2373,8 +2382,8 @@ Musi, jeśli usunięcia odległe o więcej niż r są niezależne. Praca ustala 
 If distant deletions only become independent in the limit, the increase can be zero for every d below 1/4. For a weaker kind of independence, and without the rule on shared vertices, an example with increase zero was given earlier on Left to Solve (statement by deepqntm, AI proof sent by shubhamphal). At d = 1/4 every vertex loses an edge, and p must be at least 0.5026. If the distance r is finite and the law is the same everywhere, the smallest possible share of vertices that lose no edge has the order 1/r².
 Jeśli odległe usunięcia stają się niezależne dopiero w granicy, wzrost może być zerowy dla każdego d poniżej 1/4. Dla słabszego rodzaju niezależności i bez reguły o wspólnych wierzchołkach przykład z zerowym wzrostem podano wcześniej w serwisie Left to Solve (sformułowanie: deepqntm, dowód AI: shubhamphal). Przy d = 1/4 każdy wierzchołek traci krawędź, a p musi wynosić co najmniej 0,5026. Jeśli odległość r jest skończona, a rozkład wszędzie taki sam, najmniejszy możliwy udział wierzchołków, które nie tracą krawędzi, jest rzędu 1/r².
 
-<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> only finite steps, namely an identity and two inequalities for finitely many edges and calculations on a given tree, under explicit assumptions. <b>Open:</b> the exact smallest increase, and the exact largest d for each r.
-<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Lean:</b> tylko kroki skończone, czyli tożsamość i dwie nierówności dla skończenie wielu krawędzi oraz rachunki na danym drzewie, przy jawnych założeniach. <b>Otwarte:</b> dokładny najmniejszy wzrost oraz dokładne największe d dla każdego r.
+<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> a lemma that compares dependent events with independent ones, for finitely many inputs with finitely many values. Also an identity and two inequalities for finitely many edges, and calculations on a given tree, under explicit assumptions. <b>Open:</b> the exact smallest increase, and the exact largest d for each r.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Lean:</b> lemat, który porównuje zdarzenia zależne z niezależnymi, dla skończenie wielu wielkości wejściowych o skończenie wielu wartościach. Ponadto tożsamość i dwie nierówności dla skończenie wielu krawędzi oraz rachunki na danym drzewie, przy jawnych założeniach. <b>Otwarte:</b> dokładny najmniejszy wzrost oraz dokładne największe d dla każdego r.
 
 Source 483308f
 Źródło 483308f
@@ -2456,3 +2465,39 @@ Rozstrzygnięcie, czy hipergraf jest trójdzielny, to problem NP-zupełny, więc
 
 Source 0d201ab
 Źródło 0d201ab
+
+Source 4694fc0
+Źródło 4694fc0
+
+Lean for the lemma
+Lean dla lematu
+
+Lean for finite steps
+Lean dla kroków skończonych
+
+@Rooted factorizations of permutations
+Ukorzenione rozkłady permutacji
+
+Six rings in two rows, with the numbers 1 to 8 in each row. Every ring has exactly one red number: 1, 2 or 3.
+Sześć pierścieni w dwóch rzędach, w każdym rzędzie liczby od 1 do 8. Każdy pierścień ma dokładnie jedną czerwoną liczbę: 1, 2 lub 3.
+
+Two permutations of eight elements, drawn as cycles. Three elements are marked in red, one in every cycle. The upper permutation followed by the lower one moves 1 → 2 → 3 → 1 and 4 → 5 → 6 → 7 → 8 → 4.
+Dwie permutacje ośmiu elementów, narysowane jako cykle. Trzy elementy są wyróżnione na czerwono, po jednym w każdym cyklu. Górna permutacja, a po niej dolna, daje razem 1 → 2 → 3 → 1 oraz 4 → 5 → 6 → 7 → 8 → 4.
+
+Some elements of a finite set are marked, and a permutation maps marked elements to marked elements. When is it a product of two permutations whose cycles each contain exactly one marked element? A question on MathOverflow, asked under the name Marcel, is about all such pairs.
+Niektóre elementy zbioru skończonego są wyróżnione, a permutacja przeprowadza elementy wyróżnione na wyróżnione. Kiedy jest ona iloczynem dwóch permutacji, których każdy cykl zawiera dokładnie jeden element wyróżniony? Pytanie zadane w serwisie MathOverflow pod nazwą Marcel dotyczy wszystkich takich par.
+
+The answer is a partition problem for the lengths of the cycles: they must split into groups that each satisfy a simple condition. This is NP-complete to decide. If the marked elements form one cycle, a formula with a Legendre polynomial gives the number of these products. In the example from the question, shown here, there are 150.
+Odpowiedzią jest pewien problem podziału dla długości cykli: trzeba je podzielić na grupy, z których każda spełnia prosty warunek. Jego rozstrzygnięcie jest NP-zupełne. Jeśli elementy wyróżnione tworzą jeden cykl, liczbę takich iloczynów podaje wzór z wielomianem Legendre’a. W przykładzie z pytania, pokazanym na rysunku, jest ich 150.
+
+The formula contains one that Boccara found in 1980 for products of two long cycles. Factorizations of this kind occur when polynomials are averaged over all unitary matrices (Novaes).
+Wzór ten zawiera wynik Boccary z 1980 roku o iloczynach dwóch długich cykli. Rozkłady tego rodzaju pojawiają się przy uśrednianiu wielomianów po wszystkich macierzach unitarnych (Novaes).
+
+<b>Lean:</b> the criterion for existence. <b>Written proofs, not in Lean:</b> NP-completeness, the formula for one cycle of marked elements, and the numbers for at most three marked elements. <b>Open:</b> in the other cases the paper has only a sum over characters for the number.
+<b>Lean:</b> kryterium istnienia. <b>Dowody na piśmie, nie w Leanie:</b> NP-zupełność, wzór dla jednego cyklu elementów wyróżnionych oraz liczby dla co najwyżej trzech elementów wyróżnionych. <b>Otwarte:</b> w pozostałych przypadkach praca podaje dla tej liczby tylko sumę po charakterach.
+
+Source 4e40e7b
+Źródło 4e40e7b
+
+Lean in one file
+Lean w jednym pliku
