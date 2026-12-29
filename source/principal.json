@@ -318,5 +318,10 @@
     "sha256": "c1027227b5eb9b106b8d1083863dc60b1cc4184ed9761d9d69bb9f9aa7a4b38a",
     "level": "main-proved",
     "evidence": "Lean: the exact cost when no step reverses three dancers, the general bounds, and the dances of cost 42 and 34. Computation: that 34 is least possible, and the exact costs for 3 to 9 dancers. Written proofs, not in Lean: the results on starting distances."
+  },
+  "tripartite-submatrices": {
+    "sha256": "066262f49e5b794dbebcb407f53b5288344890bc09542973d79186f6a5796800",
+    "level": "main-proved",
+    "evidence": "Lean: no test of single square submatrices is enough, the test with more rows is enough, and for every odd q ≥ 3 that many rows are needed. Written proofs, not in Lean: the remarks on linear programs, complexity and balanced matrices. Open: the paper does not settle the least number of rows for even q."
   }
 }

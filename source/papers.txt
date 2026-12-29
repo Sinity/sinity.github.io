@@ -173,3 +173,4 @@ bond-deletion determinantal-entropy bond-deletion/deletion.pdf
 degree-two-or-seven-rows-v6 independent-transversals paper/degree-two-or-seven-rows-v6.pdf
 long-run-variance determinantal-entropy long-run-variance/variance.pdf
 cheap-dances odd-upper-counts cheap-dances/cheap-dances.pdf
+tripartite-submatrices dense-matchings tripartite-submatrices/tripartite-submatrices.pdf

@@ -445,6 +445,18 @@ const catalogue = {
       "context": "Choose one symbol in each row and column. Each letter and each digit appears twice. Every row and column has three symbols."
     },
     {
+      "slug": "tripartite-submatrices",
+      "title": "Which submatrices detect tripartite hypergraphs?",
+      "group": "families",
+      "claim": "In the hypergraphs here every edge joins three vertices. Such a hypergraph is tripartite if its vertices can be coloured with three colours so that every edge has one vertex of each colour. A graph is bipartite exactly when all square submatrices of its incidence matrix have determinant 0, 1 or −1. On MathOverflow Erel Segal-Halevi asks whether a weaker property of the matrix singles out the tripartite hypergraphs.",
+      "status": "<b>Lean:</b> no test of single square submatrices is enough, the test with more rows is enough, and for every odd q ≥ 3 that many rows are needed. <b>Written proofs, not in Lean:</b> the remarks on linear programs, complexity and balanced matrices. <b>Open:</b> the paper does not settle the least number of rows for even q.",
+      "source": "https://github.com/Sinity/dense-matchings/tree/0d201ab00c9be2c1172c8a390a3b088559f748a5/tripartite-submatrices/lean",
+      "lean": true,
+      "pdf": "../papers/tripartite-submatrices.pdf",
+      "record": "",
+      "context": "Take some rows of an incidence matrix and colour them so that the ones in each column have different colours. Then the submatrix occurs in a tripartite hypergraph: for every colour that is missing in a column, add a new vertex that lies only in this edge. So a submatrix is harmless exactly when its rows can be coloured in this way."
+    },
+    {
       "slug": "perfect-matchings",
       "title": "How many perfect matchings? Comparison with the random count",
       "group": "families",

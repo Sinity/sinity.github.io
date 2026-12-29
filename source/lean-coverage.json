@@ -219,5 +219,10 @@
     "level": "partial",
     "sha256": "c1027227b5eb9b106b8d1083863dc60b1cc4184ed9761d9d69bb9f9aa7a4b38a",
     "source": "https://github.com/Sinity/odd-upper-counts/tree/a9ae2ddcafb9ffed82a2fa7b4dc5c2d40872d189/cheap-dances/lean"
+  },
+  "tripartite-submatrices": {
+    "level": "partial",
+    "sha256": "066262f49e5b794dbebcb407f53b5288344890bc09542973d79186f6a5796800",
+    "source": "https://github.com/Sinity/dense-matchings/tree/0d201ab00c9be2c1172c8a390a3b088559f748a5/tripartite-submatrices/lean"
   }
 }

@@ -1344,6 +1344,22 @@ def cancelling_sums():
     for t, c, w in ((q, "#8fc9bd", 3), (p, "#ffffff", 4.6)): out.append(f'<path d="M{"L".join(f"{f(X(i))} {f(-a * k)}" for i, a in enumerate(t))}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
     save("cancelling-sums", SEA, -118, -118, 236, 236, out)
 
+def three_edges():
+    """Two hypergraphs with three edges (triangles). The upper one has a colouring with one vertex of each colour in every edge. The lower one has none, although any three rows of its incidence matrix have one."""
+    U, V = [(4, 5, 3), (4, 6, 2), (5, 6, 1)], [(4, 5, 1), (4, 6, 1), (5, 6, 1)]
+    def colourings(E, rows):
+        return [c for q in product("abc", repeat=len(rows)) for c in [dict(zip(rows, q))] if all(len({c[v] for v in e if v in c}) == len([v for v in e if v in c]) for e in E)]
+    c = {4: "a", 1: "a", 5: "b", 2: "b", 6: "c", 3: "c"}; assert c in colourings(U, sorted(c)) and not colourings(V, [1, 4, 5, 6]) and all(colourings(V, list(r)) for r in combinations([1, 4, 5, 6], 3))
+    h = 104; w = 2 * h / math.sqrt(3); out = []
+    x, y = -46, -108; A = {3: (x, y), 1: (x + w / 2, y + h), 2: (x - w / 2, y + h), 4: (x - w / 4, y + h / 2), 5: (x + w / 4, y + h / 2), 6: (x, y + h)}
+    x, y = 46, 4; B = {4: (x, y), 5: (x + w / 2, y + h), 6: (x - w / 2, y + h), 1: (x, y + 2 * h / 3)}
+    for E, at in ((U, A), (V, B)):
+        for e in E:
+            m = [sum(at[v][i] for v in e) / 3 for i in (0, 1)]; q = [[m[i] + (at[v][i] - m[i]) * .93 for i in (0, 1)] for v in e]
+            out.append(f'<path class="p" d="M{"L".join(f"{f(a)} {f(b)}" for a, b in q)}Z"/>')
+        for v, (a, b) in at.items(): out.append(dot(a, b, 9, "g") + '<circle cx="%s" cy="%s" r="8" fill="none" stroke="%s" stroke-width="3" stroke-dasharray="4.2 4.18"/>' % (f(a), f(b), INK) if at is B and v == 1 else dot(a, b, 9, c[v]))
+    save("three-edges", OCHRE, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1383,7 +1399,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods, deleted_bonds, cheapest_dance, cancelling_sums): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods, deleted_bonds, cheapest_dance, cancelling_sums, three_edges): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

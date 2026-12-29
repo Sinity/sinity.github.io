@@ -168,6 +168,7 @@
       <li><a href="#placing-pieces"><span class="plate sea"><img src="../figures/placed-pieces.svg" alt=""></span><span>Solving permutation puzzles by placing a fraction of the pieces</span></a><span class="pdf"><a href="papers/placing-pieces.pdf" aria-label="PDF: Solving permutation puzzles by placing a fraction of the pieces">PDF</a></span></li>
       <li><a href="#cheap-dances"><span class="plate ochre"><img src="../figures/cheapest-dance.svg" alt=""></span><span>Cheap dances in which everyone meets</span></a><span class="pdf"><a href="papers/cheap-dances.pdf" aria-label="PDF: Cheap dances in which everyone meets">PDF</a></span></li>
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
+      <li><a href="#tripartite-submatrices"><span class="plate ochre"><img src="../figures/three-edges.svg" alt=""></span><span>Which submatrices detect tripartite hypergraphs?</span></a><span class="pdf"><a href="papers/tripartite-submatrices.pdf" aria-label="PDF: Which submatrices detect tripartite hypergraphs?">PDF</a></span></li>
       <li><a href="#perfect-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>How many perfect matchings? Comparison with the random count</span></a><span class="pdf"><a href="papers/perfect-matchings.pdf" aria-label="PDF: How many perfect matchings? Comparison with the random count">PDF</a></span></li>
       <li><a href="#bent-strips"><span class="plate oxblood"><img src="../figures/bent-strips.svg" alt=""></span><span>Domino tilings of bent strips and Latin squares with several symbols in a cell</span></a><span class="pdf"><a href="papers/bent-strips.pdf" aria-label="PDF: Domino tilings of bent strips and Latin squares with several symbols in a cell">PDF</a></span></li>
       <li><a href="#matchings-and-factors"><span class="plate oxblood"><img src="../figures/equal-cycles.svg" alt=""></span><span>Perfect matchings in random graphs and in cubic graphs, and edge colourings</span></a><span class="pdf"><a href="papers/matchings-and-factors.pdf" aria-label="PDF: Perfect matchings in random graphs and in cubic graphs, and edge colourings">PDF</a></span></li>
@@ -942,6 +943,23 @@
           <a href="papers/rainbow.pdf" aria-label="Paper (PDF): The sharp third-side threshold for fractionally balanced tripartite matchings">Paper (PDF)</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/519e29411f95644b6b9962d547120d1552a323ae/rainbow/rainbow.tex" aria-label="Source 519e294: The sharp third-side threshold for fractionally balanced tripartite matchings">Source 519e294</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/d098bf121d095cdbd551f95fa69a7ed9812e145e/rainbow/Rainbow.lean" aria-label="Lean code: The sharp third-side threshold for fractionally balanced tripartite matchings">Lean code</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="tripartite-submatrices">
+      <figure><div class="plate ochre"><img src="../figures/three-edges.svg" alt="Two figures, each made of three triangles. In the upper one the triangles point outwards, and their corners are dark, red and white. In the lower one they meet in an empty circle in the middle."></div><figcaption>Each triangle is an edge with three vertices. Above, three colours suffice. Below, all three edges share the middle vertex, and no colour is left for it.</figcaption></figure>
+      <div>
+        <h3>Which submatrices detect tripartite hypergraphs?</h3>
+        <p class="claim">In the hypergraphs here every edge joins three vertices. Such a hypergraph is tripartite if its vertices can be coloured with three colours so that every edge has one vertex of each colour. A graph is bipartite exactly when all square submatrices of its incidence matrix have determinant 0, 1 or −1. On MathOverflow Erel Segal-Halevi asks whether a weaker property of the matrix singles out the tripartite hypergraphs.</p>
+        <p class="more">Not if the property is checked for each square submatrix separately. Four vertices and three edges already give a hypergraph that is not tripartite, although each of its square submatrices also occurs in some tripartite hypergraph. A test of submatrices with q columns and at most 3⌊q/2⌋ + 1 rows does work: the hypergraph is tripartite exactly when each of them occurs in some tripartite hypergraph. For every odd q ≥ 3 that many rows are really needed. The paper also covers edges with r vertices and r colours.</p>
+        <p class="more">Deciding whether a hypergraph is tripartite is NP-complete, so no test can be expected to be as quick as for graphs. PythonProgrammer77 proposed a criterion of another kind earlier: a signed sum over ranks of larger matrices counts the colourings.</p>
+        <p class="status"><b>Lean:</b> no test of single square submatrices is enough, the test with more rows is enough, and for every odd q ≥ 3 that many rows are needed. <b>Written proofs, not in Lean:</b> the remarks on linear programs, complexity and balanced matrices. <b>Open:</b> the paper does not settle the least number of rows for even q.</p>
+        <p class="links">
+          <a href="papers/tripartite-submatrices.pdf" aria-label="Paper (PDF): Which submatrices detect tripartite hypergraphs?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/0d201ab00c9be2c1172c8a390a3b088559f748a5/tripartite-submatrices/tripartite-submatrices.tex" aria-label="Source 0d201ab: Which submatrices detect tripartite hypergraphs?">Source 0d201ab</a>
+          <a href="https://github.com/Sinity/dense-matchings/tree/0d201ab00c9be2c1172c8a390a3b088559f748a5/tripartite-submatrices/lean" aria-label="Lean code: Which submatrices detect tripartite hypergraphs?">Lean code</a>
+          <a href="https://github.com/Sinity/dense-matchings/tree/0d201ab00c9be2c1172c8a390a3b088559f748a5/tripartite-submatrices/programs" aria-label="Exact checks: Which submatrices detect tripartite hypergraphs?">Exact checks</a>
         </p>
       </div>
     </article>
