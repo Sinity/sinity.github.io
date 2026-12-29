@@ -1290,6 +1290,31 @@ def three_goods():
     for j in range(6): out.append(f'<rect x="{f(X(F(j, 3)) + 1)}" y="88" width="{f(100 / 3 - 2)}" height="14" rx="3" fill="{tone[j % 3]}"/>')
     save("three-goods", OXBLOOD, -118, -118, 236, 236, out)
 
+def deleted_bonds():
+    """A grid with random open edges. A random matching, chosen without looking at them, is deleted, and no open path from left to right is left."""
+    R = random.Random(11); n = 10; V = list(product(range(n), repeat=2))
+    E = [((x, y), (x + a, y + b)) for x, y in V for a, b in ((1, 0), (0, 1)) if x + a < n and y + b < n]
+    opened = {e for e in E if R.random() < .55}; free, cut = set(V), []
+    for e in R.sample(E, len(E)):
+        if R.random() < .16 and set(e) <= free: free -= set(e); cut.append(e)
+    def left(edges):
+        seen = {v for v in V if v[0] == 0}; todo = list(seen)
+        while todo:
+            v = todo.pop()
+            for e in edges:
+                if v in e:
+                    w = e[e[0] == v]
+                    if w not in seen: seen.add(w); todo.append(w)
+        return seen
+    before, after = left(opened), left(opened - set(cut)); gone = [e for e in cut if e in opened]
+    assert len({v for e in cut for v in e}) == 2 * len(cut)
+    assert any(v[0] == n - 1 for v in before) and not any(v[0] == n - 1 for v in after)
+    at = lambda v: (22 * v[0] - 99, 22 * v[1] - 99)
+    out = [line(*at(a), *at(b), "k", 1.4, ' style="stroke:#1f7473"') for a, b in E if (a, b) not in opened]
+    out += [line(*at(a), *at(b), "k", 5, "" if a in after else ' style="stroke:#8fc9bd"') for a, b in sorted(opened - set(cut))]
+    out += [line(*at(a), *at(b), "k", 5.5, ' style="stroke:#f0b429" stroke-dasharray="0.1 7.2333"') for a, b in sorted(gone)]
+    save("deleted-bonds", SEA, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1329,7 +1354,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods, deleted_bonds): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

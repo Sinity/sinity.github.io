@@ -185,6 +185,7 @@
       <li><a href="#exchangeable-arrays"><span class="plate ochre"><img src="../figures/flags.svg" alt=""></span><span>Skorokhod representations for exchangeable arrays</span></a><span class="pdf"><a href="papers/exchangeable-arrays.pdf" aria-label="PDF: Skorokhod representations for exchangeable arrays">PDF</a></span></li>
       <li><a href="#walk-hulls"><span class="plate sky"><img src="../figures/walk-segments.svg" alt=""></span><span>Convex hulls of random walk endpoints</span></a><span class="pdf"><a href="papers/walk-hulls.pdf" aria-label="PDF: Convex hulls of random walk endpoints">PDF</a></span></li>
       <li><a href="#coordinate-erasures"><span class="plate oxblood"><img src="../figures/three-goods.svg" alt=""></span><span>The sharp tail cost of deterministic coordinate erasures</span></a><span class="pdf"><a href="papers/coordinate-erasures.pdf" aria-label="PDF: The sharp tail cost of deterministic coordinate erasures">PDF</a></span></li>
+      <li><a href="#bond-deletion"><span class="plate sea"><img src="../figures/deleted-bonds.svg" alt=""></span><span>The cost of deleting bonds in planar percolation</span></a><span class="pdf"><a href="papers/bond-deletion.pdf" aria-label="PDF: The cost of deleting bonds in planar percolation">PDF</a></span></li>
       <li><a href="#extraction"><span class="plate sea"><img src="../figures/extraction.svg" alt=""></span><span>Which order statistics preserve a determinantal law?</span></a><span class="pdf"><a href="papers/extraction.pdf" aria-label="PDF: Which order statistics preserve a determinantal law?">PDF</a></span></li>
       <li><a href="#pool"><span class="plate sky"><img src="../figures/pool.svg" alt=""></span><span>One discrete draw for a continuous determinantal process</span></a><span class="pdf"><a href="papers/pool.pdf" aria-label="PDF: One discrete draw for a continuous determinantal process">PDF</a></span></li>
       <li><a href="#hard-core"><span class="plate sky"><img src="../figures/density.svg" alt=""></span><span>How dense can a finitely dependent hard-core process be?</span></a><span class="pdf"><a href="papers/hard-core.pdf" aria-label="PDF: How dense can a finitely dependent hard-core process be?">PDF</a></span></li>
@@ -1211,8 +1212,8 @@
         <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> finite checks of single estimates, which prove no theorem. <b>Open:</b> the exact value of c at which escape becomes possible.</p>
         <p class="links">
           <a href="papers/walk-hulls.pdf" aria-label="Paper (PDF): Convex hulls of random walk endpoints">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/a2bf74b5871e23a864be5a7cde356527ec2edbbf/walk-hulls/paper.tex" aria-label="Source a2bf74b: Convex hulls of random walk endpoints">Source a2bf74b</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/a2bf74b5871e23a864be5a7cde356527ec2edbbf/walk-hulls/checks.py" aria-label="Numerical checks: Convex hulls of random walk endpoints">Numerical checks</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/483308ff4489152a195aea7c2e1890efb8eb5d34/walk-hulls/paper.tex" aria-label="Source 483308f: Convex hulls of random walk endpoints">Source 483308f</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/483308ff4489152a195aea7c2e1890efb8eb5d34/walk-hulls/checks.py" aria-label="Numerical checks: Convex hulls of random walk endpoints">Numerical checks</a>
         </p>
       </div>
     </article>
@@ -1228,6 +1229,22 @@
         <p class="links">
           <a href="papers/coordinate-erasures.pdf" aria-label="Paper (PDF): The sharp tail cost of deterministic coordinate erasures">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/a2bf74b5871e23a864be5a7cde356527ec2edbbf/coordinate-erasures/paper.tex" aria-label="Source a2bf74b: The sharp tail cost of deterministic coordinate erasures">Source a2bf74b</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="bond-deletion">
+      <figure><div class="plate sea"><img src="../figures/deleted-bonds.svg" alt="A small grid. White lines start at the left side and end before the right side. Pale lines lie on the right. Some edges are dotted in yellow."></div><figcaption>Before the deletion an open path led from left to right. The yellow edges were open and have been deleted. No two of them share a vertex. What can still be reached from the left is white.</figcaption></figure>
+      <div>
+        <h3>The cost of deleting bonds in planar percolation</h3>
+        <p class="claim">Open every edge of the square grid independently with probability p. An infinite open path appears when p passes 1/2. Another random process, independent of the first, now deletes a share d of the edges, and no two deleted edges share a vertex. How much larger must p be? On MathOverflow user507474 asked whether it must be larger at all.</p>
+        <p class="more">It must if deletions at a distance of more than r are independent. The paper finds, up to a constant factor, how small the increase can be among laws with the symmetries of the grid. For small d it has the order d/(r²q). Here q is the probability at p = 1/2 that four paths lead from a small area to distance r, in turn along open edges and across closed ones. Close to d = 1/4 a shorter distance takes the place of r.</p>
+        <p class="more">If distant deletions only become independent in the limit, the increase can be zero for every d below 1/4. For a weaker kind of independence, and without the rule on shared vertices, an example with increase zero was given earlier on Left to Solve (statement by deepqntm, AI proof sent by shubhamphal). At d = 1/4 every vertex loses an edge, and p must be at least 0.5026. If the distance r is finite and the law is the same everywhere, the smallest possible share of vertices that lose no edge has the order 1/r².</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> only finite steps, namely an identity and two inequalities for finitely many edges and calculations on a given tree, under explicit assumptions. <b>Open:</b> the exact smallest increase, and the exact largest d for each r.</p>
+        <p class="links">
+          <a href="papers/bond-deletion.pdf" aria-label="Paper (PDF): The cost of deleting bonds in planar percolation">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/483308ff4489152a195aea7c2e1890efb8eb5d34/bond-deletion/deletion.tex" aria-label="Source 483308f: The cost of deleting bonds in planar percolation">Source 483308f</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/tree/483308ff4489152a195aea7c2e1890efb8eb5d34/bond-deletion/lean" aria-label="Lean code: The cost of deleting bonds in planar percolation">Lean code</a>
         </p>
       </div>
     </article>

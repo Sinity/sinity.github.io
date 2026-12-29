@@ -209,5 +209,10 @@
     "level": "partial",
     "sha256": "abfdb31c7b2ab4445d7f216359568af40d000a8dbb7cf1a3d68fafcd60a73ead",
     "source": "https://github.com/Sinity/odd-upper-counts/tree/12d59ce370765ace9bb9dd3d06ed9ce5a1d7f034/placing-pieces/lean"
+  },
+  "bond-deletion": {
+    "level": "partial",
+    "sha256": "3f697b482b0c707d54999c1c4bfed7e1c8311296914dc41511d772d3ca5cc074",
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/483308ff4489152a195aea7c2e1890efb8eb5d34/bond-deletion/lean"
   }
 }

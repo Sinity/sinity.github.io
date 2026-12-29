@@ -765,3 +765,15 @@ In a round of length a all stocks are a times as large. There are 3 changes per 
 W rundzie długości a wszystkie zapasy są a razy większe. Na rundę przypadają 3 zmiany. Jeśli każda zmiana kosztuje 1, a każda jednostka zapasu kosztuje 1 na jednostkę czasu, koszt na jednostkę czasu wynosi 3/a + a/3. Najmniejszy jest dla a = 3 i wynosi wtedy 2. Tutaj χ = 1, a 2 to właśnie liczba 2√χ.
 For walks the goods are the coordinates. The machine makes a good while this coordinate keeps the walks away from zero, seen on a logarithmic time axis and with time reversed. The paper proves that the two costs can be translated into each other in both directions.
 W przypadku spacerów towarami są współrzędne. Maszyna wytwarza dany towar, gdy ta współrzędna trzyma spacery z dala od zera, na logarytmicznej osi czasu i z odwróconym czasem. Praca dowodzi, że oba koszty można przełożyć na siebie w obie strony.
+
+bond-deletion
+Where one edge decides
+Gdzie rozstrzyga jedna krawędź
+G(r) = r² · q(r) &nbsp; · &nbsp; 1/G(n) = d/G(r)
+G(r) = r² · q(r) &nbsp; · &nbsp; 1/G(n) = d/G(r)
+Take a square of side r at p = 1/2 and look for an open path from left to right. Away from the sides, a single edge decides this only if four paths lead away from it, in turn along open edges and across closed ones. If q(r) is the probability of this, the square has about G(r) = r² · q(r) such edges.
+Weźmy kwadrat o boku r przy p = 1/2 i szukajmy otwartej ścieżki od lewej do prawej. Z dala od boków pojedyncza krawędź rozstrzyga o tym tylko wtedy, gdy wychodzą z niej cztery ścieżki, na przemian wzdłuż otwartych krawędzi i w poprzek zamkniętych. Jeśli q(r) jest prawdopodobieństwem takiego zdarzenia, w kwadracie jest około G(r) = r² · q(r) takich krawędzi.
+For small d it is cheap to delete edges in patches of size r. In a larger square of side n about G(n)/G(r) patches are decisive. If a share d of the patches is hit, this is felt once d · G(n)/G(r) is about 1. At this size an increase of p by about 1/G(n) repairs the damage, and that is d/G(r).
+Dla małych d tanio jest usuwać krawędzie w skupiskach rozmiaru r. W większym kwadracie o boku n rozstrzyga około G(n)/G(r) skupisk. Jeśli usunięcia trafiają w ułamek d skupisk, odczuwa się to, gdy d · G(n)/G(r) wynosi około 1. Przy tym rozmiarze szkodę naprawia zwiększenie p o około 1/G(n), a to jest d/G(r).
+The hard part is to show that no other arrangement is cheaper. To get an increase of zero, one protects long corridors on infinitely many scales. Then deletions far apart are almost independent, but at no finite distance exactly.
+Najtrudniej pokazać, że żaden inny układ nie jest tańszy. Aby wzrost był zerowy, chroni się długie korytarze w nieskończenie wielu skalach. Odległe usunięcia są wtedy prawie niezależne, ale przy żadnej skończonej odległości dokładnie.

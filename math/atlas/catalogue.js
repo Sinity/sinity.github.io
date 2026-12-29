@@ -630,7 +630,7 @@ const catalogue = {
       "group": "entropy",
       "claim": "Random walks start at zero and take independent steps with the same law and mean zero. At every time take the convex hull of the positions of d walks in d dimensions. In the plane this is a segment. Must it meet the unit ball again and again? Keivan Karai asked this on MathOverflow for walks on a lattice. Tomás Correia found two walks in the plane for which the answer is no.",
       "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> finite checks of single estimates, which prove no theorem. <b>Open:</b> the exact value of c at which escape becomes possible.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/a2bf74b5871e23a864be5a7cde356527ec2edbbf/walk-hulls/paper.tex",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/483308ff4489152a195aea7c2e1890efb8eb5d34/walk-hulls/paper.tex",
       "lean": false,
       "pdf": "../papers/walk-hulls.pdf",
       "record": "",
@@ -647,6 +647,18 @@ const catalogue = {
       "pdf": "../papers/coordinate-erasures.pdf",
       "record": "",
       "context": "A machine makes three goods, and each is used up at the rate 1/3. If it makes every good once in a round of length 1, the stock of a good rises to 2/9 and falls back to 0. At every moment the three stocks add up to 1/3, as in the drawing."
+    },
+    {
+      "slug": "bond-deletion",
+      "title": "The cost of deleting bonds in planar percolation",
+      "group": "entropy",
+      "claim": "Open every edge of the square grid independently with probability p. An infinite open path appears when p passes 1/2. Another random process, independent of the first, now deletes a share d of the edges, and no two deleted edges share a vertex. How much larger must p be? On MathOverflow user507474 asked whether it must be larger at all.",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> only finite steps, namely an identity and two inequalities for finitely many edges and calculations on a given tree, under explicit assumptions. <b>Open:</b> the exact smallest increase, and the exact largest d for each r.",
+      "source": "https://github.com/Sinity/determinantal-entropy/tree/483308ff4489152a195aea7c2e1890efb8eb5d34/bond-deletion/lean",
+      "lean": true,
+      "pdf": "../papers/bond-deletion.pdf",
+      "record": "",
+      "context": "Take a square of side r at p = 1/2 and look for an open path from left to right. Away from the sides, a single edge decides this only if four paths lead away from it, in turn along open edges and across closed ones. If q(r) is the probability of this, the square has about G(r) = r² · q(r) such edges."
     },
     {
       "slug": "extraction",
