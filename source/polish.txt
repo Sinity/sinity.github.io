@@ -2234,3 +2234,27 @@ Odpowiedzi mogą się różnić nawet wtedy, gdy o każdej krawędzi granicy roz
 
 Source a3cc055
 Źródło a3cc055
+
+@Prescribed permanents and perfect matchings on surfaces
+Permanenty o zadanej wartości i skojarzenia doskonałe na powierzchniach
+
+A repeating net of black and white dots joined by lines. Thick red lines pair every black dot with a white one.
+Powtarzająca się sieć czarnych i białych kropek połączonych liniami. Grube czerwone linie łączą każdą czarną kropkę z jedną białą.
+
+A graph on the torus with five black and five white vertices. Glue opposite sides of the light field together. The red lines show one of its 32 perfect matchings.
+Graf na torusie o pięciu czarnych i pięciu białych wierzchołkach. Należy skleić przeciwległe boki jasnego pola. Czerwone linie pokazują jedno z jego 32 skojarzeń doskonałych.
+
+Every edge of a bipartite graph joins a black vertex to a white one, and a perfect matching pairs up all vertices along edges. How small can such a graph be if it has exactly 2ⁿ perfect matchings and lies on a given surface without crossings? In the plane it needs n + 1 vertices of each colour, and that is enough. On the torus it is n for all n ≥ 5.
+Każda krawędź grafu dwudzielnego łączy wierzchołek czarny z białym, a skojarzenie doskonałe łączy wszystkie wierzchołki w pary wzdłuż krawędzi. Jak mały może być taki graf, jeśli ma dokładnie 2ⁿ skojarzeń doskonałych i leży na danej powierzchni bez przecięć? Na płaszczyźnie potrzeba n + 1 wierzchołków każdego koloru i tyle wystarcza. Na torusie jest to n dla wszystkich n ≥ 5.
+
+For growing n the paper finds how the smallest size behaves on surfaces with any number of handles. It also treats graphs that really need all the handles. These have to be larger once there are very many handles. There is no formula for every single case.
+Dla rosnącego n praca opisuje, jak zachowuje się najmniejszy rozmiar na powierzchniach o dowolnej liczbie uchwytów. Zajmuje się też grafami, które naprawdę potrzebują wszystkich uchwytów. Muszą one być większe, gdy uchwytów jest bardzo dużo. Nie ma wzoru na każdy pojedynczy przypadek.
+
+The proof uses a square table of zeros and ones. Its permanent is the number of ways to choose ones so that every row and every column contains exactly one of them. For every N ≥ 1 there is a table with permanent N that is hardly larger than necessary and consists almost entirely of ones. Shitov found the leading order of the smallest size earlier.
+Dowód korzysta z kwadratowej tablicy zer i jedynek. Jej permanent to liczba sposobów wyboru jedynek tak, by w każdym wierszu i w każdej kolumnie była dokładnie jedna z nich. Dla każdego N ≥ 1 istnieje tablica o permanencie N, która jest niewiele większa, niż to konieczne, i składa się prawie z samych jedynek. Główny rząd najmniejszego rozmiaru znalazł wcześniej Shitov.
+
+<b>Lean:</b> the table for every N ≥ 1 with bounds on its size and its zeros, the 32 matchings of the graph in the drawing, and the doubling step. <b>Written proofs, not in Lean:</b> everything about surfaces, smallest sizes and growth. For the plane, weaker bounds were stated by romechenko and proved in Lean by muhuuh earlier on Left to Solve.
+<b>Lean:</b> tablica dla każdego N ≥ 1 z oszacowaniami jej rozmiaru i liczby zer, 32 skojarzenia grafu z rysunku oraz krok podwajania. <b>Dowody na piśmie, nie w Leanie:</b> wszystko o powierzchniach, najmniejszych rozmiarach i wzroście. Słabsze oszacowania dla płaszczyzny sformułował wcześniej romechenko, a udowodnił w Leanie muhuuh w serwisie Left to Solve.
+
+Source 24174ea
+Źródło 24174ea

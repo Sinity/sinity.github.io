@@ -278,5 +278,10 @@
     "sha256": "8a597e3a7a452bf36e85b3126b7bf2eef9cdfc12a9093888cd5932bee2fa8431",
     "level": "written",
     "evidence": "Written proofs, not in Lean: all results about graphs and arrays. Lean has checked only a finite version of the estimates in Lemma 10, for rational weights. The public folder does not contain this code."
+  },
+  "surface-matchings": {
+    "sha256": "230f266d18b73c016b1f59bb76514d10c8100aa13e988195b5cc461a7dd7d203",
+    "level": "component",
+    "evidence": "Lean: the table for every N ≥ 1 with bounds on its size and its zeros, the 32 matchings of the graph in the drawing, and the doubling step. Written proofs, not in Lean: everything about surfaces, smallest sizes and growth. For the plane, weaker bounds were stated by romechenko and proved in Lean by muhuuh earlier on Left to Solve."
   }
 }

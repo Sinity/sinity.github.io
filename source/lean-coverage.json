@@ -194,5 +194,10 @@
     "level": "partial",
     "sha256": "658c0c578fcd7c8f880f4a9b2e87bed1c648e7e23f445cd6910c65487aabb9fe",
     "source": "https://github.com/Sinity/tilings/tree/48ba69e1c46a12e060e4d16d215c9f7ec57a8fd3/papers/tesseract-nets/lean"
+  },
+  "surface-matchings": {
+    "level": "partial",
+    "sha256": "230f266d18b73c016b1f59bb76514d10c8100aa13e988195b5cc461a7dd7d203",
+    "source": "https://github.com/Sinity/dense-matchings/tree/24174ea655b55caba824cea621dfd2ee6dbb5360/surface-matchings/lean"
   }
 }

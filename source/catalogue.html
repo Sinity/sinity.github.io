@@ -168,6 +168,7 @@
       <li><a href="#perfect-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>How many perfect matchings? Comparison with the random count</span></a><span class="pdf"><a href="papers/perfect-matchings.pdf" aria-label="PDF: How many perfect matchings? Comparison with the random count">PDF</a></span></li>
       <li><a href="#bent-strips"><span class="plate oxblood"><img src="../figures/bent-strips.svg" alt=""></span><span>Domino tilings of bent strips and Latin squares with several symbols in a cell</span></a><span class="pdf"><a href="papers/bent-strips.pdf" aria-label="PDF: Domino tilings of bent strips and Latin squares with several symbols in a cell">PDF</a></span></li>
       <li><a href="#matchings-and-factors"><span class="plate oxblood"><img src="../figures/equal-cycles.svg" alt=""></span><span>Perfect matchings in random graphs and in cubic graphs, and edge colourings</span></a><span class="pdf"><a href="papers/matchings-and-factors.pdf" aria-label="PDF: Perfect matchings in random graphs and in cubic graphs, and edge colourings">PDF</a></span></li>
+      <li><a href="#surface-matchings"><span class="plate sky"><img src="../figures/torus-graph.svg" alt=""></span><span>Prescribed permanents and perfect matchings on surfaces</span></a><span class="pdf"><a href="papers/surface-matchings.pdf" aria-label="PDF: Prescribed permanents and perfect matchings on surfaces">PDF</a></span></li>
       <li><a href="#collapsible-hypertrees"><span class="plate sea"><img src="../figures/collapse.svg" alt=""></span><span>Collapsible hypertrees</span></a><span class="pdf"><a href="papers/collapsible-hypertrees.pdf" aria-label="PDF: Collapsible hypertrees">PDF</a></span></li>
       <li><a href="#bases"><span class="plate sea"><img src="../figures/bases.svg" alt=""></span><span>Entropy bounds for the number of bases</span></a><span class="pdf"><a href="papers/bases.pdf" aria-label="PDF: Entropy bounds for the number of bases">PDF</a></span></li>
       <li><a href="#uniform-hypertrees"><span class="plate sea"><img src="../figures/local-limit.svg" alt=""></span><span>Uniform hypertrees and simplicial forests</span></a><span class="pdf"><a href="papers/uniform-hypertrees.pdf" aria-label="PDF: Uniform hypertrees and simplicial forests">PDF</a></span></li>
@@ -931,6 +932,23 @@
           <a href="papers/matchings-and-factors.pdf" aria-label="Paper (PDF): Perfect matchings in random graphs and in cubic graphs, and edge colourings">Paper (PDF)</a>
           <a href="https://github.com/Sinity/dense-matchings/blob/06e56917d89eca21763af4dbfe367b07c54d1372/matchings-and-factors/matchings-and-factors.tex" aria-label="Source 06e5691: Perfect matchings in random graphs and in cubic graphs, and edge colourings">Source 06e5691</a>
           <a href="https://github.com/Sinity/dense-matchings/tree/06e56917d89eca21763af4dbfe367b07c54d1372/matchings-and-factors/programs" aria-label="Exact checks: Perfect matchings in random graphs and in cubic graphs, and edge colourings">Exact checks</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="surface-matchings">
+      <figure><div class="plate sky"><img src="../figures/torus-graph.svg" alt="A repeating net of black and white dots joined by lines. Thick red lines pair every black dot with a white one."></div><figcaption>A graph on the torus with five black and five white vertices. Glue opposite sides of the light field together. The red lines show one of its 32 perfect matchings.</figcaption></figure>
+      <div>
+        <h3>Prescribed permanents and perfect matchings on surfaces</h3>
+        <p class="claim">Every edge of a bipartite graph joins a black vertex to a white one, and a perfect matching pairs up all vertices along edges. How small can such a graph be if it has exactly 2ⁿ perfect matchings and lies on a given surface without crossings? In the plane it needs n + 1 vertices of each colour, and that is enough. On the torus it is n for all n ≥ 5.</p>
+        <p class="more">For growing n the paper finds how the smallest size behaves on surfaces with any number of handles. It also treats graphs that really need all the handles. These have to be larger once there are very many handles. There is no formula for every single case.</p>
+        <p class="more">The proof uses a square table of zeros and ones. Its permanent is the number of ways to choose ones so that every row and every column contains exactly one of them. For every N ≥ 1 there is a table with permanent N that is hardly larger than necessary and consists almost entirely of ones. Shitov found the leading order of the smallest size earlier.</p>
+        <p class="status"><b>Lean:</b> the table for every N ≥ 1 with bounds on its size and its zeros, the 32 matchings of the graph in the drawing, and the doubling step. <b>Written proofs, not in Lean:</b> everything about surfaces, smallest sizes and growth. For the plane, weaker bounds were stated by romechenko and proved in Lean by muhuuh earlier on Left to Solve.</p>
+        <p class="links">
+          <a href="papers/surface-matchings.pdf" aria-label="Paper (PDF): Prescribed permanents and perfect matchings on surfaces">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/24174ea655b55caba824cea621dfd2ee6dbb5360/surface-matchings/surface-matchings.tex" aria-label="Source 24174ea: Prescribed permanents and perfect matchings on surfaces">Source 24174ea</a>
+          <a href="https://github.com/Sinity/dense-matchings/tree/24174ea655b55caba824cea621dfd2ee6dbb5360/surface-matchings/lean" aria-label="Lean code: Prescribed permanents and perfect matchings on surfaces">Lean code</a>
+          <a href="https://github.com/Sinity/dense-matchings/tree/24174ea655b55caba824cea621dfd2ee6dbb5360/surface-matchings/programs" aria-label="Exact checks: Prescribed permanents and perfect matchings on surfaces">Exact checks</a>
         </p>
       </div>
     </article>

@@ -445,6 +445,18 @@ const catalogue = {
       "context": "Take any perfect matching out of the Petersen graph. Two cycles with 5 vertices each remain. Choose four vertices of which no two are neighbours, like the yellow ones in the picture. Each of the two cycles always contains exactly 2 of them."
     },
     {
+      "slug": "surface-matchings",
+      "title": "Prescribed permanents and perfect matchings on surfaces",
+      "group": "families",
+      "claim": "Every edge of a bipartite graph joins a black vertex to a white one, and a perfect matching pairs up all vertices along edges. How small can such a graph be if it has exactly 2ⁿ perfect matchings and lies on a given surface without crossings? In the plane it needs n + 1 vertices of each colour, and that is enough. On the torus it is n for all n ≥ 5.",
+      "status": "<b>Lean:</b> the table for every N ≥ 1 with bounds on its size and its zeros, the 32 matchings of the graph in the drawing, and the doubling step. <b>Written proofs, not in Lean:</b> everything about surfaces, smallest sizes and growth. For the plane, weaker bounds were stated by romechenko and proved in Lean by muhuuh earlier on Left to Solve.",
+      "source": "https://github.com/Sinity/dense-matchings/tree/24174ea655b55caba824cea621dfd2ee6dbb5360/surface-matchings/lean",
+      "lean": true,
+      "pdf": "../papers/surface-matchings.pdf",
+      "record": "",
+      "context": "In the graph of the drawing one white vertex has only two neighbours. If it is matched with the first one, the rest can be completed in 18 ways, and with the second one in 14 ways. Together this gives 32 perfect matchings."
+    },
+    {
       "slug": "collapsible-hypertrees",
       "title": "Collapsible hypertrees",
       "group": "hypertrees",

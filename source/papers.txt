@@ -164,3 +164,4 @@ matchings-and-factors dense-matchings matchings-and-factors/matchings-and-factor
 deleted-rows independent-transversals paper/deleted-rows.pdf
 tesseract-nets tilings papers/tesseract-nets/tesseract-nets.pdf
 exchangeable-arrays determinantal-entropy exchangeable-arrays/exchangeable-arrays.pdf
+surface-matchings dense-matchings surface-matchings/surface-matchings.pdf
