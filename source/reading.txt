@@ -51,12 +51,14 @@ Two letters and three consecutive copies remain the delicate case. Computations 
 Dwie litery i trzy kolejne kopie pozostają trudnym przypadkiem. Obliczenia do długości 14 są zgodne z przewidywaniem. Dłuższe słowa wciąż wymagają wyjaśnienia.
 
 transversals
-From probability to a count
-Od prawdopodobieństwa do liczby wyborów
-(2d)ⁿ · 20⁻ⁿ = (d/10)ⁿ
-(2d)ⁿ · 20⁻ⁿ = (d/10)ⁿ
-Choose independently and uniformly in each row. Every complete choice has the same probability. A lower bound on the chance of avoiding all conflicts therefore gives a counting bound by multiplication. A <a href="#half-load">later paper</a> improves 20 to 9.42.
-Losuj niezależnie i jednostajnie w każdym wierszu. Każdy pełny wybór ma to samo prawdopodobieństwo. Mnożenie przekształca więc dolne ograniczenie szansy uniknięcia konfliktów w ograniczenie liczby wyborów. <a href="#half-load">Późniejsza praca</a> poprawia 20 na 9,42.
+Concentrated or dispersed?
+Skupione czy rozproszone?
+Σⱼ max<sub>v ∈ Vⱼ</sub> |N(v) ∩ Vᵢ| ≤ 1.47d &nbsp; (j ≠ i)
+Σⱼ max<sub>v ∈ Vⱼ</sub> |N(v) ∩ Vᵢ| ≤ 1,47d &nbsp; (j ≠ i)
+Fix the target row first. Each other row sends its most damaging single label towards that target. Adding these maxima measures how much of a row could be ruled out by a coordinated choice. In the ring the two neighbours each contribute d, putting it outside this test.
+Najpierw ustal wiersz docelowy. Z każdego innego wiersza wybierz etykietę najsilniej blokującą cel. Suma maksimów mierzy, ile etykiet może wykluczyć skoordynowany wybór. W pierścieniu dwaj sąsiedzi wnoszą po d, więc test nie obejmuje pierścienia.
+Now count through one item. The red item in the first picture clashes with one item in each of the other groups, and what is left there allows only 3 choices. The other three items of its group lie in 10 choices each. Together that is 33, while the conjecture asks for 16.
+Policzmy teraz wybory przez jeden element. Czerwony element na pierwszym rysunku jest w konflikcie z jednym elementem w każdej z pozostałych grup, a to, co tam zostaje, dopuszcza tylko 3 wybory. Pozostałe trzy elementy jego grupy należą do 10 wyborów każdy. Razem daje to 33, a hipoteza wymaga 16.
 
 degree-two
 An extremal example
@@ -65,14 +67,14 @@ n = 6, d = 2 &nbsp; → &nbsp; 2 · 2⁶ = 128
 n = 6, d = 2 &nbsp; → &nbsp; 2 · 2⁶ = 128
 The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis.
 Przykład z sześcioma wierszami spełnia oba warunki małych parametrów. By rozróżnić ich role, weź osiem wierszy po cztery etykiety. Teraz działa tylko warunek na stopień. Przy siedmiu wierszach po dwadzieścia etykiet działa tylko warunek na liczbę wierszy.
-
-classes
-Concentrated or dispersed?
-Skupione czy rozproszone?
-Σⱼ max<sub>v ∈ Vⱼ</sub> |N(v) ∩ Vᵢ| ≤ 1.47d &nbsp; (j ≠ i)
-Σⱼ max<sub>v ∈ Vⱼ</sub> |N(v) ∩ Vᵢ| ≤ 1,47d &nbsp; (j ≠ i)
-Fix the target row first. Each other row sends its most damaging single label towards that target. Adding these maxima measures how much of a row could be ruled out by a coordinated choice. In the ring the two neighbours each contribute d, putting it outside this test.
-Najpierw ustal wiersz docelowy. Z każdego innego wiersza wybierz etykietę najsilniej blokującą cel. Suma maksimów mierzy, ile etykiet może wykluczyć skoordynowany wybór. W pierścieniu dwaj sąsiedzi wnoszą po d, więc test nie obejmuje pierścienia.
+For four groups more is known: F ≥ 2 + 2 (4 − E) + ¾ (W − T). F is the number of choices divided by d⁴, and E the number of clashes divided by d². With all clashes in place E is 4. W counts the pairs of clashes that lead from one item into two different groups, and T counts triangles of clashes, both divided by d³.
+Dla czterech grup wiadomo więcej: F ≥ 2 + 2 (4 − E) + ¾ (W − T). F to liczba wyborów podzielona przez d⁴, a E to liczba konfliktów podzielona przez d². Gdy nie brakuje żadnego konfliktu, E wynosi 4. W zlicza pary konfliktów, które prowadzą od jednego elementu do dwóch różnych grup, a T trójkąty konfliktów, w obu przypadkach po podzieleniu przez d³.
+Every triangle contains three such pairs, so the new term is never negative. It is zero only if each item has all its clashes in one group. When no clash is missing, that leaves the ring as the only minimum.
+Każdy trójkąt zawiera trzy takie pary, więc nowy składnik nigdy nie jest ujemny. Jest zerem tylko wtedy, gdy każdy element ma wszystkie konflikty w jednej grupie. Jeśli żadnego konfliktu nie brakuje, jedynym minimum pozostaje krąg.
+Why do eight groups need more? Compare a ring of four groups and four free groups with eight groups without clashes. If a term has correction factors in at most two groups, its value on the first system is at least one eighth of its value on the second. So this would hold for a sum of such terms too.
+Dlaczego osiem grup wymaga więcej? Porównajmy krąg czterech grup z czterema wolnymi grupami i osiem grup bez konfliktów. Jeśli składnik ma czynniki poprawkowe w najwyżej dwóch grupach, to jego wartość dla pierwszego układu jest równa co najmniej jednej ósmej wartości dla drugiego. Zachodziłoby to więc także dla sumy takich składników.
+But the count itself is exactly 8 times smaller when four of the eight groups form the ring. Once you subtract any positive bound from both counts, the inequality fails. So some term must have factors in a third group.
+Sama liczba wyborów jest jednak dokładnie 8 razy mniejsza, gdy cztery z ośmiu grup tworzą krąg. Po odjęciu od obu liczb dowolnej dodatniej granicy nierówność przestaje zachodzić. Jakiś składnik musi więc mieć czynniki w trzeciej grupie.
 
 two-inequalities
 Delete one row at a time
@@ -177,12 +179,14 @@ The same powers decide how long a word k readers can all find. If their lists of
 Te same potęgi rozstrzygają, jak długie słowo znajdzie każdy z k czytelników. Gdy ich listy punktów startowych są równie długie, liczy się rząd q = k. Gdy jedna lista jest dużo dłuższa od innej, decydować może rząd leżący ściśle między liczbami całkowitymi. Na długiej liście jest wtedy prawie każde słowo, a rozstrzyga krótka.
 
 weighted-cuts-paper
-What a counterexample must cross
-Jak duży musi być przekrój
-d ≥ 44 &nbsp; ⇒ &nbsp; |cut| ≥ 4d − 2
-d ≥ 44 &nbsp; ⇒ &nbsp; |przekrój| ≥ 4d − 2
-Assume a failure of the weighted inequality and minimize the number of rows at fixed d. Split the rows into two nonempty parts. The cut counts all conflict edges between the parts. At d = 44 the proposed bound requires at least 174 crossing edges in every split.
-Załóż porażkę nierówności ważonej i zminimalizuj liczbę wierszy przy ustalonym d. Podziel wiersze na dwie niepuste części. Przekrój zlicza wszystkie konflikty pomiędzy częściami. Przy d = 44 proponowane ograniczenie wymaga co najmniej 174 takich krawędzi w każdym podziale.
+One bit for each further group
+Jeden bit za każdą kolejną grupę
+Z(w) ≥ 2¹⁻ⁿ · g₁(w) ⋯ gₙ(w)
+Z(w) ≥ 2¹⁻ⁿ · g₁(w) ⋯ gₙ(w)
+Choose one item from each group at random. The choice counts as 0 if it has a clash, and otherwise as the product of the weights of its items. Z(w) is the mean of this number, and gᵢ(w) the geometric mean of the weights in group i. If all weights are 1, the inequality says that a random choice has no clash with probability at least 2¹⁻ⁿ. That is the bound 2dⁿ.
+Wybierzmy losowo po jednym elemencie z każdej grupy. Wybór z konfliktem liczy się jako 0, a każdy inny jako iloczyn wag swoich elementów. Z(w) to średnia tej liczby, a gᵢ(w) to średnia geometryczna wag w grupie i. Gdy wszystkie wagi są równe 1, nierówność mówi, że losowy wybór nie ma konfliktu z prawdopodobieństwem co najmniej 2¹⁻ⁿ. To jest właśnie oszacowanie 2dⁿ.
+Assume a failure of the weighted inequality and minimize the number of rows at fixed d. Split the rows into two nonempty parts. The cut counts all conflict edges between the parts. At d = 44 the theorem requires at least 174 crossing edges in every split.
+Załóż porażkę nierówności ważonej i zminimalizuj liczbę wierszy przy ustalonym d. Podziel wiersze na dwie niepuste części. Przekrój zlicza wszystkie konflikty pomiędzy częściami. Przy d = 44 twierdzenie wymaga co najmniej 174 takich krawędzi w każdym podziale.
 At equality the argument leaves a highly specific pattern. A single row has one isolated label and all its other labels have two neighbours each. Necessary conditions on this pattern still leave its existence unsettled.
 Przy równości argument zostawia szczególny wzór. Jeden wiersz ma izolowaną etykietę, a każda pozostała ma dwóch sąsiadów. Uzyskane warunki konieczne wciąż nie rozstrzygają istnienia takiego przykładu.
 
@@ -276,16 +280,6 @@ Dowód górnego ograniczenia odsłania bity po jednym w losowej kolejności. Ods
 The covariance of two bits at distance j is minus the squared size of the j-th Fourier coefficient. Moving the values of the function around changes these numbers but keeps the density p. If all of them are small, the process is hard to tell from independent bits.
 Kowariancja dwóch bitów w odległości j to minus kwadrat modułu j-tego współczynnika Fouriera. Przestawianie wartości funkcji zmienia te liczby, ale zachowuje gęstość p. Gdy wszystkie są małe, proces trudno odróżnić od niezależnych bitów.
 
-three-marked-rows
-Two systems no short certificate can satisfy
-Dwa układy, z którymi krótki certyfikat sobie nie radzi
-8 · T(ring and four free groups) &nbsp;≥&nbsp; T(no clashes)
-8 · T(krąg i cztery wolne grupy) &nbsp;≥&nbsp; T(bez konfliktów)
-Here T is the value of one term. If a term has correction factors in at most two groups, this inequality holds for it. So it would hold for a sum of such terms too.
-T oznacza tu wartość jednego składnika. Jeśli składnik ma czynniki poprawkowe w najwyżej dwóch grupach, spełnia tę nierówność. Spełniałaby ją więc także suma takich składników.
-But the count itself is exactly 8 times smaller when four of the eight groups form the ring. Once you subtract any positive bound from both counts, the inequality fails. So some term must have factors in a third group.
-Sama liczba wyborów jest jednak dokładnie 8 razy mniejsza, gdy cztery z ośmiu grup tworzą krąg. Po odjęciu od obu liczb dowolnej dodatniej granicy nierówność przestaje zachodzić. Jakiś składnik musi więc mieć czynniki w trzeciej grupie.
-
 covers
 A small cost, but an exponential one
 Mały koszt, ale wykładniczy
@@ -307,16 +301,6 @@ The usual model weights each hypertree by |H|². So |H|² says how much more lik
 Zwykły model nadaje każdemu hiperdrzewu wagę |H|². Liczba |H|² mówi więc, o ile bardziej prawdopodobne jest tam dane hiperdrzewo niż przy równych wagach. Liczba krawędzi należących do dokładnie jednego trójkąta jest w obu modelach inna, więc typowe wyniki jednego są bardzo rzadkie w drugim. Stąd bierze się różnica.
 The number of assignments grows in the same way. Its logarithm is (L + o(1)) · D, where L is an average of a logarithm over the spectrum of a random tree, the limit of what one sees around an edge. For triangles the estimate of L is about 0.19.
 Liczba przydziałów rośnie podobnie. Jej logarytm to (L + o(1)) · D, gdzie L jest średnią logarytmu po widmie losowego drzewa, czyli granicy tego, co widać wokół krawędzi. Dla trójkątów szacunek L wynosi około 0,19.
-
-four-rows
-Two ways to leave the ring
-Dwa sposoby odejścia od kręgu
-F ≥ 2 + 2 (4 − E) + ¾ (W − T)
-F ≥ 2 + 2 (4 − E) + ¾ (W − T)
-F is the number of choices divided by d⁴, and E the number of clashes divided by d². With all clashes in place E is 4. W counts the pairs of clashes that lead from one item into two different groups, and T counts triangles of clashes, both divided by d³.
-F to liczba wyborów podzielona przez d⁴, a E to liczba konfliktów podzielona przez d². Gdy nie brakuje żadnego konfliktu, E wynosi 4. W zlicza pary konfliktów, które prowadzą od jednego elementu do dwóch różnych grup, a T trójkąty konfliktów, w obu przypadkach po podzieleniu przez d³.
-Every triangle contains three such pairs, so the new term is never negative. It is zero only if each item has all its clashes in one group. When no clash is missing, that leaves the ring as the only minimum.
-Każdy trójkąt zawiera trzy takie pary, więc nowy składnik nigdy nie jest ujemny. Jest zerem tylko wtedy, gdy każdy element ma wszystkie konflikty w jednej grupie. Jeśli żadnego konfliktu nie brakuje, jedynym minimum pozostaje krąg.
 
 edits
 Keep equal letters far apart

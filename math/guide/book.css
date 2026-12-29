@@ -133,7 +133,6 @@ main{margin-left:var(--rail);padding:30px clamp(32px,4.35vw,90px) 65px}
 .entries li:hover,.result:hover{background:#f5faf7}
 .lean,.pdf,.tag{font:600 12px var(--mono);background:var(--pale);padding:5px 8px;border-radius:5px;text-decoration:none;flex:none}
 .pdf{color:#88411b;background:#f9eddf}
-#working{font-size:21px;padding:13px 18px;background:var(--pale)}
 .fine{margin:14px 0}
 .result{display:block;padding:17px 20px;text-decoration:none}
 .result span{font-size:14px;display:block;margin-top:6px;color:var(--quiet)}
@@ -164,8 +163,6 @@ figcaption{margin:10px 0 22px}
 .paperline{display:flex;gap:12px;align-items:center;color:var(--quiet)}
 .paperline a{margin-left:auto;font-size:16px;text-decoration:none}
 .spread{grid-template-columns:minmax(0,.52fr) minmax(0,1.2fr);margin:18px 0}
-.draft .spread{display:block;max-width:800px}
-.draft .over{color:var(--accent)}
 .claim{font-size:18px;line-height:1.52;margin-top:16px}
 .read{margin:22px 0}
 .read p,.inset p,.inset li,.method{max-width:76ch}

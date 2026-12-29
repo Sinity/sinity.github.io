@@ -136,25 +136,37 @@ const catalogue = {
       "slug": "transversals",
       "title": "Counting independent transversals at twice the maximum degree",
       "group": "choices",
-      "claim": "Take <i>n</i> groups of 2<i>d</i> items, where every item clashes with at most <i>d</i> others. There are at least (<i>d</i>/10)<sup><i>n</i></sup> ways to choose one item from each group without a clash.",
-      "status": "<b>Lean:</b> every theorem in the main table of the paper.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/Challenge.lean",
+      "claim": "Take n groups of 2d items in which every item clashes with at most d others. Are there always at least 2dⁿ ways to choose one item from each group without a clash? This is open. The paper proves it for many kinds of arrangements and lists all kinds for which we know a proof.",
+      "status": "<b>Lean:</b> Theorem 1.1 with its six cases and most other theorems. The table in Section 12 gives the names. <b>Written proofs, not in Lean:</b> Theorem 1.2 (subdivided graphs, two colours, two sets of groups, twin halves, one group with several separate bundles), the theorems on one item in every group, and what remains of two failed ways. <b>Computation:</b> one theorem on forests also uses an exact computation.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/490decb0972911a5b5d4e48c38121f4e76310745/README.md#what-is-proved-in-lean",
       "lean": true,
       "pdf": "../papers/independent-transversals.pdf",
       "record": "https://hexagonmath.org/2612.05701",
-      "context": "Choose independently and uniformly in each row. Every complete choice has the same probability. A lower bound on the chance of avoiding all conflicts therefore gives a counting bound by multiplication. A <a href=\"#half-load\">later paper</a> improves 20 to 9.42."
+      "context": "Fix the target row first. Each other row sends its most damaging single label towards that target. Adding these maxima measures how much of a row could be ruled out by a coordinated choice. In the ring the two neighbours each contribute d, putting it outside this test."
     },
     {
       "slug": "degree-two",
       "title": "Counting independent transversals: maximum degree two, or at most seven rows",
       "group": "choices",
-      "claim": "Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. If <i>d</i>&nbsp;=&nbsp;2, or if there are four, five, six or seven groups, there are at least 2<i>d</i><sup><i>n</i></sup> choices without clashes.",
-      "status": "<b>Lean:</b> all theorems.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-few-rows",
+      "claim": "Take n groups of 2d items in which every item clashes with at most d others. If d = 2, or if there are four, five, six or seven groups, there are at least 2dⁿ choices without clashes. With three or more groups, only the ring has so few.",
+      "status": "<b>Lean:</b> both main theorems with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. <b>Computation:</b> the sum for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position, in exact arithmetic and not in Lean. <b>Written proofs, not in Lean:</b> the examples and one more term that eight groups need.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/490decb0972911a5b5d4e48c38121f4e76310745/lean-few-rows",
       "lean": true,
       "pdf": "../papers/degree-two-or-seven-rows.pdf",
       "record": "https://hexagonmath.org/2612.06302",
       "context": "The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis."
+    },
+    {
+      "slug": "weighted-cuts-paper",
+      "title": "A weighted counting conjecture for independent transversals",
+      "group": "choices",
+      "claim": "Take groups of 2d items in which every item clashes with at most d others. The conjecture says that there are at least 2dⁿ ways to choose one item from each of the n groups without a clash. We study a stronger version in which the items have weights, and prove it for six kinds of arrangements and for everything glued together from them.",
+      "status": "<b>Lean:</b> the weighted version for forests of groups and for five of the six kinds taken alone, and the bound for small bundles. <b>Written proofs, not in Lean:</b> the sixth kind, gluing different kinds, and everything about smallest counterexamples.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/490decb0972911a5b5d4e48c38121f4e76310745/lean-weighted-classes",
+      "lean": true,
+      "pdf": "../papers/weighted-counts.pdf",
+      "record": "",
+      "context": "Choose one item from each group at random. The choice counts as 0 if it has a clash, and otherwise as the product of the weights of its items. Z(w) is the mean of this number, and gᵢ(w) the geometric mean of the weights in group i. If all weights are 1, the inequality says that a random choice has no clash with probability at least 2¹⁻ⁿ. That is the bound 2dⁿ."
     },
     {
       "slug": "six-tests",
@@ -167,30 +179,6 @@ const catalogue = {
       "pdf": "../papers/six-tests.pdf",
       "record": "",
       "context": "Without cliques, each of five proposed inequalities fails on its own example. No graph can refute two of these particular inequalities. A collection of four graphs must therefore miss at least one."
-    },
-    {
-      "slug": "four-rows",
-      "title": "Four rows: stability of the ring",
-      "group": "choices",
-      "claim": "Take four groups of 2d items in which every item clashes with at most d items of other groups. At least 2d⁴ choices of one item per group avoid all clashes, and only the ring has so few. How close to the ring must an arrangement be if it has only a few more? This paper adds a term to the bound that grows when items have clashes in two different groups. In the ring no item does.",
-      "status": "<b>Lean:</b> the bound with both terms. <b>Written proof, not in Lean:</b> the short derivation of the case of equality, and an example. <b>Open:</b> whether the coefficient 3/4 of the new term can be raised to 1.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/c6363f903d4cc7946946daafcddc2c86bc94d687/lean-four-rows",
-      "lean": true,
-      "pdf": "../papers/four-rows.pdf",
-      "record": "",
-      "context": "F is the number of choices divided by d⁴, and E the number of clashes divided by d². With all clashes in place E is 4. W counts the pairs of clashes that lead from one item into two different groups, and T counts triangles of clashes, both divided by d³."
-    },
-    {
-      "slug": "three-marked-rows",
-      "title": "Eight rows need three marked rows",
-      "group": "choices",
-      "claim": "For up to seven groups, a computer found a short certificate for the bound 2dⁿ. It writes the difference as a sum of terms that cannot be negative. Can the same kind of certificate settle eight groups? Not in the same form. Every certificate for eight groups needs a term with correction factors in at least three different groups. Up to seven groups, two were enough.",
-      "status": "<b>Lean</b> proves the obstruction at eight rows, the general ring formula and the 19-term identity under the restriction on clashes. The general bound for eight rows remains open.",
-      "source": "https://github.com/Sinity/independent-transversals/blob/98311fdd44b7761c3bca377e0a40574a9ba3c67b/lean-three-marked-rows/CheckMarks.lean",
-      "lean": true,
-      "pdf": "../papers/three-marked-rows.pdf",
-      "record": "",
-      "context": "Here T is the value of one term. If a term has correction factors in at most two groups, this inequality holds for it. So it would hold for a sum of such terms too."
     },
     {
       "slug": "seven-deletions",
@@ -215,18 +203,6 @@ const catalogue = {
       "pdf": "../papers/cacti.pdf",
       "record": "",
       "context": "This is the bound for a multigraph with k vertices and m edges, after new groups have been placed on all edges. Z<sub>r</sub> is the count that is left without group r. Every further edge doubles the denominator, so the sum soon falls below 1."
-    },
-    {
-      "slug": "classes",
-      "title": "When are there at least 2dⁿ independent transversals?",
-      "group": "choices",
-      "claim": "Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes? The paper lists the arrangements for which this is proved, with sources, and adds new ones.",
-      "status": "<b>Lean:</b> Theorems A (rows filled in layers, containing Theorem 3.1 and Lin–Mudrock), 3.1 (the condition with 1.47<i>d</i>), 3.2, 3.3, 4.1, 4.3, 4.4, 9.1 and 10.5 (weights and capacity), and special cases of Theorems 10.1 and 10.4. <b>Written proofs, not in Lean:</b> the other new theorems; Theorem B.1 also uses a computation. For each known class the paper says whether its proof is in Lean.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/e0293ecb3cdf349ad3c6f614046cae1e17b45f4e/lean-layered-rows",
-      "lean": true,
-      "pdf": "../papers/special-classes.pdf",
-      "record": "https://hexagonmath.org/2612.06850",
-      "context": "Fix the target row first. Each other row sends its most damaging single label towards that target. Adding these maxima measures how much of a row could be ruled out by a coordinated choice. In the ring the two neighbours each contribute d, putting it outside this test."
     },
     {
       "slug": "two-inequalities",

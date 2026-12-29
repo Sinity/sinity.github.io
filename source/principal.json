@@ -10,9 +10,9 @@
     "evidence": "A written proof and exhaustive search give the upper bounds. The code replays a construction at every width. No Lean proof."
   },
   "degree-two": {
-    "sha256": "52c9d345e9880e16b1461e06449daed3dda8e0fa4cc1f532b9340ee2e5a8c090",
+    "sha256": "423c8febd084671c32facd13a434cf43ced35e85606731f2afc162209a601d3f",
     "level": "main-proved",
-    "evidence": "Lean: all theorems."
+    "evidence": "Lean: both main theorems with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. Computation: the sum for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position, in exact arithmetic and not in Lean. Written proofs, not in Lean: the examples and one more term that eight groups need."
   },
   "cacti": {
     "sha256": "2ddafa6096f644730a5d84416ca7bc478aa536b68f69f616ea5b4d89c9f53bc4",
@@ -238,5 +238,15 @@
     "sha256": "d5fd6d6ccbbe03dda4e9daeb240f358b0d290826a05a67ecf85cc4e0b5950dfe",
     "level": "written",
     "evidence": "Written proofs, not in Lean: all theorems."
+  },
+  "transversals": {
+    "sha256": "9375954816bcb158b7b7a52ebe85abf3e375ecd3414f83844a1bd2b479503901",
+    "level": "main-proved",
+    "evidence": "Lean: Theorem 1.1 with its six cases and most other theorems. The table in Section 12 gives the names. Written proofs, not in Lean: Theorem 1.2 (subdivided graphs, two colours, two sets of groups, twin halves, one group with several separate bundles), the theorems on one item in every group, and what remains of two failed ways. Computation: one theorem on forests also uses an exact computation."
+  },
+  "weighted-cuts-paper": {
+    "sha256": "d936ce708f2e907a95e0537cf78980070bed351e0b0c8b7f41c5b01729e9d902",
+    "level": "component",
+    "evidence": "Lean: the weighted version for forests of groups and for five of the six kinds taken alone, and the bound for small bundles. Written proofs, not in Lean: the sixth kind, gluing different kinds, and everything about smallest counterexamples."
   }
 }

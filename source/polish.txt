@@ -264,29 +264,11 @@ Trzy litery, żaden blok trzy razy z rzędu: zostaje 66 słów czteroliterowych.
 Choose one item from each of several groups so that no two chosen items clash. Mathematicians call such a choice an independent transversal. How many are there at least?
 Z każdej z kilku grup wybieramy po jednym elemencie tak, żeby żadne dwa wybrane nie były w konflikcie. Taki wybór to transwersala niezależna (independent transversal). Ile ich musi być?
 
-Six rows of six dots with lines between clashing dots, and one circled dot in each row.
-Sześć wierszy po sześć kropek; linie łączą kropki będące w konflikcie, w każdym wierszu jedna kropka jest zaznaczona kółkiem.
-
-Six groups of six items; every item clashes with at most three others. One choice without clashes is circled.
-Sześć grup po sześć elementów; każdy jest w konflikcie z najwyżej trzema innymi. Kółkami zaznaczono jeden wybór bez konfliktów.
-
 @Counting independent transversals at twice the maximum degree
 Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia
 
-Take <i>n</i> groups of 2<i>d</i> items, where every item clashes with at most <i>d</i> others. There are at least (<i>d</i>/10)<sup><i>n</i></sup> ways to choose one item from each group without a clash.
-Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Po jednym elemencie z każdej grupy można wybrać bez konfliktu na co najmniej (<i>d</i>/10)<sup><i>n</i></sup> sposobów.
-
-<b>Lean:</b> every theorem in the main table of the paper.
-<b>Lean:</b> wszystkie twierdzenia z głównej tabeli pracy.
-
 @Counting independent transversals: maximum degree two, or at most seven rows
 Zliczanie transwersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy
-
-Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. If <i>d</i>~=~2, or if there are four, five, six or seven groups, there are at least 2<i>d</i><sup><i>n</i></sup> choices without clashes.
-Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Jeśli <i>d</i>~=~2 albo jeśli grup jest cztery, pięć, sześć lub siedem, to wyborów bez konfliktów jest co najmniej 2<i>d</i><sup><i>n</i></sup>.
-
-With three or more groups, only the ring has so few. If <i>d</i>~=~2, all other arrangements of three or more groups have more by a factor of at least 1~+~1/2<sup>13</sup>. For four and five groups BeiningWu had proved the bound before, and science-prince that only the ring reaches it.
-Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring). Jeśli <i>d</i>~=~2, to każdy inny układ co najmniej trzech grup ma ich więcej, co najmniej 1~+~1/2<sup>13</sup> razy tyle. Dla czterech i pięciu grup udowodnione już wcześniej było i oszacowanie (BeiningWu), i to, że osiąga je tylko krąg (science-prince).
 
 Six groups of four items in a ring. Facing halves of neighbouring groups clash completely.
 Sześć grup po cztery elementy ustawionych w krąg. Zwrócone ku sobie połowy sąsiednich grup są w pełnym konflikcie.
@@ -314,9 +296,6 @@ Załóżmy, że dla dowolnych dwóch elementów będących w konflikcie liczba e
 
 With more groups, choose from only three of them, or from only four. For the average number of choices without clashes, taken over all sets of three groups or of four, we also prove a lower bound that cannot be improved in general.
 Gdy grup jest więcej, wybierajmy tylko z trzech albo tylko z czterech z nich. Także dla średniej liczby wyborów bez konfliktów, liczonej po wszystkich trójkach albo po wszystkich czwórkach grup, dowodzimy oszacowania z dołu, którego w ogólności nie można poprawić.
-
-<b>Lean:</b> all theorems.
-<b>Lean:</b> wszystkie twierdzenia.
 
 Seven rows of four items with one chosen in each. The chosen items of rows two and three clash.
 Siedem wierszy po cztery elementy, w każdym jeden wybrany. Elementy wybrane w drugim i trzecim wierszu są w konflikcie.
@@ -404,18 +383,6 @@ Grupa dwunastu elementów, a nad nią cztery inne grupy. Elementy wybrane w tych
 
 If no item of the upper groups clashes with more than 3, 2, 2 and 1 items of the lower group, they block at most 8 of its 12 items (red). Here <i>d</i>~=~6, and 8 is less than 1.47~·~6.
 Jeśli żaden element górnych grup nie jest w konflikcie z więcej niż 3, 2, 2 i 1 elementem dolnej grupy, to blokują one najwyżej 8 z jej 12 elementów (czerwone). Tutaj <i>d</i>~=~6, a 8 to mniej niż 1,47~·~6.
-
-@When are there at least 2dⁿ independent transversals?
-Kiedy transwersal niezależnych jest co najmniej 2dⁿ?
-
-Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes? The paper lists the arrangements for which this is proved, with sources, and adds new ones.
-Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Czy zawsze jest co najmniej 2<i>d</i><sup><i>n</i></sup> wyborów bez konfliktów? Praca zestawia układy, dla których to udowodniono, podaje źródła i dodaje nowe.
-
-One of the classes: for a given group, take from every other group the largest number of items of the given group that one item there clashes with, and add these numbers up. If the sum is at most 1.47<i>d</i> for every group, there are at least 2<i>d</i><sup><i>n</i></sup> choices. In the ring it is 2<i>d</i>. For 24 or more groups, and if these largest numbers are the same in both directions between any two groups, the bound 2<i>d</i><sup><i>n</i></sup> also follows from <a>a theorem of Lin and Mudrock</a>.
-Jedna z klas: dla danej grupy bierzemy z każdej innej grupy największą liczbę elementów danej grupy, z którymi jeden element stamtąd jest w konflikcie, i dodajemy te liczby. Jeśli dla każdej grupy suma wynosi najwyżej 1,47<i>d</i>, to wyborów jest co najmniej 2<i>d</i><sup><i>n</i></sup>. W kręgu suma ta wynosi 2<i>d</i>. Gdy grup jest co najmniej 24, a te największe liczby są między każdymi dwiema grupami takie same w obu kierunkach, oszacowanie 2<i>d</i><sup><i>n</i></sup> wynika też z <a>twierdzenia, które udowodnili Lin i Mudrock</a>.
-
-<b>Lean:</b> Theorems A (rows filled in layers, containing Theorem 3.1 and Lin–Mudrock), 3.1 (the condition with 1.47<i>d</i>), 3.2, 3.3, 4.1, 4.3, 4.4, 9.1 and 10.5 (weights and capacity), and special cases of Theorems 10.1 and 10.4. <b>Written proofs, not in Lean:</b> the other new theorems; Theorem B.1 also uses a computation. For each known class the paper says whether its proof is in Lean.
-<b>Lean:</b> twierdzenia A (wiersze wypełniane warstwami, obejmujące twierdzenie 3.1 oraz twierdzenie Lina i Mudrocka), 3.1 (warunek z 1,47<i>d</i>), 3.2, 3.3, 4.1, 4.3, 4.4, 9.1 i 10.5 (wagi i pojemność) oraz szczególne przypadki twierdzeń 10.1 i 10.4. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe nowe twierdzenia; w twierdzeniu B.1 korzystamy też z obliczeń. Przy każdej znanej klasie praca podaje, czy dowód jest w Leanie.
 
 Try it
 Wypróbuj
@@ -597,9 +564,6 @@ Co się stało z wcześniejszymi pracami
 <a>More tilings</a> (<a>Hexagon</a>) is part of <a>One square of each size</a>. The paper on <a>odd tiles</a> is now part of the <a>gcd paper</a>.
 <a>Więcej parkietaży</a> (<a>Hexagon</a>) to część pracy <a>Po jednym kwadracie każdej wielkości</a>. Praca o <a>nieparzystych płytkach</a> weszła do <a>pracy o NWD</a>.
 
-Versions 1–3 covered <a>up to seven rows</a>. Version 4 added <a>maximum degree two</a>. The <a>combined paper</a> gives a table of the old theorem numbers.
-Wersje 1–3 obejmowały <a>do siedmiu wierszy</a>. Wersja 4 dodała <a>maksymalny stopień dwa</a>. <a>Połączona praca</a> zawiera tabelę dawnych numerów twierdzeń.
-
 <a>Rows without conflicts</a> and <a>Sets of rows</a> are now together in <a>Clear rows</a>.
 <a>Wiersze bez konfliktów</a> i <a>Zbiory wierszy</a> łączy teraz praca <a>Wolne wiersze</a>.
 
@@ -711,9 +675,6 @@ Atlas ilustrowany (EN)
 Entropy experiment
 Eksperyment z entropią
 
-<b>Working paper · 27 December 2026</b>
-<b>Wersja robocza · 27 grudnia 2026</b>
-
 Palomar records for <a>one square of each size</a>, <a>the small squares</a>, <a>additions to version 7 on odd tiles</a> and <a>the earlier large-list paper</a>. Registry versions and paper versions are numbered separately.
 Wpisy w rejestrze Palomar dotyczą <a>kwadratów każdego rozmiaru</a>, <a>małych kwadratów</a>, <a>uzupełnień do wersji 7 o nieparzystych płytkach</a> i <a>wcześniejszej pracy o dużych listach</a>. Wersje wpisów i prac mają osobną numerację.
 
@@ -734,15 +695,6 @@ aiXiv (wcześniejszy tytuł)
 
 The proof in Lean covers weighted forests with any number of rows. The general inequality remains open.
 Dowód w Leanie obejmuje lasy z wagami i dowolną liczbą wierszy. Ogólny przypadek nierówności pozostaje otwarty.
-
-Working papers
-Prace w wersji roboczej
-
-<a>Small cuts in the weighted independent transversal problem</a> · <a>TeX</a> · <a>Follow-up (PDF)</a> · <a>Note on its lemma (PDF)</a>
-<a>Małe przekroje w problemie ważonych transwersal niezależnych</a> · <a>TeX</a> · <a>Ciąg dalszy (PDF)</a> · <a>Notatka o lemacie (PDF)</a>
-
-A smallest counterexample to the weighted conjecture must have many conflicts across every cut. The proof leaves one boundary case open. The follow-up of 28 December shows that this case needs many further groups with many conflicts among them, but does not exclude it.
-W najmniejszym kontrprzykładzie do hipotezy ważonej każdy przekrój musi zawierać wiele konfliktów. W dowodzie pozostaje otwarty jeden przypadek graniczny. Ciąg dalszy z 28 grudnia pokazuje, że ten przypadek wymaga wielu dalszych grup z wieloma konfliktami między nimi, ale go nie wyklucza.
 
 <a>The second deletion inequality on five weighted rows</a> · <a>Lean</a>
 <a>Druga nierówność po usunięciu wiersza w układzie pięciu wierszy z wagami</a> · <a>Lean</a>
@@ -915,26 +867,11 @@ Osiem sąsiednich bitów dyskretnego procesu sinusowego o gęstości jedna druga
 Eight dots in a row joined by arcs. The arcs between neighbours are the widest.
 Osiem kropek w rzędzie połączonych łukami. Łuki między sąsiadami są najszersze.
 
-@Eight rows need three marked rows
-Osiem wierszy wymaga trzech zaznaczonych
-
-For up to seven groups, a computer found a short certificate for the bound 2dⁿ. It writes the difference as a sum of terms that cannot be negative. Can the same kind of certificate settle eight groups? Not in the same form. Every certificate for eight groups needs a term with correction factors in at least three different groups. Up to seven groups, two were enough.
-Dla co najwyżej siedmiu grup komputer znalazł krótki certyfikat dla granicy 2dⁿ. Zapisuje on różnicę jako sumę składników, które nie mogą być ujemne. Czy taki certyfikat rozstrzygnie osiem grup? Nie w tej samej postaci. Każdy certyfikat dla ośmiu grup musi mieć składnik z czynnikami poprawkowymi w co najmniej trzech różnych grupach. Do siedmiu grup wystarczały dwie.
-
-This holds even if the certificate only has to prove some positive bound. If every half of a group clashes with at most one other half, three are enough: the paper gives an exact identity with 19 terms. Certificates with larger terms are not excluded.
-Dotyczy to nawet certyfikatów, które mają dowieść jakiejkolwiek dodatniej granicy. Gdy każda połowa grupy wchodzi w konflikt z najwyżej jedną inną połową, trzy wystarczają: praca podaje dokładną tożsamość z 19 składnikami. Certyfikatów z większymi składnikami praca nie wyklucza.
-
-<b>Lean</b> proves the obstruction at eight rows, the general ring formula and the 19-term identity under the restriction on clashes. The general bound for eight rows remains open.
-<b>Lean</b> dowodzi konieczności trzech zaznaczonych wierszy przy ośmiu wierszach, ogólnego wzoru dla pierścienia i tożsamości z 19 składnikami przy podanym ograniczeniu konfliktów. Ogólne oszacowanie dla ośmiu wierszy pozostaje otwarte.
-
 One of the two systems in the proof. Each pair of dots is a group cut into halves, and lines are clashes. Four groups form a ring and four have no clashes. The other system has no clashes at all.
 Jeden z dwóch układów z dowodu. Każda para kropek to grupa podzielona na połowy, a linie to konflikty. Cztery grupy tworzą krąg, a cztery nie mają konfliktów. Drugi układ nie ma żadnych konfliktów.
 
 Four pairs of dots joined in a ring, and below them four pairs without lines.
 Cztery pary kropek połączone w krąg, a pod nimi cztery pary bez linii.
-
-Source 7f7698f
-Źródło 7f7698f
 
 @Covers and connected covers in regular linear hypergraphs
 Pokrycia i spójne pokrycia w regularnych hipergrafach liniowych
@@ -966,26 +903,11 @@ Hiperdrzewo z torsją: dziesięć trójkątów na sześciu punktach. Punkty na b
 A hexagon divided into ten triangles. Opposite corners have the same colour.
 Sześciokąt podzielony na dziesięć trójkątów. Przeciwległe rogi mają ten sam kolor.
 
-@Four rows: stability of the ring
-Cztery wiersze: stabilność kręgu
-
-Take four groups of 2d items in which every item clashes with at most d items of other groups. At least 2d⁴ choices of one item per group avoid all clashes, and only the ring has so few. How close to the ring must an arrangement be if it has only a few more? This paper adds a term to the bound that grows when items have clashes in two different groups. In the ring no item does.
-Weź cztery grupy po 2d elementów, w których każdy element ma konflikt z najwyżej d elementami innych grup. Co najmniej 2d⁴ wyborów po jednym elemencie z grupy omija wszystkie konflikty, a tylko krąg ma ich tak mało. Jak bliski kręgu musi być układ, który ma ich niewiele więcej? Praca dodaje do ograniczenia składnik, który rośnie, gdy elementy mają konflikty w dwóch różnych grupach. W kręgu żaden element ich nie ma.
-
-The known bound already had a term for missing clashes. With both terms, an arrangement close to the minimum lacks few clashes, and most items have nearly all of theirs in a single group. The bound for four groups is due to BeiningWu, and the case of equality to science-prince.
-Znane ograniczenie miało już składnik za brakujące konflikty. Z obu składników wynika, że układowi bliskiemu minimum brakuje niewielu konfliktów, a większość elementów ma prawie wszystkie swoje konflikty w jednej grupie. Ograniczenie dla czterech grup pochodzi od BeiningWu, a przypadek równości od science-prince.
-
-<b>Lean:</b> the bound with both terms. <b>Written proof, not in Lean:</b> the short derivation of the case of equality, and an example. <b>Open:</b> whether the coefficient 3/4 of the new term can be raised to 1.
-<b>Lean:</b> ograniczenie z oboma składnikami. <b>Dowód na piśmie, nie w Leanie:</b> krótkie wyprowadzenie przypadku równości i przykład. <b>Otwarte:</b> czy współczynnik 3/4 nowego składnika można zwiększyć do 1.
-
 A ring of four groups with d = 2, in which two clashes were exchanged for the two red ones. Now four items have clashes in two groups, and 48 choices avoid all clashes. In the ring it is 32.
 Krąg czterech grup z d = 2, w którym dwa konflikty zamieniono na dwa czerwone. Teraz cztery elementy mają konflikty w dwóch grupach, a 48 wyborów omija wszystkie konflikty. W kręgu jest ich 32.
 
 Four groups of four dots in a ring. Two red lines cross it between the groups.
 Cztery grupy po cztery kropki w kręgu. Dwie czerwone linie biegną między grupami.
-
-Source c6363f9
-Źródło c6363f9
 
 Each colour is a letter, and the three rings are three other letters. In the upper word no block stands twice in a row. Delete the rings, and the block of three does.
 Każdy kolor to litera, a trzy kółka to trzy inne litery. W górnym słowie żaden blok nie stoi dwa razy z rzędu. Po usunięciu kółek blok trzech liter już się powtarza.
@@ -1977,9 +1899,6 @@ Najlepszą możliwą liczbą powinno być 2dⁿ. Ta hipoteza Buysa, Kanga i Ozek
 <b>Lean:</b> the count with 4.71 and the bound on agreements for every weight and every parameter (Theorem 1), and the bound for groups that are too small with a weaker constant. <b>Written proofs, not in Lean:</b> the numbers for single d, the class with the sharp bound, the consequences for colourings, matchings and random variables, and the limit of the method. <b>Computation:</b> the numerical steps and the examples use exact arithmetic. <b>Open:</b> 2dⁿ.
 <b>Lean:</b> liczba ze stałą 4,71 i oszacowanie zgodności dla każdej wagi i każdego parametru (twierdzenie 1) oraz oszacowanie dla za małych grup ze słabszą stałą. <b>Dowody na piśmie, nie w Leanie:</b> liczby dla poszczególnych d, klasa z ostrym oszacowaniem, wnioski o kolorowaniach, skojarzeniach i zmiennych losowych oraz granica metody. <b>Obliczenia:</b> kroki liczbowe i przykłady w arytmetyce dokładnej. <b>Otwarte:</b> 2dⁿ.
 
-Penny Haxell proved that there is always one. For <i>d</i> up to 10 our bound says no more than that theorem. For <i>d</i> below 197, the <a>general bound of Cames van Batenburg, Haxell, Kang and Wdowinski</a> is larger than ours. Ours has the full growth in <i>d</i>, as <i>d</i><sup><i>n</i></sup>, and is better from <i>d</i>~=~197 on. A <a>newer paper</a> has <i>d</i>/4.71 in place of <i>d</i>/10, also checked in Lean.
-Penny Haxell udowodniła, że co najmniej jeden taki wybór zawsze istnieje. Dla <i>d</i> nie większego niż 10 nasze oszacowanie nie mówi nic ponad to twierdzenie. Gdy <i>d</i> jest mniejsze niż 197, większe od naszego jest <a>ogólne oszacowanie, które podali Cames van Batenburg, Haxell, Kang i Wdowinski</a>. Nasze rośnie z <i>d</i> w pełnym tempie, jak <i>d</i><sup><i>n</i></sup>, i jest lepsze od <i>d</i>~=~197. W <a>nowszej pracy</a> jest <i>d</i>/4,71 zamiast <i>d</i>/10, co również sprawdzono w Leanie.
-
 For determinantal processes with the stated spectral representation, the averaged law converges in total variation. With a square-integrable diagonal, a correction using five groups gives error O(1/m) for m candidates. A third rule, which uses the resolvent and the eigenspace at one, has an explicit error bound.
 Dla procesów determinantalnych o opisanej reprezentacji spektralnej uśredniony rozkład jest zbieżny w wariacji całkowitej. Gdy przekątna jest całkowalna z kwadratem, poprawka oparta na pięciu grupach daje błąd O(1/m) dla m kandydatów. Trzecia reguła, która korzysta z rezolwenty i przestrzeni własnej dla wartości jeden, ma jawne oszacowanie błędu.
 
@@ -2007,9 +1926,6 @@ Source 675505a
 Source 9fc3b24
 Źródło 9fc3b24
 
-From a tenth to more than a fifth
-Od jednej dziesiątej do ponad jednej piątej
-
 Four papers are now together in <a>The ring minimizes weighted sums</a>. They treat <a>weak conflicts</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>), <a>soft conflicts up to strength 18/25</a> (<a>first edition</a>), <a>choices that may skip groups</a> and <a>choices that use a fixed number of groups</a>.
 Cztery prace są teraz razem w pracy <a>Krąg minimalizuje sumy ważone</a>. Dotyczą one <a>słabych konfliktów</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>), <a>miękkich konfliktów o sile do 18/25</a> (<a>pierwsze wydanie</a>), <a>wyborów, które mogą pomijać grupy</a>, i <a>wyborów używających ustalonej liczby grup</a>.
 
@@ -2018,9 +1934,6 @@ Cztery prace są teraz razem w pracy <a>Krąg minimalizuje sumy ważone</a>. Dot
 
 Three papers are now together in <a>Independent transversals with few agreements</a>. They treat <a>moves with three helpers</a> (<a>first edition</a>), <a>the choice with the fewest agreements</a> and <a>an earlier count with 7.629 in place of 4.71</a>.
 Trzy prace są teraz razem w pracy <a>Wybory bez konfliktów, które rzadko się zgadzają</a>. Dotyczą one <a>zmian z trzema pomocnikami</a> (<a>pierwsze wydanie</a>), <a>wyboru, który zgadza się najrzadziej</a>, i <a>wcześniejszej liczby z 7,629 zamiast 4,71</a>.
-
-The <a>general counting paper</a> gives a tenth of the degree as the base. Version 7 of <a>Avoiding conflicts</a> improved it to a ninth, with 18 in place of 20 in the probability bound. The current papers have <a>4.71</a> in place of 9 and <a>9.42</a> in place of 18.
-<a>Ogólna praca o zliczaniu</a> daje jako podstawę jedną dziesiątą stopnia. Wersja 7 pracy <a>Unikanie konfliktów</a> poprawiła ją do jednej dziewiątej, z 18 zamiast 20 w oszacowaniu prawdopodobieństwa. W obecnych pracach jest <a>4,71</a> zamiast 9 i <a>9,42</a> zamiast 18.
 
 @What does a random word or permutation contain?
 Co zawiera losowe słowo albo losowa permutacja?
@@ -2093,3 +2006,84 @@ To pytanie jest szczególnym przypadkiem innego: kiedy dokładnie połowa podkom
 
 <b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, the signed sums for chains and cycles of triangles, and the sign of the difference for fillings of any number of rows. <b>Written proofs, not in Lean:</b> the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.
 <b>Lean:</b> sprowadzenie do liczby jedynek dla każdego n, liczby dla n = 14 z rekurencji, sumy ze znakami dla łańcuchów i cykli trójkątów oraz znak różnicy dla wypełnień o dowolnej liczbie wierszy. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe główne twierdzenia. Tabelę reszt modulo cztery obliczyły dwa programy, a udział dla siedmiu jedynek dwa niezależne programy.
+
+Source 490decb
+Źródło 490decb
+
+Three groups of four dots. Lines join the red dot with one dot of each of the other two groups, and six lines join those groups.
+Trzy grupy po cztery kropki. Linie łączą czerwoną kropkę z jedną kropką w każdej z dwóch pozostałych grup, a sześć linii łączy te grupy ze sobą.
+
+The red item lies in only 3 choices without a clash, although 2² = 4 would be its fair share.
+Czerwony element należy tylko do 3 wyborów bez konfliktów, choć przypadałyby na niego 2² = 4.
+
+Take n groups of 2d items in which every item clashes with at most d others. Are there always at least 2dⁿ ways to choose one item from each group without a clash? This is open. The paper proves it for many kinds of arrangements and lists all kinds for which we know a proof.
+Mamy n grup po 2d elementów i każdy element jest w konflikcie z najwyżej d innymi. Czy z grup zawsze można wybrać po jednym elemencie bez konfliktów na co najmniej 2dⁿ sposobów? To pytanie jest otwarte. Praca dowodzi tego dla wielu rodzajów układów i wymienia wszystkie rodzaje, dla których znamy dowód.
+
+One kind: for a given group, take from every other group the largest number of items of the given group that one item there clashes with, and add these numbers up. If the sum is at most 1.47d for every group, there are at least 2dⁿ choices. In the ring it is 2d. Another kind: all clashes lie inside n pieces of 2d items, which may be spread over the groups in any way, and in each piece one can add clashes until every item clashes with exactly d others of its piece. One group may also be arbitrary if the others form a tree or separate threes.
+Jeden z rodzajów: dla danej grupy bierzemy z każdej innej grupy największą liczbę elementów danej grupy, z którymi jeden jej element jest w konflikcie, i dodajemy te liczby. Jeśli suma dla każdej grupy wynosi najwyżej 1,47d, to wyborów jest co najmniej 2dⁿ. W kręgu jest równa 2d. Inny rodzaj: wszystkie konflikty leżą wewnątrz n części po 2d elementów, dowolnie rozłożonych między grupami, a w każdej części można dodać konflikty tak, by każdy element był w konflikcie z dokładnie d innymi elementami swojej części. Jedna grupa może też być dowolna, jeśli pozostałe tworzą drzewo albo osobne trójki.
+
+A single item can lie in fewer choices than one would expect: in the picture, in 3 instead of 4. It is possible that this never happens on average, and that would be enough for a proof. Five natural ways to a proof of the whole conjecture fail, and the paper gives the examples.
+Pojedynczy element może należeć do mniejszej liczby wyborów, niż można by oczekiwać: na rysunku do 3 zamiast 4. Być może średnio tak nie jest, a to wystarczyłoby do dowodu. Pięć naturalnych dróg do dowodu całej hipotezy zawodzi i praca podaje przykłady.
+
+<b>Lean:</b> Theorem 1.1 with its six cases and most other theorems. The table in Section 12 gives the names. <b>Written proofs, not in Lean:</b> Theorem 1.2 (subdivided graphs, two colours, two sets of groups, twin halves, one group with several separate bundles), the theorems on one item in every group, and what remains of two failed ways. <b>Computation:</b> one theorem on forests also uses an exact computation.
+<b>Lean:</b> twierdzenie 1.1 z jego sześcioma przypadkami i większość innych twierdzeń. Nazwy podaje tabela w rozdziale 12. <b>Dowody na piśmie, nie w Leanie:</b> twierdzenie 1.2 (grafy z podzielonymi krawędziami, dwa kolory, dwa zbiory grup, połówki bliźniacze, jedna grupa z kilkoma osobnymi pęczkami), twierdzenia o jednym elemencie w każdej grupie oraz to, co zostaje z dwóch dróg, które zawiodły. <b>Obliczenia:</b> jedno twierdzenie o lasach korzysta też z dokładnego obliczenia.
+
+The conjecture (arXiv)
+Hipoteza (arXiv)
+
+Lin and Mudrock
+Lin i Mudrock
+
+Take n groups of 2d items in which every item clashes with at most d others. If d = 2, or if there are four, five, six or seven groups, there are at least 2dⁿ choices without clashes. With three or more groups, only the ring has so few.
+Mamy n grup po 2d elementów i każdy element jest w konflikcie z najwyżej d innymi. Jeśli d = 2 albo jeśli grup jest cztery, pięć, sześć lub siedem, to wyborów bez konfliktów jest co najmniej 2dⁿ. Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring).
+
+If d = 2, all other arrangements of three or more groups have more by a factor of at least 1 + 1/2¹³. For four groups a second term in the bound grows when items have clashes in two different groups. For four and five groups BeiningWu had proved the bound before, and science-prince that only the ring reaches it.
+Jeśli d = 2, to każdy inny układ co najmniej trzech grup ma ich więcej, co najmniej 1 + 1/2¹³ razy tyle. Dla czterech grup drugi składnik oszacowania rośnie, gdy elementy mają konflikty w dwóch różnych grupach. Dla czterech i pięciu grup udowodnione już wcześniej było i oszacowanie (BeiningWu), i to, że osiąga je tylko krąg (science-prince).
+
+For four to seven groups the proof writes the difference as a sum of terms that cannot be negative. For eight groups the question is open. A sum of the same kind then needs terms with correction factors in at least three groups, and we found one that works if all items with clashes in two or more other groups lie in a single group, or in two groups in a certain special position.
+Dla czterech do siedmiu grup dowód zapisuje różnicę jako sumę składników, które nie mogą być ujemne. Dla ośmiu grup pytanie jest otwarte. Taka suma wymaga wtedy składników z czynnikami poprawkowymi w co najmniej trzech grupach. Znaleźliśmy sumę, która działa, gdy wszystkie elementy z konfliktami w co najmniej dwóch innych grupach leżą w jednej grupie albo w dwóch grupach w pewnym szczególnym położeniu.
+
+<b>Lean:</b> both main theorems with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. <b>Computation:</b> the sum for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position, in exact arithmetic and not in Lean. <b>Written proofs, not in Lean:</b> the examples and one more term that eight groups need.
+<b>Lean:</b> oba główne twierdzenia wraz z przypadkiem równości, odstęp dla d = 2, drugi składnik dla czterech grup oraz to, że osiem grup wymaga trzech zaznaczonych wierszy. <b>Obliczenia:</b> suma dla ośmiu grup, gdy wszystkie elementy z konfliktami w co najmniej dwóch innych grupach leżą w jednej grupie albo w dwóch w szczególnym położeniu, w arytmetyce dokładnej i nie w Leanie. <b>Dowody na piśmie, nie w Leanie:</b> przykłady i jeszcze jeden składnik potrzebny przy ośmiu grupach.
+
+Lean for d = 2
+Lean dla d = 2
+
+Lean for four groups
+Lean dla czterech grup
+
+Lean for eight groups
+Lean dla ośmiu grup
+
+@A weighted counting conjecture for independent transversals
+Ważona hipoteza o liczbie transwersal niezależnych
+
+Eight dots in three circles, joined by thick and thin lines, and below them a path of three dots.
+Osiem kropek w trzech kołach, połączonych grubymi i cienkimi liniami, a pod nimi ścieżka z trzech kropek.
+
+Every dot is a whole group of items. Groups joined by strong links (thick lines) are merged one after another. Here a path of three groups is left.
+Każda kropka to cała grupa elementów. Grupy połączone mocnymi więzami (grube linie) łączymy po kolei w jedną. Tutaj zostaje ścieżka z trzech grup.
+
+Take groups of 2d items in which every item clashes with at most d others. The conjecture says that there are at least 2dⁿ ways to choose one item from each of the n groups without a clash. We study a stronger version in which the items have weights, and prove it for six kinds of arrangements and for everything glued together from them.
+Mamy grupy po 2d elementów i każdy element jest w konflikcie z najwyżej d innymi. Hipoteza mówi, że z n grup można wybrać po jednym elemencie bez konfliktów na co najmniej 2dⁿ sposobów. Badamy silniejszą wersję, w której elementy mają wagi. Dowodzimy jej dla sześciu rodzajów układów i dla wszystkiego, co można z nich skleić.
+
+The weighted version says the same as this: there is a random choice without clashes in which all items are equally likely, and which costs at most one bit for each group after the first. In this form one can merge two groups into one, and glue two arrangements along a common group. The same random choices give 2dⁿ if the groups fall into small bundles with only weak links between them, and the links inside each bundle form a tree-like pattern.
+Wersja ważona mówi to samo co zdanie: istnieje losowy wybór bez konfliktów, w którym wszystkie elementy są jednakowo prawdopodobne i który kosztuje najwyżej jeden bit za każdą grupę po pierwszej. W tej postaci można połączyć dwie grupy w jedną i skleić dwa układy wzdłuż wspólnej grupy. Te same losowe wybory dają 2dⁿ, gdy grupy dzielą się na małe pęczki połączone tylko słabo, a więzy wewnątrz każdego pęczka mają układ podobny do drzewa.
+
+A smallest counterexample to the weighted version must have many clashes across every division of its groups into two parts: at least 4d − 2 if d is at least 44. If there are exactly 4d − 2, one part is a single group, and the other has more than 4.4d groups. We do not know whether this can happen.
+W najmniejszym kontrprzykładzie do wersji ważonej każdy podział grup na dwie części musi przecinać wiele konfliktów: co najmniej 4d − 2, jeśli d wynosi co najmniej 44. Jeśli jest ich dokładnie 4d − 2, to jedna część jest pojedynczą grupą, a druga ma ponad 4,4d grup. Nie wiemy, czy to możliwe.
+
+<b>Lean:</b> the weighted version for forests of groups and for five of the six kinds taken alone, and the bound for small bundles. <b>Written proofs, not in Lean:</b> the sixth kind, gluing different kinds, and everything about smallest counterexamples.
+<b>Lean:</b> wersja ważona dla lasów grup i dla pięciu z sześciu rodzajów z osobna oraz oszacowanie dla małych pęczków. <b>Dowody na piśmie, nie w Leanie:</b> szósty rodzaj, sklejanie różnych rodzajów i wszystko o najmniejszych kontrprzykładach.
+
+Lean for strong and weak links
+Lean dla mocnych i słabych więzów
+
+Versions 1–3 covered <a>up to seven rows</a>. Version 4 added <a>maximum degree two</a>. <a>Version 5</a> has a table of the old theorem numbers. Version 6, the <a>combined paper</a>, also contains <a>Four rows: stability of the ring</a> and <a>Eight rows need three marked rows</a>.
+Wersje 1–3 dotyczyły <a>co najwyżej siedmiu wierszy</a>. Wersja 4 dodała <a>maksymalny stopień dwa</a>. <a>Wersja 5</a> zawiera tabelę dawnych numerów twierdzeń. Wersja 6, czyli <a>wspólna praca</a>, obejmuje też prace <a>Cztery wiersze: stabilność kręgu</a> i <a>Osiem wierszy wymaga trzech zaznaczonych</a>.
+
+<a>Counting independent transversals at twice the maximum degree</a> now contains the paper <a>When are there at least 2dⁿ independent transversals?</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>). Up to <a>version 13</a> it also had a bound for all arrangements, with a tenth of the degree as the base. Version 7 of <a>Avoiding conflicts</a> improved it to a ninth, with 18 in place of 20 in the probability bound. The current papers have <a>4.71</a> in place of 9 and <a>9.42</a> in place of 18.
+<a>Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia</a> obejmuje teraz pracę <a>Kiedy transwersal niezależnych jest co najmniej 2dⁿ?</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>). Do <a>wersji 13</a> praca zawierała też oszacowanie dla wszystkich układów, z jedną dziesiątą stopnia jako podstawą. Wersja 7 pracy <a>Unikanie konfliktów</a> poprawiła ją do jednej dziewiątej, z 18 zamiast 20 w oszacowaniu prawdopodobieństwa. W obecnych pracach jest <a>4,71</a> zamiast 9 i <a>9,42</a> zamiast 18.
+
+The <a>working paper of 27 December on small cuts</a> (<a>TeX</a>), its <a>follow-up</a> and the <a>note on its lemma</a> are now part of <a>A weighted counting conjecture for independent transversals</a>.
+<a>Szkic o małych przekrojach z 27 grudnia</a> (<a>TeX</a>), jego <a>ciąg dalszy</a> i <a>notatka o lemacie</a> są teraz częścią pracy <a>Ważona hipoteza o liczbie transwersal niezależnych</a>.

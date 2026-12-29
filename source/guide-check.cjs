@@ -68,9 +68,7 @@ for(const [url,rec] of Object.entries(index)){
       assert.equal(await get('[data-slug="perfect-matchings"]').getAttribute('data-coverage'),'partial');
       assert.equal(await get('[data-slug="perfect-matchings"]').isVisible(),true);
       assert.equal(await get('[data-slug="pool"]').isVisible(),false);
-      await get('#kind').selectOption('draft');assert.equal(await page.locator('.entries li:visible').count(),1);
-      await click('#clear');await click('.stats a[href="#working"]');
-      assert.ok(await get('#working').evaluate(el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().top<innerHeight));
+      await click('#clear');
       await click('#dimensions [data-d="6"]');assert.equal(await get('#phase').getAttribute('max'),'63');
       await slide('#phase',63);await click('#walk [data-id="next"]');assert.equal(await get('#phase').inputValue(),'0');
       await click('#play');await page.waitForTimeout(800);await click('#play');assert.notEqual(await get('#phase').inputValue(),'0');
@@ -110,7 +108,7 @@ for(const [url,rec] of Object.entries(index)){
     const atlas=await browser.newPage();
     atlas.on('pageerror',e=>errors.push(String(e)));
     await atlas.goto(root+'/math/atlas/#index');
-    assert.equal(await atlas.locator('.entry').count(),Object.keys(index).length-2);
+    assert.equal(await atlas.locator('.entry').count(),Object.keys(index).length-1);
     await atlas.goto(root+'/math/atlas/#sets');await atlas.locator('.option button').last().click({timeout:5000});
     assert.match(await atlas.locator('output').innerText(),/17\/36/);
     assert.deepEqual(errors,[]);

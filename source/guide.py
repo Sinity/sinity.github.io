@@ -126,13 +126,6 @@ def make(base,pl):
             records[slug]=(k,body,title,pdf)
     if not pl:
         sync_atlas(records,notes)
-    working=dict(re.findall('<p id="([^"]+)">(.*?)</p>',getsection('working'),re.S))
-    workinggroups=['choices']
-    assert list(working)==['weighted-cuts-paper']
-    for (slug,body),k in zip(working.items(),workinggroups):
-        pdf,title=links(body)[0]
-        records[slug]=(k,body,title,pdf)
-        bygroup[k].append(slug)
     nums={k:f'{i+1:02}' for i,k in enumerate(records)}
     assert set(records)==set(notes),set(records)^set(notes)
     def take(name,cls):
@@ -222,7 +215,7 @@ def make(base,pl):
 <div id="dimensions" class="jscontrol" role="group" aria-label="{L('Dimension','Wymiar')}">{''.join(f'<button data-d="{i}" aria-pressed="{str(i==5).lower()}">{i}D</button>' for i in [3,4,5,6])}</div></div>
 <noscript><img src="{root}figures/connected-wide.svg" alt="{L('Connected squares','Połączone kwadraty')}"></noscript>
 </div></header>'''
-    stats=[('collections',len((ROOT/'source/collections.txt').read_text().splitlines()),'Collections|Zbiory wyników'),('working',len(working),'Working papers|Wersje robocze'),('lab',len(groups),'Chapters|Rozdziały'),('open',10,'Open questions|Otwarte pytania')]
+    stats=[('collections',len((ROOT/'source/collections.txt').read_text().splitlines()),'Collections|Zbiory wyników'),('lab',len(groups),'Chapters|Rozdziały'),('open',10,'Open questions|Otwarte pytania')]
     top+='<div class="stats">'+''.join(a('#'+k,f'<b>{n}</b>{T(name)}') for k,n,name in stats)+'</div>'
     top+=f'''<p class="byline">{L('AI systems developed the proofs, code and text under Sinity’s direction. No human peer review is claimed.','Dowody, kod i tekst opracowały systemy AI pod kierunkiem Sinity. Prace nie przeszły recenzji naukowej.')} {a('#methods',L('How the proofs are checked','Jak sprawdzamy dowody')+' ↗')}</p>'''
     top+=f'<section id="lab"><span id="guide"></span><div class="subhead"><h2>{L("Start with an experiment","Zacznij od eksperymentu")}</h2><a href="#experiments">{L("All experiments","Wszystkie eksperymenty")} ↓</a></div><div class="posters">'
@@ -239,7 +232,7 @@ def make(base,pl):
     highlights=[
         ('few-agreements','Full choices|Pełne wybory','The general lower bound is now (d/4.71)ⁿ, proved in Lean. The conjectured 2dⁿ remains open.|Ogólna dolna granica wynosi teraz (d/4,71)ⁿ i ma dowód w Leanie. Hipoteza 2dⁿ pozostaje otwarta.'),
         ('making-orders','Two rankings|Dwa rankingi','Two rankings cannot always keep what all voters agree on and together cover everything that at least half of them say. The smallest counterexample has four voters and nine candidates.|Dwa rankingi nie zawsze mogą zachować to, w czym wszyscy wyborcy są zgodni, i razem objąć wszystko, co mówi co najmniej połowa z nich. Najmniejszy kontrprzykład ma czterech wyborców i dziewięciu kandydatów.'),
-        ('perfect-matchings','Perfect matchings|Skojarzenia doskonałe','A hypergraph in which all small sets of points have many edges has at least about as many perfect matchings as a random one. Lean now proves this in full.|Hipergraf, w którym wszystkie małe zbiory punktów mają wiele krawędzi, ma co najmniej mniej więcej tyle skojarzeń doskonałych co losowy. Lean dowodzi tego teraz w całości.'),
+        ('transversals','Settled cases|Rozstrzygnięte przypadki','One paper now lists every kind of arrangement for which we know a proof of 2dⁿ, with sources. Lean proves six large kinds.|Jedna praca zestawia teraz wszystkie rodzaje układów, dla których znamy dowód oszacowania 2dⁿ, i podaje źródła. Sześć dużych rodzajów ma dowód w Leanie.'),
         ('hard-core','Marks without neighbours|Punkty bez sąsiadów','If groups of sites more than 2 apart are independent, the largest share of marked sites lies between 0.361275 and 0.3615. Holroyd and Liggett had asked whether it is 1/3.|Jeśli grupy miejsc odległe o więcej niż 2 są niezależne, największy udział zaznaczonych miejsc leży między 0,361275 a 0,3615. Holroyd i Liggett pytali, czy wynosi 1/3.'),
     ]
     news=''.join(a('#'+k,'<strong>'+T(h)+' ↗</strong><span>'+T(t)+'</span>') for k,h,t in highlights)
@@ -272,8 +265,7 @@ def make(base,pl):
             claim=re.search(r'<p class="claim">(.*?)</p>',b,re.S)
             status=re.search(r'<p class="status">(.*?)</p>',b,re.S)
             tag=proof_labels[proof_scope(slug)]
-            if slug in working: tag=L('Working paper','Wersja robocza')+' · '+tag
-            content+=f'<h4>{reference(slug)}</h4><p>{inline(claim[1] if claim else b.split("<br>")[-1])}</p>'
+            content+=f'<h4>{reference(slug)}</h4><p>{inline(claim[1])}</p>'
             content+='<p class="fine">'+a(pdf,'PDF ↗')+' · '+tag+' · '+(inline(status[1]) if status else a('#'+slug,L('Proof notes','Opis dowodu')))+'</p>'
             if slug=='two-inequalities':content+=a(local+'preprints/deletions/deletions.pdf',L('Deletion supplement','Dodatek o usuwaniu wierszy'))
         overview+=det(f'<i>{i:02}</i> <span>{escape(L(en,pol))}</span>',content)
@@ -284,19 +276,16 @@ def make(base,pl):
     filters=f'''<div class="filter jscontrol">
     <div class="filters"><input id="query" type="search" aria-label="{searchtext}" placeholder="{searchtext}">
     <select id="topic" aria-label="{L('Subject','Temat')}"><option value="">{L('All subjects','Wszystkie tematy')}</option>{''.join(f'<option value="{k}">{v}</option>' for k,v in navnames.items())}</select>
-    <select id="kind" aria-label="{L('Document type','Rodzaj dokumentu')}"><option value="">{L('All papers','Wszystkie prace')}</option><option value="main">{L('Published sources','Opublikowane źródła')}</option><option value="draft">{L('Working papers','Wersje robocze')}</option>{'<option value="complete">'+L('Complete Lean proofs only','Tylko pełna weryfikacja w Leanie')+'</option>' if any(coverage(s)=='complete' for s in records) else ''}{''.join(f'<option value="{code}">{name}</option>' for code,name in proof_labels.items() if code!='complete')}<option value="lean">{L('With a Lean link','Z odsyłaczem do Leana')}</option></select></div>
+    <select id="kind" aria-label="{L('Document type','Rodzaj dokumentu')}"><option value="">{L('All papers','Wszystkie prace')}</option>{'<option value="complete">'+L('Complete Lean proofs only','Tylko pełna weryfikacja w Leanie')+'</option>' if any(coverage(s)=='complete' for s in records) else ''}{''.join(f'<option value="{code}">{name}</option>' for code,name in proof_labels.items() if code!='complete')}<option value="lean">{L('With a Lean link','Z odsyłaczem do Leana')}</option></select></div>
     <div class="filterbar"><label><input id="full" type="checkbox"> {L(f'Search inside the PDFs in English ({npages} pages)',f'Szukaj w angielskich plikach PDF ({npages} stron)')}</label><button id="clear">{L('Clear','Wyczyść')}</button></div></div>
     <div id="summary" role="status"></div><div id="matches" hidden></div>'''
     lib=''
     for slug,(k,body,title,pdf) in records.items():
-        draft=slug in working
-        if slug=='weighted-cuts-paper':lib+=f'<h3 id="working">{L("Working papers","Wersje robocze")}</h3>'
-        primary=body if draft else match(r'<p class="links">(.*?)</p>',body)
+        primary=match(r'<p class="links">(.*?)</p>',body)
         lean=next(((url,t) for url,t in links(primary) if ('Lean' in t and ('github.com' in url or '.lean' in url))),None)
         level=coverage(slug)
         chip=a(lean[0],badges[level]+' ↗','lean') if lean else ''
-        lib+=f'<li data-principal="{proof_scope(slug)}" data-coverage="{level}" data-slug="{slug}" data-topic="{k}" data-kind="{("draft" if draft else "main")}" data-path="{pdf.split("math/")[-1]}"><a class="entry" href="#{slug}"><i>{nums[slug]}</i><span>{title}<small>{navnames[k]}</small></span></a>{chip}<a href="{pdf}" aria-label="PDF · {escape(txt(title))}" class="pdf">PDF</a></li>\n'
-    lib=lib.replace('<h3 id="working">','</ul><h3 id="working">').replace('</h3>','</h3><ul class="entries">')
+        lib+=f'<li data-principal="{proof_scope(slug)}" data-coverage="{level}" data-slug="{slug}" data-topic="{k}" data-path="{pdf.split("math/")[-1]}"><a class="entry" href="#{slug}"><i>{nums[slug]}</i><span>{title}<small>{navnames[k]}</small></span></a>{chip}<a href="{pdf}" aria-label="PDF · {escape(txt(title))}" class="pdf">PDF</a></li>\n'
     card=f'<div id="library"><ul class="entries">{lib}</ul></div>'
     top+=section('all',alltitle,L(f'Library &nbsp; / &nbsp; {count} titles',f'Biblioteka &nbsp; / &nbsp; {count} tytułów'),filters+card+'<p class="fine">'+L('Complete means every mathematical claim in this edition has been checked in Lean. Partial covers selected claims. Unaudited means the edition still needs a coverage review. Follow a title for details. The deletion supplement is indexed with its parent paper.','Pełna weryfikacja oznacza, że Lean sprawdził wszystkie twierdzenia tego wydania. Częściowa obejmuje wybrane wyniki. Brak audytu oznacza, że zakres weryfikacji wydania wymaga przeglądu. Kliknij tytuł, aby poznać szczegóły. Dodatek o usuwaniu wierszy znajduje się przy pracy głównej.')+'</p>')
     lab=getsection('lab')
@@ -319,12 +308,9 @@ def make(base,pl):
         return f'<div class="read"><h4>{heading}</h4><div class="mathline">{eq}</div>{paras(ps)}</div>'
     def paper(slug):
         k,body,title,pdf=records[slug]
-        head=f'<div class="paperline">{label(L("Working paper","Wersja robocza") if slug in working else L("Paper","Praca"))} <span>{nums[slug]} / {count}</span><a href="#{slug}" aria-label="{L("Permalink","Odsyłacz")}">#</a></div>'
-        if slug in working:
-            body=f'<div><h3>{title}</h3><p class="claim">{body.split("<br>")[-1]}</p>'+essay(slug)+'<p class="links">'+''.join(a(h,('PDF' if h==pdf else t)) for h,t in links(body))+'</p></div>'
-        else:
-            body=re.sub(r'<a class="back".*?</a>','',body,flags=re.S)
-            body=body.replace('<p class="status">',essay(slug)+'<p class="status">').replace('<img ','<img loading="lazy" width="600" height="600" ')
+        head=f'<div class="paperline">{label(L("Paper","Praca"))} <span>{nums[slug]} / {count}</span><a href="#{slug}" aria-label="{L("Permalink","Odsyłacz")}">#</a></div>'
+        body=re.sub(r'<a class="back".*?</a>','',body,flags=re.S)
+        body=body.replace('<p class="status">',essay(slug)+'<p class="status">').replace('<img ','<img loading="lazy" width="600" height="600" ')
         level=coverage(slug)
         if any('Lean' in t and ('github.com' in h or '.lean' in h) for h,t in links(body)):
             badge=f'<span class="coverage {level}">{badges[level]}</span>'
@@ -336,7 +322,7 @@ def make(base,pl):
         if slug=='two-inequalities':
             sections+=contents('/math/preprints/deletions/deletions.pdf',True)
         body=body.rstrip().removesuffix('</div>')+sections+'</div>'
-        return f'<article id="{slug}" class="paper{" draft" if slug in working else ""}">{head}<div class="spread">{body}</div><a class="back" href="#all">↑ {alltitle}</a></article>'
+        return f'<article id="{slug}" class="paper">{head}<div class="spread">{body}</div><a class="back" href="#all">↑ {alltitle}</a></article>'
     for i,(k,name,principal) in enumerate(groups):
         title,lead,focus,eq,*ps=blocks(guide,k)
         if k in ['words','choices']:principal='offers' if k=='words' else 'arrange'

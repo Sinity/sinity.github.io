@@ -26,9 +26,9 @@
   const q=get('query'),topic=get('topic'),kind=get('kind'),full=get('full'),matches=get('matches'),summary=get('summary'),library=get('library');
   const fold=s=>s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replaceAll('ł','l').replaceAll('\u00ad','').replace(/\s+/g,' ');
   const rows=[...library.querySelectorAll('li')].map(row=>{
-    const {topic,slug,kind,path}=row.dataset;
+    const {topic,slug,path}=row.dataset;
     const node=get(slug);
-    return {row,topic,slug,kind,path,lean:!!row.querySelector('.lean'),title:row.querySelector('.entry span').firstChild.textContent,
+    return {row,topic,slug,path,lean:!!row.querySelector('.lean'),title:row.querySelector('.entry span').firstChild.textContent,
       text:fold(row.innerText+' '+node.textContent+' '+slug+' '+[...node.querySelectorAll('a')].map(a=>a.href).join(' '))};
   });
   const docBase = new URL('../',document.currentScript.src);
@@ -75,7 +75,7 @@
     const terms=fold(q.value.trim()).split(' ').filter(Boolean);
     const allTerms=s=>terms.every(word=>s.includes(word));
     const valid=rows.filter(r=>(!topic.value||topic.value===r.topic)&&
-      (!kind.value||kind.value===r.kind||kind.value===r.row.dataset.principal||(kind.value==='complete'&&r.row.dataset.coverage==='complete')||(kind.value==='lean'&&r.lean)));
+      (!kind.value||kind.value===r.row.dataset.principal||(kind.value==='complete'&&r.row.dataset.coverage==='complete')||(kind.value==='lean'&&r.lean)));
     const deep=full.checked && terms.length>0;
     matches.hidden=true;matches.replaceChildren();library.hidden=deep;
     q.placeholder=full.checked?t('Search inside the PDFs, e.g. torsion','Szukaj w PDF, np. torsion'):q.getAttribute('aria-label');
@@ -96,7 +96,6 @@
     }
     const selected=valid.filter(r=>allTerms(r.text));
     for(const r of rows)r.row.hidden=!selected.includes(r);
-    get('working').hidden=!selected.some(r=>r.kind==='draft');
     library.scrollTop=0;library.hidden=!selected.length;
     summary.textContent=selected.length?t('Showing ','Liczba prac: ')+selected.length+t(' of ',' z ')+rows.length:t('No matches. Try a shorter query or clear the filters.','Brak wyników. Skróć zapytanie lub wyczyść filtry.');
   }
@@ -121,10 +120,9 @@
     document.querySelector('.switch a').hash=hash;
     if(!target)return;
     if(hash==='#experiments')target.querySelector('details').open=true;
-    if(hash==='#working'){reset();library.scrollTop=get('working').offsetTop-library.offsetTop}
     let needed=false;
     for(let n=target;n;n=n.parentElement)if(n.tagName==='DETAILS'&&!n.open){n.open=true;needed=true}
-    if(needed||hash==='#working')requestAnimationFrame(()=>target.scrollIntoView());
+    if(needed)requestAnimationFrame(()=>target.scrollIntoView());
   }
   document.addEventListener('click',event=>{
     const href=event.target.closest('a')?.getAttribute('href');

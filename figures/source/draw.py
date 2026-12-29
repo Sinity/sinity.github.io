@@ -1057,10 +1057,35 @@ def count_papers():
     assert all('class="plate' in a.split('</article>')[0] for a in en.split('class="paper">')[1:])
     return str(n),str(n)
 
+def one_item():
+    """Three groups of four items with at most two clashes each. The marked item lies in 3 choices without a clash, the others of its group in 10."""
+    I = list(product(range(3), range(4))); u = (0, 1)
+    E = [(u, (1, 3)), (u, (2, 3))] + [((1, a), (2, b)) for a in range(3) for b in range(3) if a != b]
+    assert max(Counter(v for e in E for v in e).values()) == 2
+    free = [c for c in product(range(4), repeat=3) if not any(c[g] == a and c[h] == b for (g, a), (h, b) in E)]
+    assert [sum(c[0] == a for c in free) for a in range(4)] == [10, 3, 10, 10] and len(free) == 33 >= 2 * 2 ** 3
+    at = lambda v: ((v[1] - 1) * 40, -84) if v[0] == 0 else ((-1) ** v[0] * 72, {3: -22, 0: 14, 1: 50, 2: 86}[v[1]])
+    body = ['<rect class="p" x="-62" y="-102" width="164" height="36" rx="18"/>'] + [f'<rect class="p" x="{x - 18}" y="-40" width="36" height="144" rx="18"/>' for x in (-72, 72)]
+    body += [line(*at(a), *at(b), "r" if a == u else "q", 4.5 if a == u else 2.6) for a, b in E]
+    save("one-item", SKY, -118, -118, 236, 236, body + [dot(*at(v), 11 if v == u else 8.5, "b" if v == u else "a") for v in I])
+
+def merging():
+    """Eight groups. Strong links join them into three, and the other links leave a path between the three."""
+    X = [(-5, -3), (-4, 5), (5, 1), (29, 4), (39, 4), (34, 13), (64, -4), (72, 4)]
+    strong, weak = [(0, 1), (1, 2), (3, 4), (4, 5), (3, 5), (6, 7)], [(2, 3), (1, 3), (2, 5), (4, 6), (4, 7), (5, 7)]
+    part = list(range(8))
+    for a, b in strong: part = [part[a] if q == part[b] else q for q in part]
+    left = {tuple(sorted((part[a], part[b]))) for a, b in weak}; assert len(set(part)) == 3 and len(left) == 2 and all(a != b for a, b in left)
+    at = lambda i: ((X[i][0] - 34) * 2.35, 20 - X[i][1] * 2.9 - 62); far = [(-62, 84), (0, 60), (62, 84)]
+    body = [f'<circle class="p" cx="{f(sum(at(i)[0] for i in g) / len(g))}" cy="{f(sum(at(i)[1] for i in g) / len(g))}" r="33"/>' for g in ([i for i in range(8) if part[i] == q] for q in sorted(set(part)))]
+    body += [line(*at(a), *at(b), "q", 2.2, ' stroke-dasharray="4 5"') for a, b in weak] + [line(*at(a), *at(b), "k", 5) for a, b in strong] + [dot(*at(i), 6.5, "a") for i in range(8)]
+    body += [line(0, 4, 0, 36, "q", 3), line(-7, 28, 0, 36, "q", 3), line(7, 28, 0, 36, "q", 3)] + [line(*far[i], *far[i + 1], "q", 2.2, ' stroke-dasharray="4 5"') for i in (0, 1)] + [dot(*v, 9, "a") for v in far]
+    save("merging", SKY, -118, -118, 236, 236, body)
+
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)
