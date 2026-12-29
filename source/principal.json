@@ -293,5 +293,15 @@
     "sha256": "abfdb31c7b2ab4445d7f216359568af40d000a8dbb7cf1a3d68fafcd60a73ead",
     "level": "component",
     "evidence": "Lean: if moves may be undone, a bound that depends only on the share, and an explicit bound with other numbers than in the paper. Written proofs, not in Lean: the explicit bound of the paper, and the result without undoing. Open: whether a constant times n/m is always enough for m > 3."
+  },
+  "walk-hulls": {
+    "sha256": "d1609dea47b65c98ed33fe3a6c375f8d4031b9e15257313ca56c94b24f7f6ce7",
+    "level": "written",
+    "evidence": "Written proofs, not in Lean: all theorems. Computation: finite checks of single estimates, which prove no theorem. Open: the exact value of c at which escape becomes possible."
+  },
+  "coordinate-erasures": {
+    "sha256": "0ba78eed299fc2ced898160ad5f58884b9e02c21edd4ea7ba96ff10c5080efcb",
+    "level": "written",
+    "evidence": "Written proofs, not in Lean: all theorems."
   }
 }

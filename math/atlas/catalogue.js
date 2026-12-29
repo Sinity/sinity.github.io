@@ -625,6 +625,30 @@ const catalogue = {
       "context": "Let a fair coin decide every edge of the limit. For the n-th random graph let dₙ be the smallest possible probability that a given edge differs from the limit, when this graph and the limit are exchangeable together. If dₙ tends to 0, all edges can settle down in the first sense."
     },
     {
+      "slug": "walk-hulls",
+      "title": "Convex hulls of random walk endpoints",
+      "group": "entropy",
+      "claim": "Random walks start at zero and take independent steps with the same law and mean zero. At every time take the convex hull of the positions of d walks in d dimensions. In the plane this is a segment. Must it meet the unit ball again and again? Keivan Karai asked this on MathOverflow for walks on a lattice. Tomás Correia found two walks in the plane for which the answer is no.",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> finite checks of single estimates, which prove no theorem. <b>Open:</b> the exact value of c at which escape becomes possible.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/a2bf74b5871e23a864be5a7cde356527ec2edbbf/walk-hulls/paper.tex",
+      "lean": false,
+      "pdf": "../papers/walk-hulls.pdf",
+      "record": "",
+      "context": "Let a walk go up by 1 with probability 1 − p, and with the small probability p let it fall by (1 − p)/p. The mean is zero. But until the first fall, which takes about 1/p steps, the walk only rises. Several such walks rise together, so for a while their hull lies on one side of zero."
+    },
+    {
+      "slug": "coordinate-erasures",
+      "title": "The sharp tail cost of deterministic coordinate erasures",
+      "group": "entropy",
+      "claim": "The long steps of a walk with mean zero can come so late that the walk drifts for a while. To keep several walks away from zero forever, one can make a timetable. For every interval of time it names one coordinate and leaves out its rare long steps down. How likely must long steps be for such a timetable to exist?",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/a2bf74b5871e23a864be5a7cde356527ec2edbbf/coordinate-erasures/paper.tex",
+      "lean": false,
+      "pdf": "../papers/coordinate-erasures.pdf",
+      "record": "",
+      "context": "A machine makes three goods, and each is used up at the rate 1/3. If it makes every good once in a round of length 1, the stock of a good rises to 2/9 and falls back to 0. At every moment the three stocks add up to 1/3, as in the drawing."
+    },
+    {
       "slug": "extraction",
       "title": "Which order statistics preserve a determinantal law?",
       "group": "entropy",

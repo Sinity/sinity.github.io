@@ -741,3 +741,27 @@ To find two such products, the paper takes a product y that keeps about m/2 piec
 Aby znaleźć dwa takie iloczyny, praca bierze iloczyn y, który zostawia około m/2 elementów na miejscu, a większość pozostałych układa w długie cykle. Łączy y z wieloma innymi iloczynami x jak we wzorze powyżej. Daje to bardzo wiele różnych wyników, chyba że wiele iloczynów x zgadza się poza jednym małym zbiorem. Ułożeń jest najwyżej n!, więc wzrost musi się zatrzymać i wtedy takie iloczyny istnieją.
 The number of moves must depend on the share. If each move shifts at most 2m pieces, then k moves shift at most 2mk of them. An arrangement in which all n pieces have moved therefore needs at least n/(2m) moves.
 Liczba ruchów musi zależeć od tej części. Jeśli każdy ruch przesuwa najwyżej 2m elementów, to k ruchów przesuwa ich najwyżej 2mk. Ułożenie, w którym wszystkie n elementów zmieniło miejsce, wymaga więc co najmniej n/(2m) ruchów.
+
+walk-hulls
+A drift that is not there
+Dryf, którego nie ma
+(1 − p) · 1 − p · (1 − p)/p = 0
+(1 − p) · 1 − p · (1 − p)/p = 0
+Let a walk go up by 1 with probability 1 − p, and with the small probability p let it fall by (1 − p)/p. The mean is zero. But until the first fall, which takes about 1/p steps, the walk only rises. Several such walks rise together, so for a while their hull lies on one side of zero.
+Niech spacer z prawdopodobieństwem 1 − p idzie w górę o 1, a z małym prawdopodobieństwem p spada o (1 − p)/p. Średnia wynosi zero. Jednak do pierwszego spadku, na który czeka się około 1/p kroków, spacer tylko rośnie. Kilka takich spacerów rośnie razem, więc przez pewien czas ich otoczka leży po jednej stronie zera.
+To stay away from zero forever, the walks use larger and larger falls, and the coordinates take turns: at every time one of them keeps all walks on one side of zero. Every change to another coordinate has a price, and this is where the factor with c comes from.
+Aby na zawsze uniknąć zera, spacery korzystają z coraz większych spadków, a współrzędne się zmieniają: w każdej chwili jedna z nich trzyma wszystkie spacery po jednej stronie zera. Każda zmiana współrzędnej ma swoją cenę i stąd bierze się czynnik z c.
+If long steps are rarer, this cannot go on forever. The proof looks for times at which one long step is likely enough to bring the hull back to zero. With an extra walk such a step closes a simplex around zero. With exactly d walks the hull is flat, so the proof counts the chances of hitting a thin slab.
+Jeśli długie kroki są rzadsze, nie może to trwać wiecznie. Dowód szuka chwil, w których jeden długi krok jest wystarczająco prawdopodobny, by sprowadzić otoczkę z powrotem do zera. Z dodatkowym spacerem taki krok zamyka sympleks wokół zera. Przy dokładnie d spacerach otoczka jest płaska, więc dowód zlicza szanse trafienia w cienką warstwę.
+
+coordinate-erasures
+Three equal goods
+Trzy jednakowe towary
+3/a + a/3 ≥ 2
+3/a + a/3 ≥ 2
+A machine makes three goods, and each is used up at the rate 1/3. If it makes every good once in a round of length 1, the stock of a good rises to 2/9 and falls back to 0. At every moment the three stocks add up to 1/3, as in the drawing.
+Maszyna wytwarza trzy towary, a każdy z nich zużywa się w tempie 1/3. Jeśli w rundzie długości 1 wytwarza każdy towar raz, zapas towaru rośnie do 2/9 i spada z powrotem do 0. W każdej chwili trzy zapasy dają razem 1/3, jak na rysunku.
+In a round of length a all stocks are a times as large. There are 3 changes per round. If each change costs 1 and each unit of stock costs 1 per unit of time, the cost per unit of time is 3/a + a/3. It is smallest for a = 3, where it equals 2. Here χ = 1, and 2 is the number 2√χ.
+W rundzie długości a wszystkie zapasy są a razy większe. Na rundę przypadają 3 zmiany. Jeśli każda zmiana kosztuje 1, a każda jednostka zapasu kosztuje 1 na jednostkę czasu, koszt na jednostkę czasu wynosi 3/a + a/3. Najmniejszy jest dla a = 3 i wynosi wtedy 2. Tutaj χ = 1, a 2 to właśnie liczba 2√χ.
+For walks the goods are the coordinates. The machine makes a good while this coordinate keeps the walks away from zero, seen on a logarithmic time axis and with time reversed. The paper proves that the two costs can be translated into each other in both directions.
+W przypadku spacerów towarami są współrzędne. Maszyna wytwarza dany towar, gdy ta współrzędna trzyma spacery z dala od zera, na logarytmicznej osi czasu i z odwróconym czasem. Praca dowodzi, że oba koszty można przełożyć na siebie w obie strony.

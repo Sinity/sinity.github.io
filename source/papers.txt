@@ -167,3 +167,5 @@ exchangeable-arrays determinantal-entropy exchangeable-arrays/exchangeable-array
 surface-matchings dense-matchings surface-matchings/surface-matchings.pdf
 boundary-queries independent-transversals paper/boundary-queries.pdf
 placing-pieces odd-upper-counts placing-pieces/placing-pieces.pdf
+walk-hulls determinantal-entropy walk-hulls/paper.pdf
+coordinate-erasures determinantal-entropy coordinate-erasures/paper.pdf

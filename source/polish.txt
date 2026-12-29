@@ -2312,3 +2312,45 @@ Jeśli ruchy można też cofać, jest jawne oszacowanie z elementarnym dowodem, 
 
 Source 12d59ce
 Źródło 12d59ce
+
+@Convex hulls of random walk endpoints
+Otoczki wypukłe końców spacerów losowych
+
+Two crooked paths, one dark and one blue, start at the same white point. Grey lines join them, and a thick red line passes next to the white point.
+Dwie kręte ścieżki, ciemna i niebieska, zaczynają się w tym samym białym punkcie. Łączą je szare linie, a gruba czerwona linia przechodzi tuż obok białego punktu.
+
+Two walks in the plane with 64 steps each. At every fourth step a segment joins them. The red segment passes close to zero, the white point.
+Dwa spacery na płaszczyźnie, po 64 kroki. Co czwarty krok łączy je odcinek. Czerwony odcinek przechodzi blisko zera, czyli białego punktu.
+
+Random walks start at zero and take independent steps with the same law and mean zero. At every time take the convex hull of the positions of d walks in d dimensions. In the plane this is a segment. Must it meet the unit ball again and again? Keivan Karai asked this on MathOverflow for walks on a lattice. Tomás Correia found two walks in the plane for which the answer is no.
+Spacery losowe startują z zera i wykonują niezależne kroki o tym samym rozkładzie i średniej zero. W każdej chwili bierzemy otoczkę wypukłą położeń d spacerów w d wymiarach. Na płaszczyźnie jest to odcinek. Czy musi ona wciąż na nowo trafiać w kulę jednostkową? Keivan Karai pyta o to w serwisie MathOverflow dla spacerów po kracie. Tomás Correia podaje dwa spacery na płaszczyźnie, dla których odpowiedź brzmi: nie.
+
+What decides is how often very long steps occur. In the plane the critical power is 4/3, in d dimensions 2d/(d + 1). If steps longer than x are at most about as likely as this power of 1/x, the hull comes arbitrarily close to zero infinitely often. With more than d walks it even contains zero infinitely often.
+Rozstrzyga to, jak często zdarzają się bardzo długie kroki. Na płaszczyźnie krytyczny wykładnik to 4/3, a w d wymiarach 2d/(d + 1). Jeśli kroki dłuższe niż x są co najwyżej mniej więcej tak prawdopodobne jak ta potęga 1/x, otoczka nieskończenie wiele razy zbliża się dowolnie blisko do zera. Gdy spacerów jest więcej niż d, nieskończenie wiele razy nawet zawiera zero.
+
+The paper finds, up to a constant, how far one can go beyond this power. An extra factor exp(c√(log x · log log x)) does no harm if c is below an explicit bound. For some larger c there are walks that escape: the hull of any fixed number of them moves away to infinity. The paper also treats steps whose tails differ from direction to direction.
+Praca ustala z dokładnością do stałej, jak daleko można wyjść poza tę potęgę. Dodatkowy czynnik exp(c√(log x · log log x)) nie szkodzi, jeśli c jest mniejsze od jawnej granicy. Dla pewnego większego c istnieją spacery, które uciekają: otoczka dowolnej ustalonej ich liczby oddala się do nieskończoności. Praca obejmuje też kroki, których ogony różnią się w zależności od kierunku.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> finite checks of single estimates, which prove no theorem. <b>Open:</b> the exact value of c at which escape becomes possible.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> skończone sprawdzenia pojedynczych oszacowań, które nie dowodzą żadnego twierdzenia. <b>Otwarte:</b> dokładna wartość c, od której ucieczka staje się możliwa.
+
+Source a2bf74b
+Źródło a2bf74b
+
+@The sharp tail cost of deterministic coordinate erasures
+Dokładny koszt ogonów przy deterministycznym pomijaniu kroków współrzędnych
+
+Three zigzag lines in three colours above a row of six blocks. Each line rises above the blocks of its colour and falls elsewhere.
+Trzy łamane w trzech kolorach nad rzędem sześciu klocków. Każda rośnie nad klockami swojego koloru, a poza tym opada.
+
+One machine makes three goods in turn. Each line is the stock of one good, which rises while the machine makes it. The total stock never changes.
+Jedna maszyna wytwarza na zmianę trzy towary. Każda linia to zapas jednego towaru, który rośnie, gdy maszyna go wytwarza. Łączny zapas się nie zmienia.
+
+The long steps of a walk with mean zero can come so late that the walk drifts for a while. To keep several walks away from zero forever, one can make a timetable. For every interval of time it names one coordinate and leaves out its rare long steps down. How likely must long steps be for such a timetable to exist?
+Długie kroki spaceru o średniej zero mogą przychodzić tak późno, że spacer przez pewien czas dryfuje. Aby na zawsze utrzymać kilka spacerów z dala od zera, można ułożyć harmonogram. Dla każdego odcinka czasu wskazuje on jedną współrzędną i pomija jej rzadkie długie kroki w dół. Jak prawdopodobne muszą być długie kroki, by taki harmonogram istniał?
+
+The paper measures this by a cost C, a weighted sum of the coefficients that describe the tails. If C is below 2√χ, no timetable passes the two tests of the paper. Above it there are walks that have one. The number χ comes from a classical planning problem: one machine makes several goods in turn, and both stock and every change to another good cost money.
+Praca mierzy to kosztem C, czyli ważoną sumą współczynników opisujących ogony. Jeśli C jest mniejsze niż 2√χ, żaden harmonogram nie przechodzi dwóch testów z pracy. Powyżej tej granicy istnieją spacery, które go mają. Liczba χ pochodzi z klasycznego zadania planowania: jedna maszyna wytwarza na zmianę kilka towarów, a kosztują zarówno zapasy, jak i każda zmiana towaru.
+
+In these examples the steps have whole-number coordinates, and the convex hull of any fixed number of walks moves away to infinity. The bound is exact for this method only. The paper does not say which walks escape in other ways.
+W tych przykładach kroki mają współrzędne całkowite, a otoczka wypukła dowolnej ustalonej liczby spacerów oddala się do nieskończoności. Granica jest dokładna tylko dla tej metody. Praca nie mówi, które spacery uciekają w inny sposób.

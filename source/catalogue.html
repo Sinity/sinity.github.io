@@ -183,6 +183,8 @@
       <li><a href="#markov-and-ruin"><span class="plate ochre"><img src="../figures/ruin.svg" alt=""></span><span>Merged Markov chains, a Markov-like system, moving averages and ruin</span></a><span class="pdf"><a href="papers/markov-and-ruin.pdf" aria-label="PDF: Merged Markov chains, a Markov-like system, moving averages and ruin">PDF</a></span></li>
       <li><a href="#two-copies"><span class="plate sea"><img src="../figures/pair-clocks.svg" alt=""></span><span>Two independent copies of a Markov chain: right spectral gaps and point-start variance</span></a><span class="pdf"><a href="papers/two-copies.pdf" aria-label="PDF: Two independent copies of a Markov chain: right spectral gaps and point-start variance">PDF</a></span></li>
       <li><a href="#exchangeable-arrays"><span class="plate ochre"><img src="../figures/flags.svg" alt=""></span><span>Skorokhod representations for exchangeable arrays</span></a><span class="pdf"><a href="papers/exchangeable-arrays.pdf" aria-label="PDF: Skorokhod representations for exchangeable arrays">PDF</a></span></li>
+      <li><a href="#walk-hulls"><span class="plate sky"><img src="../figures/walk-segments.svg" alt=""></span><span>Convex hulls of random walk endpoints</span></a><span class="pdf"><a href="papers/walk-hulls.pdf" aria-label="PDF: Convex hulls of random walk endpoints">PDF</a></span></li>
+      <li><a href="#coordinate-erasures"><span class="plate oxblood"><img src="../figures/three-goods.svg" alt=""></span><span>The sharp tail cost of deterministic coordinate erasures</span></a><span class="pdf"><a href="papers/coordinate-erasures.pdf" aria-label="PDF: The sharp tail cost of deterministic coordinate erasures">PDF</a></span></li>
       <li><a href="#extraction"><span class="plate sea"><img src="../figures/extraction.svg" alt=""></span><span>Which order statistics preserve a determinantal law?</span></a><span class="pdf"><a href="papers/extraction.pdf" aria-label="PDF: Which order statistics preserve a determinantal law?">PDF</a></span></li>
       <li><a href="#pool"><span class="plate sky"><img src="../figures/pool.svg" alt=""></span><span>One discrete draw for a continuous determinantal process</span></a><span class="pdf"><a href="papers/pool.pdf" aria-label="PDF: One discrete draw for a continuous determinantal process">PDF</a></span></li>
       <li><a href="#hard-core"><span class="plate sky"><img src="../figures/density.svg" alt=""></span><span>How dense can a finitely dependent hard-core process be?</span></a><span class="pdf"><a href="papers/hard-core.pdf" aria-label="PDF: How dense can a finitely dependent hard-core process be?">PDF</a></span></li>
@@ -1195,6 +1197,37 @@
         <p class="links">
           <a href="papers/exchangeable-arrays.pdf" aria-label="Paper (PDF): Skorokhod representations for exchangeable arrays">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/a3cc05594a41777d23addc871d5d94143cee4c78/exchangeable-arrays/exchangeable-arrays.tex" aria-label="Source a3cc055: Skorokhod representations for exchangeable arrays">Source a3cc055</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="walk-hulls">
+      <figure><div class="plate sky"><img src="../figures/walk-segments.svg" alt="Two crooked paths, one dark and one blue, start at the same white point. Grey lines join them, and a thick red line passes next to the white point."></div><figcaption>Two walks in the plane with 64 steps each. At every fourth step a segment joins them. The red segment passes close to zero, the white point.</figcaption></figure>
+      <div>
+        <h3>Convex hulls of random walk endpoints</h3>
+        <p class="claim">Random walks start at zero and take independent steps with the same law and mean zero. At every time take the convex hull of the positions of d walks in d dimensions. In the plane this is a segment. Must it meet the unit ball again and again? Keivan Karai asked this on MathOverflow for walks on a lattice. Tomás Correia found two walks in the plane for which the answer is no.</p>
+        <p class="more">What decides is how often very long steps occur. In the plane the critical power is 4/3, in d dimensions 2d/(d + 1). If steps longer than x are at most about as likely as this power of 1/x, the hull comes arbitrarily close to zero infinitely often. With more than d walks it even contains zero infinitely often.</p>
+        <p class="more">The paper finds, up to a constant, how far one can go beyond this power. An extra factor exp(c√(log x · log log x)) does no harm if c is below an explicit bound. For some larger c there are walks that escape: the hull of any fixed number of them moves away to infinity. The paper also treats steps whose tails differ from direction to direction.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> finite checks of single estimates, which prove no theorem. <b>Open:</b> the exact value of c at which escape becomes possible.</p>
+        <p class="links">
+          <a href="papers/walk-hulls.pdf" aria-label="Paper (PDF): Convex hulls of random walk endpoints">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/a2bf74b5871e23a864be5a7cde356527ec2edbbf/walk-hulls/paper.tex" aria-label="Source a2bf74b: Convex hulls of random walk endpoints">Source a2bf74b</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/a2bf74b5871e23a864be5a7cde356527ec2edbbf/walk-hulls/checks.py" aria-label="Numerical checks: Convex hulls of random walk endpoints">Numerical checks</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="coordinate-erasures">
+      <figure><div class="plate oxblood"><img src="../figures/three-goods.svg" alt="Three zigzag lines in three colours above a row of six blocks. Each line rises above the blocks of its colour and falls elsewhere."></div><figcaption>One machine makes three goods in turn. Each line is the stock of one good, which rises while the machine makes it. The total stock never changes.</figcaption></figure>
+      <div>
+        <h3>The sharp tail cost of deterministic coordinate erasures</h3>
+        <p class="claim">The long steps of a walk with mean zero can come so late that the walk drifts for a while. To keep several walks away from zero forever, one can make a timetable. For every interval of time it names one coordinate and leaves out its rare long steps down. How likely must long steps be for such a timetable to exist?</p>
+        <p class="more">The paper measures this by a cost C, a weighted sum of the coefficients that describe the tails. If C is below 2√χ, no timetable passes the two tests of the paper. Above it there are walks that have one. The number χ comes from a classical planning problem: one machine makes several goods in turn, and both stock and every change to another good cost money.</p>
+        <p class="more">In these examples the steps have whole-number coordinates, and the convex hull of any fixed number of walks moves away to infinity. The bound is exact for this method only. The paper does not say which walks escape in other ways.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems.</p>
+        <p class="links">
+          <a href="papers/coordinate-erasures.pdf" aria-label="Paper (PDF): The sharp tail cost of deterministic coordinate erasures">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/a2bf74b5871e23a864be5a7cde356527ec2edbbf/coordinate-erasures/paper.tex" aria-label="Source a2bf74b: The sharp tail cost of deterministic coordinate erasures">Source a2bf74b</a>
         </p>
       </div>
     </article>

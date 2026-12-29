@@ -1256,6 +1256,40 @@ def placed_pieces():
     out += [dot(X(i), -78, 6.4, "c" if i in goal else "a") for i in range(n)] + [dot(X(s[i]), 78, 6.4, "c" if i in goal else "a") for i in range(n)]
     save("placed-pieces", SEA, -118, -118, 236, 236, out)
 
+def walk_segments():
+    """Two independent planar walks with uniform steps on a disc, joined by a segment at every fourth time. The closest segment is marked."""
+    R = random.Random(10); n, every = 64, 4; ways = []
+    for _ in range(2):
+        x = y = 0.; way = [(0., 0.)]
+        for _ in range(n): r, q = math.sqrt(R.random()), 2 * math.pi * R.random(); x += r * math.cos(q); y += r * math.sin(q); way.append((x, y))
+        ways.append(way)
+    def dist(a, b):
+        u, v = b[0] - a[0], b[1] - a[1]; t = max(0, min(1, -(a[0] * u + a[1] * v) / (u * u + v * v))); return math.hypot(a[0] + t * u, a[1] + t * v)
+    times = list(range(every, n + 1, every)); near = min(times[3:], key=lambda t: dist(ways[0][t], ways[1][t])); assert dist(ways[0][near], ways[1][near]) < .35
+    xs, ys = zip(*(q for w in ways for q in w)); k = 206 / max(max(xs) - min(xs), max(ys) - min(ys)); mx, my = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+    at = lambda q: ((q[0] - mx) * k, (q[1] - my) * k)
+    out = [line(*at(ways[0][t]), *at(ways[1][t]), "q", 1.8) for t in times if t != near]
+    for w, c in zip(ways, ("k", "n")): out.append(f'<path class="k" d="M{" L".join(f"{f(at(q)[0])} {f(at(q)[1])}" for q in w)}" stroke="{INK if c == "k" else "#1b6a88"}" style="stroke:{INK if c == "k" else "#1b6a88"}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
+    a, b = at(ways[0][near]), at(ways[1][near]); o = at((0, 0))
+    out += [line(*a, *b, "r", 5), dot(*a, 6, "b"), dot(*b, 6, "b"), dot(*o, 8.5, "b"), f'<circle cx="{f(o[0])}" cy="{f(o[1])}" r="4" fill="#ffffff"/>']
+    save("walk-segments", SKY, -118, -118, 236, 236, out)
+
+def three_goods():
+    """One machine makes three goods in turn, two cycles. The stocks rise with slope 2/3 while a good is made and fall with slope 1/3 otherwise."""
+    F = Fraction; r = 3; lam = F(1, r)
+    def stock(i, t):
+        u = (t - F(i, r)) % 1; return u * (1 - lam) if u <= lam else lam * (1 - lam) - (u - lam) * lam
+    grid = [F(j, 18) for j in range(37)]; total = {sum(stock(i, t) for i in range(r)) for t in grid}
+    assert total == {F(1, 3)} and r * F(1, 3) == F(r - 1, 2) and all(stock(i, t) >= 0 for i in range(r) for t in grid)
+    X = lambda t: float(-100 + 100 * t); tone = ("#eab0a0", "#ffffff", "#f3d58a"); out = []
+    for i in range(r):
+        base = -46 + 60 * i; Y = lambda v: float(base - 200 * v)
+        knots = sorted({F(0), F(2)} | {F(i + 3 * c, r) for c in range(2)} | {F(i + 1 + 3 * c, r) for c in range(2)}); knots = [t for t in knots if 0 <= t <= 2]
+        d = "L".join(f"{f(X(t))} {f(Y(stock(i, t)))}" for t in knots)
+        out.append(f'<path d="M{f(X(0))} {f(float(base))}L{d}L{f(X(2))} {f(float(base))}Z" fill="{tone[i]}" fill-opacity=".28"/><path d="M{d}" fill="none" stroke="{tone[i]}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>')
+    for j in range(6): out.append(f'<rect x="{f(X(F(j, 3)) + 1)}" y="88" width="{f(100 / 3 - 2)}" height="14" rx="3" fill="{tone[j % 3]}"/>')
+    save("three-goods", OXBLOOD, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1295,7 +1329,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)
