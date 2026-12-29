@@ -83,8 +83,12 @@ Usuń po jednym wierszu
 Σᵢ 1 / Dᵢ ≤ 1
 Normalize each row to mass two. Let Dᵢ be the total weight of legal choices after deleting row i. A small Dᵢ makes a large contribution. The reciprocal sum therefore detects a single hard deletion even when the arithmetic mean looks comfortable.
 Unormuj każdy wiersz do masy dwa. Niech Dᵢ będzie łączną wagą poprawnych wyborów po usunięciu wiersza i. Małe Dᵢ daje duży składnik. Suma odwrotności wykrywa zatem pojedyncze trudne usunięcie nawet wtedy, gdy średnia arytmetyczna wygląda dobrze.
-The second inequality is a conjecture in general. For a ring with n rows, cutting at one row leaves a chain with n possible direction patterns. Each has mass one in this normalization, so Dᵢ = n for every i and the reciprocal sum equals one.
-Druga nierówność jest ogólnie hipotezą. Po przecięciu pierścienia o n wierszach w jednym wierszu zostaje łańcuch o n możliwych układach kierunków. W tej normalizacji każdy ma masę jeden, więc każde Dᵢ = n, a suma odwrotności wynosi jeden.
+In general this inequality is a conjecture. For a ring with n rows, cutting at one row leaves a chain with n possible direction patterns. Each has mass one in this normalization, so Dᵢ = n for every i and the reciprocal sum equals one.
+W ogólności ta nierówność jest hipotezą. Po przecięciu pierścienia o n wierszach w jednym wierszu zostaje łańcuch o n możliwych układach kierunków. W tej normalizacji każdy ma masę jeden, więc każde Dᵢ = n, a suma odwrotności wynosi jeden.
+For seven rows the proof uses five linear bounds, for example 4 · D₁ + D₂ ≥ 20. If D₁ is close to its minimum 2, then D₂ must be at least about 12. A short calculation then gives the sum of the reciprocals. For each bound a computer search found an exact certificate, a sum of terms that cannot be negative. The search is not part of the proof. Lean expands the five certificates again and derives the inequality from the definitions.
+Dla siedmiu wierszy dowód korzysta z pięciu oszacowań liniowych, na przykład 4 · D₁ + D₂ ≥ 20. Jeśli D₁ jest bliskie minimum równego 2, to D₂ musi wynosić co najmniej około 12. Krótki rachunek daje potem sumę odwrotności. Dla każdego oszacowania program znalazł dokładny certyfikat, czyli sumę składników, które nie mogą być ujemne. Samo szukanie nie jest częścią dowodu. Lean rozwija pięć certyfikatów od nowa i wyprowadza nierówność z definicji.
+Many cycles make the sum small. Take a multigraph without loops in which every vertex has at least 3 edges, with k vertices and m edges, and place new rows on all edges. Then the sum is at most (k + 5m) / 2<sup>m&nbsp;−&nbsp;k&nbsp;+&nbsp;1</sup>. Every further edge doubles the denominator, so the bound soon falls below 1.
+Wiele cykli zmniejsza sumę. Weźmy multigraf bez pętli, w którym każdy wierzchołek ma co najmniej 3 krawędzie, o k wierzchołkach i m krawędziach, i umieśćmy na wszystkich krawędziach nowe wiersze. Wtedy suma wynosi najwyżej (k + 5m) / 2<sup>m&nbsp;−&nbsp;k&nbsp;+&nbsp;1</sup>. Każda kolejna krawędź podwaja mianownik, więc oszacowanie szybko spada poniżej 1.
 
 union
 Why a factorial appears
@@ -356,16 +360,6 @@ Mały graf daje klasę, jeśli każdy trójkąt hiperdrzewa zawiera parzystą li
 All other classes are spread over a large share of the edges. Their number behaves as if the hypertree were a random matrix with entries 0 and 1. The proof counts both kinds together, with determinants averaged over all colourings of the edges.
 Wszystkie inne klasy są rozproszone na dużej części krawędzi. Ich liczba zachowuje się tak, jakby hiperdrzewo było losową macierzą o wyrazach 0 i 1. Dowód liczy oba rodzaje razem, za pomocą wyznaczników uśrednionych po wszystkich kolorowaniach krawędzi.
 
-cacti
-Many cycles make the sum small
-Wiele cykli zmniejsza sumę
-Σ 1/Z<sub>r</sub> &nbsp;≤&nbsp; (k + 5m) / 2<sup>m − k + 1</sup>
-Σ 1/Z<sub>r</sub> &nbsp;≤&nbsp; (k + 5m) / 2<sup>m − k + 1</sup>
-This is the bound for a multigraph with k vertices and m edges, after new groups have been placed on all edges. Z<sub>r</sub> is the count that is left without group r. Every further edge doubles the denominator, so the sum soon falls below 1.
-To oszacowanie dla multigrafu o k wierzchołkach i m krawędziach, gdy na wszystkich krawędziach umieszczono nowe grupy. Z<sub>r</sub> to liczba, która zostaje bez grupy r. Każda kolejna krawędź podwaja mianownik, więc suma szybko spada poniżej 1.
-With a single cycle the trees attached to it have to help. Many groups off the cycle or many leaves make the counts large. A program adds exact bounds for fewer than 128 groups off the cycle, and a short estimate covers all larger numbers.
-Przy jednym cyklu muszą pomóc doczepione do niego drzewa. Wiele grup poza cyklem lub wiele liści sprawia, że liczby te są duże. Program dodaje dokładne ograniczenia, gdy poza cyklem leży mniej niż 128 grup, a krótkie oszacowanie obejmuje wszystkie większe liczby.
-
 one-dependent-memory
 Every symbol can be charged once
 Każdy symbol można obciążyć tylko raz
@@ -385,16 +379,6 @@ Here B is the number of bases among the sets of r out of M elements. A random ba
 B oznacza tu liczbę baz wśród zbiorów r spośród M elementów. Losową bazę wybieramy element po elemencie za pomocą macierzy rzutu. Na początku wszystkie elementy są jednakowo prawdopodobne.
 Every choice changes the matrix. The proof shows that the probabilities stay nearly equal for most of the steps, as long as the entries off the diagonal are small at the start. So the choice has almost as much entropy as a free one.
 Każdy wybór zmienia macierz. Dowód pokazuje, że przez większość kroków prawdopodobieństwa pozostają prawie równe, jeśli na początku wyrazy poza przekątną są małe. Wybór ma więc prawie tyle entropii co wybór swobodny.
-
-seven-deletions
-A few linear bounds are enough
-Wystarczy kilka oszacowań liniowych
-4 · Z<sub>1</sub> + Z<sub>2</sub> &nbsp;≥&nbsp; 20
-4 · Z<sub>1</sub> + Z<sub>2</sub> &nbsp;≥&nbsp; 20
-Z<sub>1</sub> and Z<sub>2</sub> are the numbers left without group 1 and without group 2. If one of them is close to its minimum 2, the other must be at least about 12. The proof for seven groups uses five bounds of this kind, and a short calculation then gives the sum of the reciprocals.
-Z<sub>1</sub> i Z<sub>2</sub> to liczby, które zostają bez grupy 1 i bez grupy 2. Jeśli jedna z nich jest bliska minimum równego 2, druga musi wynosić co najmniej około 12. Dowód dla siedmiu grup korzysta z pięciu takich oszacowań, a krótki rachunek daje potem sumę odwrotności.
-For each bound a computer search found an exact certificate, a sum of terms that cannot be negative. The search is not part of the proof. Lean expands the five certificates again and derives the inequality from the definitions.
-Dla każdego oszacowania program znalazł dokładny certyfikat, czyli sumę składników, które nie mogą być ujemne. Samo szukanie nie jest częścią dowodu. Lean rozwija pięć certyfikatów od nowa i wyprowadza nierówność z definicji.
 
 one-law
 Which groups will match?
@@ -621,8 +605,10 @@ Take an alphabet of n letters and forbid that the same two neighbouring letters 
 Weźmy alfabet o n literach i zakażmy, by te same dwie sąsiednie litery wystąpiły dwa razy w tej samej kolejności. Przy dwóch literach zostaje 25 słów, licząc puste. Najdłuższe z nich mają pięć liter i zawierają każdą z czterech par dokładnie raz.
 A random word of this kind is almost as long as possible. For large n about √(πn) of the n² pairs are missing on average. For 100 letters this is about 18 pairs.
 Losowe słowo tego rodzaju jest prawie tak długie, jak to możliwe. Przy dużym n brakuje w nim średnio około √(πn) spośród n² par. Dla 100 liter to około 18 par.
-The last question leads to a square table of zeros and ones. The number of alternating sets that stay alternating is odd exactly if this table is singular modulo 2. For large random permutations that happens about as often as for a random symmetric table with an even number of rows and zeros on its diagonal. So the probability tends to 0.5805…, and not to 1/2.
-Ostatnie pytanie prowadzi do kwadratowej tablicy zer i jedynek. Liczba zbiorów naprzemiennych, które pozostają naprzemienne, jest nieparzysta dokładnie wtedy, gdy ta tablica jest osobliwa modulo 2. Dla dużych losowych permutacji zdarza się to mniej więcej tak często jak dla losowej tablicy symetrycznej o parzystej liczbie wierszy i z zerami na przekątnej. Prawdopodobieństwo dąży więc do 0,5805…, a nie do 1/2.
+The fourth question leads to a square table of zeros and ones. The number of alternating sets that stay alternating is odd exactly if this table is singular modulo 2. For large random permutations that happens about as often as for a random symmetric table with an even number of rows and zeros on its diagonal. So the probability tends to 0.5805…, and not to 1/2.
+Czwarte pytanie prowadzi do kwadratowej tablicy zer i jedynek. Liczba zbiorów naprzemiennych, które pozostają naprzemienne, jest nieparzysta dokładnie wtedy, gdy ta tablica jest osobliwa modulo 2. Dla dużych losowych permutacji zdarza się to mniej więcej tak często jak dla losowej tablicy symetrycznej o parzystej liczbie wierszy i z zerami na przekątnej. Prawdopodobieństwo dąży więc do 0,5805…, a nie do 1/2.
+The last question is about permutations in which odd numbers stay on odd places and even numbers on even places, and no three entries, wherever they stand, decrease from left to right. For four numbers there are only two of them, 1 2 3 4 and 3 4 1 2. In 3 2 1 4 the places are right too, but 3, 2, 1 decrease. For 36 numbers there are already 58,203,955,771.
+Ostatnie pytanie dotyczy permutacji, w których liczby nieparzyste stoją na miejscach nieparzystych, a parzyste na parzystych, i żadne trzy wyrazy, gdziekolwiek stoją, nie maleją od lewej do prawej. Dla czterech liczb są tylko dwie takie permutacje, 1 2 3 4 i 3 4 1 2. W permutacji 3 2 1 4 miejsca też się zgadzają, ale 3, 2, 1 maleją. Dla 36 liczb jest ich już 58&nbsp;203&nbsp;955&nbsp;771.
 
 making-orders
 How many rankings are enough

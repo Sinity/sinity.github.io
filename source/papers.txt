@@ -161,3 +161,4 @@ squares-and-detours tilings papers/squares-and-detours/squares-and-detours.pdf
 markov-and-ruin determinantal-entropy markov-and-ruin/markov-and-ruin.pdf
 two-copies determinantal-entropy two-copies/two-copies.pdf
 matchings-and-factors dense-matchings matchings-and-factors/matchings-and-factors.pdf
+deleted-rows independent-transversals paper/deleted-rows.pdf

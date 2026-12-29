@@ -387,18 +387,6 @@ Jeśli żaden element górnych grup nie jest w konflikcie z więcej niż 3, 2, 2
 Try it
 Wypróbuj
 
-@Two inequalities for counting independent transversals
-Dwie nierówności do zliczania transwersal niezależnych
-
-Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Two inequalities concern the number of choices without clashes from all groups and the numbers when one group is left out. If both always hold, also for items with weights, there are always at least 2<i>d</i><sup><i>n</i></sup> choices, as conjectured. If the second always holds in this sense, there are always more than <i>d</i><sup><i>n</i></sup>.
-Weźmy <i>n</i> grup po 2<i>d</i> elementów, w których każdy element jest w konflikcie z co najwyżej <i>d</i> innymi. Dwie nierówności dotyczą liczby wyborów bez konfliktów ze wszystkich grup oraz liczb wyborów po pominięciu jednej grupy. Jeśli obie są zawsze prawdziwe, także dla elementów z wagami, to wyborów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>, jak głosi hipoteza. Jeśli zawsze, także z wagami, prawdziwa jest choćby tylko druga, to wyborów jest zawsze więcej niż <i>d</i><sup><i>n</i></sup>.
-
-The paper does not prove the conjecture: both inequalities are open in general. They are proved for several classes, the second for example for up to four groups. For these classes the count 2<i>d</i><sup><i>n</i></sup> was known or is easy; new, as far as we know, are the inequalities.
-Praca nie dowodzi hipotezy: w ogólności obie nierówności są otwarte. Udowodniono je dla kilku klas układów, drugą na przykład dla co najwyżej czterech grup. Dla tych klas oszacowanie 2<i>d</i><sup><i>n</i></sup> było znane albo jest łatwe; nowe, o ile wiemy, są same nierówności.
-
-<b>Lean:</b> all theorems. <b>Written proofs, not in Lean:</b> two remarks, and the partial results on the open questions in Section 7, one of them with a computation.
-<b>Lean:</b> wszystkie twierdzenia. <b>Dowody na piśmie, nie w Leanie:</b> dwie uwagi oraz częściowe wyniki o pytaniach otwartych w rozdziale 7, jeden z nich z użyciem obliczeń.
-
 Three groups of four items in a ring, and below it the three pairs that remain when one group is left out.
 Trzy grupy po cztery elementy w kręgu, a pod nim trzy pary, które zostają po pominięciu jednej grupy.
 
@@ -966,26 +954,11 @@ Pięć kropek połączonych w pięciokąt, dwie dalsze kropki doczepione do nieg
 Source 4e30954
 Źródło 4e30954
 
-@Deleting a row of a cactus or of a long subdivision
-Usunięcie wiersza w kaktusie lub w długim podziale grafu
-
-Remove one group and count the choices without clashes that are left, divided by d for each remaining group. Take the reciprocal, and add these numbers for all groups. The conjecture says that the sum is never more than 1. It would imply the bound 2dⁿ. The paper proves it for two classes of systems with cycles.
-Usuń jedną grupę i policz pozostałe wybory bez konfliktów, dzieląc przez d za każdą pozostałą grupę. Weź odwrotność i dodaj te liczby dla wszystkich grup. Hipoteza mówi, że suma nigdy nie przekracza 1. Wynikałoby z niej oszacowanie 2dⁿ. Praca dowodzi jej dla dwóch klas układów z cyklami.
-
-Join two groups by an edge if some of their items clash. In the first class this graph is connected with one cycle, and at least 25 groups lie off the cycle or at least 8 are leaves. For the second class take a multigraph without loops whose degrees are all at least 3, with at least 6 more edges than vertices, and place at least one new group on every edge. If several cycles never share an edge, the sum tends to 0 as more groups are added off the cycles.
-Połącz dwie grupy krawędzią, jeśli jakieś ich elementy są w konflikcie. W pierwszej klasie ten graf jest spójny i ma jeden cykl, a co najmniej 25 grup leży poza cyklem lub co najmniej 8 jest liśćmi. Dla drugiej klasy weź multigraf bez pętli, w którym wszystkie stopnie wynoszą co najmniej 3, a krawędzi jest o co najmniej 6 więcej niż wierzchołków, i umieść na każdej krawędzi co najmniej jedną nową grupę. Jeśli kilka cykli nigdy nie ma wspólnej krawędzi, suma dąży do 0, gdy poza cyklami przybywa grup.
-
-<b>Lean</b> checks the final sum for subdivisions given the partition, the deletion estimates and the budget bound. The proofs of those inputs and the cactus results are written. <b>Computation</b> covers finitely many cases for the first class. The inequality remains open for all cacti and for general systems.
-<b>Lean</b> sprawdza końcową sumę dla grafów z podzielonymi krawędziami przy zadanym rozbiciu, oszacowaniach po usunięciu grupy i ograniczeniu budżetu. Dowody tych założeń i wyników dla kaktusów są na piśmie. <b>Obliczenia</b> obejmują skończenie wiele przypadków dla pierwszej klasy. Nierówność pozostaje otwarta dla wszystkich kaktusów i dla dowolnych układów.
-
 Five groups (large), joined in pairs through ten further groups (small). For every system with this graph the sum is at most 55/64.
 Pięć grup (duże kropki) połączonych parami przez dziesięć dalszych grup (małe kropki). Dla każdego układu z tym grafem suma wynosi co najwyżej 55/64.
 
 Five large dots in a pentagon with all ten connections, and a small dot in the middle of each connection.
 Pięć dużych kropek w pięciokącie ze wszystkimi dziesięcioma połączeniami i małą kropką na środku każdego z nich.
-
-Source c376a7b
-Źródło c376a7b
 
 Eleven squares lead to colour 5. The squares with colours 1 and 2 come first, then 3, 4 and 5. Only a part of the last square is shown.
 Jedenaście kwadratów prowadzi do koloru 5. Najpierw kładzie się kwadraty w kolorach 1 i 2, potem 3, 4 i 5. Ostatni kwadrat widać tylko częściowo.
@@ -1032,26 +1005,11 @@ Macierz rzędu dwa o sześciu wierszach i siedmiu kolumnach. Jasne wyrazy, a jes
 A grid of squares, about half of them bright.
 Siatka kwadratów, około połowa z nich jest jasna.
 
-@Deleting one of seven rows
-Usunięcie jednego z siedmiu wierszy
-
-Take seven groups of 2d items in which every item clashes with at most d others. Leave out one group and count the choices without clashes from the other six, divided by d⁶. Do this for each group in turn. The reciprocals of the seven numbers add up to at most 1. This also holds for items with weights. It was known for up to six groups.
-Weźmy siedem grup po 2d elementów, w których każdy element jest w konflikcie z co najwyżej d innymi. Pomiń jedną grupę, policz wybory bez konfliktów z pozostałych sześciu i podziel wynik przez d⁶. Zrób tak po kolei dla każdej grupy. Suma odwrotności tych siedmiu liczb wynosi najwyżej 1. Jest tak również dla elementów z wagami. Wcześniej było to wiadome dla co najwyżej sześciu grup.
-
-The sum is exactly 1 only if the numbers are seven times 7, or 6, 6, 6, 8, 8, 8, 8, or 4, 4 and five times 10, or 2 and six times 12. For six groups the paper finds every linear lower bound for the six numbers. For eight groups the eight numbers add up to at least 64, and this cannot be improved.
-Suma jest równa dokładnie 1 tylko wtedy, gdy są to liczby: siedem razy 7, albo 6, 6, 6, 8, 8, 8, 8, albo 4, 4 i pięć razy 10, albo 2 i sześć razy 12. Dla sześciu grup praca podaje wszystkie liniowe oszacowania z dołu dla sześciu takich liczb. Dla ośmiu grup suma ośmiu liczb wynosi co najmniej 64 i nie da się tego poprawić.
-
-<b>Lean:</b> the inequality for seven groups. <b>Written proof, not in Lean:</b> the four cases of equality and the full list of bounds for six groups. <b>Computation:</b> exact certificates for these two results and for the bound 64 for eight groups. <b>Open:</b> the inequality for eight or more groups in general, and five further bounds that would complete the list for seven.
-<b>Lean:</b> nierówność dla siedmiu grup. <b>Dowód na piśmie, nie w Leanie:</b> cztery przypadki równości i pełna lista oszacowań dla sześciu grup. <b>Obliczenia:</b> dokładne certyfikaty dla tych dwóch wyników i dla oszacowania 64 dla ośmiu grup. <b>Otwarte:</b> nierówność dla ośmiu i więcej grup w ogólnym przypadku oraz pięć dalszych oszacowań, które uzupełniłyby listę dla siedmiu.
-
 The four cases of equality, with two items in each group. A dot is a group, and lines join groups with clashes. The number says how many choices without clashes remain when this group is left out. In each drawing the seven reciprocals add up to exactly 1.
 Cztery przypadki równości, po dwa elementy w każdej grupie. Kropka to grupa, a linie łączą grupy, między którymi są konflikty. Liczba mówi, ile wyborów bez konfliktów zostaje po pominięciu tej grupy. Na każdym rysunku suma siedmiu odwrotności jest równa dokładnie 1.
 
 Four drawings of seven numbered dots: a ring of seven, and rings of four, five and six around rings of three, two and one.
 Cztery rysunki po siedem ponumerowanych kropek: krąg siedmiu oraz kręgi czterech, pięciu i sześciu wokół kręgów trzech, dwóch i jednej.
-
-Source 13d2d8a
-Źródło 13d2d8a
 
 @One law for every projection of an independent transversal
 Jeden rozkład dla wszystkich rzutów transwersali niezależnej
@@ -1932,18 +1890,6 @@ Osiem punktów. Linia łączy cztery z nich i stale się wznosi.
 The permutation 3 1 4 6 2 5 8 7 as points. Its longest increasing subsequences have four entries. One of the ten is marked.
 Permutacja 3 1 4 6 2 5 8 7 jako punkty. Jej najdłuższe podciągi rosnące mają cztery wyrazy. Zaznaczono jeden z dziesięciu.
 
-Four questions about random words and permutations. How much do the numbers of squares and cubes in a random word vary? In how many words does no pair of neighbouring letters occur twice? How many longest increasing subsequences does a random permutation have? And is the number of alternating sets that it keeps alternating even as often as odd?
-Cztery pytania o losowe słowa i permutacje. Jak bardzo wahają się liczby kwadratów i sześcianów w losowym słowie? W ilu słowach żadna para sąsiednich liter nie występuje dwa razy? Ile najdłuższych podciągów rosnących ma losowa permutacja? I czy liczba zbiorów naprzemiennych, które po jej zastosowaniu pozostają naprzemienne, jest tak samo często parzysta jak nieparzysta?
-
-For the first two questions the paper gives exact formulas and limits. Almost every permutation of n numbers has at least e<sup>c√n</sup> longest increasing subsequences, with a constant c &gt; 0. The answer to the last question is no: the number is odd with probability close to 0.58.
-Na dwa pierwsze pytania praca podaje dokładne wzory i granice. Prawie każda permutacja n liczb ma co najmniej e<sup>c√n</sup> najdłuższych podciągów rosnących, ze stałą c &gt; 0. Odpowiedź na ostatnie pytanie brzmi: nie. Ta liczba jest nieparzysta z prawdopodobieństwem bliskim 0,58.
-
-<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> one numerical bound, in integer arithmetic.
-<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> jedno oszacowanie liczbowe, w arytmetyce całkowitej.
-
-Source 3b209cf
-Źródło 3b209cf
-
 @Orders from ballots, polynomials and a shuffle
 Porządki z głosowań, wielomianów i tasowania
 
@@ -2201,3 +2147,42 @@ W grafie dwudzielnym, w którym każdy wierzchołek ma d ≥ 3 krawędzi, można
 
 Source 06e5691
 Źródło 06e5691
+
+@An inequality for deleting one row
+Nierówność dla układów bez jednego wiersza
+
+Take n groups of 2d items in which every item clashes with at most d items of other groups. Choose one item from each group without a clash. It is conjectured that there are always at least 2dⁿ ways. Leave out one group, count again, and divide by dⁿ⁻¹. We conjecture that the reciprocals of these n numbers have sum at most 1. For all systems, also with weights, this would give more than dⁿ ways. We prove it for at most seven groups, and for any number of groups if the groups that clash with each other form trees, or graphs with at most one cycle in each component.
+Mamy n grup po 2d elementów, a każdy element jest w konflikcie z co najwyżej d elementami innych grup. Z każdej grupy wybieramy po jednym elemencie, bez konfliktów. Według hipotezy można to zrobić zawsze na co najmniej 2dⁿ sposobów. Pomińmy jedną grupę, policzmy wybory jeszcze raz i podzielmy przez dⁿ⁻¹. Stawiamy hipotezę, że suma odwrotności tych n liczb nie przekracza 1. Gdyby zachodziło to dla wszystkich układów, także z wagami, sposobów byłoby zawsze więcej niż dⁿ. Dowodzimy tego dla co najwyżej siedmiu grup, a dla dowolnej ich liczby wtedy, gdy grupy będące ze sobą w konflikcie tworzą drzewa albo grafy z co najwyżej jednym cyklem w każdej składowej.
+
+The inequality also holds if any two of the n ≥ 3 groups have at most 4d²/(n − 1)² clashes, and for all long subdivisions of a multigraph with enough edges. For up to seven groups we know all possible values in the case of equality. For graphs with at most one cycle in each component we know all systems in which it occurs, apart from items of weight zero.
+Nierówność zachodzi też wtedy, gdy między każdymi dwiema z n ≥ 3 grup jest co najwyżej 4d²/(n − 1)² konfliktów, oraz dla wszystkich długich podpodziałów multigrafu o dostatecznie wielu krawędziach. Dla co najwyżej siedmiu grup znamy wszystkie możliwe wartości w przypadku równości. Dla grafów z co najwyżej jednym cyklem w każdej składowej znamy wszystkie układy, w których ona zachodzi, z wyjątkiem elementów o wadze zero.
+
+A second inequality, with the count for all groups, would together with the first give 2dⁿ. Both are open in general. The earlier paper and the supplements below number them the other way round: there the inequality of this paper is the second one.
+Druga nierówność, w której występuje liczba wyborów ze wszystkich grup, razem z pierwszą dałaby 2dⁿ. Obie są w ogólności otwarte. Wcześniejsza praca i poniższe dodatki numerują je odwrotnie: nierówność z tej pracy jest tam druga.
+
+<b>Lean:</b> at most seven groups, trees, groups that clash with at most two others, at most 4d²/(n − 1)² clashes between any two of n ≥ 3 groups, and what follows from the inequalities. <b>Written proofs, not in Lean:</b> with exact computations, at most one cycle per component including the equality cases, and the values with equality for seven groups in general; without them, subdivisions that satisfy the conditions of Theorem 1.3(d), and the bounds for cacti in Theorem 1.5.
+<b>Lean:</b> co najwyżej siedem grup, drzewa, grupy w konflikcie z co najwyżej dwiema innymi, co najwyżej 4d²/(n − 1)² konfliktów między każdymi dwiema z n ≥ 3 grup oraz wnioski z obu nierówności. <b>Dowody na piśmie, nie w Leanie:</b> z dokładnymi obliczeniami co najwyżej jeden cykl w każdej składowej wraz z przypadkami równości oraz wartości w przypadku równości dla siedmiu grup w ogólności; bez nich podpodziały spełniające warunki twierdzenia 1.3(d) oraz oszacowania dla kaktusów z twierdzenia 1.5.
+
+Source bee3e1a
+Źródło bee3e1a
+
+Lean for seven groups
+Lean dla siedmiu grup
+
+Certificates for six to eight groups
+Certyfikaty dla sześciu do ośmiu grup
+
+<a>An inequality for deleting one row</a> now contains three papers: <a>Two inequalities for counting independent transversals</a>, <a>Deleting one of seven rows</a> and <a>Deleting a row of a cactus or of a long subdivision</a>.
+<a>Nierówność dla układów bez jednego wiersza</a> obejmuje teraz trzy prace: <a>Dwie nierówności do zliczania transwersal niezależnych</a>, <a>Usunięcie jednego z siedmiu wierszy</a> i <a>Usunięcie wiersza w kaktusie lub w długim podziale grafu</a>.
+
+Five questions about random words and permutations. How much do the numbers of squares and cubes in a random word vary? In how many words does no pair of neighbouring letters occur twice? How many longest increasing subsequences does a random permutation have? Is the number of alternating sets that it keeps alternating even as often as odd? And how can one count the permutations that avoid the pattern 321 and keep the parity of every position?
+Pięć pytań o losowe słowa i permutacje. Jak bardzo wahają się liczby kwadratów i sześcianów w losowym słowie? W ilu słowach żadna para sąsiednich liter nie występuje dwa razy? Ile najdłuższych podciągów rosnących ma losowa permutacja? Czy liczba zbiorów naprzemiennych, które po jej zastosowaniu pozostają naprzemienne, jest tak samo często parzysta jak nieparzysta? I jak zliczać permutacje, które unikają wzorca 321 i zachowują parzystość każdej pozycji?
+
+For the first two questions the paper gives exact formulas and limits. Almost every permutation of n numbers has at least e<sup>c√n</sup> longest increasing subsequences, with a constant c &gt; 0. The answer to the fourth question is no: the number is odd with probability close to 0.58. The permutations of the last question are counted by a short recursion, which gives their numbers up to n = 44; the OEIS already links to a table up to n = 63. The growth rate of these numbers lies between 2.273 and 3.
+Na dwa pierwsze pytania praca podaje dokładne wzory i granice. Prawie każda permutacja n liczb ma co najmniej e<sup>c√n</sup> najdłuższych podciągów rosnących, ze stałą c &gt; 0. Odpowiedź na czwarte pytanie brzmi: nie. Ta liczba jest nieparzysta z prawdopodobieństwem bliskim 0,58. Permutacje z ostatniego pytania zlicza krótka rekurencja, która daje ich liczby do n = 44; encyklopedia OEIS odsyła już do tabeli do n = 63. Tempo wzrostu tych liczb leży między 2,273 a 3.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> two numerical bounds and one table, in integer arithmetic.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> dwa oszacowania liczbowe i jedna tabela, w arytmetyce całkowitej.
+
+Source b3168f2
+Źródło b3168f2

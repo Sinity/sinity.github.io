@@ -1,9 +1,4 @@
 {
-  "cacti": {
-    "level": "partial",
-    "sha256": "2ddafa6096f644730a5d84416ca7bc478aa536b68f69f616ea5b4d89c9f53bc4",
-    "source": "https://github.com/Sinity/independent-transversals/blob/c376a7b1d8713bb94736c58393ed1f796a9d732a/lean-two-inequalities/Chains.lean#L163"
-  },
   "fair-coins": {
     "level": "partial",
     "sha256": "d19bdad28c238fd8026ad2a82d3c5ae147a6fa1d58b5e79e4a55da65cc389e56",
@@ -189,5 +184,10 @@
     "level": "partial",
     "sha256": "4cdd60da38998a64522ad2c36254f522189b0f8c293ac35d0e30cb776398b60c",
     "source": "https://github.com/Sinity/determinantal-entropy/tree/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/lean"
+  },
+  "two-inequalities": {
+    "level": "partial",
+    "sha256": "99a6a0db108e7cbdcafe13e909fd9ceaaf704421939c6a5b345e520fb97f6b8c",
+    "source": "https://github.com/Sinity/independent-transversals/tree/bee3e1abf8a9935fcf7d8898eb102bbc0bcc9b4f/lean-two-inequalities"
   }
 }

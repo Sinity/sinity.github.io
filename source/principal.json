@@ -14,11 +14,6 @@
     "level": "main-proved",
     "evidence": "Lean: both main theorems with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. Computation: the sum for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position, in exact arithmetic and not in Lean. Written proofs, not in Lean: the examples and one more term that eight groups need."
   },
-  "cacti": {
-    "sha256": "2ddafa6096f644730a5d84416ca7bc478aa536b68f69f616ea5b4d89c9f53bc4",
-    "level": "component",
-    "evidence": "Lean checks the final sum for subdivisions given the partition, the deletion estimates and the budget bound. The proofs of those inputs and the cactus results are written. Computation covers finitely many cases for the first class. The inequality remains open for all cacti and for general systems."
-  },
   "johnson": {
     "sha256": "597051e17ce09dd933aa3d46cc539a2fbb5dfb6b7d852ff520ac845980e500ea",
     "level": "written",
@@ -225,9 +220,9 @@
     "evidence": "Lean: the count with 4.71 and the bound on agreements for every weight and every parameter (Theorem 1), and the bound for groups that are too small with a weaker constant. Written proofs, not in Lean: the numbers for single d, the class with the sharp bound, the consequences for colourings, matchings and random variables, and the limit of the method. Computation: the numerical steps and the examples use exact arithmetic. Open: 2dⁿ."
   },
   "random-words": {
-    "sha256": "78b09d3bdca4f73ee3748e537681b5318534b9013860c4b0181c92e0a678b919",
+    "sha256": "bdd5c486d7601c0fd61a82e1e69716f42ec1239346f0ed296f37d3d63596047e",
     "level": "written",
-    "evidence": "Written proofs, not in Lean: all theorems. Computation: one numerical bound, in integer arithmetic."
+    "evidence": "Written proofs, not in Lean: all theorems. Computation: two numerical bounds and one table, in integer arithmetic."
   },
   "making-orders": {
     "sha256": "8c2e24435ca940e140b5afcf068a58314f1c4902b76856225e92d16da4f2ba8d",
@@ -268,5 +263,10 @@
     "sha256": "1176e16ba6c68856f6b43b4a8485d5b70053d7af90003ed79bea762dd5dbb3f4",
     "level": "written",
     "evidence": "Written proofs, not in Lean: all theorems. Computation: Section 3 uses computations for the census, residue list and Coxeter rank. A note on Left to Solve found the failure of the displayed bound earlier, and it was then proved there in Lean. A graph with the cycle lengths 14, 14 and 30 also has an earlier Lean proof there."
+  },
+  "two-inequalities": {
+    "sha256": "99a6a0db108e7cbdcafe13e909fd9ceaaf704421939c6a5b345e520fb97f6b8c",
+    "level": "component",
+    "evidence": "Lean: at most seven groups, trees, groups that clash with at most two others, at most 4d²/(n − 1)² clashes between any two of n ≥ 3 groups, and what follows from the inequalities. Written proofs, not in Lean: with exact computations, at most one cycle per component including the equality cases, and the values with equality for seven groups in general; without them, subdivisions that satisfy the conditions of Theorem 1.3(d), and the bounds for cacti in Theorem 1.5."
   }
 }
