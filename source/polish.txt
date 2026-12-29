@@ -2186,3 +2186,51 @@ Na dwa pierwsze pytania praca podaje dokładne wzory i granice. Prawie każda pe
 
 Source b3168f2
 Źródło b3168f2
+
+@How many blocks can we make from the tesseract nets?
+Ile klocków można złożyć z siatek tesseraktu?
+
+Cubes in three colours, eight of each, joined to one angular solid.
+Sześciany w trzech kolorach, po osiem z każdego, połączone w jedną kanciastą bryłę.
+
+Three nets glued into one block. Each net has eight cubes. All 24 cubes have different heights, from 0 to 23.
+Trzy siatki sklejone w jeden klocek. Każda siatka ma osiem sześcianów. Wszystkie 24 sześciany mają różne wysokości, od 0 do 23.
+
+The boundary of a four-dimensional cube consists of eight ordinary cubes. Cut it open and unfold it into space, and you get a net. There are 261 different nets. Tomás Correia showed that one copy of each can be glued together to a solid whose shifted copies fill space. Can one divide the 261 nets into blocks, so that every selection of blocks still gives such a solid?
+Brzeg czterowymiarowego sześcianu składa się z ośmiu zwykłych sześcianów. Po rozcięciu i rozłożeniu w przestrzeni powstaje siatka. Różnych siatek jest 261. Tomás Correia pokazał, że po jednym egzemplarzu każdej z nich można skleić w bryłę, której przesunięte kopie wypełniają przestrzeń. Czy da się podzielić 261 siatek na klocki tak, by każdy wybór klocków nadal dawał taką bryłę?
+
+Yes, for example into 87 blocks of three nets. Give each small cube the height x + 2y + 4z. If the heights in every block are consecutive numbers, any blocks can be joined, in any order. Under this rule 138 blocks are possible and never more, even if other whole numbers replace 1, 2 and 4. The paper does not say how many blocks other rules allow.
+Tak, na przykład na 87 klocków po trzy siatki. Każdemu małemu sześcianowi przypiszmy wysokość x + 2y + 4z. Jeśli wysokości w każdym klocku są kolejnymi liczbami, można połączyć dowolne klocki w dowolnej kolejności. Przy tej regule da się uzyskać 138 klocków i nigdy więcej, nawet gdy zamiast 1, 2 i 4 weźmiemy inne liczby całkowite. Praca nie mówi, na ile klocków pozwalają inne reguły.
+
+A weaker rule looks only at the remainders of the heights. Then the largest number is 155, or 147 if a block may have at most two nets. Each of these blocks fills space on its own, but different blocks need not fit together.
+Słabsza reguła uwzględnia tylko reszty z dzielenia wysokości. Wtedy największa liczba klocków to 155, a gdy klocek może mieć najwyżej dwie siatki, 147. Każdy z tych klocków sam wypełnia przestrzeń, ale różne klocki nie muszą do siebie pasować.
+
+<b>Lean:</b> only the construction with 87 blocks, in integer coordinates, for every nonempty selection of blocks. <b>Written proofs, not in Lean:</b> all bounds, the list of the 261 nets, and the step from coordinates to solid cubes. <b>Computation:</b> the bounds and the list use exhaustive finite searches.
+<b>Lean:</b> tylko konstrukcja z 87 klockami, we współrzędnych całkowitych, dla każdego niepustego wyboru klocków. <b>Dowody na piśmie, nie w Leanie:</b> wszystkie oszacowania, lista 261 siatek i przejście od współrzędnych do brył. <b>Obliczenia:</b> oszacowania i lista korzystają z wyczerpujących skończonych przeszukiwań.
+
+Source 48ba69e
+Źródło 48ba69e
+
+@Skorokhod representations for exchangeable arrays
+Reprezentacje Skorochoda dla tablic wymiennych
+
+A grid of dark and white fields. Some fields are outlined, many near the top and few near the bottom.
+Siatka ciemnych i białych pól. Niektóre pola mają ramki, u góry jest ich dużo, a u dołu mało.
+
+Thirty random graphs (rows) and 24 possible edges (columns). Dark means that the edge is present. The outlined values are forced by random data at the vertices. This happens less and less often, but it never stops.
+Trzydzieści losowych grafów (wiersze) i 24 możliwe krawędzie (kolumny). Ciemne pole oznacza, że krawędź istnieje. Wartości w ramkach wymuszają losowe dane przypisane wierzchołkom. Dzieje się to coraz rzadziej, ale nigdy nie ustaje.
+
+A sequence of random graphs approaches a limit in the sense that small samples do. Can we put all of them and the limit on the same vertices, so that every edge finally agrees with the limit? Each graph together with the limit should be exchangeable: a relabelling of the vertices changes no probability. And what if the whole sequence together must have this symmetry?
+Ciąg losowych grafów zbliża się do granicy w tym sensie, że robią to małe próbki. Czy można umieścić wszystkie te grafy i granicę na tych samych wierzchołkach tak, by każda krawędź od pewnego miejsca zgadzała się z granicą? Każdy graf wraz z granicą ma być wymienny: zmiana etykiet wierzchołków nie zmienia żadnego prawdopodobieństwa. A co, jeśli taką symetrię musi mieć cały ciąg naraz?
+
+Small samples do not suffice for the first question. This was proved earlier in Lean on Left to Solve. The paper gives an exact test for each of the two questions, also for arrays of real numbers indexed by groups of k vertices. For graphs the answer to the first one is yes if, in addition, the entropy per edge converges to that of the limit. For larger groups the paper finds exactly the limits for which conditions of this kind always suffice.
+W pierwszym pytaniu małe próbki nie wystarczą. Udowodniono to wcześniej w Leanie w serwisie Left to Solve. Praca podaje dokładne kryterium dla każdego z obu pytań, także dla tablic liczb rzeczywistych indeksowanych grupami k wierzchołków. Dla grafów odpowiedź na pierwsze pytanie brzmi „tak”, jeśli dodatkowo entropia na krawędź zbiega do entropii granicy. Dla większych grup praca wyznacza dokładnie te granice, dla których warunki tego rodzaju zawsze wystarczają.
+
+The two answers can differ even if a fair coin decides every edge of the limit. In one example all edges can settle down in the first sense, but in the second sense every edge must appear and disappear again and again, forever.
+Odpowiedzi mogą się różnić nawet wtedy, gdy o każdej krawędzi granicy rozstrzyga rzut symetryczną monetą. W pewnym przykładzie wszystkie krawędzie mogą się ustabilizować w pierwszym sensie, ale w drugim każda krawędź musi bez końca pojawiać się i znikać.
+
+<b>Written proofs, not in Lean:</b> all results about graphs and arrays. Lean has checked only a finite version of the estimates in Lemma 10, for rational weights. The public folder does not contain this code.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie wyniki o grafach i tablicach. W Leanie sprawdzono tylko skończoną wersję oszacowań z lematu 10, dla wag wymiernych. Publiczny katalog nie zawiera tego kodu.
+
+Source a3cc055
+Źródło a3cc055

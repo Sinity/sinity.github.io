@@ -85,6 +85,18 @@ const catalogue = {
       "context": "Squares with sides 1, 2 and 3 tile a torus of area 14. Put the two small ones side by side on top of the large one and repeat this shape. In general three squares work exactly if two sides are equal or one side is the sum of the other two."
     },
     {
+      "slug": "tesseract-nets",
+      "title": "How many blocks can we make from the tesseract nets?",
+      "group": "squared",
+      "claim": "The boundary of a four-dimensional cube consists of eight ordinary cubes. Cut it open and unfold it into space, and you get a net. There are 261 different nets. Tomás Correia showed that one copy of each can be glued together to a solid whose shifted copies fill space. Can one divide the 261 nets into blocks, so that every selection of blocks still gives such a solid?",
+      "status": "<b>Lean:</b> only the construction with 87 blocks, in integer coordinates, for every nonempty selection of blocks. <b>Written proofs, not in Lean:</b> all bounds, the list of the 261 nets, and the step from coordinates to solid cubes. <b>Computation:</b> the bounds and the list use exhaustive finite searches.",
+      "source": "https://github.com/Sinity/tilings/tree/48ba69e1c46a12e060e4d16d215c9f7ec57a8fd3/papers/tesseract-nets/lean",
+      "lean": true,
+      "pdf": "../papers/tesseract-nets.pdf",
+      "record": "",
+      "context": "Compute the height of each small cube from its position. Two cubes with different heights can never lie in the same place, and one step to the right raises the height by&nbsp;1."
+    },
+    {
       "slug": "words-lists",
       "title": "Constant lists leave the fewest power-free words",
       "group": "words",
@@ -563,6 +575,18 @@ const catalogue = {
       "pdf": "../papers/two-copies.pdf",
       "record": "",
       "context": "Take a clock whose hand moves on by one hour in every step. Two such clocks can show different times, but the difference never changes. So the pair keeps a quantity forever, although a single clock keeps none except the constants. The theorem says that this is the only way: if one chain has a positive gap and the pair has none, then the states carry such a clock."
+    },
+    {
+      "slug": "exchangeable-arrays",
+      "title": "Skorokhod representations for exchangeable arrays",
+      "group": "entropy",
+      "claim": "A sequence of random graphs approaches a limit in the sense that small samples do. Can we put all of them and the limit on the same vertices, so that every edge finally agrees with the limit? Each graph together with the limit should be exchangeable: a relabelling of the vertices changes no probability. And what if the whole sequence together must have this symmetry?",
+      "status": "<b>Written proofs, not in Lean:</b> all results about graphs and arrays. Lean has checked only a finite version of the estimates in Lemma 10, for rational weights. The public folder does not contain this code.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/a3cc05594a41777d23addc871d5d94143cee4c78/exchangeable-arrays/exchangeable-arrays.tex",
+      "lean": false,
+      "pdf": "../papers/exchangeable-arrays.pdf",
+      "record": "",
+      "context": "Let a fair coin decide every edge of the limit. For the n-th random graph let dₙ be the smallest possible probability that a given edge differs from the limit, when this graph and the limit are exchangeable together. If dₙ tends to 0, all edges can settle down in the first sense."
     },
     {
       "slug": "extraction",

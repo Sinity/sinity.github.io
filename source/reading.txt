@@ -677,3 +677,29 @@ Now replace each chosen vertex by 5 new ones, joined in such a way that a cycle 
 Teraz zastąpmy każdy wybrany wierzchołek 5 nowymi, połączonymi tak, że cykl przechodzący przez stary wierzchołek musi przejść przez wszystkie 5. Oba cykle wydłużają się o 2 · 4 i mają po 13 wierzchołków, niezależnie od usuniętego skojarzenia. Dalsze rundy dają dłuższe cykle, na przykład dwa po 429 wierzchołków. To liczba Catalana.
 For the colourings take the graph with 3 vertices on each side and all 9 edges. One side can be split into 3 labelled covers in 6 ways, and the edges can be coloured with 3 colours in 12 ways. In larger graphs with the same number of edges at each vertex the ratio becomes exponentially small.
 W sprawie kolorowań weźmy graf z 3 wierzchołkami po każdej stronie i wszystkimi 9 krawędziami. Jedną stronę można podzielić na 3 oznaczone pokrycia na 6 sposobów, a krawędzie można pokolorować 3 kolorami na 12 sposobów. W większych grafach o tej samej liczbie krawędzi przy każdym wierzchołku iloraz staje się wykładniczo mały.
+
+tesseract-nets
+Stack by height
+Układanie według wysokości
+height = x + 2y + 4z
+wysokość = x + 2y + 4z
+Compute the height of each small cube from its position. Two cubes with different heights can never lie in the same place, and one step to the right raises the height by&nbsp;1.
+Wysokość każdego małego sześcianu obliczamy z jego położenia. Dwa sześciany o różnych wysokościach nigdy nie leżą w tym samym miejscu, a krok w prawo zwiększa wysokość o&nbsp;1.
+The block in the drawing has the heights from 0 to 23, each once. Take a second block of this kind and put its lowest cube directly to the right of the highest cube of the first. The second block then has the heights from 24 to 47. So nothing overlaps, and the two blocks share a square. Further blocks follow in the same way, in any order.
+Klocek na rysunku ma wysokości od 0 do 23, każdą raz. Weźmy drugi taki klocek i umieśćmy jego najniższy sześcian bezpośrednio na prawo od najwyższego sześcianu pierwszego. Drugi klocek ma wtedy wysokości od 24 do 47. Nic się więc nie nakłada, a oba klocki stykają się kwadratem. Kolejne klocki dokładamy tak samo, w dowolnej kolejności.
+With t blocks of three nets the solid has 24t cubes, and every remainder modulo 24t occurs exactly once among their heights. That is why its shifted copies fill space without gaps.
+Z t klocków po trzy siatki powstaje bryła z 24t sześcianów, a wśród ich wysokości każda reszta z dzielenia przez 24t występuje dokładnie raz. Dlatego jej przesunięte kopie wypełniają przestrzeń bez luk.
+A single net can be a block only if its own eight heights are consecutive. With x + 2y + 4z this is possible for just 21 of the 261 nets. The others need partners, and this is where the bound 138 begins.
+Pojedyncza siatka może być klockiem tylko wtedy, gdy jej osiem wysokości to kolejne liczby. Przy x + 2y + 4z jest to możliwe tylko dla 21 z 261 siatek. Pozostałe potrzebują partnerów i od tego zaczyna się oszacowanie 138.
+
+exchangeable-arrays
+No edge ever settles
+Żadna krawędź się nie ustala
+d₁ + d₂ + d₃ + … = ∞
+d₁ + d₂ + d₃ + … = ∞
+Let a fair coin decide every edge of the limit. For the n-th random graph let dₙ be the smallest possible probability that a given edge differs from the limit, when this graph and the limit are exchangeable together. If dₙ tends to 0, all edges can settle down in the first sense.
+Niech o każdej krawędzi granicy rozstrzyga rzut symetryczną monetą. Dla n-tego losowego grafu niech dₙ oznacza najmniejsze możliwe prawdopodobieństwo, że dana krawędź różni się od granicy, gdy ten graf i granica są razem wymienne. Jeśli dₙ dąży do 0, wszystkie krawędzie mogą się ustabilizować w pierwszym sensie.
+In the construction every vertex has, for each graph, a table of random bits and a random index. If the index of one vertex points to a one in the table of another, the edge between them gets a fixed value. From graph to graph the tables double in length. Whatever the dependence between the graphs, the events that force an edge are then only weakly correlated.
+W tej konstrukcji każdy wierzchołek ma dla każdego grafu tablicę losowych bitów i losowy indeks. Jeśli indeks jednego wierzchołka wskazuje jedynkę w tablicy drugiego, krawędź między nimi dostaje ustaloną wartość. Z grafu na graf tablice stają się dwa razy dłuższe. Bez względu na zależność między grafami zdarzenia, które wymuszają krawędź, są wtedy tylko słabo skorelowane.
+If the sum of all dₙ is infinite, every edge is forced again and again, sometimes to be present and sometimes to be absent. No arrangement with the second symmetry avoids this. If the sum is finite, all edges can settle down. But the numbers dₙ alone do not decide: other random graphs with the same dₙ settle down even if the sum is infinite.
+Jeśli suma wszystkich dₙ jest nieskończona, każda krawędź jest wymuszana wciąż na nowo, raz jako obecna, a raz jako nieobecna. Nie uniknie tego żaden układ z drugą symetrią. Jeśli suma jest skończona, wszystkie krawędzie mogą się ustabilizować. Same liczby dₙ jednak nie rozstrzygają: inne losowe grafy o tych samych dₙ mogą się ustabilizować nawet przy nieskończonej sumie.

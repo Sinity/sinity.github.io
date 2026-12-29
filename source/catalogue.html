@@ -138,6 +138,7 @@
       <li><a href="#odd-squares"><span class="plate sea"><img src="../figures/three-odd-tiles.svg" alt=""></span><span>Odd squares among the even ones</span></a><span class="pdf"><a href="papers/odd-squares.pdf" aria-label="PDF: Odd squares among the even ones">PDF</a></span></li>
       <li><a href="#odd-tiles"><span class="plate oxblood"><img src="../figures/odd-tiles.svg" alt=""></span><span>Odd tiles and the gcd of a perfect squared square</span></a><span class="pdf"><a href="papers/tile-gcd.pdf" aria-label="PDF: Odd tiles and the gcd of a perfect squared square">PDF</a></span></li>
       <li><a href="#squares-and-detours"><span class="plate sea"><img src="../figures/few-squares.svg" alt=""></span><span>Tiling a torus with few squares, and long detours in the minimum spanning tree</span></a><span class="pdf"><a href="papers/squares-and-detours.pdf" aria-label="PDF: Tiling a torus with few squares, and long detours in the minimum spanning tree">PDF</a></span></li>
+      <li><a href="#tesseract-nets"><span class="plate sea"><img src="../figures/net-block.svg" alt=""></span><span>How many blocks can we make from the tesseract nets?</span></a><span class="pdf"><a href="papers/tesseract-nets.pdf" aria-label="PDF: How many blocks can we make from the tesseract nets?">PDF</a></span></li>
       <li><a href="#words-lists"><span class="plate ochre"><img src="../figures/words-three.svg" alt=""></span><span>Constant lists leave the fewest power-free words</span></a><span class="pdf"><a href="papers/lists.pdf" aria-label="PDF: Constant lists leave the fewest power-free words">PDF</a></span></li>
       <li><a href="#edits"><span class="plate ochre"><img src="../figures/words-deletions.svg" alt=""></span><span>Deleting and restoring letters in square-free words</span></a><span class="pdf"><a href="papers/edits.pdf" aria-label="PDF: Deleting and restoring letters in square-free words">PDF</a></span></li>
       <li><a href="#races"><span class="plate ochre"><img src="../figures/best-reply.svg" alt=""></span><span>Races between order patterns</span></a><span class="pdf"><a href="papers/races.pdf" aria-label="PDF: Races between order patterns">PDF</a></span></li>
@@ -178,6 +179,7 @@
       <li><a href="#one-dependent-memory"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>How much memory does a one-dependent sequence need?</span></a><span class="pdf"><a href="papers/one-dependent-memory.pdf" aria-label="PDF: How much memory does a one-dependent sequence need?">PDF</a></span></li>
       <li><a href="#markov-and-ruin"><span class="plate ochre"><img src="../figures/ruin.svg" alt=""></span><span>Merged Markov chains, a Markov-like system, moving averages and ruin</span></a><span class="pdf"><a href="papers/markov-and-ruin.pdf" aria-label="PDF: Merged Markov chains, a Markov-like system, moving averages and ruin">PDF</a></span></li>
       <li><a href="#two-copies"><span class="plate sea"><img src="../figures/pair-clocks.svg" alt=""></span><span>Two independent copies of a Markov chain: right spectral gaps and point-start variance</span></a><span class="pdf"><a href="papers/two-copies.pdf" aria-label="PDF: Two independent copies of a Markov chain: right spectral gaps and point-start variance">PDF</a></span></li>
+      <li><a href="#exchangeable-arrays"><span class="plate ochre"><img src="../figures/flags.svg" alt=""></span><span>Skorokhod representations for exchangeable arrays</span></a><span class="pdf"><a href="papers/exchangeable-arrays.pdf" aria-label="PDF: Skorokhod representations for exchangeable arrays">PDF</a></span></li>
       <li><a href="#extraction"><span class="plate sea"><img src="../figures/extraction.svg" alt=""></span><span>Which order statistics preserve a determinantal law?</span></a><span class="pdf"><a href="papers/extraction.pdf" aria-label="PDF: Which order statistics preserve a determinantal law?">PDF</a></span></li>
       <li><a href="#pool"><span class="plate sky"><img src="../figures/pool.svg" alt=""></span><span>One discrete draw for a continuous determinantal process</span></a><span class="pdf"><a href="papers/pool.pdf" aria-label="PDF: One discrete draw for a continuous determinantal process">PDF</a></span></li>
       <li><a href="#hard-core"><span class="plate sky"><img src="../figures/density.svg" alt=""></span><span>How dense can a finitely dependent hard-core process be?</span></a><span class="pdf"><a href="papers/hard-core.pdf" aria-label="PDF: How dense can a finitely dependent hard-core process be?">PDF</a></span></li>
@@ -386,6 +388,23 @@
           <a href="papers/squares-and-detours.pdf" aria-label="Paper (PDF): Tiling a torus with few squares, and long detours in the minimum spanning tree">Paper (PDF)</a>
           <a href="https://github.com/Sinity/tilings/blob/58f992a616a0723232759525e808c9b2dfccf4c9/papers/squares-and-detours/squares-and-detours.tex" aria-label="Source 58f992a: Tiling a torus with few squares, and long detours in the minimum spanning tree">Source 58f992a</a>
           <a href="https://github.com/Sinity/tilings/tree/58f992a616a0723232759525e808c9b2dfccf4c9/papers/squares-and-detours/programs" aria-label="Exact checks: Tiling a torus with few squares, and long detours in the minimum spanning tree">Exact checks</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="tesseract-nets">
+      <figure><div class="plate sea"><img src="../figures/net-block.svg" alt="Cubes in three colours, eight of each, joined to one angular solid."></div><figcaption>Three nets glued into one block. Each net has eight cubes. All 24 cubes have different heights, from 0 to 23.</figcaption></figure>
+      <div>
+        <h3>How many blocks can we make from the tesseract nets?</h3>
+        <p class="claim">The boundary of a four-dimensional cube consists of eight ordinary cubes. Cut it open and unfold it into space, and you get a net. There are 261 different nets. Tomás Correia showed that one copy of each can be glued together to a solid whose shifted copies fill space. Can one divide the 261 nets into blocks, so that every selection of blocks still gives such a solid?</p>
+        <p class="more">Yes, for example into 87 blocks of three nets. Give each small cube the height x + 2y + 4z. If the heights in every block are consecutive numbers, any blocks can be joined, in any order. Under this rule 138 blocks are possible and never more, even if other whole numbers replace 1, 2 and 4. The paper does not say how many blocks other rules allow.</p>
+        <p class="more">A weaker rule looks only at the remainders of the heights. Then the largest number is 155, or 147 if a block may have at most two nets. Each of these blocks fills space on its own, but different blocks need not fit together.</p>
+        <p class="status"><b>Lean:</b> only the construction with 87 blocks, in integer coordinates, for every nonempty selection of blocks. <b>Written proofs, not in Lean:</b> all bounds, the list of the 261 nets, and the step from coordinates to solid cubes. <b>Computation:</b> the bounds and the list use exhaustive finite searches.</p>
+        <p class="links">
+          <a href="papers/tesseract-nets.pdf" aria-label="Paper (PDF): How many blocks can we make from the tesseract nets?">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/48ba69e1c46a12e060e4d16d215c9f7ec57a8fd3/papers/tesseract-nets/tesseract-nets.tex" aria-label="Source 48ba69e: How many blocks can we make from the tesseract nets?">Source 48ba69e</a>
+          <a href="https://github.com/Sinity/tilings/tree/48ba69e1c46a12e060e4d16d215c9f7ec57a8fd3/papers/tesseract-nets/lean" aria-label="Lean code: How many blocks can we make from the tesseract nets?">Lean code</a>
+          <a href="https://github.com/Sinity/tilings/blob/48ba69e1c46a12e060e4d16d215c9f7ec57a8fd3/papers/tesseract-nets/verify.py" aria-label="Exact checks: How many blocks can we make from the tesseract nets?">Exact checks</a>
         </p>
       </div>
     </article>
@@ -1106,6 +1125,21 @@
           <a href="https://github.com/Sinity/determinantal-entropy/blob/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/two-copies.tex" aria-label="Source 7de2e55: Two independent copies of a Markov chain: right spectral gaps and point-start variance">Source 7de2e55</a>
           <a href="https://github.com/Sinity/determinantal-entropy/tree/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/lean" aria-label="Lean code: Two independent copies of a Markov chain: right spectral gaps and point-start variance">Lean code</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/check.py" aria-label="Exact checks: Two independent copies of a Markov chain: right spectral gaps and point-start variance">Exact checks</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="exchangeable-arrays">
+      <figure><div class="plate ochre"><img src="../figures/flags.svg" alt="A grid of dark and white fields. Some fields are outlined, many near the top and few near the bottom."></div><figcaption>Thirty random graphs (rows) and 24 possible edges (columns). Dark means that the edge is present. The outlined values are forced by random data at the vertices. This happens less and less often, but it never stops.</figcaption></figure>
+      <div>
+        <h3>Skorokhod representations for exchangeable arrays</h3>
+        <p class="claim">A sequence of random graphs approaches a limit in the sense that small samples do. Can we put all of them and the limit on the same vertices, so that every edge finally agrees with the limit? Each graph together with the limit should be exchangeable: a relabelling of the vertices changes no probability. And what if the whole sequence together must have this symmetry?</p>
+        <p class="more">Small samples do not suffice for the first question. This was proved earlier in Lean on Left to Solve. The paper gives an exact test for each of the two questions, also for arrays of real numbers indexed by groups of k vertices. For graphs the answer to the first one is yes if, in addition, the entropy per edge converges to that of the limit. For larger groups the paper finds exactly the limits for which conditions of this kind always suffice.</p>
+        <p class="more">The two answers can differ even if a fair coin decides every edge of the limit. In one example all edges can settle down in the first sense, but in the second sense every edge must appear and disappear again and again, forever.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all results about graphs and arrays. Lean has checked only a finite version of the estimates in Lemma 10, for rational weights. The public folder does not contain this code.</p>
+        <p class="links">
+          <a href="papers/exchangeable-arrays.pdf" aria-label="Paper (PDF): Skorokhod representations for exchangeable arrays">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/a3cc05594a41777d23addc871d5d94143cee4c78/exchangeable-arrays/exchangeable-arrays.tex" aria-label="Source a3cc055: Skorokhod representations for exchangeable arrays">Source a3cc055</a>
         </p>
       </div>
     </article>

@@ -1154,6 +1154,49 @@ def equal_cycles():
     out += [line(*at(a), *at(b), "k" if a in one else "n", 6) for a, b in left]
     save("equal-cycles", OXBLOOD, -118, -118, 236, 236, out + [dot(*at(v), 11 if v in I else 7, "c" if v in I else "b") for v in V])
 
+def net_block():
+    """Three nets of the tesseract, the first three lines of nets.txt in the paper. Their 24 cubes have the heights 0 to 23 under x + 2y + 4z."""
+    nets = [[tuple(map(int, c.split(","))) for c in l.split()] for l in (
+        "-2,0,1 -1,0,1 -1,1,1 0,-1,2 0,0,0 0,0,1 0,0,2 1,0,0", "0,1,2 1,0,2 1,1,1 1,1,2 1,1,3 1,1,4 1,2,2 2,1,2", "-1,1,4 -1,1,5 0,0,4 0,1,3 0,1,4 0,2,4 0,3,4 1,3,4")]
+    own = {c: i for i, n in enumerate(nets) for c in n}; assert len(own) == 24 and sorted(x + 2 * y + 4 * z for x, y, z in own) == list(range(24))
+    def joined(cells):
+        seen, todo = set(), [min(cells)]
+        while todo:
+            c = todo.pop()
+            if c in cells and c not in seen: seen.add(c); todo += [tuple(v + s * (i == j) for j, v in enumerate(c)) for i in range(3) for s in (1, -1)]
+        return seen == set(cells)
+    assert joined(own) and all(joined(set(n)) for n in nets)
+    own = {(z, -y, x): i for (x, y, z), i in own.items()}  # turned, so that every net shows at least ten faces
+    k = 21; at = lambda x, y, z: ((x - y) * k * math.cos(math.pi / 6), (x + y) * k / 2 - z * k)
+    tone = (("#f7fbfa", "#c3dcd6", "#8fc9bd"), ("#f3d58a", "#d9b55c", "#b98f35"), ("#eab0a0", "#cf8574", "#a9584c")); faces = []
+    for c in sorted(own, key=lambda c: (sum(c), c)):
+        x, y, z = c
+        for m, (step, corners) in enumerate((((0, 0, 1), ((0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1))), ((0, 1, 0), ((0, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1))), ((1, 0, 0), ((1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1))))):
+            if (x + step[0], y + step[1], z + step[2]) not in own: faces.append((tone[own[c]][m], [at(x + u, y + v, z + w) for u, v, w in corners]))
+    xs = [p[0] for _, q in faces for p in q]; ys = [p[1] for _, q in faces for p in q]; dx, dy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    assert max(max(xs) - min(xs), max(ys) - min(ys)) < 216
+    save("net-block", SEA, -118, -118, 236, 236, [f'<path class="s" fill="{t}" d="M{"L".join(f"{f(x - dx)} {f(y - dy)}" for x, y in q)}Z" stroke-width="1.6" stroke-linejoin="round"/>' for t, q in faces])
+
+def flags():
+    """A run of the construction of Theorem 9 for graphs, with 24 disjoint pairs of vertices (columns), the levels 3 to 32 (rows) and d = 1/m.
+    Dark and white are the two bits. Outlined entries are forced by a flag, and every block of levels with total d at least 1 forces the other bit.
+    The other entries compare one uniform number per pair, the same at all levels, with the probability u of the paper."""
+    R = random.Random(9); n, T, E = 24, 30, 24; k = 7.2
+    P = [(2 * i, 2 * i + 1) for i in range(E)]; V = 2 * E; U = [R.random() for _ in P]
+    level, c, mass, rows = 0, 0, 0, []
+    for m in range(3, 3 + T):
+        d = 1 / m; t = 1 - math.sqrt(1 - d); J = [R.randrange(2 ** m) for _ in range(V)]; bits = {}
+        flag = lambda i, j: bits.setdefault((i, J[j]), R.random() < t)
+        u = (.5 - c * d) / (1 - d); assert 0 <= u <= 1
+        marks = [flag(i, j) | flag(j, i) for i, j in P]; rows.append([(c if h else int(x < u), h) for h, x in zip(marks, U)])
+        mass += d
+        if mass >= 1: c, mass = 1 - c, 0
+    hits = [[r[e] for r in rows] for e in range(E)]
+    out = [f'<rect class="{"a" if b else "c"}" x="{f(-104 + e * 8.7)}" y="{f(-105 + i * 7)}" width="7.3" height="5.6"/>' for i, r in enumerate(rows) for e, (b, h) in enumerate(r)]
+    out += [f'<rect class="r" x="{f(-105.1 + e * 8.7)}" y="{f(-106.1 + i * 7)}" width="9.5" height="7.8" stroke-width="2.2"/>' for i, r in enumerate(rows) for e, (b, h) in enumerate(r) if h]
+    assert sum(h for r in rows for _, h in r) == 60 and all(any(h for _, h in q) for q in hits)
+    save("flags", OCHRE, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1193,7 +1236,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

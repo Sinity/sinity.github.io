@@ -189,5 +189,10 @@
     "level": "partial",
     "sha256": "99a6a0db108e7cbdcafe13e909fd9ceaaf704421939c6a5b345e520fb97f6b8c",
     "source": "https://github.com/Sinity/independent-transversals/tree/bee3e1abf8a9935fcf7d8898eb102bbc0bcc9b4f/lean-two-inequalities"
+  },
+  "tesseract-nets": {
+    "level": "partial",
+    "sha256": "658c0c578fcd7c8f880f4a9b2e87bed1c648e7e23f445cd6910c65487aabb9fe",
+    "source": "https://github.com/Sinity/tilings/tree/48ba69e1c46a12e060e4d16d215c9f7ec57a8fd3/papers/tesseract-nets/lean"
   }
 }
