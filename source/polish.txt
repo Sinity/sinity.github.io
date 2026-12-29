@@ -127,8 +127,8 @@ Dziesięć rzeczy, które chcielibyśmy wiedzieć
 Are there always at least 2<i>d</i><sup><i>n</i></sup> choices without clashes?
 Czy wyborów bez konfliktów jest zawsze co najmniej 2<i>d</i><sup><i>n</i></sup>?
 
-Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to seven groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/4.71)<sup><i>n</i></sup>, checked in Lean.
-Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Tę hipotezę postawili w równoważnej postaci Buys, Kang i Ozeki, a dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej siedmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/4,71)<sup><i>n</i></sup>, sprawdzone w Leanie.
+Take <i>n</i> groups of 2<i>d</i> items in which every item clashes with at most <i>d</i> others. Buys, Kang and Ozeki conjectured this in an equivalent form, and Cames van Batenburg, Haxell, Kang and Wdowinski in this one. It is proved for up to eight groups, for <i>d</i> up to 2, and for many patterns of clashes. In general we have (<i>d</i>/4.71)<sup><i>n</i></sup>, checked in Lean.
+Mamy <i>n</i> grup po 2<i>d</i> elementów i każdy element jest w konflikcie z najwyżej <i>d</i> innymi. Tę hipotezę postawili w równoważnej postaci Buys, Kang i Ozeki, a dokładnie tak sformułowali ją Cames van Batenburg, Haxell, Kang i Wdowinski. Jest udowodniona dla co najwyżej ośmiu grup, dla <i>d</i> nie większego niż 2 i dla wielu układów konfliktów. W ogólności mamy (<i>d</i>/4,71)<sup><i>n</i></sup>, sprawdzone w Leanie.
 
 How many triangle sides must be repeated?
 Ile boków trójkątów musi się powtarzać?
@@ -267,8 +267,8 @@ Z każdej z kilku grup wybieramy po jednym elemencie tak, żeby żadne dwa wybra
 @Counting independent transversals at twice the maximum degree
 Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia
 
-@Counting independent transversals: maximum degree two, or at most seven rows
-Zliczanie transwersal niezależnych: maksymalny stopień dwa albo co najwyżej siedem wierszy
+@Counting independent transversals: maximum degree two, or at most eight rows
+Zliczanie transwersal niezależnych: maksymalny stopień dwa albo co najwyżej osiem wierszy
 
 Six groups of four items in a ring. Facing halves of neighbouring groups clash completely.
 Sześć grup po cztery elementy ustawionych w krąg. Zwrócone ku sobie połowy sąsiednich grup są w pełnym konflikcie.
@@ -1941,8 +1941,8 @@ Trzy grupy po cztery kropki. Linie łączą czerwoną kropkę z jedną kropką w
 The red item lies in only 3 choices without a clash, although 2² = 4 would be its fair share.
 Czerwony element należy tylko do 3 wyborów bez konfliktów, choć przypadałyby na niego 2² = 4.
 
-Take n groups of 2d items in which every item clashes with at most d others. Are there always at least 2dⁿ ways to choose one item from each group without a clash? This is open. The paper proves it for many kinds of arrangements and lists all kinds for which we know a proof.
-Mamy n grup po 2d elementów i każdy element jest w konflikcie z najwyżej d innymi. Czy z grup zawsze można wybrać po jednym elemencie bez konfliktów na co najmniej 2dⁿ sposobów? To pytanie jest otwarte. Praca dowodzi tego dla wielu rodzajów układów i wymienia wszystkie rodzaje, dla których znamy dowód.
+Take n groups of 2d items in which every item clashes with at most d others. Are there always at least 2dⁿ ways to choose one item from each group without a clash? This is open. The paper proves it for many kinds of arrangements and lists the kinds that had a proof when its version 14 was written. Eight groups were settled later.
+Mamy n grup po 2d elementów i każdy element jest w konflikcie z najwyżej d innymi. Czy z grup zawsze można wybrać po jednym elemencie bez konfliktów na co najmniej 2dⁿ sposobów? To pytanie jest otwarte. Praca dowodzi tego dla wielu rodzajów układów i wymienia rodzaje, które miały dowód w chwili powstania jej wersji 14. Osiem grup rozstrzygnięto później.
 
 One kind: for a given group, take from every other group the largest number of items of the given group that one item there clashes with, and add these numbers up. If the sum is at most 1.47d for every group, there are at least 2dⁿ choices. In the ring it is 2d. Another kind: all clashes lie inside n pieces of 2d items, which may be spread over the groups in any way, and in each piece one can add clashes until every item clashes with exactly d others of its piece. One group may also be arbitrary if the others form a tree or separate threes.
 Jeden z rodzajów: dla danej grupy bierzemy z każdej innej grupy największą liczbę elementów danej grupy, z którymi jeden jej element jest w konflikcie, i dodajemy te liczby. Jeśli suma dla każdej grupy wynosi najwyżej 1,47d, to wyborów jest co najmniej 2dⁿ. W kręgu jest równa 2d. Inny rodzaj: wszystkie konflikty leżą wewnątrz n części po 2d elementów, dowolnie rozłożonych między grupami, a w każdej części można dodać konflikty tak, by każdy element był w konflikcie z dokładnie d innymi elementami swojej części. Jedna grupa może też być dowolna, jeśli pozostałe tworzą drzewo albo osobne trójki.
@@ -1959,17 +1959,17 @@ Hipoteza (arXiv)
 Lin and Mudrock
 Lin i Mudrock
 
-Take n groups of 2d items in which every item clashes with at most d others. If d = 2, or if there are four, five, six or seven groups, there are at least 2dⁿ choices without clashes. With three or more groups, only the ring has so few.
-Mamy n grup po 2d elementów i każdy element jest w konflikcie z najwyżej d innymi. Jeśli d = 2 albo jeśli grup jest cztery, pięć, sześć lub siedem, to wyborów bez konfliktów jest co najmniej 2dⁿ. Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring).
+Take n groups of 2d items in which every item clashes with at most d others. If d = 2, or if there are four, five, six, seven or eight groups, there are at least 2dⁿ choices without clashes. With three or more groups, only the ring has so few.
+Mamy n grup po 2d elementów i każdy element jest w konflikcie z najwyżej d innymi. Jeśli d = 2 albo jeśli grup jest cztery, pięć, sześć, siedem lub osiem, to wyborów bez konfliktów jest co najmniej 2dⁿ. Przy co najmniej trzech grupach tak mało ma ich tylko krąg (ring).
 
 If d = 2, all other arrangements of three or more groups have more by a factor of at least 1 + 1/2¹³. For four groups a second term in the bound grows when items have clashes in two different groups. For four and five groups BeiningWu had proved the bound before, and science-prince that only the ring reaches it.
 Jeśli d = 2, to każdy inny układ co najmniej trzech grup ma ich więcej, co najmniej 1 + 1/2¹³ razy tyle. Dla czterech grup drugi składnik oszacowania rośnie, gdy elementy mają konflikty w dwóch różnych grupach. Dla czterech i pięciu grup udowodnione już wcześniej było i oszacowanie (BeiningWu), i to, że osiąga je tylko krąg (science-prince).
 
-For four to seven groups the proof writes the difference as a sum of terms that cannot be negative. For eight groups the question is open. A sum of the same kind then needs terms with correction factors in at least three groups, and we found one that works if all items with clashes in two or more other groups lie in a single group, or in two groups in a certain special position.
-Dla czterech do siedmiu grup dowód zapisuje różnicę jako sumę składników, które nie mogą być ujemne. Dla ośmiu grup pytanie jest otwarte. Taka suma wymaga wtedy składników z czynnikami poprawkowymi w co najmniej trzech grupach. Znaleźliśmy sumę, która działa, gdy wszystkie elementy z konfliktami w co najmniej dwóch innych grupach leżą w jednej grupie albo w dwóch grupach w pewnym szczególnym położeniu.
+For four to eight groups the proof writes the difference as a sum of terms that cannot be negative. For eight groups some of the terms need correction factors in at least three groups. A computer search found such a sum, and a separate program checks it exactly, in whole numbers. The first open case is nine groups with d = 3.
+Dla czterech do ośmiu grup dowód zapisuje różnicę jako sumę składników, które nie mogą być ujemne. Dla ośmiu grup część składników wymaga czynników poprawkowych w co najmniej trzech grupach. Taką sumę znaleziono komputerowo, a osobny program sprawdza ją dokładnie, na liczbach całkowitych. Pierwszy przypadek otwarty to dziewięć grup i d = 3.
 
-<b>Lean:</b> both main theorems with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. <b>Computation:</b> the sum for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position, in exact arithmetic and not in Lean. <b>Written proofs, not in Lean:</b> the examples and one more term that eight groups need.
-<b>Lean:</b> oba główne twierdzenia wraz z przypadkiem równości, odstęp dla d = 2, drugi składnik dla czterech grup oraz to, że osiem grup wymaga trzech zaznaczonych wierszy. <b>Obliczenia:</b> suma dla ośmiu grup, gdy wszystkie elementy z konfliktami w co najmniej dwóch innych grupach leżą w jednej grupie albo w dwóch w szczególnym położeniu, w arytmetyce dokładnej i nie w Leanie. <b>Dowody na piśmie, nie w Leanie:</b> przykłady i jeszcze jeden składnik potrzebny przy ośmiu grupach.
+<b>Lean:</b> d = 2 and four to seven groups with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. <b>Written proofs, not in Lean:</b> eight groups with the case of equality, using an exact computer check, the examples, and one more term that eight groups need. <b>Computation:</b> a stronger bound for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position.
+<b>Lean:</b> d = 2 oraz cztery do siedmiu grup wraz z przypadkiem równości, odstęp dla d = 2, drugi składnik dla czterech grup oraz to, że osiem grup wymaga trzech zaznaczonych wierszy. <b>Dowody na piśmie, nie w Leanie:</b> osiem grup wraz z przypadkiem równości, z dokładnym sprawdzeniem komputerowym, przykłady oraz jeszcze jeden składnik, którego wymaga osiem grup. <b>Obliczenia:</b> mocniejsze oszacowanie dla ośmiu grup, gdy wszystkie elementy z konfliktami w co najmniej dwóch innych grupach leżą w jednej grupie albo w dwóch w szczególnym położeniu.
 
 Lean for d = 2
 Lean dla d = 2
@@ -2004,8 +2004,8 @@ W najmniejszym kontrprzykładzie do wersji ważonej każdy podział grup na dwie
 Lean for strong and weak links
 Lean dla mocnych i słabych więzów
 
-Versions 1–3 covered <a>up to seven rows</a>. Version 4 added <a>maximum degree two</a>. <a>Version 5</a> has a table of the old theorem numbers. Version 6, the <a>combined paper</a>, also contains <a>Four rows: stability of the ring</a> and <a>Eight rows need three marked rows</a>.
-Wersje 1–3 dotyczyły <a>co najwyżej siedmiu wierszy</a>. Wersja 4 dodała <a>maksymalny stopień dwa</a>. <a>Wersja 5</a> zawiera tabelę dawnych numerów twierdzeń. Wersja 6, czyli <a>wspólna praca</a>, obejmuje też prace <a>Cztery wiersze: stabilność kręgu</a> i <a>Osiem wierszy wymaga trzech zaznaczonych</a>.
+Versions 1–3 covered <a>up to seven rows</a>. Version 4 added <a>maximum degree two</a>. <a>Version 5</a> has a table of the old theorem numbers. <a>Version 6</a> also contains <a>Four rows: stability of the ring</a> and <a>Eight rows need three marked rows</a>. <a>Version 7</a> adds eight rows for every d.
+Wersje 1–3 dotyczyły <a>co najwyżej siedmiu wierszy</a>. Wersja 4 dodała <a>maksymalny stopień dwa</a>. <a>Wersja 5</a> zawiera tabelę dawnych numerów twierdzeń. <a>Wersja 6</a> obejmuje też prace <a>Cztery wiersze: stabilność kręgu</a> i <a>Osiem wierszy wymaga trzech zaznaczonych</a>. <a>Wersja 7</a> dodaje osiem wierszy dla każdego d.
 
 <a>Counting independent transversals at twice the maximum degree</a> now contains the paper <a>When are there at least 2dⁿ independent transversals?</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>). Up to <a>version 13</a> it also had a bound for all arrangements, with a tenth of the degree as the base. Version 7 of <a>Avoiding conflicts</a> improved it to a ninth, with 18 in place of 20 in the probability bound. The current papers have <a>4.71</a> in place of 9 and <a>9.42</a> in place of 18.
 <a>Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia</a> obejmuje teraz pracę <a>Kiedy transwersal niezależnych jest co najmniej 2dⁿ?</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>). Do <a>wersji 13</a> praca zawierała też oszacowanie dla wszystkich układów, z jedną dziesiątą stopnia jako podstawą. Wersja 7 pracy <a>Unikanie konfliktów</a> poprawiła ją do jednej dziewiątej, z 18 zamiast 20 w oszacowaniu prawdopodobieństwa. W obecnych pracach jest <a>4,71</a> zamiast 9 i <a>9,42</a> zamiast 18.
@@ -2378,3 +2378,57 @@ Jeśli odległe usunięcia stają się niezależne dopiero w granicy, wzrost mo�
 
 Source 483308f
 Źródło 483308f
+
+Source c792682
+Źródło c792682
+
+Check for eight groups
+Sprawdzenie dla ośmiu grup
+
+@The sharp power for long-run variance on the half-integer lattice
+Ostra potęga dla wariancji długich sum na sieci liczb połówkowych
+
+A white zigzag line stays near a horizontal line. A pale line with the same ends swings far up and down.
+Biała łamana trzyma się blisko poziomej linii. Blada linia o tych samych końcach odchyla się daleko w górę i w dół.
+
+Forty half-integers (bars). In their sums (white) most of the variation cancels. The pale line adds the same values in random order.
+Czterdzieści liczb połówkowych (słupki). W ich sumach (biała linia) większość wahań się skraca. Blada linia sumuje te same wartości w losowej kolejności.
+
+Take a random sequence of half-integers, such as −3/2 or 1/2, with mean zero and the same law everywhere. Groups of values with a gap between them are independent, but neighbours may influence each other. The variance of a long sum grows in proportion to the number of terms. How small can the growth per term be?
+Weźmy losowy ciąg liczb połówkowych, takich jak −3/2 albo 1/2, o średniej zero i wszędzie tym samym rozkładzie. Grupy wartości rozdzielone przerwą są niezależne, ale sąsiednie wartości mogą na siebie wpływać. Wariancja długiej sumy rośnie proporcjonalnie do liczby składników. Jak mały może być ten wzrost na jeden składnik?
+
+If no value is larger than B in absolute value, the smallest growth lies between 1/(384B²) and C(log B)⁴/B² for all large B. So apart from logarithms it has the order 1/B². For independent half-integers the growth would be at least 1/4.
+Jeśli żadna wartość nie przekracza B co do modułu, najmniejszy wzrost leży dla wszystkich dużych B między 1/(384B²) a C(log B)⁴/B². Z dokładnością do logarytmów jest więc rzędu 1/B². Dla niezależnych liczb połówkowych wzrost wynosiłby co najmniej 1/4.
+
+An earlier paper by David Ganz proves that the growth is at least a constant divided by the variance of one value. The new paper gives the constant 1/384, and it constructs sequences which show that this power is right.
+Wcześniejsza praca Davida Ganza dowodzi, że wzrost jest nie mniejszy niż pewna stała podzielona przez wariancję jednej wartości. Nowa praca podaje stałą 1/384 i konstruuje ciągi, które pokazują, że ta potęga jest właściwa.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Open:</b> whether the logarithms are needed.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Otwarte:</b> czy logarytmy są potrzebne.
+
+Source 7377d2d
+Źródło 7377d2d
+
+@Cheap dances in which everyone meets
+Tanie tańce, w których każdy spotyka każdego
+
+Eight lines run from top to bottom through nine rows of dots and cross several times. A thick red line and a thick white line end side by side.
+Osiem linii biegnie z góry na dół przez dziewięć rzędów kropek i kilka razy się przecina. Gruba czerwona i gruba biała linia kończą się obok siebie.
+
+A cheapest dance for eight dancers, nine rows from top to bottom, with cost 34. The red and the white dancer meet only in the last row.
+Jeden z najtańszych tańców dla ośmiu osób: dziewięć rzędów od góry do dołu, koszt 34. Osoby oznaczone na czerwono i na biało spotykają się dopiero w ostatnim rzędzie.
+
+Dancers stand in a row. In every step they change places, and the step costs the sum of the distances they move. How cheap is a dance in which every two dancers stand next to each other at some time? On MathOverflow Fumiyo Eda suspected that eight dancers need at least 42, and asked for dances in which only dancers who start close together have to meet.
+Osoby tańczące stoją w rzędzie. W każdym kroku zmieniają miejsca, a krok kosztuje tyle, ile wynosi suma pokonanych odległości. Jak tani może być taniec, w którym każde dwie osoby staną kiedyś obok siebie? W serwisie MathOverflow Fumiyo Eda przypuszcza, że osiem osób potrzebuje co najmniej 42, i pyta o tańce, w których muszą się spotkać tylko osoby stojące na początku blisko siebie.
+
+If only neighbours change places, the guess is right: n dancers need exactly (n − 1)(n − 2). This also holds if no step reverses the order of three dancers. With arbitrary steps eight dancers need only 34, and n dancers at least two thirds of (n − 1)(n − 2).
+Jeśli miejscami zamieniają się tylko sąsiedzi, przypuszczenie jest słuszne: n osób potrzebuje dokładnie (n − 1)(n − 2). Jest tak również wtedy, gdy żaden krok nie odwraca kolejności trzech osób. Przy dowolnych krokach osiem osób potrzebuje tylko 34, a n osób co najmniej dwóch trzecich liczby (n − 1)(n − 2).
+
+If only dancers at starting distance at most 2 have to meet, the paper gives the exact least cost, and for larger distances the cost up to a constant factor. Exchanges of neighbours are also the SWAP gates of a quantum computer whose qubits form a line. A schedule with (n − 1)(n − 2)/2 of them was known (Weggemans and others). The paper shows that no schedule has fewer.
+Jeśli muszą się spotkać tylko osoby odległe na początku o najwyżej 2, praca podaje dokładny najmniejszy koszt, a dla większych odległości koszt z dokładnością do stałego czynnika. Zamiany sąsiadów to także bramki SWAP komputera kwantowego, którego kubity tworzą linię. Plan z (n − 1)(n − 2)/2 takimi bramkami był już znany (Weggemans i inni). Praca pokazuje, że żaden plan nie ma ich mniej.
+
+<b>Lean:</b> the exact cost when no step reverses three dancers, the general bounds, and the dances of cost 42 and 34. <b>Computation:</b> that 34 is least possible, and the exact costs for 3 to 9 dancers. <b>Written proofs, not in Lean:</b> the results on starting distances.
+<b>Lean:</b> dokładny koszt, gdy żaden krok nie odwraca kolejności trzech osób, ogólne oszacowania oraz tańce o koszcie 42 i 34. <b>Obliczenia:</b> to, że 34 jest najmniejszym kosztem, oraz dokładne koszty dla 3 do 9 osób. <b>Dowody na piśmie, nie w Leanie:</b> wyniki o odległościach początkowych.
+
+Source a9ae2dd
+Źródło a9ae2dd

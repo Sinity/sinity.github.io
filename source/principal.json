@@ -10,9 +10,9 @@
     "evidence": "A written proof and exhaustive search give the upper bounds. The code replays a construction at every width. No Lean proof."
   },
   "degree-two": {
-    "sha256": "423c8febd084671c32facd13a434cf43ced35e85606731f2afc162209a601d3f",
-    "level": "main-proved",
-    "evidence": "Lean: both main theorems with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. Computation: the sum for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position, in exact arithmetic and not in Lean. Written proofs, not in Lean: the examples and one more term that eight groups need."
+    "sha256": "0244eb08cb54e1fe3d19766f0f1d3b77eb1adffa2be113f6d9f46338815265fb",
+    "level": "component",
+    "evidence": "Lean: d = 2 and four to seven groups with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. Written proofs, not in Lean: eight groups with the case of equality, using an exact computer check, the examples, and one more term that eight groups need. Computation: a stronger bound for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position."
   },
   "johnson": {
     "sha256": "597051e17ce09dd933aa3d46cc539a2fbb5dfb6b7d852ff520ac845980e500ea",
@@ -308,5 +308,15 @@
     "sha256": "3f697b482b0c707d54999c1c4bfed7e1c8311296914dc41511d772d3ca5cc074",
     "level": "component",
     "evidence": "Written proofs, not in Lean: all theorems. Lean: only finite steps, namely an identity and two inequalities for finitely many edges and calculations on a given tree, under explicit assumptions. Open: the exact smallest increase, and the exact largest d for each r."
+  },
+  "long-run-variance": {
+    "sha256": "adbaa3522243689b73dacc897883ca74a8cda51344802b7adc47d139cd3997f6",
+    "level": "written",
+    "evidence": "Written proofs, not in Lean: all theorems. Open: whether the logarithms are needed."
+  },
+  "cheap-dances": {
+    "sha256": "c1027227b5eb9b106b8d1083863dc60b1cc4184ed9761d9d69bb9f9aa7a4b38a",
+    "level": "main-proved",
+    "evidence": "Lean: the exact cost when no step reverses three dancers, the general bounds, and the dances of cost 42 and 34. Computation: that 34 is least possible, and the exact costs for 3 to 9 dancers. Written proofs, not in Lean: the results on starting distances."
   }
 }

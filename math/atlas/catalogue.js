@@ -160,7 +160,7 @@ const catalogue = {
       "slug": "transversals",
       "title": "Counting independent transversals at twice the maximum degree",
       "group": "choices",
-      "claim": "Take n groups of 2d items in which every item clashes with at most d others. Are there always at least 2dⁿ ways to choose one item from each group without a clash? This is open. The paper proves it for many kinds of arrangements and lists all kinds for which we know a proof.",
+      "claim": "Take n groups of 2d items in which every item clashes with at most d others. Are there always at least 2dⁿ ways to choose one item from each group without a clash? This is open. The paper proves it for many kinds of arrangements and lists the kinds that had a proof when its version 14 was written. Eight groups were settled later.",
       "status": "<b>Lean:</b> Theorem 1.1 with its six cases and most other theorems. The table in Section 12 gives the names. <b>Written proofs, not in Lean:</b> Theorem 1.2 (subdivided graphs, two colours, two sets of groups, twin halves, one group with several separate bundles), the theorems on one item in every group, and what remains of two failed ways. <b>Computation:</b> one theorem on forests also uses an exact computation.",
       "source": "https://github.com/Sinity/independent-transversals/blob/490decb0972911a5b5d4e48c38121f4e76310745/README.md#what-is-proved-in-lean",
       "lean": true,
@@ -170,15 +170,15 @@ const catalogue = {
     },
     {
       "slug": "degree-two",
-      "title": "Counting independent transversals: maximum degree two, or at most seven rows",
+      "title": "Counting independent transversals: maximum degree two, or at most eight rows",
       "group": "choices",
-      "claim": "Take n groups of 2d items in which every item clashes with at most d others. If d = 2, or if there are four, five, six or seven groups, there are at least 2dⁿ choices without clashes. With three or more groups, only the ring has so few.",
-      "status": "<b>Lean:</b> both main theorems with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. <b>Computation:</b> the sum for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position, in exact arithmetic and not in Lean. <b>Written proofs, not in Lean:</b> the examples and one more term that eight groups need.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/490decb0972911a5b5d4e48c38121f4e76310745/lean-few-rows",
+      "claim": "Take n groups of 2d items in which every item clashes with at most d others. If d = 2, or if there are four, five, six, seven or eight groups, there are at least 2dⁿ choices without clashes. With three or more groups, only the ring has so few.",
+      "status": "<b>Lean:</b> d = 2 and four to seven groups with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. <b>Written proofs, not in Lean:</b> eight groups with the case of equality, using an exact computer check, the examples, and one more term that eight groups need. <b>Computation:</b> a stronger bound for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/c792682ef313826fa196712468db0ee690e36f3c/lean-few-rows",
       "lean": true,
       "pdf": "../papers/degree-two-or-seven-rows.pdf",
       "record": "https://hexagonmath.org/2612.06302",
-      "context": "The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis."
+      "context": "The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to nine rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis."
     },
     {
       "slug": "weighted-cuts-paper",
@@ -421,6 +421,18 @@ const catalogue = {
       "context": "If two products of moves agree on all but a few pieces, then one followed by the inverse of the other moves only these few pieces. Since we can place m pieces freely, such a small change can be carried to any other place. From small changes everywhere one builds every even arrangement."
     },
     {
+      "slug": "cheap-dances",
+      "title": "Cheap dances in which everyone meets",
+      "group": "families",
+      "claim": "Dancers stand in a row. In every step they change places, and the step costs the sum of the distances they move. How cheap is a dance in which every two dancers stand next to each other at some time? On MathOverflow Fumiyo Eda suspected that eight dancers need at least 42, and asked for dances in which only dancers who start close together have to meet.",
+      "status": "<b>Lean:</b> the exact cost when no step reverses three dancers, the general bounds, and the dances of cost 42 and 34. <b>Computation:</b> that 34 is least possible, and the exact costs for 3 to 9 dancers. <b>Written proofs, not in Lean:</b> the results on starting distances.",
+      "source": "https://github.com/Sinity/odd-upper-counts/tree/a9ae2ddcafb9ffed82a2fa7b4dc5c2d40872d189/cheap-dances/lean",
+      "lean": true,
+      "pdf": "../papers/cheap-dances.pdf",
+      "record": "",
+      "context": "One schedule of exchanges is simple. The first dancer stays. The third dancer, the fourth and so on walk one after the other to the second place. On the way each of them passes and meets the dancers in between, and at the end stands next to the first one. This takes 1 + 2 + … + (n − 2) exchanges, and each exchange costs 2."
+    },
+    {
       "slug": "rainbow",
       "title": "The sharp third-side threshold for fractionally balanced tripartite matchings",
       "group": "families",
@@ -587,6 +599,18 @@ const catalogue = {
       "pdf": "../papers/one-dependent-memory.pdf",
       "record": "",
       "context": "A guess that may use w reads owns the interval of w + 2 symbols that ends with it. Suppose that it loses something. Then this loss can be charged to all symbols of the interval, and no symbol ever pays more than its own entropy. Disjoint intervals therefore give the largest total."
+    },
+    {
+      "slug": "long-run-variance",
+      "title": "The sharp power for long-run variance on the half-integer lattice",
+      "group": "entropy",
+      "claim": "Take a random sequence of half-integers, such as −3/2 or 1/2, with mean zero and the same law everywhere. Groups of values with a gap between them are independent, but neighbours may influence each other. The variance of a long sum grows in proportion to the number of terms. How small can the growth per term be?",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Open:</b> whether the logarithms are needed.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/7377d2d46a856f679d8b61aa1fc7664443456452/long-run-variance/variance.tex",
+      "lean": false,
+      "pdf": "../papers/long-run-variance.pdf",
+      "record": "",
+      "context": "Let every value be xᵢ = vᵢ + yᵢ − yᵢ₋₁, with a half-integer vᵢ and whole numbers yᵢ, all chosen independently. Neighbouring values share one y, and values further apart share nothing. In a long sum the y cancel, except for the first and the last. So the growth per term is the variance of a single vᵢ."
     },
     {
       "slug": "markov-and-ruin",

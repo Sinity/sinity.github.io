@@ -65,8 +65,8 @@ An extremal example
 Przykład ekstremalny
 n = 6, d = 2 &nbsp; → &nbsp; 2 · 2⁶ = 128
 n = 6, d = 2 &nbsp; → &nbsp; 2 · 2⁶ = 128
-The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to eight rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis.
-Przykład z sześcioma wierszami spełnia oba warunki małych parametrów. By rozróżnić ich role, weź osiem wierszy po cztery etykiety. Teraz działa tylko warunek na stopień. Przy siedmiu wierszach po dwadzieścia etykiet działa tylko warunek na liczbę wierszy.
+The six-row example satisfies both small-parameter hypotheses. To see the difference, keep four labels per row and go to nine rows. Now only the degree hypothesis applies. Seven rows of twenty labels instead use only the row hypothesis.
+Przykład z sześcioma wierszami spełnia oba warunki małych parametrów. By rozróżnić ich role, weź dziewięć wierszy po cztery etykiety. Teraz działa tylko warunek na stopień. Przy siedmiu wierszach po dwadzieścia etykiet działa tylko warunek na liczbę wierszy.
 For four groups more is known: F ≥ 2 + 2 (4 − E) + ¾ (W − T). F is the number of choices divided by d⁴, and E the number of clashes divided by d². With all clashes in place E is 4. W counts the pairs of clashes that lead from one item into two different groups, and T counts triangles of clashes, both divided by d³.
 Dla czterech grup wiadomo więcej: F ≥ 2 + 2 (4 − E) + ¾ (W − T). F to liczba wyborów podzielona przez d⁴, a E to liczba konfliktów podzielona przez d². Gdy nie brakuje żadnego konfliktu, E wynosi 4. W zlicza pary konfliktów, które prowadzą od jednego elementu do dwóch różnych grup, a T trójkąty konfliktów, w obu przypadkach po podzieleniu przez d³.
 Every triangle contains three such pairs, so the new term is never negative. It is zero only if each item has all its clashes in one group. When no clash is missing, that leaves the ring as the only minimum.
@@ -777,3 +777,27 @@ For small d it is cheap to delete edges in patches of size r. In a larger square
 Dla małych d tanio jest usuwać krawędzie w skupiskach rozmiaru r. W większym kwadracie o boku n rozstrzyga około G(n)/G(r) skupisk. Jeśli usunięcia trafiają w ułamek d skupisk, odczuwa się to, gdy d · G(n)/G(r) wynosi około 1. Przy tym rozmiarze szkodę naprawia zwiększenie p o około 1/G(n), a to jest d/G(r).
 The hard part is to show that no other arrangement is cheaper. To get an increase of zero, one protects long corridors on infinitely many scales. Then deletions far apart are almost independent, but at no finite distance exactly.
 Najtrudniej pokazać, że żaden inny układ nie jest tańszy. Aby wzrost był zerowy, chroni się długie korytarze w nieskończenie wielu skalach. Odległe usunięcia są wtedy prawie niezależne, ale przy żadnej skończonej odległości dokładnie.
+
+long-run-variance
+Sums in which almost everything cancels
+Sumy, w których prawie wszystko się skraca
+x₁ + … + xₘ = v₁ + … + vₘ + yₘ − y₀
+x₁ + … + xₘ = v₁ + … + vₘ + yₘ − y₀
+Let every value be xᵢ = vᵢ + yᵢ − yᵢ₋₁, with a half-integer vᵢ and whole numbers yᵢ, all chosen independently. Neighbouring values share one y, and values further apart share nothing. In a long sum the y cancel, except for the first and the last. So the growth per term is the variance of a single vᵢ.
+Niech każda wartość ma postać xᵢ = vᵢ + yᵢ − yᵢ₋₁, z liczbą połówkową vᵢ i liczbami całkowitymi yᵢ, wybranymi niezależnie. Sąsiednie wartości mają jedno wspólne y, a dalsze nie mają nic wspólnego. W długiej sumie liczby y się skracają, oprócz pierwszej i ostatniej. Wzrost na jeden składnik to więc wariancja pojedynczego vᵢ.
+That variance is at least 1/4, since a half-integer is never closer to 0 than 1/2. To get below it, the paper gives vᵢ a signed law, in which some values have negative weight. If the yᵢ are spread widely enough, all probabilities of the sequence x are positive again. To show this for every possible outcome is the main work.
+Ta wariancja wynosi co najmniej 1/4, bo liczba połówkowa nigdy nie leży bliżej 0 niż 1/2. Aby zejść niżej, praca nadaje vᵢ rozkład ze znakiem, w którym niektóre wartości mają ujemną wagę. Jeśli liczby yᵢ są dostatecznie rozproszone, wszystkie prawdopodobieństwa ciągu x są znów dodatnie. Wykazanie tego dla każdego możliwego wyniku to główna część pracy.
+For the lower bound one takes a sum with weights that rise and fall like a roof. Its variance is always at least 1/12. With a roof of the right width this gives 1/(384S) for the growth, where S is the variance of one value.
+Do dolnego oszacowania bierze się sumę z wagami, które rosną i maleją jak dach. Jej wariancja zawsze wynosi co najmniej 1/12. Przy odpowiedniej szerokości dachu daje to 1/(384S) dla wzrostu, gdzie S jest wariancją jednej wartości.
+
+cheap-dances
+Everyone walks to the second place
+Każdy idzie na drugie miejsce
+1 + 2 + … + (n − 2) = (n − 1)(n − 2)/2
+1 + 2 + … + (n − 2) = (n − 1)(n − 2)/2
+One schedule of exchanges is simple. The first dancer stays. The third dancer, the fourth and so on walk one after the other to the second place. On the way each of them passes and meets the dancers in between, and at the end stands next to the first one. This takes 1 + 2 + … + (n − 2) exchanges, and each exchange costs 2.
+Jeden plan zamian jest prosty. Pierwsza osoba stoi. Trzecia, czwarta i kolejne idą jedna po drugiej na drugie miejsce. Po drodze każda z nich mija i spotyka osoby pomiędzy, a na końcu staje obok pierwszej. Wymaga to 1 + 2 + … + (n − 2) zamian, a każda zamiana kosztuje 2.
+For the lower bound suppose that some dance needs fewer exchanges, and leave out one dancer. The others still form a dance in which every two meet. Comparing all ways to do this shows that such a dance has exactly one exchange less, and that every dancer takes part in equally many exchanges.
+Do dolnego oszacowania załóżmy, że jakiś taniec wymaga mniej zamian, i pomińmy jedną osobę. Pozostałe nadal tworzą taniec, w którym każde dwie się spotykają. Porównanie wszystkich takich możliwości pokazuje, że ten taniec ma dokładnie o jedną zamianę mniej, a każda osoba bierze udział w tylu samo zamianach.
+In such a dance every dancer gets a direction, left or right. Look at the first exchange that goes against the directions. The steps before it can be put in another order, and one of these orders leads to a contradiction. With longer jumps this argument fails, and eight dancers save 8.
+W takim tańcu każda osoba dostaje kierunek, w lewo albo w prawo. Spójrzmy na pierwszą zamianę wbrew tym kierunkom. Kroki przed nią można ustawić w innej kolejności, a jedna z tych kolejności prowadzi do sprzeczności. Przy dłuższych skokach to rozumowanie zawodzi, a osiem osób oszczędza 8.

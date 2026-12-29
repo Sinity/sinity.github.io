@@ -59,8 +59,8 @@ Give each of n rows two halves of size d. Join every label in the right half to 
 W każdym z n wierszy utwórz dwie połowy po d etykiet. Połącz całą prawą połowę z lewą połową następnego wiersza, domykając pierścień. Każda etykieta ma d sąsiadów. Wybór prawej strony wymusza taki sam wybór w kolejnym wierszu i tak aż do końca.
 Only two directions survive. Each still gives d choices in every row. With four rows and d = 2 there are 32 successful selections out of 256. Try changing the edges to push the number lower.
 Zostają tylko dwa kierunki. Każdy daje d możliwości w każdym wierszu. Dla czterech wierszy i d = 2 poprawne są 32 z 256 wyborów. Spróbuj zmienić krawędzie tak, by zmniejszyć tę liczbę.
-The proposed minimum is proved for this small experiment. The first pair outside the general small-parameter results has eight rows and d = 3. Increasing either parameter rapidly makes enumeration unhelpful.
-Dla tego małego przykładu proponowane minimum jest udowodnione. Pierwsza para poza ogólnymi wynikami dla małych parametrów to osiem wierszy i d = 3. Wraz ze wzrostem parametrów przegląd wszystkich możliwości szybko traci użyteczność.
+The proposed minimum is proved for this small experiment. The first pair outside the general small-parameter results has nine rows and d = 3. Increasing either parameter rapidly makes enumeration unhelpful.
+Dla tego małego przykładu proponowane minimum jest udowodnione. Pierwsza para poza ogólnymi wynikami dla małych parametrów to dziewięć wierszy i d = 3. Wraz ze wzrostem parametrów przegląd wszystkich możliwości szybko traci użyteczność.
 
 families
 How can removal break an oddness rule?

@@ -763,9 +763,9 @@ def known():
     """Which cases of the conjecture (at least 2d^n choices without clashes) are proved: n groups to the right, d upwards."""
     N, H, q = 11, 7, 20; body = []
     before = lambda n, d: n <= 5 or d == 1                   # Cames van Batenburg, Haxell, Kang, Wdowinski (n <= 3), BeiningWu (n = 4, 5)
-    ours = lambda n, d: not before(n, d) and (n <= 7 or d == 2)
+    ours = lambda n, d: not before(n, d) and (n <= 7 or d == 2)   # in Lean; eight groups have a written proof with an exact computer check
     for n in range(1, N + 1):
-        for d in range(1, H + 1): body.append(sq((n - 1) * q, (H - d) * q, q, "c" if before(n, d) else "a" if ours(n, d) else "p", 1.6))
+        for d in range(1, H + 1): body.append(sq((n - 1) * q, (H - d) * q, q, "c" if before(n, d) else "a" if ours(n, d) else "b" if n == 8 else "p", 1.6))
     for n in range(1, N): body.append(num((n - .5) * q, H * q + 9, 10, n, "w"))
     for d in range(1, H): body.append(num(-9, (H - d + .5) * q, 10, d, "w"))
     body += [f'<text class="w" x="{(N - .5) * q}" y="{H * q + 9}" font-size="12" font-style="italic" text-anchor="middle" dominant-baseline="central">n</text>',
@@ -1315,6 +1315,35 @@ def deleted_bonds():
     out += [line(*at(a), *at(b), "k", 5.5, ' style="stroke:#f0b429" stroke-dasharray="0.1 7.2333"') for a, b in sorted(gone)]
     save("deleted-bonds", SEA, -118, -118, 236, 236, out)
 
+def cheapest_dance():
+    """The dance of eight dancers with cost 34: nine rows from top to bottom. Every two dancers stand side by side in some row."""
+    rows = "01234567 01234657 01243657 06241357 06241537 60241753 61240753 61427053 61472503".split()
+    assert sum(abs(a.index(x) - b.index(x)) for a, b in zip(rows, rows[1:]) for x in a) == 34 and all(sorted(r) == sorted(rows[0]) for r in rows)
+    assert len({frozenset(q) for r in rows for q in zip(r, r[1:])}) == 28
+    at = lambda i, x: (28 * rows[i].index(x) - 98, 25 * i - 100); out = []
+    first = min(i for i, r in enumerate(rows) if "03" in r or "30" in r)
+    for x in "12456703":
+        c, w = {"0": ("#8a2c36", 6), "3": ("#ffffff", 6)}.get(x, (INK, 2.6)); d = "M%s %s" % tuple(map(f, at(0, x)))
+        for i in range(8):
+            (a, b), (u, v) = at(i, x), at(i + 1, x); d += f"C{f(a)} {f(b + 11)} {f(u)} {f(v - 11)} {f(u)} {f(v)}"
+        out.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{f(w)}" stroke-linecap="round"{"" if w > 3 else " stroke-opacity=" + chr(34) + ".55" + chr(34)}/>')
+        out += [f'<circle cx="{f(at(i, x)[0])}" cy="{f(at(i, x)[1])}" r="{f(5.5 if w > 3 else 3.6)}" fill="{c}"/>' for i in range(9)]
+    (a, b), (u, v) = at(first, "0"), at(first, "3"); l = min(a, u) - 11; out.append(f'<rect x="{f(l)}" y="{f(b - 11)}" width="{f(abs(a - u) + 22)}" height="22" rx="11" fill="none" stroke="{INK}" stroke-width="2.4"/>')
+    save("cheapest-dance", OCHRE, -118, -118, 236, 236, out)
+
+def cancelling_sums():
+    """Values v_i + y_i - y_(i-1) with random halves v_i and random whole numbers y_i, and their sums. The pale sums take the same values in random order."""
+    R = random.Random(9); n = 40; y = [R.randint(-7, 7) for _ in range(n + 1)]; x = [R.choice((-.5, .5)) + y[i + 1] - y[i] for i in range(n)]
+    def sums(z):
+        t = [0.]
+        for a in z: t.append(t[-1] + a)
+        return t
+    z = x[:]; R.shuffle(z); p, q = sums(x), sums(z); assert all((2 * a) % 2 == 1 for a in x) and p[-1] == q[-1] and max(map(abs, q)) > 2.5 * max(map(abs, p))
+    k = 92 / max(map(abs, q)); X = lambda i: -100 + 200 * i / n
+    out = [f'<rect x="{f(X(i) + .7)}" y="{f(min(0., -a * k))}" width="{f(200 / n - 1.4)}" height="{f(abs(a) * k)}" fill="#1f7473"/>' for i, a in enumerate(x)] + [line(-100, 0, 100, 0, "k", 1.2, ' style="stroke:#8fc9bd"')]
+    for t, c, w in ((q, "#8fc9bd", 3), (p, "#ffffff", 4.6)): out.append(f'<path d="M{"L".join(f"{f(X(i))} {f(-a * k)}" for i, a in enumerate(t))}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
+    save("cancelling-sums", SEA, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1354,7 +1383,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods, deleted_bonds): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods, deleted_bonds, cheapest_dance, cancelling_sums): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)
