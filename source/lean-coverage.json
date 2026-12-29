@@ -68,7 +68,7 @@
   "product-cycles": {
     "level": "partial",
     "sha256": "2cd12012366f3e022261ab391df338b98a61852c8e1600ab443bd4234d04bffa",
-    "source": "https://github.com/Sinity/hamilton-cycles/blob/f0137f90573fb7b2db990ef06f94f85c45e4fb8c/product-cycles/README.md#what-lean-proves"
+    "source": "https://github.com/Sinity/hamilton-cycles/tree/bb1a68a512fca46ec37f09c238255fd19cee53f9/product-cycles/lean"
   },
   "odd-upper-sets": {
     "level": "partial",

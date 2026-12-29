@@ -111,8 +111,8 @@
   },
   "product-cycles": {
     "sha256": "2cd12012366f3e022261ab391df338b98a61852c8e1600ab443bd4234d04bffa",
-    "level": "component",
-    "evidence": "Lean: the inequality behind the lower bound for Hamilton cycles and for disjoint cycles. Written proof, not in Lean: all upper bounds and the lower bound for cycles that may repeat one edge."
+    "level": "main-proved",
+    "evidence": "Lean: Theorem 1.1 (bounds and asymptotics for Hamilton cycles), Theorem 1.2 for covers, the lower bound for 2-factors, and the excluded products, completely. Written proof, not in Lean: the upper bound of Theorem 1.2 for 2-factors (m ≥ 512)."
   },
   "odd-upper-sets": {
     "sha256": "4516abf3fce795f1986be38cf86264aa38f270c5472f4f3725bb3a58262fc2f6",

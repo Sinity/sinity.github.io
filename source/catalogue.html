@@ -1565,12 +1565,12 @@
         <h3>How many factors make a Cartesian product Hamiltonian?</h3>
         <p class="claim">Multiply many small connected graphs, each with at most m vertices. When must the product have a cycle through all vertices? If in every factor the vertices split into two unequal sides with all edges between them, there is no such cycle. In all other cases enough factors suffice.</p>
         <p class="more">In the worst case one needs ½ m log m + (log 2) m + o(m) factors. If several disjoint cycles are allowed, the exact number is known for all m ≥ 512. If a cycle may also go back and forth along one edge, it is known for all m.</p>
-        <p class="status"><b>Lean:</b> the inequality behind the lower bound for Hamilton cycles and for disjoint cycles. <b>Written proof, not in Lean:</b> all upper bounds and the lower bound for cycles that may repeat one edge.</p>
+        <p class="status"><b>Lean:</b> Theorem 1.1 (bounds and asymptotics for Hamilton cycles), Theorem 1.2 for covers, the lower bound for 2-factors, and the excluded products, completely. <b>Written proof, not in Lean:</b> the upper bound of Theorem 1.2 for 2-factors (m ≥ 512).</p>
         <p class="links">
           <a href="papers/product-cycles.pdf" aria-label="Paper (PDF): How many factors make a Cartesian product Hamiltonian?">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/hamilton-cycles/blob/f0137f90573fb7b2db990ef06f94f85c45e4fb8c/product-cycles/product-cycles.tex" aria-label="Source f0137f9: How many factors make a Cartesian product Hamiltonian?">Source f0137f9</a>
-          <a href="https://github.com/Sinity/hamilton-cycles/blob/f0137f90573fb7b2db990ef06f94f85c45e4fb8c/product-cycles/README.md#what-lean-proves" aria-label="Lean code: How many factors make a Cartesian product Hamiltonian?">Lean code</a>
-          <a href="https://github.com/Sinity/hamilton-cycles/tree/f0137f90573fb7b2db990ef06f94f85c45e4fb8c/product-cycles/programs" aria-label="Exact checks: How many factors make a Cartesian product Hamiltonian?">Exact checks</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/blob/bb1a68a512fca46ec37f09c238255fd19cee53f9/product-cycles/product-cycles.tex" aria-label="Source bb1a68a: How many factors make a Cartesian product Hamiltonian?">Source bb1a68a</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/tree/bb1a68a512fca46ec37f09c238255fd19cee53f9/product-cycles/lean" aria-label="Lean code: How many factors make a Cartesian product Hamiltonian?">Lean code</a>
+          <a href="https://github.com/Sinity/hamilton-cycles/tree/bb1a68a512fca46ec37f09c238255fd19cee53f9/product-cycles/programs" aria-label="Exact checks: How many factors make a Cartesian product Hamiltonian?">Exact checks</a>
         </p>
       </div>
     </article>

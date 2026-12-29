@@ -1506,8 +1506,8 @@ Idźmy za losowym cyklem i zgadujmy każdy następny krok. Pamiętanie wszystkic
 <b>Lean:</b> the bounds for the number of cycles, with the constant 0.2105. Also the inequality for unvisited neighbours in all finite graphs and the resulting bound for the loss. <b>Written proofs, not in Lean:</b> the share of Hamilton cycles among all 2-factors of the cube, and the statements on prediction and memory for the cube.
 <b>Lean:</b> oszacowania liczby cykli ze stałą 0,2105. Także nierówność dla nieodwiedzonych sąsiadów we wszystkich grafach skończonych i wynikające z niej oszacowanie straty. <b>Dowody na piśmie, nie w Leanie:</b> udział cykli Hamiltona wśród wszystkich 2-faktorów hipersześcianu oraz twierdzenia o przewidywaniu i pamięci dla hipersześcianu.
 
-Source f0137f9
-Źródło f0137f9
+Source bb1a68a
+Źródło bb1a68a
 
 @How many factors make a Cartesian product Hamiltonian?
 Ile czynników wystarcza, by iloczyn kartezjański miał cykl Hamiltona?
@@ -1524,8 +1524,8 @@ Mnożymy wiele małych grafów spójnych, z których każdy ma co najwyżej m wi
 In the worst case one needs ½ m log m + (log 2) m + o(m) factors. If several disjoint cycles are allowed, the exact number is known for all m ≥ 512. If a cycle may also go back and forth along one edge, it is known for all m.
 W najgorszym przypadku potrzeba ½ m log m + (log 2) m + o(m) czynników. Jeśli dopuszcza się kilka rozłącznych cykli, dokładna liczba jest znana dla wszystkich m ≥ 512. Jeśli cykl może też biec tam i z powrotem po jednej krawędzi, jest znana dla wszystkich m.
 
-<b>Lean:</b> the inequality behind the lower bound for Hamilton cycles and for disjoint cycles. <b>Written proof, not in Lean:</b> all upper bounds and the lower bound for cycles that may repeat one edge.
-<b>Lean:</b> nierówność, z której wynika dolne oszacowanie dla cykli Hamiltona i dla rozłącznych cykli. <b>Dowód na piśmie, nie w Leanie:</b> wszystkie górne oszacowania oraz dolne oszacowanie dla cykli, które mogą powtórzyć jedną krawędź.
+<b>Lean:</b> Theorem 1.1 (bounds and asymptotics for Hamilton cycles), Theorem 1.2 for covers, the lower bound for 2-factors, and the excluded products, completely. <b>Written proof, not in Lean:</b> the upper bound of Theorem 1.2 for 2-factors (m ≥ 512).
+<b>Lean:</b> twierdzenie 1.1 (oszacowania i asymptotyka dla cykli Hamiltona), twierdzenie 1.2 dla pokryć, dolne oszacowanie dla 2-czynników oraz wykluczone iloczyny, w całości. <b>Dowód na piśmie, nie w Leanie:</b> górne oszacowanie z twierdzenia 1.2 dla 2-czynników (m ≥ 512).
 
 Cycles through every vertex
 Cykle przez wszystkie wierzchołki
