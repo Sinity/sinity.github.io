@@ -717,3 +717,27 @@ Larger examples come from doubling. Take a vertex with two neighbours, add a twi
 Większe przykłady powstają przez podwajanie. Weźmy wierzchołek o dwóch sąsiadach, dodajmy bliźniaka z tymi samymi dwoma sąsiadami i połączmy oba bliźniaki z jednym nowym wierzchołkiem. Nowy wierzchołek jest skojarzony z jednym z bliźniaków. W obu przypadkach zostaje kopia starego grafu, więc liczba skojarzeń doskonałych się podwaja. Nowa część mieści się obok starego wierzchołka na tej samej powierzchni.
 With many handles dense graphs are better. If every black vertex is joined to every white one, there are t! perfect matchings, and this grows faster than the powers of any fixed number. To reach exactly 2ⁿ one has to leave out a few edges in the right places. The table of zeros and ones says which.
 Przy wielu uchwytach lepsze są gęste grafy. Jeśli każdy czarny wierzchołek jest połączony z każdym białym, skojarzeń doskonałych jest t!, a ta liczba rośnie szybciej niż ciąg potęg o dowolnej stałej podstawie. Aby otrzymać dokładnie 2ⁿ, trzeba pominąć kilka krawędzi w odpowiednich miejscach. Mówi o tym tablica zer i jedynek.
+
+boundary-queries
+Two calls for eight totals
+Dwa zapytania o osiem wyników
+F₁₂ = 2F₂ − F &nbsp; · &nbsp; F₂₃ = 2F₂ + 2F₃ − 4F
+F₁₂ = 2F₂ − F &nbsp; · &nbsp; F₂₃ = 2F₂ + 2F₃ − 4F
+In the drawing three extra groups can be added to a known graph or left out. Let F be the total without them, F₂ the total with the second group, F₂₃ the total with the second and the third, and so on. The unknown graph is the same in all eight cases.
+Na rysunku do znanego grafu można dołączyć trzy dodatkowe grupy albo je pominąć. Niech F będzie wynikiem bez nich, F₂ wynikiem z drugą grupą, F₂₃ wynikiem z drugą i trzecią i tak dalej. Nieznany graf jest we wszystkich ośmiu przypadkach ten sam.
+If F is given, the calls for F₂ and F₃ are enough. The others follow, for example F₁₂ and F₂₃ from the equations above, and then F₁₂₃ = 2F₂₃ − F₃. The equations hold for every unknown graph that the rules allow, since they are equations between the rows of the table.
+Jeśli F jest dane, wystarczą zapytania o F₂ i F₃. Pozostałe wyniki z nich wynikają, na przykład F₁₂ i F₂₃ z równań powyżej, a potem F₁₂₃ = 2F₂₃ − F₃. Równania są prawdziwe dla każdego nieznanego grafu dopuszczonego przez reguły, bo są to równania między wierszami tablicy.
+One call would not be enough. The unknown graph can be changed so that all answers seen so far stay the same and another total changes. The hard part of the proof is to keep all weights and all edges at the shared groups the same as well, so that nothing betrays the change.
+Jedno zapytanie by nie wystarczyło. Nieznany graf można zmienić tak, że wszystkie dotychczasowe odpowiedzi pozostają takie same, a inny wynik się zmienia. Najtrudniejsze w dowodzie jest zachowanie przy tym wszystkich wag i wszystkich krawędzi przy wspólnych grupach, tak by nic nie zdradzało zmiany.
+
+placing-pieces
+Small changes from large moves
+Małe zmiany z dużych ruchów
+x · y · x⁻¹ · y⁻¹
+x · y · x⁻¹ · y⁻¹
+If two products of moves agree on all but a few pieces, then one followed by the inverse of the other moves only these few pieces. Since we can place m pieces freely, such a small change can be carried to any other place. From small changes everywhere one builds every even arrangement.
+Jeśli dwa iloczyny ruchów zgadzają się na wszystkich elementach poza nielicznymi, to jeden z nich złożony z odwrotnością drugiego rusza tylko te nieliczne. Ponieważ m elementów możemy umieszczać dowolnie, taką małą zmianę da się przenieść w każde inne miejsce. Z małych zmian we wszystkich miejscach buduje się każde parzyste ułożenie.
+To find two such products, the paper takes a product y that keeps about m/2 pieces fixed and puts most of the others into long cycles. It combines y with many other products x as in the formula above. This gives very many different results, unless many of the products x agree outside one small set. As there are at most n! arrangements, the growth has to stop, and then such products exist.
+Aby znaleźć dwa takie iloczyny, praca bierze iloczyn y, który zostawia około m/2 elementów na miejscu, a większość pozostałych układa w długie cykle. Łączy y z wieloma innymi iloczynami x jak we wzorze powyżej. Daje to bardzo wiele różnych wyników, chyba że wiele iloczynów x zgadza się poza jednym małym zbiorem. Ułożeń jest najwyżej n!, więc wzrost musi się zatrzymać i wtedy takie iloczyny istnieją.
+The number of moves must depend on the share. If each move shifts at most 2m pieces, then k moves shift at most 2mk of them. An arrangement in which all n pieces have moved therefore needs at least n/(2m) moves.
+Liczba ruchów musi zależeć od tej części. Jeśli każdy ruch przesuwa najwyżej 2m elementów, to k ruchów przesuwa ich najwyżej 2mk. Ułożenie, w którym wszystkie n elementów zmieniło miejsce, wymaga więc co najmniej n/(2m) ruchów.

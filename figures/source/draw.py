@@ -1225,6 +1225,37 @@ def torus_graph():
     out = [f'<path class="p" d="M{"L".join(f"{f(x * k)} {f(y * k - 4)}" for x, y in corner)}Z"/>'] + [t for _, t in sorted(lines, key=lambda x: x[0])] + dots
     save("torus-graph", SKY, -118, -118, 236, 236, out)
 
+def two_calls():
+    """Three optional leaves give eight graphs, Section 6 of the paper on boundary queries. The total without leaves is given, the calls for
+    leaves 2 and 3 determine the other five. The five identities are checked in each of the three signature columns."""
+    v = [(1, 2, Fraction(3, 2), Fraction(3, 2)), (2, 1, 2, 2), (2, 2, Fraction(7, 4), 2)]
+    def row(mask):
+        w = [math.prod(Fraction(v[i][c]) for i in range(3) if mask >> i & 1) for c in range(4)]
+        return (Fraction(w[0] + w[1], 2), Fraction(w[2], 2), Fraction(w[3], 2))  # a and b share the empty signature
+    for x, y, z, F in ((row(0)[j], row(2)[j], row(4)[j], [row(m)[j] for m in range(8)]) for j in range(3)):
+        assert F == [x, 3 * x / 2, y, 2 * y - x, z, 3 * z / 2, 2 * y + 2 * z - 4 * x, 4 * y + 3 * z - 8 * x]
+    at = {0: (0, 90), 1: (-74, 32), 2: (0, 32), 4: (74, 32), 3: (-74, -32), 5: (0, -32), 6: (74, -32), 7: (0, -90)}
+    out = [line(*at[m], *at[m | 1 << i], "q", 2.5) for m in at for i in range(3) if not m >> i & 1]
+    for m, (x, y) in at.items():
+        tone, ink = ("a", "#ffffff") if m == 0 else ("b", "#ffffff") if m in (2, 4) else ("c", INK)
+        out.append(dot(x, y, 24, tone))
+        for i in range(3):
+            q = 2 * math.pi * i / 3; u, w = x - 15 * math.sin(2 * math.pi / 3 - q), y - 15 * math.cos(2 * math.pi / 3 - q)
+            if m >> i & 1: out.append(f'<path d="M{f(x)} {f(y)}L{f(u)} {f(w)}" stroke="{ink}" stroke-width="3" stroke-linecap="round"/><circle cx="{f(u)}" cy="{f(w)}" r="3.8" fill="{ink}"/>')
+        out.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="5.2" fill="{ink}"/>')
+    save("two-calls", OCHRE, -118, -118, 236, 236, out)
+
+def placed_pieces():
+    """One move of a puzzle with 14 pieces. It realizes a prescribed injection of 6 of them, and the other 8 go anywhere."""
+    R = random.Random(0); n, m = 14, 6; chosen = sorted(R.sample(range(n), m)); goal = dict(zip(chosen, R.sample(range(n), m)))
+    rest = [j for j in range(n) if j not in goal.values()]; R.shuffle(rest); s = dict(goal); s.update(zip((i for i in range(n) if i not in goal), rest))
+    assert sorted(s) == sorted(s.values()) == list(range(n)) and all(s[i] != i for i in s) and all(s[i] == goal[i] for i in chosen) and len(goal) == m
+    X = lambda i: -97.5 + 15 * i; way = lambda i, c, w: f'<path class="{c}" d="M{f(X(i))} -78C{f(X(i))} 0 {f(X(s[i]))} 0 {f(X(s[i]))} 78" stroke-width="{f(w)}" stroke-linecap="round"/>'
+    out = [way(i, "q", 2.4) for i in range(n) if i not in goal]
+    out += [f'<path fill="none" stroke="#f3d58a" d="M{f(X(i))} -78C{f(X(i))} 0 {f(X(s[i]))} 0 {f(X(s[i]))} 78" stroke-width="5" stroke-linecap="round"/>' for i in chosen]
+    out += [dot(X(i), -78, 6.4, "c" if i in goal else "a") for i in range(n)] + [dot(X(s[i]), 78, 6.4, "c" if i in goal else "a") for i in range(n)]
+    save("placed-pieces", SEA, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1264,7 +1295,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

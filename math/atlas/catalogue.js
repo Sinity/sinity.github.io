@@ -205,6 +205,18 @@ const catalogue = {
       "context": "Without cliques, each of five proposed inequalities fails on its own example. No graph can refute two of these particular inequalities. A collection of four graphs must therefore miss at least one."
     },
     {
+      "slug": "boundary-queries",
+      "title": "Boundary queries for weighted independent transversals",
+      "group": "choices",
+      "claim": "Several known graphs are glued to the same unknown graph along shared groups of items. One call returns, for one of them, the total weight of all choices of one item from each group without a clash. How many calls are needed to know these totals for all of the graphs?",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> only the finite counting argument behind the lower bound, under explicit assumptions. <b>Computation:</b> exact checks of the small examples, which no proof uses.",
+      "source": "https://github.com/Sinity/independent-transversals/blob/49cb8fe5d3842bbe66e6348202e7b2c0c96bf7c5/lean-boundary-queries/Adaptive.lean",
+      "lean": true,
+      "pdf": "../papers/boundary-queries.pdf",
+      "record": "",
+      "context": "In the drawing three extra groups can be added to a known graph or left out. Let F be the total without them, F₂ the total with the second group, F₂₃ the total with the second and the third, and so on. The unknown graph is the same in all eight cases."
+    },
+    {
       "slug": "two-inequalities",
       "title": "An inequality for deleting one row",
       "group": "choices",
@@ -395,6 +407,18 @@ const catalogue = {
       "pdf": "../papers/making-orders.pdf",
       "record": "",
       "context": "There are K voters, and we want to keep every comparison made by at least h of them. Take any K − h + 1 of their own rankings. At most K − h voters disagree with such a comparison, so one of the chosen rankings contains it. All of them keep what is unanimous."
+    },
+    {
+      "slug": "placing-pieces",
+      "title": "Solving permutation puzzles by placing a fraction of the pieces",
+      "group": "families",
+      "claim": "A puzzle has n pieces, and every move rearranges them. Suppose that for any m pieces and any m target places some move puts these pieces exactly there, wherever the others go. How many moves are needed to reach every arrangement that can be reached at all? Dmytro Taranovsky asked whether a constant times n/m is always enough if m &gt; 3.",
+      "status": "<b>Lean:</b> if moves may be undone, a bound that depends only on the share, and an explicit bound with other numbers than in the paper. <b>Written proofs, not in Lean:</b> the explicit bound of the paper, and the result without undoing. <b>Open:</b> whether a constant times n/m is always enough for m &gt; 3.",
+      "source": "https://github.com/Sinity/odd-upper-counts/tree/12d59ce370765ace9bb9dd3d06ed9ce5a1d7f034/placing-pieces/lean",
+      "lean": true,
+      "pdf": "../papers/placing-pieces.pdf",
+      "record": "",
+      "context": "If two products of moves agree on all but a few pieces, then one followed by the inverse of the other moves only these few pieces. Since we can place m pieces freely, such a small change can be carried to any other place. From small changes everywhere one builds every even arrangement."
     },
     {
       "slug": "rainbow",
@@ -628,9 +652,9 @@ const catalogue = {
       "slug": "hard-core",
       "title": "How dense can a finitely dependent hard-core process be?",
       "group": "entropy",
-      "claim": "Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.361275 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.",
-      "status": "<b>Lean:</b> the maximum for independent gaps, complete, steps for the second class, and the finite certificate behind 0.3615, but not the step from processes to it. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/README.md#what-lean-proves",
+      "claim": "Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.36127578 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.",
+      "status": "<b>Lean:</b> both bounds on the supremum for k = 2, the exact maximum for independent gaps and parts of the proof for the second class. <b>Written proofs, not in Lean:</b> existence of a maximizer, the rank of the new process, both bounds for k = 3 and the full proofs for the other two classes. <b>Open:</b> the exact maximum for k = 2 and for k = 3.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/018f51d1470c29d68ec3c7c11b7953c93b4c80c0/hard-core/README.md#what-lean-proves",
       "lean": true,
       "pdf": "../papers/hard-core.pdf",
       "record": "",

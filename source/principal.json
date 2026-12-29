@@ -185,9 +185,9 @@
     "evidence": "Written proofs, not in Lean: all theorems. Lean: two inequalities for comparing two laws. Open: the loss of stationary processes for b of at least 2."
   },
   "hard-core": {
-    "sha256": "b8ad5b2dde37bc37634e4ece9aff80cf7778fe59988194138b2aa9192b40e32e",
+    "sha256": "ac09b07d1384c11a68cc86adc163003f74ea60ddc56bb80e3f05fe8971c1688e",
     "level": "component",
-    "evidence": "Lean: the maximum for independent gaps, complete, steps for the second class, and the finite certificate behind 0.3615, but not the step from processes to it. Written proofs, not in Lean: the bounds and the other two classes, with exact computation. Open: the exact maximum for k = 2 and for k = 3."
+    "evidence": "Lean: both bounds on the supremum for k = 2, the exact maximum for independent gaps and parts of the proof for the second class. Written proofs, not in Lean: existence of a maximizer, the rank of the new process, both bounds for k = 3 and the full proofs for the other two classes. Open: the exact maximum for k = 2 and for k = 3."
   },
   "continuity": {
     "sha256": "92c228f4d6c14bba4fa572b4f841b6998893783ae89a88eaa352c23b807bab4b",
@@ -283,5 +283,15 @@
     "sha256": "230f266d18b73c016b1f59bb76514d10c8100aa13e988195b5cc461a7dd7d203",
     "level": "component",
     "evidence": "Lean: the table for every N ≥ 1 with bounds on its size and its zeros, the 32 matchings of the graph in the drawing, and the doubling step. Written proofs, not in Lean: everything about surfaces, smallest sizes and growth. For the plane, weaker bounds were stated by romechenko and proved in Lean by muhuuh earlier on Left to Solve."
+  },
+  "boundary-queries": {
+    "sha256": "0be20d9b7e26c467709385158a9bc14710358c7873711bad32fcec020fa88324",
+    "level": "component",
+    "evidence": "Written proofs, not in Lean: all theorems. Lean: only the finite counting argument behind the lower bound, under explicit assumptions. Computation: exact checks of the small examples, which no proof uses."
+  },
+  "placing-pieces": {
+    "sha256": "abfdb31c7b2ab4445d7f216359568af40d000a8dbb7cf1a3d68fafcd60a73ead",
+    "level": "component",
+    "evidence": "Lean: if moves may be undone, a bound that depends only on the share, and an explicit bound with other numbers than in the paper. Written proofs, not in Lean: the explicit bound of the paper, and the result without undoing. Open: whether a constant times n/m is always enough for m > 3."
   }
 }

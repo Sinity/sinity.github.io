@@ -122,8 +122,8 @@
   },
   "hard-core": {
     "level": "partial",
-    "sha256": "b8ad5b2dde37bc37634e4ece9aff80cf7778fe59988194138b2aa9192b40e32e",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/README.md#what-lean-proves"
+    "sha256": "ac09b07d1384c11a68cc86adc163003f74ea60ddc56bb80e3f05fe8971c1688e",
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/018f51d1470c29d68ec3c7c11b7953c93b4c80c0/hard-core/README.md#what-lean-proves"
   },
   "continuity": {
     "level": "partial",
@@ -199,5 +199,15 @@
     "level": "partial",
     "sha256": "230f266d18b73c016b1f59bb76514d10c8100aa13e988195b5cc461a7dd7d203",
     "source": "https://github.com/Sinity/dense-matchings/tree/24174ea655b55caba824cea621dfd2ee6dbb5360/surface-matchings/lean"
+  },
+  "boundary-queries": {
+    "level": "partial",
+    "sha256": "0be20d9b7e26c467709385158a9bc14710358c7873711bad32fcec020fa88324",
+    "source": "https://github.com/Sinity/independent-transversals/blob/49cb8fe5d3842bbe66e6348202e7b2c0c96bf7c5/lean-boundary-queries/Adaptive.lean"
+  },
+  "placing-pieces": {
+    "level": "partial",
+    "sha256": "abfdb31c7b2ab4445d7f216359568af40d000a8dbb7cf1a3d68fafcd60a73ead",
+    "source": "https://github.com/Sinity/odd-upper-counts/tree/12d59ce370765ace9bb9dd3d06ed9ce5a1d7f034/placing-pieces/lean"
   }
 }

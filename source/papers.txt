@@ -165,3 +165,5 @@ deleted-rows independent-transversals paper/deleted-rows.pdf
 tesseract-nets tilings papers/tesseract-nets/tesseract-nets.pdf
 exchangeable-arrays determinantal-entropy exchangeable-arrays/exchangeable-arrays.pdf
 surface-matchings dense-matchings surface-matchings/surface-matchings.pdf
+boundary-queries independent-transversals paper/boundary-queries.pdf
+placing-pieces odd-upper-counts placing-pieces/placing-pieces.pdf

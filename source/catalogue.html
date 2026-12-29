@@ -148,6 +148,7 @@
       <li><a href="#degree-two"><span class="plate sky"><img src="../figures/ring-six.svg" alt=""></span><span>Counting independent transversals: maximum degree two, or at most seven rows</span></a><span class="pdf"><a href="papers/degree-two-or-seven-rows.pdf" aria-label="PDF: Counting independent transversals: maximum degree two, or at most seven rows">PDF</a></span></li>
       <li><a href="#weighted-cuts-paper"><span class="plate sky"><img src="../figures/merging.svg" alt=""></span><span>A weighted counting conjecture for independent transversals</span></a><span class="pdf"><a href="papers/weighted-counts.pdf" aria-label="PDF: A weighted counting conjecture for independent transversals">PDF</a></span></li>
       <li><a href="#six-tests"><span class="plate sky"><img src="../figures/six-tests.svg" alt=""></span><span>Six tests decide weighted choices in four rows</span></a><span class="pdf"><a href="papers/six-tests.pdf" aria-label="PDF: Six tests decide weighted choices in four rows">PDF</a></span></li>
+      <li><a href="#boundary-queries"><span class="plate ochre"><img src="../figures/two-calls.svg" alt=""></span><span>Boundary queries for weighted independent transversals</span></a><span class="pdf"><a href="papers/boundary-queries.pdf" aria-label="PDF: Boundary queries for weighted independent transversals">PDF</a></span></li>
       <li><a href="#two-inequalities"><span class="plate sky"><img src="../figures/left-out.svg" alt=""></span><span>An inequality for deleting one row</span></a><span class="pdf"><a href="papers/deleted-rows.pdf" aria-label="PDF: An inequality for deleting one row">PDF</a></span></li>
       <li><a href="#union"><span class="plate sky"><img src="../figures/union.svg" alt=""></span><span>Independent transversals under a union condition</span></a><span class="pdf"><a href="papers/union-transversals.pdf" aria-label="PDF: Independent transversals under a union condition">PDF</a></span></li>
       <li><a href="#free-rows"><span class="plate sky"><img src="../figures/free-rows.svg" alt=""></span><span>Clear rows: a counting conjecture for independent transversals</span></a><span class="pdf"><a href="papers/clear-rows.pdf" aria-label="PDF: Clear rows: a counting conjecture for independent transversals">PDF</a></span></li>
@@ -164,6 +165,7 @@
       <li><a href="#pairs"><span class="plate sky"><img src="../figures/pairs.svg" alt=""></span><span>Which pairs of descent sets occur?</span></a><span class="pdf"><a href="papers/pairs.pdf" aria-label="PDF: Which pairs of descent sets occur?">PDF</a></span></li>
       <li><a href="#descent-parity"><span class="plate oxblood"><img src="../figures/descent-sets.svg" alt=""></span><span>How often is a descent statistic odd?</span></a><span class="pdf"><a href="papers/descent-parity.pdf" aria-label="PDF: How often is a descent statistic odd?">PDF</a></span></li>
       <li><a href="#making-orders"><span class="plate sky"><img src="../figures/making-orders.svg" alt=""></span><span>Orders from ballots, polynomials and a shuffle</span></a><span class="pdf"><a href="papers/making-orders.pdf" aria-label="PDF: Orders from ballots, polynomials and a shuffle">PDF</a></span></li>
+      <li><a href="#placing-pieces"><span class="plate sea"><img src="../figures/placed-pieces.svg" alt=""></span><span>Solving permutation puzzles by placing a fraction of the pieces</span></a><span class="pdf"><a href="papers/placing-pieces.pdf" aria-label="PDF: Solving permutation puzzles by placing a fraction of the pieces">PDF</a></span></li>
       <li><a href="#rainbow"><span class="plate sea"><img src="../figures/rainbow.svg" alt=""></span><span>The sharp third-side threshold for fractionally balanced tripartite matchings</span></a><span class="pdf"><a href="papers/rainbow.pdf" aria-label="PDF: The sharp third-side threshold for fractionally balanced tripartite matchings">PDF</a></span></li>
       <li><a href="#perfect-matchings"><span class="plate oxblood"><img src="../figures/dense-matchings.svg" alt=""></span><span>How many perfect matchings? Comparison with the random count</span></a><span class="pdf"><a href="papers/perfect-matchings.pdf" aria-label="PDF: How many perfect matchings? Comparison with the random count">PDF</a></span></li>
       <li><a href="#bent-strips"><span class="plate oxblood"><img src="../figures/bent-strips.svg" alt=""></span><span>Domino tilings of bent strips and Latin squares with several symbols in a cell</span></a><span class="pdf"><a href="papers/bent-strips.pdf" aria-label="PDF: Domino tilings of bent strips and Latin squares with several symbols in a cell">PDF</a></span></li>
@@ -580,6 +582,23 @@
         </p>
       </div>
     </article>
+
+    <article id="boundary-queries">
+      <figure><div class="plate ochre"><img src="../figures/two-calls.svg" alt="Eight discs in four levels, joined by lines. Each shows a centre with up to three arms. The lowest is dark, two are red and five are white."></div><figcaption>Three extra groups, each present or absent, give eight known graphs. All are glued to the same unknown graph. In the example of the paper the lowest total is given. Two calls (red) then determine the other five.</figcaption></figure>
+      <div>
+        <h3>Boundary queries for weighted independent transversals</h3>
+        <p class="claim">Several known graphs are glued to the same unknown graph along shared groups of items. One call returns, for one of them, the total weight of all choices of one item from each group without a clash. How many calls are needed to know these totals for all of the graphs?</p>
+        <p class="more">In the worst case exactly the rank of a table that can be computed from the known graphs, minus the rank of its rows for the totals that are given. No strategy does better, even if it uses chance, adapts to the answers and is told all weights and all edges at the shared groups. With fewer calls, for every strategy there are unknown graphs for which it finds all totals only with a probability as small as we like.</p>
+        <p class="more">For this the unknown graph needs only three groups more than are shared, and in general not fewer. The paper also finds the best possible score with a limited number of calls, and a way to compute which totals to ask for when groups are added at the edge of the known graph. It does not settle the conjecture that there are always at least 2dⁿ choices.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> only the finite counting argument behind the lower bound, under explicit assumptions. <b>Computation:</b> exact checks of the small examples, which no proof uses.</p>
+        <p class="links">
+          <a href="papers/boundary-queries.pdf" aria-label="Paper (PDF): Boundary queries for weighted independent transversals">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/49cb8fe5d3842bbe66e6348202e7b2c0c96bf7c5/paper/boundary-queries.tex" aria-label="Source 49cb8fe: Boundary queries for weighted independent transversals">Source 49cb8fe</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/49cb8fe5d3842bbe66e6348202e7b2c0c96bf7c5/lean-boundary-queries/Adaptive.lean" aria-label="Lean code: Boundary queries for weighted independent transversals">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/49cb8fe5d3842bbe66e6348202e7b2c0c96bf7c5/computations/boundary-queries/check.py" aria-label="Exact checks: Boundary queries for weighted independent transversals">Exact checks</a>
+        </p>
+      </div>
+    </article>
     <article id="two-inequalities">
       <figure><div class="plate sky"><img src="../figures/left-out.svg" alt="Three groups of four items in a ring, and below it the three pairs that remain when one group is left out."></div><figcaption>Above, a ring of three groups: 16 choices without clashes. Below, one group is left out each time: 12 choices.</figcaption>
         <div class="plate sky"><img src="../figures/seven-deletions.svg" alt="Four drawings of seven numbered dots: a ring of seven, and rings of four, five and six around rings of three, two and one."></div><figcaption>The four cases of equality, with two items in each group. A dot is a group, and lines join groups with clashes. The number says how many choices without clashes remain when this group is left out. In each drawing the seven reciprocals add up to exactly 1.</figcaption>
@@ -869,6 +888,23 @@
           <a href="https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/making-orders/making-orders.tex" aria-label="Source 10ab67a: Orders from ballots, polynomials and a shuffle">Source 10ab67a</a>
           <a href="https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/making-orders/README.md#proof-status" aria-label="Lean code: Orders from ballots, polynomials and a shuffle">Lean code</a>
           <a href="https://github.com/Sinity/odd-upper-counts/tree/10ab67a90860c3267f9c2a63167c973dd887087e/making-orders/programs" aria-label="Exact checks: Orders from ballots, polynomials and a shuffle">Exact checks</a>
+        </p>
+      </div>
+    </article>
+
+    <article id="placing-pieces">
+      <figure><div class="plate sea"><img src="../figures/placed-pieces.svg" alt="Fourteen dots above and fourteen below, joined by curves. Six of the curves are thick and yellow."></div><figcaption>One move of a puzzle with 14 pieces. It puts six chosen pieces where we want them (yellow). The other eight may end up anywhere.</figcaption></figure>
+      <div>
+        <h3>Solving permutation puzzles by placing a fraction of the pieces</h3>
+        <p class="claim">A puzzle has n pieces, and every move rearranges them. Suppose that for any m pieces and any m target places some move puts these pieces exactly there, wherever the others go. How many moves are needed to reach every arrangement that can be reached at all? Dmytro Taranovsky asked whether a constant times n/m is always enough if m &gt; 3.</p>
+        <p class="more">The paper settles the case in which m is at least a fixed share of n. For every share there is one number of moves that suffices for all n. The question of a single constant for all m and n stays open. If m &gt; 3 and n is at most m + 2, two moves suffice, which bigdegenenergy had proved earlier on Left to Solve.</p>
+        <p class="more">If moves may also be undone, there is an explicit bound with an elementary proof, as long as m is at least 16√n. Without undoing, the proof uses a theorem of Gill, Lifshitz, Pyber and Szabó on products of sets in simple groups.</p>
+        <p class="status"><b>Lean:</b> if moves may be undone, a bound that depends only on the share, and an explicit bound with other numbers than in the paper. <b>Written proofs, not in Lean:</b> the explicit bound of the paper, and the result without undoing. <b>Open:</b> whether a constant times n/m is always enough for m &gt; 3.</p>
+        <p class="links">
+          <a href="papers/placing-pieces.pdf" aria-label="Paper (PDF): Solving permutation puzzles by placing a fraction of the pieces">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/12d59ce370765ace9bb9dd3d06ed9ce5a1d7f034/placing-pieces/placing-pieces.tex" aria-label="Source 12d59ce: Solving permutation puzzles by placing a fraction of the pieces">Source 12d59ce</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/tree/12d59ce370765ace9bb9dd3d06ed9ce5a1d7f034/placing-pieces/lean" aria-label="Lean code: Solving permutation puzzles by placing a fraction of the pieces">Lean code</a>
+          <a href="https://github.com/Sinity/odd-upper-counts/blob/12d59ce370765ace9bb9dd3d06ed9ce5a1d7f034/placing-pieces/programs/check.py" aria-label="Exact checks: Solving permutation puzzles by placing a fraction of the pieces">Exact checks</a>
         </p>
       </div>
     </article>
@@ -1196,14 +1232,14 @@
       <figure><div class="plate sky"><img src="../figures/density.svg" alt="A row of sites with no adjacent occupied sites."></div><figcaption>Occupied sites cannot touch. Far enough apart, groups of sites must behave independently.</figcaption></figure>
       <div>
         <h3>How dense can a finitely dependent hard-core process be?</h3>
-        <p class="claim">Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.361275 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.</p>
-        <p class="more">In three classes of processes for k = 2 the paper finds the exact maximum and the only law that attains it. If the gaps between marks are independent, it is 0.355293425804…, and in the law that attains it gaps of 6 and 7 never occur. Finite tests with whole numbers approach the general maximum from both sides, so it is computable.</p>
-        <p class="status"><b>Lean:</b> the maximum for independent gaps, complete, steps for the second class, and the finite certificate behind 0.3615, but not the step from processes to it. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.</p>
+        <p class="claim">Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.36127578 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.</p>
+        <p class="more">For k = 2 the paper constructs a process of density 0.361275780001. A test on 34 consecutive sites bounds the density from above by 305026/843779. In three classes of processes for k = 2 the paper finds the exact maximum and the only law that attains it. If the gaps between marks are independent, it is 0.355293425804…, and in the law that attains it gaps of 6 and 7 never occur. Finite tests with whole numbers approach the general maximum from both sides, so it is computable.</p>
+        <p class="status"><b>Lean:</b> both bounds on the supremum for k = 2, the exact maximum for independent gaps and parts of the proof for the second class. <b>Written proofs, not in Lean:</b> existence of a maximizer, the rank of the new process, both bounds for k = 3 and the full proofs for the other two classes. <b>Open:</b> the exact maximum for k = 2 and for k = 3.</p>
         <p class="links">
           <a href="papers/hard-core.pdf" aria-label="Paper (PDF): How dense can a finitely dependent hard-core process be?">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/hard-core.tex" aria-label="Source f8f2a4c: How dense can a finitely dependent hard-core process be?">Source f8f2a4c</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/README.md#what-lean-proves" aria-label="Lean code: How dense can a finitely dependent hard-core process be?">Lean code</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/tree/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/programs" aria-label="Exact checks: How dense can a finitely dependent hard-core process be?">Exact checks</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/018f51d1470c29d68ec3c7c11b7953c93b4c80c0/hard-core/hard-core.tex" aria-label="Source 018f51d: How dense can a finitely dependent hard-core process be?">Source 018f51d</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/018f51d1470c29d68ec3c7c11b7953c93b4c80c0/hard-core/README.md#what-lean-proves" aria-label="Lean code: How dense can a finitely dependent hard-core process be?">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/tree/018f51d1470c29d68ec3c7c11b7953c93b4c80c0/hard-core/programs" aria-label="Exact checks: How dense can a finitely dependent hard-core process be?">Exact checks</a>
         </p>
       </div>
     </article>

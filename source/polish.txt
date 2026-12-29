@@ -1743,11 +1743,11 @@ Source beaae9a
 @How dense can a finitely dependent hard-core process be?
 Jak gęsty może być skończenie zależny proces bez sąsiednich punktów?
 
-Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.361275 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.
-Zaznaczamy losowo liczby całkowite, wszędzie według tego samego prawa, tak że żadne dwie sąsiednie nie są zaznaczone, a grupy miejsc odległe o więcej niż k są niezależne. Jaką część miejsc można zaznaczyć? Dla k = 2 maksimum leży między 0,361275 a 0,3615. Dla k = 3 leży między 0,3817 a 0,4. Holroyd i Liggett pytali, czy 1/3 to maksimum dla k = 2.
+Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.36127578 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.
+Zaznaczamy losowo liczby całkowite, wszędzie według tego samego prawa, tak że żadne dwie sąsiednie nie są zaznaczone, a grupy miejsc odległe o więcej niż k są niezależne. Jaką część miejsc można zaznaczyć? Dla k = 2 maksimum leży między 0,36127578 a 0,3615. Dla k = 3 leży między 0,3817 a 0,4. Holroyd i Liggett pytali, czy 1/3 to maksimum dla k = 2.
 
-In three classes of processes for k = 2 the paper finds the exact maximum and the only law that attains it. If the gaps between marks are independent, it is 0.355293425804…, and in the law that attains it gaps of 6 and 7 never occur. Finite tests with whole numbers approach the general maximum from both sides, so it is computable.
-W trzech klasach procesów dla k = 2 praca podaje dokładne maksimum i jedyny rozkład, który je osiąga. Gdy odstępy między zaznaczonymi miejscami są niezależne, wynosi ono 0,355293425804…, a w rozkładzie, który je osiąga, odstępy 6 i 7 nigdy nie występują. Skończone testy na liczbach całkowitych zbliżają się do ogólnego maksimum z obu stron, więc jest ono obliczalne.
+For k = 2 the paper constructs a process of density 0.361275780001. A test on 34 consecutive sites bounds the density from above by 305026/843779. In three classes of processes for k = 2 the paper finds the exact maximum and the only law that attains it. If the gaps between marks are independent, it is 0.355293425804…, and in the law that attains it gaps of 6 and 7 never occur. Finite tests with whole numbers approach the general maximum from both sides, so it is computable.
+Dla k = 2 w pracy skonstruowano proces o gęstości 0,361275780001. Test na 34 kolejnych miejscach daje górne ograniczenie 305026/843779. W trzech klasach procesów dla k = 2 praca podaje dokładne maksimum i jedyny rozkład, który je osiąga. Gdy odstępy między zaznaczonymi miejscami są niezależne, wynosi ono 0,355293425804…, a w rozkładzie, który je osiąga, odstępy 6 i 7 nigdy nie występują. Skończone testy na liczbach całkowitych zbliżają się do ogólnego maksimum z obu stron, więc jest ono obliczalne.
 
 Hide one bit of a stationary determinantal process and observe the others. Does the guess settle down as you look farther out? On the line, prediction from the past does so for almost every past exactly when the symbol and its complement have positive geometric means. If all other bits are observed, in any dimension, a test with polynomials decides it.
 Ukrywamy jeden bit stacjonarnego procesu determinantalnego i obserwujemy pozostałe. Czy prognoza stabilizuje się, gdy patrzymy coraz dalej? Na prostej, gdy znamy przeszłość, dzieje się tak dla prawie każdej przeszłości dokładnie wtedy, gdy symbol i jego dopełnienie mają dodatnie średnie geometryczne. Gdy znamy wszystkie pozostałe bity, w dowolnym wymiarze rozstrzyga to test wielomianowy.
@@ -2064,6 +2064,9 @@ Ruina jest pewna. Pod warunkiem długiego przetrwania średnie roszczenie pozost
 Source f8f2a4c
 Źródło f8f2a4c
 
+Source 018f51d
+Źródło 018f51d
+
 If every d vertices of a hypergraph with edges of size k lie in at least a fraction p of the possible edges, and p is at least 1 − 1/⌈k/d⌉, then the random value is the minimum, up to a factor that is subexponential. Graphs without a three-by-three biclique have at most as many perfect matchings as a random graph with the largest number of edges allowed, in the same sense. Such graphs that come close to this number resemble random graphs: almost all vertices have nearly the same degree and nearly the same number of common neighbours with almost all others, and any two sets of vertices span about the expected number of edges, up to a small fraction of all edges.
 Jeśli w hipergrafie o krawędziach rozmiaru k każde d wierzchołków należy do co najmniej części p możliwych krawędzi, a p wynosi co najmniej 1 − 1/⌈k/d⌉, to wartość losowa jest minimum z dokładnością do czynnika podwykładniczego. Grafy bez pełnego grafu dwudzielnego trzy na trzy mają w tym samym sensie co najwyżej tyle skojarzeń doskonałych co graf losowy o największej dozwolonej liczbie krawędzi. Takie grafy, gdy zbliżają się do tej liczby, przypominają grafy losowe: prawie wszystkie wierzchołki mają prawie ten sam stopień i prawie tyle samo wspólnych sąsiadów z prawie wszystkimi pozostałymi, a każde dwa zbiory wierzchołków łączy mniej więcej oczekiwana liczba krawędzi, z dokładnością do małej części wszystkich krawędzi.
 
@@ -2082,8 +2085,8 @@ Source 8a67933
 Lean for the appendix
 Lean do dodatku
 
-<b>Lean:</b> the maximum for independent gaps, complete, steps for the second class, and the finite certificate behind 0.3615, but not the step from processes to it. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.
-<b>Lean:</b> maksimum dla niezależnych odstępów, w całości, kroki dla drugiej klasy oraz skończony certyfikat, na którym opiera się liczba 0,3615, ale bez przejścia od procesów do certyfikatu. <b>Dowody na piśmie, nie w Leanie:</b> oszacowania i dwie pozostałe klasy, z dokładnymi obliczeniami. <b>Otwarte:</b> dokładne maksimum dla k = 2 i dla k = 3.
+<b>Lean:</b> both bounds on the supremum for k = 2, the exact maximum for independent gaps and parts of the proof for the second class. <b>Written proofs, not in Lean:</b> existence of a maximizer, the rank of the new process, both bounds for k = 3 and the full proofs for the other two classes. <b>Open:</b> the exact maximum for k = 2 and for k = 3.
+<b>Lean:</b> oba oszacowania supremum dla k = 2, dokładne maksimum dla niezależnych odstępów i część dowodu dla drugiej klasy. <b>Dowody na piśmie, nie w Leanie:</b> istnienie procesu osiągającego maksimum, rząd nowego procesu, oba oszacowania dla k = 3 oraz pełne dowody dla dwóch pozostałych klas. <b>Otwarte:</b> dokładne maksimum dla k = 2 i dla k = 3.
 
 @Two independent copies of a Markov chain: right spectral gaps and point-start variance
 Dwie niezależne kopie łańcucha Markowa: prawe przerwy spektralne i wariancja z ustalonego startu
@@ -2188,7 +2191,7 @@ Three nets glued into one block. Each net has eight cubes. All 24 cubes have dif
 Trzy siatki sklejone w jeden klocek. Każda siatka ma osiem sześcianów. Wszystkie 24 sześciany mają różne wysokości, od 0 do 23.
 
 The boundary of a four-dimensional cube consists of eight ordinary cubes. Cut it open and unfold it into space, and you get a net. There are 261 different nets. Tomás Correia showed that one copy of each can be glued together to a solid whose shifted copies fill space. Can one divide the 261 nets into blocks, so that every selection of blocks still gives such a solid?
-Brzeg czterowymiarowego sześcianu składa się z ośmiu zwykłych sześcianów. Po rozcięciu i rozłożeniu w przestrzeni powstaje siatka. Różnych siatek jest 261. Tomás Correia pokazał, że po jednym egzemplarzu każdej z nich można skleić w bryłę, której przesunięte kopie wypełniają przestrzeń. Czy da się podzielić 261 siatek na klocki tak, by każdy wybór klocków nadal dawał taką bryłę?
+Brzeg czterowymiarowego sześcianu składa się z ośmiu zwykłych sześcianów. Po rozcięciu i rozłożeniu w przestrzeni powstaje siatka. Różnych siatek jest 261. Tomás Correia pokazuje, że po jednym egzemplarzu każdej z nich można skleić w bryłę, której przesunięte kopie wypełniają przestrzeń. Czy da się podzielić 261 siatek na klocki tak, by każdy wybór klocków nadal dawał taką bryłę?
 
 Yes, for example into 87 blocks of three nets. Give each small cube the height x + 2y + 4z. If the heights in every block are consecutive numbers, any blocks can be joined, in any order. Under this rule 138 blocks are possible and never more, even if other whole numbers replace 1, 2 and 4. The paper does not say how many blocks other rules allow.
 Tak, na przykład na 87 klocków po trzy siatki. Każdemu małemu sześcianowi przypiszmy wysokość x + 2y + 4z. Jeśli wysokości w każdym klocku są kolejnymi liczbami, można połączyć dowolne klocki w dowolnej kolejności. Przy tej regule da się uzyskać 138 klocków i nigdy więcej, nawet gdy zamiast 1, 2 i 4 weźmiemy inne liczby całkowite. Praca nie mówi, na ile klocków pozwalają inne reguły.
@@ -2242,10 +2245,10 @@ For growing n the paper finds how the smallest size behaves on surfaces with any
 Dla rosnącego n praca opisuje, jak zachowuje się najmniejszy rozmiar na powierzchniach o dowolnej liczbie uchwytów. Zajmuje się też grafami, które naprawdę potrzebują wszystkich uchwytów. Muszą one być większe, gdy uchwytów jest bardzo dużo. Nie ma wzoru na każdy pojedynczy przypadek.
 
 The proof uses a square table of zeros and ones. Its permanent is the number of ways to choose ones so that every row and every column contains exactly one of them. For every N ≥ 1 there is a table with permanent N that is hardly larger than necessary and consists almost entirely of ones. Shitov found the leading order of the smallest size earlier.
-Dowód korzysta z kwadratowej tablicy zer i jedynek. Jej permanent to liczba sposobów wyboru jedynek tak, by w każdym wierszu i w każdej kolumnie była dokładnie jedna z nich. Dla każdego N ≥ 1 istnieje tablica o permanencie N, która jest niewiele większa, niż to konieczne, i składa się prawie z samych jedynek. Główny rząd najmniejszego rozmiaru znalazł wcześniej Shitov.
+Dowód korzysta z kwadratowej tablicy zer i jedynek. Jej permanent to liczba sposobów wyboru jedynek tak, by w każdym wierszu i w każdej kolumnie była dokładnie jedna z nich. Dla każdego N ≥ 1 istnieje tablica o permanencie N, która jest niewiele większa, niż to konieczne, i składa się prawie z samych jedynek. Główny rząd najmniejszego rozmiaru jest znany z wcześniejszej pracy (Shitov).
 
 <b>Lean:</b> the table for every N ≥ 1 with bounds on its size and its zeros, the 32 matchings of the graph in the drawing, and the doubling step. <b>Written proofs, not in Lean:</b> everything about surfaces, smallest sizes and growth. For the plane, weaker bounds were stated by romechenko and proved in Lean by muhuuh earlier on Left to Solve.
-<b>Lean:</b> tablica dla każdego N ≥ 1 z oszacowaniami jej rozmiaru i liczby zer, 32 skojarzenia grafu z rysunku oraz krok podwajania. <b>Dowody na piśmie, nie w Leanie:</b> wszystko o powierzchniach, najmniejszych rozmiarach i wzroście. Słabsze oszacowania dla płaszczyzny sformułował wcześniej romechenko, a udowodnił w Leanie muhuuh w serwisie Left to Solve.
+<b>Lean:</b> tablica dla każdego N ≥ 1 z oszacowaniami jej rozmiaru i liczby zer, 32 skojarzenia grafu z rysunku oraz krok podwajania. <b>Dowody na piśmie, nie w Leanie:</b> wszystko o powierzchniach, najmniejszych rozmiarach i wzroście. Słabsze oszacowania dla płaszczyzny sformułowano wcześniej w serwisie Left to Solve (romechenko) i udowodniono tam w Leanie (muhuuh).
 
 Source 24174ea
 Źródło 24174ea
@@ -2261,3 +2264,51 @@ Source f9e79c7
 
 Lean for the growth rate
 Lean dla tempa wzrostu
+
+@Boundary queries for weighted independent transversals
+Zapytania brzegowe o ważone transwersale niezależne
+
+Eight discs in four levels, joined by lines. Each shows a centre with up to three arms. The lowest is dark, two are red and five are white.
+Osiem kół na czterech poziomach, połączonych liniami. Na każdym jest środek z najwyżej trzema ramionami. Najniższe koło jest ciemne, dwa są czerwone, a pięć białych.
+
+Three extra groups, each present or absent, give eight known graphs. All are glued to the same unknown graph. In the example of the paper the lowest total is given. Two calls (red) then determine the other five.
+Trzy dodatkowe grupy, z których każda może wystąpić lub nie, dają osiem znanych grafów. Wszystkie są sklejone z tym samym nieznanym grafem. W przykładzie z pracy najniższy wynik jest dany. Dwa zapytania (czerwone) wyznaczają wtedy pięć pozostałych.
+
+Several known graphs are glued to the same unknown graph along shared groups of items. One call returns, for one of them, the total weight of all choices of one item from each group without a clash. How many calls are needed to know these totals for all of the graphs?
+Kilka znanych grafów jest sklejonych z tym samym nieznanym grafem wzdłuż wspólnych grup elementów. Jedno zapytanie podaje dla jednego z nich łączną wagę wszystkich wyborów po jednym elemencie z każdej grupy bez konfliktu. Ile zapytań potrzeba, by poznać te wyniki dla wszystkich grafów?
+
+In the worst case exactly the rank of a table that can be computed from the known graphs, minus the rank of its rows for the totals that are given. No strategy does better, even if it uses chance, adapts to the answers and is told all weights and all edges at the shared groups. With fewer calls, for every strategy there are unknown graphs for which it finds all totals only with a probability as small as we like.
+W najgorszym przypadku dokładnie tyle, ile wynosi rząd tablicy, którą można obliczyć ze znanych grafów, pomniejszony o rząd jej wierszy dla wyników danych z góry. Żadna strategia nie jest lepsza, nawet jeśli korzysta z losowości, dostosowuje się do odpowiedzi i zna wszystkie wagi oraz wszystkie krawędzie przy wspólnych grupach. Przy mniejszej liczbie zapytań dla każdej strategii istnieją nieznane grafy, dla których podaje ona wszystkie wyniki tylko z dowolnie małym prawdopodobieństwem.
+
+For this the unknown graph needs only three groups more than are shared, and in general not fewer. The paper also finds the best possible score with a limited number of calls, and a way to compute which totals to ask for when groups are added at the edge of the known graph. It does not settle the conjecture that there are always at least 2dⁿ choices.
+Nieznany graf potrzebuje do tego tylko o trzy grupy więcej, niż jest wspólnych, i w ogólności nie mniej. Praca podaje też najlepszy możliwy wynik przy ograniczonej liczbie zapytań oraz sposób obliczania, o które wyniki pytać, gdy grupy dołącza się na skraju znanego grafu. Nie rozstrzyga hipotezy, że wyborów jest zawsze co najmniej 2dⁿ.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> only the finite counting argument behind the lower bound, under explicit assumptions. <b>Computation:</b> exact checks of the small examples, which no proof uses.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Lean:</b> tylko skończony argument zliczający, na którym opiera się dolne oszacowanie, przy jawnych założeniach. <b>Obliczenia:</b> dokładne sprawdzenie małych przykładów, z których nie korzysta żaden dowód.
+
+Source 49cb8fe
+Źródło 49cb8fe
+
+@Solving permutation puzzles by placing a fraction of the pieces
+Rozwiązywanie łamigłówek permutacyjnych przez umieszczanie części elementów
+
+Fourteen dots above and fourteen below, joined by curves. Six of the curves are thick and yellow.
+Czternaście kropek u góry i czternaście u dołu, połączonych krzywymi. Sześć krzywych jest grubych i żółtych.
+
+One move of a puzzle with 14 pieces. It puts six chosen pieces where we want them (yellow). The other eight may end up anywhere.
+Jeden ruch łamigłówki z 14 elementami. Umieszcza sześć wybranych elementów tam, gdzie chcemy (żółte). Pozostałe osiem może trafić dokądkolwiek.
+
+A puzzle has n pieces, and every move rearranges them. Suppose that for any m pieces and any m target places some move puts these pieces exactly there, wherever the others go. How many moves are needed to reach every arrangement that can be reached at all? Dmytro Taranovsky asked whether a constant times n/m is always enough if m &gt; 3.
+Łamigłówka ma n elementów, a każdy ruch zmienia ich ułożenie. Załóżmy, że dla dowolnych m elementów i dowolnych m miejsc docelowych jakiś ruch umieszcza te elementy dokładnie tam, bez względu na pozostałe. Ile ruchów potrzeba, by osiągnąć każde ułożenie, które w ogóle da się osiągnąć? Dmytro Taranovsky pyta, czy zawsze wystarczy stała razy n/m, jeśli m &gt; 3.
+
+The paper settles the case in which m is at least a fixed share of n. For every share there is one number of moves that suffices for all n. The question of a single constant for all m and n stays open. If m &gt; 3 and n is at most m + 2, two moves suffice, which bigdegenenergy had proved earlier on Left to Solve.
+Praca rozstrzyga przypadek, w którym m stanowi co najmniej ustaloną część n. Dla każdej takiej części istnieje jedna liczba ruchów, która wystarcza dla wszystkich n. Pytanie o jedną stałą dla wszystkich m i n pozostaje otwarte. Jeśli m &gt; 3, a n wynosi najwyżej m + 2, wystarczą dwa ruchy, co udowodniono wcześniej w serwisie Left to Solve (bigdegenenergy).
+
+If moves may also be undone, there is an explicit bound with an elementary proof, as long as m is at least 16√n. Without undoing, the proof uses a theorem of Gill, Lifshitz, Pyber and Szabó on products of sets in simple groups.
+Jeśli ruchy można też cofać, jest jawne oszacowanie z elementarnym dowodem, o ile m wynosi co najmniej 16√n. Bez cofania dowód korzysta z twierdzenia Gilla, Lifshitza, Pybera i Szabó o iloczynach zbiorów w grupach prostych.
+
+<b>Lean:</b> if moves may be undone, a bound that depends only on the share, and an explicit bound with other numbers than in the paper. <b>Written proofs, not in Lean:</b> the explicit bound of the paper, and the result without undoing. <b>Open:</b> whether a constant times n/m is always enough for m &gt; 3.
+<b>Lean:</b> jeśli ruchy można cofać, oszacowanie zależne tylko od tej części oraz jawne oszacowanie z innymi liczbami niż w pracy. <b>Dowody na piśmie, nie w Leanie:</b> jawne oszacowanie z pracy i wynik bez cofania. <b>Otwarte:</b> czy dla m &gt; 3 zawsze wystarczy stała razy n/m.
+
+Source 12d59ce
+Źródło 12d59ce
