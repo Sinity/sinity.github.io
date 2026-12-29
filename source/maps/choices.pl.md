@@ -20,20 +20,19 @@ Prace są po angielsku i zamiast o grupach, elementach i konfliktach mówią o *
 |---|---|---|
 | do 3 grup | hipoteza prawdziwa | opublikowane: Cames van Batenburg, Haxell, Kang, Wdowinski |
 | 4 lub 5 grup | hipoteza prawdziwa | BeiningWu; równość: science-prince; także w Leanie |
-| 6 lub 7 grup | hipoteza prawdziwa | w Leanie |
-| 8 grup | hipoteza prawdziwa | dowód na piśmie z dokładnym sprawdzeniem komputerowym, nie w Leanie |
+| 6, 7 lub 8 grup | hipoteza prawdziwa | w Leanie |
 | *d* = 2, dowolna liczba grup | hipoteza prawdziwa | w Leanie |
 | kilka układów konfliktów, dowolny rozmiar | hipoteza prawdziwa | w Leanie |
-| wszystko | co najmniej (*d*/9)^{*n*} wyborów | w Leanie |
+| wszystko | co najmniej (*d*/4,71)^{*n*} wyborów | w Leanie |
 
-[figure: known | Przypadki hipotezy: w prawo liczba grup *n*, w górę *d*. Niebieskie: udowodnione wcześniej przez innych albo łatwe. Czarne: nowe, w Leanie. Czerwone: nowe, dowód na piśmie ze sprawdzeniem komputerowym. Jasne: otwarte, poza kilkoma układami konfliktów.]
+[figure: known | Przypadki hipotezy: w prawo liczba grup *n*, w górę *d*. Niebieskie: udowodnione wcześniej przez innych albo łatwe. Czarne: nowe, w Leanie. Jasne: otwarte, poza kilkoma układami konfliktów.]
 
-W pierwszych pięciu przypadkach, od trzech grup wzwyż, tak mało wyborów ma tylko krąg. Pierwszy przypadek otwarty to dziewięć grup i *d* = 3.
+W pierwszych czterech przypadkach, od trzech grup wzwyż, tak mało wyborów ma tylko krąg. Pierwszy przypadek otwarty to dziewięć grup i *d* = 3.
 
 ## Czego próbowano i gdzie to się urywa
 
 - **Ustalić jeden element i zliczyć resztę.** Taki element może zablokować *d* innych, czyli tyle, ile liczy pół grupy. Po dwóch takich krokach może brakować już tak wiele, że nie zostanie żaden wybór. Dowód musi dokładnie wiedzieć, jak liczba wyborów maleje po drodze.
-- **Zlecić szukanie dowodu komputerowi.** Dla co najwyżej siedmiu grup znalazł on tożsamości, które mógł sprawdzić Lean. Dla ośmiu grup znalazł tożsamość, którą dokładnie sprawdza osobny program. Nie widzimy reguły, która objęłaby wszystkie rozmiary naraz.
+- **Zlecić szukanie dowodu komputerowi.** Dla co najwyżej ośmiu grup znalazł on tożsamości, które mógł sprawdzić Lean. Nie widzimy reguły, która objęłaby wszystkie rozmiary naraz.
 - **Sklejać grupy silnie powiązane.** To działa, jeśli silne powiązania nie tworzą zamkniętego obwodu. Gdy wszystkie powiązania są bardzo słabe, działają argumenty probabilistyczne. Na to, co pomiędzy, nie ma metody.
 - **Liczyć przez średnie albo entropię.** W kręgu czynnik 2 bierze się z jednej wspólnej decyzji: w prawo albo w lewo. Metody tego typu, których próbowaliśmy, nie widzą tego, gdy o konfliktach nie wiadomo nic więcej. W tym ogólnym przypadku dałyby co najwyżej *d*^{*n*}, a i to nie jest udowodnione.
 - **Skleić wiele kopii.** Niech wiele kopii jednego układu ma jedną wspólną grupę. Każda następna kopia dokłada wtedy tylko *n* − 1 grup. Metoda, która ma dać jedynie *d*^{*n*}, dałaby więc 2*d*^{*n*}, gdyby działała także dla sklejonych układów: czynnik 2 bierze się ze wspólnej grupy. Samo użycie wielu kopii to znany chwyt. Kłopot w tym, że element wspólnej grupy może mieć *d* konfliktów w każdej kopii, a na to nasze metody dla *d*^{*n*} nie pozwalają.
@@ -56,4 +55,4 @@ W pierwszych pięciu przypadkach, od trzech grup wzwyż, tak mało wyborów ma t
 - Pewne dwie nierówności dotyczą liczby wyborów ze wszystkich grup oraz liczb wyborów po pominięciu jednej grupy. Czy są zawsze prawdziwe? Razem dałyby 2*d*^{*n*}, a sama druga więcej niż *d*^{*n*}. Obie są udowodnione tylko dla niektórych klas, na przykład druga dla co najwyżej siedmiu grup albo gdy każda grupa ma konflikty z co najwyżej dwiema innymi.
 - Czy wyborów jest zawsze co najmniej *d*^{*n*}? To pytanie postawili Tang i Zhao. Jest słabsze niż hipoteza, ale też otwarte.
 
-[Pełna mapa (PDF, po angielsku)](math/maps/choices.pdf) zawiera dokładne sformułowania, ponad dwadzieścia podejść, kontrprzykłady i źródła. Pochodzi z 24 grudnia 2026 i wymienia jeszcze osiem grup jako przypadek otwarty. Nasze własne dowody pochodzą od systemów AI i nie recenzował ich żaden matematyk.
+[Pełna mapa (PDF, po angielsku)](math/maps/choices.pdf) zawiera dokładne sformułowania, ponad dwadzieścia podejść, kontrprzykłady i źródła. Pochodzi z 24 grudnia 2026: osiem grup jest tam jeszcze przypadkiem otwartym, a w ogólnym oszacowaniu zamiast 4,71 stoi 9. Nasze własne dowody pochodzą od systemów AI i nie recenzował ich żaden matematyk.

@@ -142,8 +142,8 @@
   },
   "ring-sums": {
     "level": "partial",
-    "sha256": "476b0cb0535ece40ffbf49b20f5924e9f5628c61ee1ff88d4c15329a39cf0cd0",
-    "source": "https://github.com/Sinity/independent-transversals/blob/520d0a47d4dd1c234cbe2f41c401323b22cf1593/lean-partial-counts/README.md#total-weight-and-row-probabilities"
+    "sha256": "0f8207db1ed0405cba2732bb47b41d77bd33708c76b7a7a2f8f9c6f6293657e0",
+    "source": "https://github.com/Sinity/independent-transversals/tree/6fbd16d08892226bf61f76ac5254aa4c47b4a2d5/lean-soft-conflicts"
   },
   "half-load": {
     "level": "partial",
@@ -172,8 +172,8 @@
   },
   "degree-two": {
     "level": "partial",
-    "sha256": "0244eb08cb54e1fe3d19766f0f1d3b77eb1adffa2be113f6d9f46338815265fb",
-    "source": "https://github.com/Sinity/independent-transversals/tree/c792682ef313826fa196712468db0ee690e36f3c/lean-few-rows"
+    "sha256": "39157a522717262d1433129082e21d9e741b851643545951d798a9c45b3d7696",
+    "source": "https://github.com/Sinity/independent-transversals/tree/6fbd16d08892226bf61f76ac5254aa4c47b4a2d5/lean-few-rows"
   },
   "weighted-cuts-paper": {
     "level": "partial",

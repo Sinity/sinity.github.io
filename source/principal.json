@@ -10,9 +10,9 @@
     "evidence": "A written proof and exhaustive search give the upper bounds. The code replays a construction at every width. No Lean proof."
   },
   "degree-two": {
-    "sha256": "0244eb08cb54e1fe3d19766f0f1d3b77eb1adffa2be113f6d9f46338815265fb",
-    "level": "component",
-    "evidence": "Lean: d = 2 and four to seven groups with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. Written proofs, not in Lean: eight groups with the case of equality, using an exact computer check, the examples, and one more term that eight groups need. Computation: a stronger bound for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position."
+    "sha256": "39157a522717262d1433129082e21d9e741b851643545951d798a9c45b3d7696",
+    "level": "main-proved",
+    "evidence": "Lean: d = 2 and four to eight groups with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. Written proofs, not in Lean: the stronger bound for eight groups, using an exact computer check, the examples, and one more term that eight groups need. Computation: a stronger bound for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position."
   },
   "johnson": {
     "sha256": "597051e17ce09dd933aa3d46cc539a2fbb5dfb6b7d852ff520ac845980e500ea",
@@ -127,7 +127,7 @@
   "words-lists": {
     "sha256": "d324051c73f21d3f78333e10fedbb068fa81788a6a24cf7711afdae832f73095",
     "level": "main-proved",
-    "evidence": "Lean: the main theorem in all cases, uniqueness for lists fixed in advance, and random letters (except for blocks twice in a row from lists of three). Written proof, not in Lean: the general versions of three consequences. Open: two letters and exponents from 2 to 3, so also three equal blocks."
+    "evidence": "Lean: the main theorem in all cases, uniqueness for lists fixed in advance, and random letters (except for blocks twice in a row from lists of three). A second, shorter proof covers lists of three that are fixed in advance. The automatic check at Left to Solve has accepted it. Written proof, not in Lean: the general versions of three consequences. Open: two letters and exponents from 2 to 3, so also three equal blocks."
   },
   "tangrams": {
     "sha256": "f1151966091baaa494024961bdd837a07b9b6dccea7b7d8032d8a9ac4f526ce0",
@@ -205,7 +205,7 @@
     "evidence": "Lean: the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, the signed sums for chains and cycles of triangles, and the sign of the difference for fillings of any number of rows. Written proofs, not in Lean: the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs."
   },
   "ring-sums": {
-    "sha256": "476b0cb0535ece40ffbf49b20f5924e9f5628c61ee1ff88d4c15329a39cf0cd0",
+    "sha256": "0f8207db1ed0405cba2732bb47b41d77bd33708c76b7a7a2f8f9c6f6293657e0",
     "level": "component",
     "evidence": "For forbidden clashes, Lean verifies the total bound through t = 6300/1369 and the equality case for n ≥ 3 and t > 0 in this range. For every t > 0 it gives the infimum of the probability of using one group over all finite weighted systems. The extension to fractional costs and the full stability table have written proofs. Lean also covers every u when empty groups have weight at least ud/2, u up to 1/220 without empty groups, k = 3, and k = 4 with at least five groups. In the appendix Lean checks only the parity counts."
   },

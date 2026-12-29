@@ -20,20 +20,19 @@ The papers say *rows*, *labels* and *conflicts* for groups, items and clashes, a
 |---|---|---|
 | up to 3 groups | conjecture true | published: Cames van Batenburg, Haxell, Kang, Wdowinski |
 | 4 or 5 groups | conjecture true | BeiningWu; equality: science-prince; also in Lean |
-| 6 or 7 groups | conjecture true | in Lean |
-| 8 groups | conjecture true | written proof with an exact computer check, not in Lean |
+| 6, 7 or 8 groups | conjecture true | in Lean |
 | *d* = 2, any number of groups | conjecture true | in Lean |
 | several patterns of clashes, any size | conjecture true | in Lean |
-| everything | at least (*d*/9)^{*n*} choices | in Lean |
+| everything | at least (*d*/4.71)^{*n*} choices | in Lean |
 
-[figure: known | The cases of the conjecture, with *n* groups to the right and *d* upwards. Blue: proved earlier by others, or easy. Black: new, in Lean. Red: new, written proof with a computer check. Pale: open, apart from several patterns of clashes.]
+[figure: known | The cases of the conjecture, with *n* groups to the right and *d* upwards. Blue: proved earlier by others, or easy. Black: new, in Lean. Pale: open, apart from several patterns of clashes.]
 
-From three groups on, only the ring reaches the bound in the first five cases. The first open case is nine groups with *d* = 3.
+From three groups on, only the ring reaches the bound in the first four cases. The first open case is nine groups with *d* = 3.
 
 ## What was tried and where it stops
 
 - **Fix one item, count the rest.** The item can block *d* others, as many as half a group. After two such steps so much may be missing that no choice is left. A proof has to know exactly how the count falls in between.
-- **Let a computer find the proof.** For up to seven groups it found identities that Lean could check. For eight groups it found one that a separate program checks exactly. We see no rule that would give all sizes at once.
+- **Let a computer find the proof.** For up to eight groups it found identities that Lean could check. We see no rule that would give all sizes at once.
 - **Merge groups with strong links.** This works if the strong links form no closed circuit. If all links are very weak, chance arguments work. Between the two there is no method.
 - **Count by averages or entropy.** In the ring, one common decision, clockwise or anticlockwise, gives the factor 2. The methods of this kind that we tried do not see it when nothing more is known about the clashes. In that general case they would give at best *d*^{*n*}, and even that is not proved.
 - **Glue copies together.** Let many copies of a pattern share one group. Each further copy then adds only *n* − 1 groups. So a method that aims only at *d*^{*n*} would give 2*d*^{*n*} if it also worked for the glued patterns: the shared group supplies the factor 2. Taking many copies is a standard trick. The difficulty is that an item of the shared group can have *d* clashes in every copy, and our methods for *d*^{*n*} do not allow that.
@@ -56,4 +55,4 @@ From three groups on, only the ring reaches the bound in the first five cases. T
 - Do two inequalities always hold about the number of choices from all groups and the numbers when one group is left out? Together they would give 2*d*^{*n*}, and the second alone more than *d*^{*n*}. Both are proved only for some classes, for example the second for up to seven groups, or if every group has clashes with at most two others.
 - Are there always at least *d*^{*n*} choices? Tang and Zhao asked this. It is weaker than the conjecture and also open.
 
-The [full map (PDF)](math/maps/choices.pdf) has the exact statements, more than twenty approaches, the counterexamples and the sources. It dates from 24 December 2026 and still lists eight groups as open. Our own proofs come from AI systems, and no human mathematician has reviewed them.
+The [full map (PDF)](math/maps/choices.pdf) has the exact statements, more than twenty approaches, the counterexamples and the sources. It dates from 24 December 2026: there eight groups are still open, and the general bound has 9 in place of 4.71. Our own proofs come from AI systems, and no human mathematician has reviewed them.

@@ -1566,8 +1566,8 @@ Pisz słowo litera po literze tak, by żaden blok nie wystąpił dwa razy z rzę
 A block twice in a row is what “hotshots” has. The same holds if three equal blocks in a row are forbidden and two are allowed, and so on, for all exponents from 2 on. With two letters it is proved from four blocks on. It follows that every ring of points can be coloured from any lists of four colours without a repeated block.
 Dwa razy z rzędu ten sam blok ma na przykład „tamtam”. To samo zachodzi, gdy zabronione są trzy równe bloki z rzędu, a dwa dozwolone, i tak dalej, dla wszystkich wykładników od 2. Dla dwóch liter dowód działa od czterech bloków. Wynika stąd, że każdy cykl można pokolorować z dowolnych list czterech kolorów bez powtórzonego bloku.
 
-<b>Lean:</b> the main theorem in all cases, uniqueness for lists fixed in advance, and random letters (except for blocks twice in a row from lists of three). <b>Written proof, not in Lean:</b> the general versions of three consequences. <b>Open:</b> two letters and exponents from 2 to 3, so also three equal blocks.
-<b>Lean:</b> główne twierdzenie we wszystkich przypadkach, jedyność dla list ustalonych z góry i litery losowe (oprócz bloków podwójnych przy listach trzech liter). <b>Dowód na piśmie, nie w Leanie:</b> ogólne wersje trzech wniosków. <b>Otwarte:</b> dwie litery i wykładniki od 2 do 3, a więc także trzy równe bloki.
+<b>Lean:</b> the main theorem in all cases, uniqueness for lists fixed in advance, and random letters (except for blocks twice in a row from lists of three). A second, shorter proof covers lists of three that are fixed in advance. The automatic check at Left to Solve has accepted it. <b>Written proof, not in Lean:</b> the general versions of three consequences. <b>Open:</b> two letters and exponents from 2 to 3, so also three equal blocks.
+<b>Lean:</b> główne twierdzenie we wszystkich przypadkach, jedyność dla list ustalonych z góry i litery losowe (oprócz bloków podwójnych przy listach trzech liter). Drugi, krótszy dowód obejmuje ustalone z góry listy trzyliterowe. Zaakceptowało go automatyczne sprawdzenie w serwisie Left to Solve. <b>Dowód na piśmie, nie w Leanie:</b> ogólne wersje trzech wniosków. <b>Otwarte:</b> dwie litery i wykładniki od 2 do 3, a więc także trzy równe bloki.
 
 Source cc38d9f
 Źródło cc38d9f
@@ -1968,11 +1968,11 @@ Mamy n grup po 2d elementów i każdy element jest w konflikcie z najwyżej d in
 If d = 2, all other arrangements of three or more groups have more by a factor of at least 1 + 1/2¹³. For four groups a second term in the bound grows when items have clashes in two different groups. For four and five groups BeiningWu had proved the bound before, and science-prince that only the ring reaches it.
 Jeśli d = 2, to każdy inny układ co najmniej trzech grup ma ich więcej, co najmniej 1 + 1/2¹³ razy tyle. Dla czterech grup drugi składnik oszacowania rośnie, gdy elementy mają konflikty w dwóch różnych grupach. Dla czterech i pięciu grup udowodnione już wcześniej było i oszacowanie (BeiningWu), i to, że osiąga je tylko krąg (science-prince).
 
-For four to eight groups the proof writes the difference as a sum of terms that cannot be negative. For eight groups some of the terms need correction factors in at least three groups. A computer search found such a sum, and a separate program checks it exactly, in whole numbers. The first open case is nine groups with d = 3.
-Dla czterech do ośmiu grup dowód zapisuje różnicę jako sumę składników, które nie mogą być ujemne. Dla ośmiu grup część składników wymaga czynników poprawkowych w co najmniej trzech grupach. Taką sumę znaleziono komputerowo, a osobny program sprawdza ją dokładnie, na liczbach całkowitych. Pierwszy przypadek otwarty to dziewięć grup i d = 3.
+For four to eight groups the proof writes the difference as a sum of terms that cannot be negative. For eight groups some of the terms need correction factors in at least three groups. A computer search found two such sums. Lean checks one of them with about three million additions of whole numbers. A separate program checks the other, which gives a slightly stronger bound. The first open case is nine groups with d = 3.
+Dla czterech do ośmiu grup dowód zapisuje różnicę jako sumę składników, które nie mogą być ujemne. Dla ośmiu grup część składników wymaga czynników poprawkowych w co najmniej trzech grupach. Komputer znalazł dwie takie sumy. Jedną sprawdza Lean, wykonując około trzech milionów dodawań liczb całkowitych. Drugą, która daje nieco mocniejsze oszacowanie, sprawdza osobny program. Pierwszy przypadek otwarty to dziewięć grup i d = 3.
 
-<b>Lean:</b> d = 2 and four to seven groups with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. <b>Written proofs, not in Lean:</b> eight groups with the case of equality, using an exact computer check, the examples, and one more term that eight groups need. <b>Computation:</b> a stronger bound for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position.
-<b>Lean:</b> d = 2 oraz cztery do siedmiu grup wraz z przypadkiem równości, odstęp dla d = 2, drugi składnik dla czterech grup oraz to, że osiem grup wymaga trzech zaznaczonych wierszy. <b>Dowody na piśmie, nie w Leanie:</b> osiem grup wraz z przypadkiem równości, z dokładnym sprawdzeniem komputerowym, przykłady oraz jeszcze jeden składnik, którego wymaga osiem grup. <b>Obliczenia:</b> mocniejsze oszacowanie dla ośmiu grup, gdy wszystkie elementy z konfliktami w co najmniej dwóch innych grupach leżą w jednej grupie albo w dwóch w szczególnym położeniu.
+<b>Lean:</b> d = 2 and four to eight groups with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. <b>Written proofs, not in Lean:</b> the stronger bound for eight groups, using an exact computer check, the examples, and one more term that eight groups need. <b>Computation:</b> a stronger bound for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position.
+<b>Lean:</b> d = 2 oraz cztery do ośmiu grup wraz z przypadkiem równości, odstęp dla d = 2, drugi składnik dla czterech grup oraz to, że osiem grup wymaga trzech zaznaczonych wierszy. <b>Dowody na piśmie, nie w Leanie:</b> mocniejsze oszacowanie dla ośmiu grup, z dokładnym sprawdzeniem komputerowym, przykłady oraz jeszcze jeden składnik, którego wymaga osiem grup. <b>Obliczenia:</b> mocniejsze oszacowanie dla ośmiu grup, gdy wszystkie elementy z konfliktami w co najmniej dwóch innych grupach leżą w jednej grupie albo w dwóch w szczególnym położeniu.
 
 Lean for d = 2
 Lean dla d = 2
@@ -2007,8 +2007,8 @@ W najmniejszym kontrprzykładzie do wersji ważonej każdy podział grup na dwie
 Lean for strong and weak links
 Lean dla mocnych i słabych więzów
 
-Versions 1–3 covered <a>up to seven rows</a>. Version 4 added <a>maximum degree two</a>. <a>Version 5</a> has a table of the old theorem numbers. <a>Version 6</a> also contains <a>Four rows: stability of the ring</a> and <a>Eight rows need three marked rows</a>. <a>Version 7</a> adds eight rows for every d.
-Wersje 1–3 dotyczyły <a>co najwyżej siedmiu wierszy</a>. Wersja 4 dodała <a>maksymalny stopień dwa</a>. <a>Wersja 5</a> zawiera tabelę dawnych numerów twierdzeń. <a>Wersja 6</a> obejmuje też prace <a>Cztery wiersze: stabilność kręgu</a> i <a>Osiem wierszy wymaga trzech zaznaczonych</a>. <a>Wersja 7</a> dodaje osiem wierszy dla każdego d.
+Versions 1–3 covered <a>up to seven rows</a>. Version 4 added <a>maximum degree two</a>. <a>Version 5</a> has a table of the old theorem numbers. <a>Version 6</a> also contains <a>Four rows: stability of the ring</a> and <a>Eight rows need three marked rows</a>. <a>Version 7</a> added a written proof for eight rows and every d. <a>Version 8</a> has the same theorems, and this one now also has a Lean proof.
+Wersje 1–3 dotyczyły <a>co najwyżej siedmiu wierszy</a>. Wersja 4 dodała <a>maksymalny stopień dwa</a>. <a>Wersja 5</a> zawiera tabelę dawnych numerów twierdzeń. <a>Wersja 6</a> obejmuje też prace <a>Cztery wiersze: stabilność kręgu</a> i <a>Osiem wierszy wymaga trzech zaznaczonych</a>. <a>Wersja 7</a> dodała dowód pisemny dla ośmiu wierszy i każdego d. <a>Wersja 8</a> ma te same twierdzenia, a to ma teraz także dowód w Leanie.
 
 <a>Counting independent transversals at twice the maximum degree</a> now contains the paper <a>When are there at least 2dⁿ independent transversals?</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>). Up to <a>version 13</a> it also had a bound for all arrangements, with a tenth of the degree as the base. Version 7 of <a>Avoiding conflicts</a> improved it to a ninth, with 18 in place of 20 in the probability bound. The current papers have <a>4.71</a> in place of 9 and <a>9.42</a> in place of 18.
 <a>Zliczanie transwersal niezależnych przy grupach dwa razy większych od maksymalnego stopnia</a> obejmuje teraz pracę <a>Kiedy transwersal niezależnych jest co najmniej 2dⁿ?</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>). Do <a>wersji 13</a> praca zawierała też oszacowanie dla wszystkich układów, z jedną dziesiątą stopnia jako podstawą. Wersja 7 pracy <a>Unikanie konfliktów</a> poprawiła ją do jednej dziewiątej, z 18 zamiast 20 w oszacowaniu prawdopodobieństwa. W obecnych pracach jest <a>4,71</a> zamiast 9 i <a>9,42</a> zamiast 18.
@@ -2081,9 +2081,6 @@ Dodatek pyta, co mniejsze eksperymenty mówią o liczbie wyborów bez kolizji. N
 
 For forbidden clashes, <b>Lean</b> verifies the total bound through t = 6300/1369 and the equality case for n ≥ 3 and t > 0 in this range. For every t > 0 it gives the infimum of the probability of using one group over all finite weighted systems. The extension to fractional costs and the full stability table have <b>written proofs</b>. Lean also covers every u when empty groups have weight at least ud/2, u up to 1/220 without empty groups, k = 3, and k = 4 with at least five groups. In the appendix Lean checks only the parity counts.
 Dla zakazanych kolizji <b>Lean</b> potwierdza oszacowanie sumy wag aż do t = 6300/1369 oraz warunki równości dla n ≥ 3 i t > 0 w tym zakresie. Dla każdego t > 0 podaje też kres dolny prawdopodobieństwa zajęcia jednej grupy po wszystkich skończonych układach ważonych. Rozszerzenie na koszty ułamkowe i pełna tabela oszacowań stabilności mają <b>dowody na piśmie</b>. Lean obejmuje też każde u przy wadze pustej grupy co najmniej ud/2, wartości u do 1/220 bez pustych grup, k = 3 oraz k = 4 przy co najmniej pięciu grupach. W dodatku Lean sprawdza tylko zliczenia oparte na parzystości.
-
-Source 520d0a4
-Źródło 520d0a4
 
 Lean for totals and single groups
 Suma wag i pojedyncze grupy w Leanie
@@ -2388,9 +2385,6 @@ Jeśli odległe usunięcia stają się niezależne dopiero w granicy, wzrost mo�
 Source 483308f
 Źródło 483308f
 
-Source c792682
-Źródło c792682
-
 Check for eight groups
 Sprawdzenie dla ośmiu grup
 
@@ -2501,3 +2495,12 @@ Source 4e40e7b
 
 Lean in one file
 Lean w jednym pliku
+
+Source 6fbd16d
+Źródło 6fbd16d
+
+Lean for three marked rows
+Lean dla trzech zaznaczonych wierszy
+
+Submission to Left to Solve
+Zgłoszenie w serwisie Left to Solve

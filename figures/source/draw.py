@@ -763,9 +763,9 @@ def known():
     """Which cases of the conjecture (at least 2d^n choices without clashes) are proved: n groups to the right, d upwards."""
     N, H, q = 11, 7, 20; body = []
     before = lambda n, d: n <= 5 or d == 1                   # Cames van Batenburg, Haxell, Kang, Wdowinski (n <= 3), BeiningWu (n = 4, 5)
-    ours = lambda n, d: not before(n, d) and (n <= 7 or d == 2)   # in Lean; eight groups have a written proof with an exact computer check
+    ours = lambda n, d: not before(n, d) and (n <= 8 or d == 2)   # in Lean
     for n in range(1, N + 1):
-        for d in range(1, H + 1): body.append(sq((n - 1) * q, (H - d) * q, q, "c" if before(n, d) else "a" if ours(n, d) else "b" if n == 8 else "p", 1.6))
+        for d in range(1, H + 1): body.append(sq((n - 1) * q, (H - d) * q, q, "c" if before(n, d) else "a" if ours(n, d) else "p", 1.6))
     for n in range(1, N): body.append(num((n - .5) * q, H * q + 9, 10, n, "w"))
     for d in range(1, H): body.append(num(-9, (H - d + .5) * q, 10, d, "w"))
     body += [f'<text class="w" x="{(N - .5) * q}" y="{H * q + 9}" font-size="12" font-style="italic" text-anchor="middle" dominant-baseline="central">n</text>',
