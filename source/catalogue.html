@@ -514,7 +514,7 @@
         <h3>Words that avoid tangrams</h3>
         <p class="claim">Cut a word into pieces and put them together in another order. If this can give the same word twice in a row, the original is a tangram. How many letters do you need for arbitrarily long words in which no block is a tangram with at most k cuts? A little more than log₂ k, and the surplus grows without bound.</p>
         <p class="more">Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this. It gives a formula for large k whose error, before rounding up, tends to zero, and bounds for given k. For k = 6, 7 and 8 the number is 5 or 6. On four letters, six cuts are enough for everything: a word that avoids all tangrams with at most six cuts avoids every tangram, and has at most 15 letters.</p>
-        <p class="status"><b>Lean:</b> no constant surplus is enough, and on four letters avoiding six cuts means avoiding every tangram, with at most 15 letters. <b>Written proofs, not in Lean:</b> the formula, the bounds, and six letters for k = 6, 7 and 8, the last with finite checks by a program. <b>Open:</b> whether five letters are enough for six cuts.</p>
+        <p class="status"><b>Lean:</b> Theorem 1, completely, plus no constant surplus and four letters for six cuts. <b>Written proofs, not in Lean:</b> six letters for k = 6, 7 and 8, with finite checks by a program. <b>Open:</b> whether five letters are enough for six cuts.</p>
         <p class="links">
           <a href="papers/tangrams.pdf" aria-label="Paper (PDF): Words that avoid tangrams">Paper (PDF)</a>
           <a href="https://github.com/Sinity/words-from-lists/blob/cc38d9f384c08bb5210d1b57bd913a46428be7cc/papers/tangrams/words-that-avoid-tangrams.tex" aria-label="Source cc38d9f: Words that avoid tangrams">Source cc38d9f</a>
@@ -786,7 +786,7 @@
         <h3>Pointwise bounds for random independent transversals</h3>
         <p class="claim">Take one item from each group of 2d. Each item clashes with at most d others. Is there a random choice without clashes in which any s given items from different groups appear together with probability at most 1/(2d<sup>s</sup>)? Not always. It exists if every item has only a small fixed share of d clashes with any single group.</p>
         <p class="more">For d = 2 we ask when the groups can be handled one by one in a given order. If a clash-free start never rules out more than two items of the next group, five clashes per triple of items are allowed and six are too many. No finite list describes all orders that fail. For up to four groups the best constant is known in every case. The worst case loses a factor 4/3.</p>
-        <p class="status"><b>Written proofs</b>, with exact computations for up to four groups and for the finite examples. <b>Lean</b> checks that six clashes are too many and the arithmetic of adding a group. The theorem for small shares of clashes is not in Lean.</p>
+        <p class="status"><b>Lean:</b> Theorem 1.1 A for small shares of clashes, completely, plus six clashes and the arithmetic of adding a group. <b>Written proofs, not in Lean:</b> the remaining parts, with exact computations for up to four groups.</p>
         <p class="links">
           <a href="papers/pointwise.pdf" aria-label="Paper (PDF): Pointwise bounds for random independent transversals">Paper (PDF)</a>
           <a href="https://github.com/Sinity/independent-transversals/blob/066de9d91617d6bfdea6c3e43ef4b74140833d4d/paper/pointwise.tex" aria-label="Source 066de9d: Pointwise bounds for random independent transversals">Source 066de9d</a>
@@ -801,7 +801,7 @@
         <h3>The sharp vertex deletion bound for Hamilton paths in Johnson graphs</h3>
         <p class="claim">For 2 ≤ k ≤ n − 2, list the k-element subsets of an n-element set, exchanging one element per step. Even if any k(n − k) − 3 subsets are forbidden, you can still visit every remaining subset exactly once with any two distinct prescribed ends.</p>
         <p class="more">This is best possible. One more deletion can force a vertex to have just two neighbours, blocking a spanning path between them.</p>
-        <p class="status">The proof uses finite cases. Two independent programs each construct and check 21,380 paths. No Lean proof.</p>
+        <p class="status"><b>Lean:</b> the main theorem, completely, including the finite cases. No human mathematical review.</p>
         <p class="links">
           <a href="papers/johnson.pdf" aria-label="Paper (PDF): The sharp vertex deletion bound for Hamilton paths in Johnson graphs">Paper (PDF)</a>
           <a href="https://github.com/Sinity/hamilton-cycles/blob/dd301929f3366568d3643ce83ee84be7d8e65837/johnson/johnson.tex" aria-label="Source dd30192: The sharp vertex deletion bound for Hamilton paths in Johnson graphs">Source dd30192</a>
@@ -862,7 +862,7 @@
         <h3>Counting subsets with odd upper counts</h3>
         <p class="claim">In how many families of sets is every member contained in an odd number of members? Every set counts itself. For subsets of an n-element set the number of such families is (3/2 + o(1))<sup>2ⁿ</sup>. This answers a question of Mikhail Tikhomirov.</p>
         <p class="more">The base 3/2 is the same for the powers of every finite poset with two comparable elements, for example for grids and for the subcubes of a cube. If an odd count also forces membership, the base depends on the poset, and we determine it.</p>
-        <p class="status"><b>Lean:</b> the theorem for families of sets, completely. <b>Written proof, not in Lean:</b> powers of other posets and the stricter count.</p>
+        <p class="status"><b>Lean:</b> Theorems 1.1 and 1.3 for powers of every finite poset and for matrices, completely. <b>Written proof, not in Lean:</b> the remarks and small values.</p>
         <p class="links">
           <a href="papers/odd-upper-sets.pdf" aria-label="Paper (PDF): Counting subsets with odd upper counts">Paper (PDF)</a>
           <a href="https://github.com/Sinity/odd-upper-counts/blob/55aaa3df6f2f29911e438209c3a6d1b223fab857/odd-upper-sets/odd-upper-sets.tex" aria-label="Source 55aaa3d: Counting subsets with odd upper counts">Source 55aaa3d</a>
@@ -897,7 +897,7 @@
         <p class="claim">Write the numbers 1 to n in any order and mark the places where the next number is smaller. For each set of marks, count the orders that produce it. Is this count odd for half of the sets?</p>
         <p class="more">Not exactly, but almost. The share depends only on the number of ones in the binary form of n, and it tends to one half extremely fast as this number grows. The same method works for remainders modulo prime powers. It explains two factors of the descent set polynomial for n = 14 that Ehrenborg and Fox had found but could not explain: they return at every length 14 · 2<sup>h</sup>.</p>
         <p class="more">The question is a special case of another one: when do exactly half of the induced subcomplexes of a simplicial complex have odd Euler characteristic? The paper answers it for several classes. A last part counts fillings of several rows by the parity of their number of descents. For an even number of rows even always wins, and a simple rule shows why.</p>
-        <p class="status"><b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. For fillings of several rows also the sign of the difference, columns of unequal heights and the generating function for two rows. <b>Written proofs, not in Lean:</b> the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.</p>
+        <p class="status"><b>Lean:</b> Theorem 1.1, completely, plus the counts for n = 14, the signed sums for chains and cycles of triangles, and the generating function for two rows. <b>Written proofs, not in Lean:</b> the other theorems. The table for remainders modulo four and the share for seven ones were computed by two independent programs.</p>
         <p class="links">
           <a href="papers/descent-parity.pdf" aria-label="Paper (PDF): How often is a descent statistic odd?">Paper (PDF)</a>
           <a href="https://github.com/Sinity/odd-upper-counts/blob/db199bbd4ef22f80ff4fabe37fcf1f86b6c331c1/descent-parity/descent-parity.tex" aria-label="Source db199bb: How often is a descent statistic odd?">Source db199bb</a>
@@ -1136,7 +1136,7 @@
         <h3>Covers and connected covers in regular linear hypergraphs</h3>
         <p class="claim">Take n points and pick random triangles on them, as many as a hypertree has. Suppose every edge happens to lie in one of the triangles. Is the result likely to be a hypertree? Gil Kalai asked this in 2008. The answer is no. The chance is exponentially small in the number of edges, even if the triangles also hang together through common edges. The same is true in every higher dimension.</p>
         <p class="more">The answer comes from a more general count. Take a large system of blocks of equal size in which any two points share at most one block and every point lies in equally many. The paper counts the covers with about as many blocks as points, and the connected ones among them, up to a factor exp(o(D)) for D points.</p>
-        <p class="status"><b>Written proof, not in Lean:</b> the whole result.</p>
+        <p class="status"><b>Lean:</b> Corollary 3 for uniform covers and matchable sets, completely. <b>Written proofs, not in Lean:</b> connected covers, Theorem 2 and the numerical table.</p>
         <p class="links">
           <a href="papers/covers.pdf" aria-label="Paper (PDF): Covers and connected covers in regular linear hypergraphs">Paper (PDF)</a>
           <a href="https://github.com/Sinity/hypertrees/blob/af2f338f12a03cec56cb57c690acdd8b18372fa8/covers.tex" aria-label="Source af2f338: Covers and connected covers in regular linear hypergraphs">Source af2f338</a>
@@ -1383,7 +1383,7 @@
         <h3>How dense can a finitely dependent hard-core process be?</h3>
         <p class="claim">Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.36127578 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.</p>
         <p class="more">For k = 2 the paper constructs a process of density 0.361275780001. A test on 34 consecutive sites bounds the density from above by 305026/843779. In three classes of processes for k = 2 the paper finds the exact maximum and the only law that attains it. If the gaps between marks are independent, it is 0.355293425804…, and in the law that attains it gaps of 6 and 7 never occur. Finite tests with whole numbers approach the general maximum from both sides, so it is computable.</p>
-        <p class="status"><b>Lean:</b> both bounds on the supremum for k = 2, the exact maximum for independent gaps and parts of the proof for the second class. <b>Written proofs, not in Lean:</b> existence of a maximizer, the rank of the new process, both bounds for k = 3 and the full proofs for the other two classes. <b>Open:</b> the exact maximum for k = 2 and for k = 3.</p>
+        <p class="status"><b>Lean:</b> Theorem 1, completely: existence of a maximizer, both bounds for k = 2 and both bounds for k = 3, plus the exact maximum for independent gaps. <b>Written proofs, not in Lean:</b> the other two classes and the rank of the new process. <b>Open:</b> the exact maximum for k = 2 and for k = 3.</p>
         <p class="links">
           <a href="papers/hard-core.pdf" aria-label="Paper (PDF): How dense can a finitely dependent hard-core process be?">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/018f51d1470c29d68ec3c7c11b7953c93b4c80c0/hard-core/hard-core.tex" aria-label="Source 018f51d: How dense can a finitely dependent hard-core process be?">Source 018f51d</a>
@@ -1413,7 +1413,7 @@
         <h3>When is determinantal prediction continuous?</h3>
         <p class="claim">Hide one bit of a stationary determinantal process and observe the others. Does the guess settle down as you look farther out? On the line, prediction from the past does so for almost every past exactly when the symbol and its complement have positive geometric means. If all other bits are observed, in any dimension, a test with polynomials decides it.</p>
         <p class="more">Two more tests tell when prediction is continuous for every pattern. This holds for all kernels of finite range on the line. There the influence of distant bits falls exponentially on average, but in the worst case it can fall as slowly as 1/n. In the plane a kernel of range two can fail along a single row of zeros.</p>
-        <p class="status"><b>Lean:</b> the criterion for the past on the line with its rate and entropy bounds, complete, and steps for two other results. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> exact checks on finite windows. <b>Open:</b> a criterion for continuity at every past.</p>
+        <p class="status"><b>Lean:</b> Theorem 1 for every dimension, completely, and the criterion for the past on the line. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> exact checks on finite windows. <b>Open:</b> a criterion for continuity at every past.</p>
         <p class="links">
           <a href="papers/continuity.pdf" aria-label="Paper (PDF): When is determinantal prediction continuous?">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/continuity/continuity.tex" aria-label="Source beaae9a: When is determinantal prediction continuous?">Source beaae9a</a>
@@ -1443,7 +1443,7 @@
         <h3>How far back must one look? Determinantal processes of finite range</h3>
         <p class="claim">In some random sequences of bits two bits are independent if they are more than b places apart. Still a bit can depend on the distant past once you know the bits between. How much do you lose if you predict it from the last w bits only? For determinantal processes the worst loss decays exponentially in w/b², and nothing else about the process matters.</p>
         <p class="more">The average loss over many places is much smaller, of order b²/w² for windows between b and b². For b = 1 the paper finds the exact orders. The loss is about 4<sup>−w</sup> at the worst place, 4<sup>−w</sup>/(w + 1) on average, and 4<sup>−w</sup>/(w + 1)³ if the process looks the same everywhere.</p>
-        <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> two inequalities for comparing two laws. <b>Open:</b> the loss of stationary processes for b of at least 2.</p>
+        <p class="status"><b>Lean:</b> Theorem One site on finite intervals, completely. <b>Written proofs, not in Lean:</b> the other theorems. <b>Open:</b> the loss of stationary processes for b of at least 2.</p>
         <p class="links">
           <a href="papers/bandwidth.pdf" aria-label="Paper (PDF): How far back must one look? Determinantal processes of finite range">Paper (PDF)</a>
           <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/bandwidth/bandwidth.tex" aria-label="Source beaae9a: How far back must one look? Determinantal processes of finite range">Source beaae9a</a>

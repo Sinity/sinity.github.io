@@ -813,8 +813,8 @@ Dwa zbiory, z których każdy pokrywa połowę okręgu. Przy małych odchyleniac
 Two rings. In the first a single red arc covers one half. In the second many short red arcs cover one half.
 Dwa pierścienie. W pierwszym połowę zajmuje jeden czerwony łuk. W drugim połowę zajmuje wiele krótkich czerwonych łuków.
 
-<b>Written proof, not in Lean:</b> the whole result.
-<b>Dowód na piśmie, nie w Leanie:</b> cały wynik.
+<b>Lean:</b> Corollary 3 for uniform covers and matchable sets, completely. <b>Written proofs, not in Lean:</b> connected covers, Theorem 2 and the numerical table.
+<b>Lean:</b> wniosek 3 dla jednostajnych pokryć i zbiorów skojarzalnych, w całości. <b>Dowody na piśmie, nie w Leanie:</b> pokrycia spójne, twierdzenie 2 i tabela liczbowa.
 
 Twelve points split into four blocks of three. Every point lies in exactly one block.
 Dwanaście punktów podzielonych na cztery bloki po trzy. Każdy punkt należy do dokładnie jednego bloku.
@@ -1317,8 +1317,8 @@ Dla 2 ≤ k ≤ n − 2 wypisz k-elementowe podzbiory zbioru n-elementowego, wym
 This is best possible. One more deletion can force a vertex to have just two neighbours, blocking a spanning path between them.
 To najlepsza możliwa granica. Jeszcze jedno usunięcie może zostawić wierzchołek z dwoma sąsiadami i uniemożliwić ścieżkę Hamiltona między nimi.
 
-The proof uses finite cases. Two independent programs each construct and check 21,380 paths. No Lean proof.
-Dowód korzysta ze sprawdzenia skończonych przypadków. Każdy z dwóch niezależnych programów buduje i sprawdza 21 380 ścieżek. Brak dowodu w Leanie.
+<b>Lean:</b> the main theorem, completely, including the finite cases. No human mathematical review.
+<b>Lean:</b> główne twierdzenie, w całości, łącznie z przypadkami skończonymi. Bez recenzji matematycznej człowieka.
 
 Source dd30192
 Źródło dd30192
@@ -1542,8 +1542,8 @@ W ilu rodzinach zbiorów każdy należący do nich zbiór zawiera się w nieparz
 The base 3/2 is the same for the powers of every finite poset with two comparable elements, for example for grids and for the subcubes of a cube. If an odd count also forces membership, the base depends on the poset, and we determine it.
 Podstawa 3/2 jest taka sama dla potęg każdego skończonego zbioru częściowo uporządkowanego z dwoma elementami porównywalnymi, na przykład dla krat i dla podkostek kostki. Jeśli nieparzysty licznik wymusza też przynależność, podstawa zależy od porządku i ją wyznaczamy.
 
-<b>Lean:</b> the theorem for families of sets, completely. <b>Written proof, not in Lean:</b> powers of other posets and the stricter count.
-<b>Lean:</b> twierdzenie dla rodzin zbiorów, w całości. <b>Dowód na piśmie, nie w Leanie:</b> potęgi innych porządków i liczba przy ostrzejszym warunku.
+<b>Lean:</b> Theorems 1.1 and 1.3 for powers of every finite poset and for matrices, completely. <b>Written proof, not in Lean:</b> the remarks and small values.
+<b>Lean:</b> twierdzenia 1.1 i 1.3 dla potęg każdego skończonego porządku częściowego i dla macierzy, w całości. <b>Dowód na piśmie, nie w Leanie:</b> uwagi i małe wartości.
 
 Source 55aaa3d
 Źródło 55aaa3d
@@ -1575,8 +1575,8 @@ Source cc38d9f
 Dębski, Grytczuk, Pawlik, Przybyło and Śleszyńska-Nowak had asked whether a constant surplus is enough. The paper answers this. It gives a formula for large k whose error, before rounding up, tends to zero, and bounds for given k. For k = 6, 7 and 8 the number is 5 or 6. On four letters, six cuts are enough for everything: a word that avoids all tangrams with at most six cuts avoids every tangram, and has at most 15 letters.
 Dębski, Grytczuk, Pawlik, Przybyło i Śleszyńska-Nowak zapytali, czy wystarczy stała nadwyżka. Praca odpowiada na to pytanie. Podaje dla dużych k wzór, którego błąd przed zaokrągleniem w górę dąży do zera, oraz oszacowania dla konkretnych k. Dla k = 6, 7 i 8 liczba ta wynosi 5 lub 6. Na czterech literach sześć cięć załatwia wszystko: słowo bez tangramów o co najwyżej sześciu cięciach nie zawiera żadnego tangramu i ma najwyżej 15 liter.
 
-<b>Lean:</b> no constant surplus is enough, and on four letters avoiding six cuts means avoiding every tangram, with at most 15 letters. <b>Written proofs, not in Lean:</b> the formula, the bounds, and six letters for k = 6, 7 and 8, the last with finite checks by a program. <b>Open:</b> whether five letters are enough for six cuts.
-<b>Lean:</b> żadna stała nadwyżka nie wystarcza, a na czterech literach unikanie sześciu cięć oznacza unikanie wszystkich tangramów i najwyżej 15 liter. <b>Dowody na piśmie, nie w Leanie:</b> wzór, oszacowania i sześć liter dla k = 6, 7 i 8, to ostatnie ze skończonymi sprawdzeniami programem. <b>Otwarte:</b> czy pięć liter wystarcza przy sześciu cięciach.
+<b>Lean:</b> Theorem 1, completely, plus no constant surplus and four letters for six cuts. <b>Written proofs, not in Lean:</b> six letters for k = 6, 7 and 8, with finite checks by a program. <b>Open:</b> whether five letters are enough for six cuts.
+<b>Lean:</b> twierdzenie 1, w całości, a także brak stałej nadwyżki i cztery litery dla sześciu cięć. <b>Dowody na piśmie, nie w Leanie:</b> sześć liter dla k = 6, 7 i 8, ze skończonymi sprawdzeniami programem. <b>Otwarte:</b> czy pięć liter wystarcza dla sześciu cięć.
 
 @Word probabilities of determinantal processes
 Prawdopodobieństwa słów w procesach determinantalnych
@@ -1707,8 +1707,8 @@ Z każdej grupy 2d elementów wybieramy jeden. Każdy element koliduje z co najw
 For d = 2 we ask when the groups can be handled one by one in a given order. If a clash-free start never rules out more than two items of the next group, five clashes per triple of items are allowed and six are too many. No finite list describes all orders that fail. For up to four groups the best constant is known in every case. The worst case loses a factor 4/3.
 Dla d = 2 pytamy, kiedy grupy można rozpatrywać po kolei w ustalonym porządku. Jeśli żaden bezkolizyjny początek nie wyklucza więcej niż dwóch elementów następnej grupy, pięć kolizji na trójkę elementów jest dozwolone, a sześć to za dużo. Żadna skończona lista nie opisuje wszystkich złych porządków. Dla co najwyżej czterech grup znamy najlepszą stałą w każdym przypadku. W najgorszym tracimy czynnik 4/3.
 
-<b>Written proofs</b>, with exact computations for up to four groups and for the finite examples. <b>Lean</b> checks that six clashes are too many and the arithmetic of adding a group. The theorem for small shares of clashes is not in Lean.
-<b>Dowody na piśmie</b> z dokładnymi obliczeniami dla co najwyżej czterech grup i dla skończonych przykładów. <b>Lean</b> sprawdza, że sześć kolizji to za dużo, oraz rachunek przy dodawaniu grupy. Twierdzenie o małych częściach kolizji nie jest w Leanie.
+<b>Lean:</b> Theorem 1.1 A for small shares of clashes, completely, plus six clashes and the arithmetic of adding a group. <b>Written proofs, not in Lean:</b> the remaining parts, with exact computations for up to four groups.
+<b>Lean:</b> twierdzenie 1.1 A dla małego udziału konfliktów, w całości, a także sześć konfliktów i arytmetyka dodawania grupy. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe części, z dokładnymi obliczeniami do czterech grup.
 
 @Torsion of uniform hypertrees and permanents of 1-out complexes
 Torsja jednostajnych hiperdrzew i permanenty kompleksów 1-out
@@ -1734,8 +1734,8 @@ W niektórych losowych ciągach bitów dwa bity są niezależne, gdy dzieli je w
 The average loss over many places is much smaller, of order b²/w² for windows between b and b². For b = 1 the paper finds the exact orders. The loss is about 4<sup>−w</sup> at the worst place, 4<sup>−w</sup>/(w + 1) on average, and 4<sup>−w</sup>/(w + 1)³ if the process looks the same everywhere.
 Średnia strata po wielu miejscach jest znacznie mniejsza, rzędu b²/w² dla okien długości od b do b². Dla b = 1 praca podaje dokładne rzędy. Strata wynosi około 4<sup>−w</sup> w najgorszym miejscu, 4<sup>−w</sup>/(w + 1) średnio i 4<sup>−w</sup>/(w + 1)³, gdy proces wszędzie wygląda tak samo.
 
-<b>Written proofs, not in Lean:</b> all theorems. <b>Lean:</b> two inequalities for comparing two laws. <b>Open:</b> the loss of stationary processes for b of at least 2.
-<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Lean:</b> dwie nierówności do porównywania dwóch rozkładów. <b>Otwarte:</b> strata procesów stacjonarnych dla b równego co najmniej 2.
+<b>Lean:</b> Theorem One site on finite intervals, completely. <b>Written proofs, not in Lean:</b> the other theorems. <b>Open:</b> the loss of stationary processes for b of at least 2.
+<b>Lean:</b> twierdzenie o jednym punkcie na przedziałach skończonych, w całości. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe twierdzenia. <b>Otwarte:</b> strata procesów stacjonarnych dla b co najmniej 2.
 
 Source beaae9a
 Źródło beaae9a
@@ -1755,8 +1755,8 @@ Ukrywamy jeden bit stacjonarnego procesu determinantalnego i obserwujemy pozosta
 Two more tests tell when prediction is continuous for every pattern. This holds for all kernels of finite range on the line. There the influence of distant bits falls exponentially on average, but in the worst case it can fall as slowly as 1/n. In the plane a kernel of range two can fail along a single row of zeros.
 Dwa dalsze testy mówią, kiedy prognoza jest ciągła dla każdego wzoru. Tak jest dla wszystkich jąder o skończonym zasięgu na prostej. Wpływ dalekich bitów maleje tam średnio wykładniczo, ale w najgorszym przypadku może maleć tak wolno jak 1/n. Na płaszczyźnie jądro o zasięgu dwa może zawieść wzdłuż jednego wiersza zer.
 
-<b>Lean:</b> the criterion for the past on the line with its rate and entropy bounds, complete, and steps for two other results. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> exact checks on finite windows. <b>Open:</b> a criterion for continuity at every past.
-<b>Lean:</b> kryterium dla przeszłości na prostej wraz z tempem i oszacowaniami entropii, w całości, oraz kroki dwóch innych wyników. <b>Dowody na piśmie, nie w Leanie:</b> cała reszta. <b>Obliczenia:</b> dokładne sprawdzenia na skończonych oknach. <b>Otwarte:</b> kryterium ciągłości dla każdej przeszłości.
+<b>Lean:</b> Theorem 1 for every dimension, completely, and the criterion for the past on the line. <b>Written proofs, not in Lean:</b> everything else. <b>Computation:</b> exact checks on finite windows. <b>Open:</b> a criterion for continuity at every past.
+<b>Lean:</b> twierdzenie 1 w każdym wymiarze, w całości, oraz kryterium dla przeszłości na prostej. <b>Dowody na piśmie, nie w Leanie:</b> cała reszta. <b>Obliczenia:</b> dokładne sprawdzenia na skończonych oknach. <b>Otwarte:</b> kryterium ciągłości w każdej przeszłości.
 
 @How much memory does a one-dependent sequence need?
 Ile pamięci potrzebuje ciąg jednozależny?
@@ -1932,8 +1932,8 @@ Source 3378c8a
 The question is a special case of another one: when do exactly half of the induced subcomplexes of a simplicial complex have odd Euler characteristic? The paper answers it for several classes. A last part counts fillings of several rows by the parity of their number of descents. For an even number of rows even always wins, and a simple rule shows why.
 To pytanie jest szczególnym przypadkiem innego: kiedy dokładnie połowa podkompleksów indukowanych kompleksu symplicjalnego ma nieparzystą charakterystykę Eulera? Praca odpowiada na nie dla kilku klas. Ostatnia część liczy wypełnienia kilku wierszy według parzystości liczby spadków. Przy parzystej liczbie wierszy zawsze wygrywają parzyste, a prosta reguła pokazuje dlaczego.
 
-<b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. For fillings of several rows also the sign of the difference, columns of unequal heights and the generating function for two rows. <b>Written proofs, not in Lean:</b> the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.
-<b>Lean:</b> sprowadzenie do liczby jedynek dla każdego n, liczby dla n = 14 z rekurencji oraz sumy ze znakami dla łańcuchów i cykli trójkątów. Dla wypełnień kilku wierszy także znak różnicy, kolumny o różnych wysokościach i funkcja tworząca dla dwóch wierszy. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe główne twierdzenia. Tabelę reszt modulo cztery obliczyły dwa programy, a udział dla siedmiu jedynek dwa niezależne programy.
+<b>Lean:</b> Theorem 1.1, completely, plus the counts for n = 14, the signed sums for chains and cycles of triangles, and the generating function for two rows. <b>Written proofs, not in Lean:</b> the other theorems. The table for remainders modulo four and the share for seven ones were computed by two independent programs.
+<b>Lean:</b> twierdzenie 1.1, w całości, a także zliczenia dla n = 14, sumy ze znakami dla łańcuchów i cykli trójkątów oraz funkcja tworząca dla dwóch wierszy. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe twierdzenia. Tabelę reszt modulo cztery i udział dla siedmiu jedynek obliczyły dwa niezależne programy.
 
 Source 490decb
 Źródło 490decb
@@ -2091,8 +2091,8 @@ Drugie wydanie
 Lean for the appendix
 Lean do dodatku
 
-<b>Lean:</b> both bounds on the supremum for k = 2, the exact maximum for independent gaps and parts of the proof for the second class. <b>Written proofs, not in Lean:</b> existence of a maximizer, the rank of the new process, both bounds for k = 3 and the full proofs for the other two classes. <b>Open:</b> the exact maximum for k = 2 and for k = 3.
-<b>Lean:</b> oba oszacowania supremum dla k = 2, dokładne maksimum dla niezależnych odstępów i część dowodu dla drugiej klasy. <b>Dowody na piśmie, nie w Leanie:</b> istnienie procesu osiągającego maksimum, rząd nowego procesu, oba oszacowania dla k = 3 oraz pełne dowody dla dwóch pozostałych klas. <b>Otwarte:</b> dokładne maksimum dla k = 2 i dla k = 3.
+<b>Lean:</b> Theorem 1, completely: existence of a maximizer, both bounds for k = 2 and both bounds for k = 3, plus the exact maximum for independent gaps. <b>Written proofs, not in Lean:</b> the other two classes and the rank of the new process. <b>Open:</b> the exact maximum for k = 2 and for k = 3.
+<b>Lean:</b> twierdzenie 1, w całości: istnienie maksimum, oba oszacowania dla k = 2 oraz oba oszacowania dla k = 3, a także dokładne maksimum dla niezależnych przerw. <b>Dowody na piśmie, nie w Leanie:</b> dwie pozostałe klasy i rząd nowego procesu. <b>Otwarte:</b> dokładne maksimum dla k = 2 i dla k = 3.
 
 @Two independent copies of a Markov chain: right spectral gaps and point-start variance
 Dwie niezależne kopie łańcucha Markowa: prawe przerwy spektralne i wariancja z ustalonego startu

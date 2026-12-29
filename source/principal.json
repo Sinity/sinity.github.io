@@ -1,11 +1,11 @@
 {
   "faces": {
-    "sha256": "92d1ac049934a76bcfc731522dde57ea089000339dcf3b5586e46e84dc537c89",
+    "sha256": "9febb6befb8d856146b98a4f0b5d7beb0efd09b40113c492d31d94ffc8b07c95",
     "level": "written",
     "evidence": "Expository note. Three exact counts agree on 29 examples through dimension five. No Lean proof."
   },
   "stacks": {
-    "sha256": "b45fc4c92e165aa8a2adb874a7f0934490e51b61c4c4727567dd28f796c0ae7a",
+    "sha256": "fc352e9f7a06e5d6f10bc3d3e937c232c6e2001828ab7d4e337833e429c75cc3",
     "level": "written",
     "evidence": "A written proof and exhaustive search give the upper bounds. The code replays a construction at every width. No Lean proof."
   },
@@ -15,12 +15,12 @@
     "evidence": "Lean: d = 2 and four to eight groups with the case of equality, the gap for d = 2, the second term for four groups, and that eight groups need three marked rows. Written proofs, not in Lean: the stronger bound for eight groups, using an exact computer check, the examples, and one more term that eight groups need. Computation: a stronger bound for eight groups if all items with clashes in two or more other groups lie in one group, or in two in special position."
   },
   "johnson": {
-    "sha256": "597051e17ce09dd933aa3d46cc539a2fbb5dfb6b7d852ff520ac845980e500ea",
-    "level": "written",
-    "evidence": "The proof uses finite cases. Two independent programs each construct and check 21,380 paths. No Lean proof."
+    "sha256": "0268a817800506db512537ca398a2373a230fdd9247d537d7fad9880a30dbf7f",
+    "level": "main-proved",
+    "evidence": "Lean: the main theorem, completely, including the finite cases. No human mathematical review."
   },
   "halin": {
-    "sha256": "28d15351562aba9ee64c1b50282c9d94b448967e2af2e7b50197036f5e75c6b6",
+    "sha256": "2d4746a755cd6e98964418847d78454d003bf1efc38a12d92ead73684d1fff5e",
     "level": "written",
     "evidence": "The proof uses 164 exact checks. Direct enumeration agrees on 988 trees through order twelve. No Lean proof."
   },
@@ -41,8 +41,8 @@
   },
   "covers": {
     "sha256": "7b02e8897ff89546e079037cff3874196da5c0939da47809d6161c76a0a137fa",
-    "level": "written",
-    "evidence": "Written proof, not in Lean: the whole result."
+    "level": "main-proved",
+    "evidence": "Lean: Corollary 3 for uniform covers and matchable sets, completely. Written proofs, not in Lean: connected covers, Theorem 2 and the numerical table."
   },
   "binary": {
     "sha256": "ee065f21674c603eb02a80b91d193a4ad3cb2432e58c363dc6beb5f29a72458d",
@@ -55,7 +55,7 @@
     "evidence": "Written proof. Exact calculations cover all pairs of ranks for three points with constant weight on the unit interval. No Lean proof of this classification."
   },
   "pool": {
-    "sha256": "e1642131e2ece8976184a86217fef5405a7203d8496663aebc4e0dd503aa7263",
+    "sha256": "616daa386be933b714bf69de54856ae20fca8b0eb31097390530c3407dcd84ff",
     "level": "component",
     "evidence": "Written proofs, not in Lean: all theorems. Lean: counting steps behind the explicit bound, for finite tables. Computation: exact checks in small cases."
   },
@@ -90,7 +90,7 @@
     "evidence": "Lean: all theorems except the two on colours, up to a few additions that Section 15 lists. Written proofs, not in Lean: the two theorems on colours. Open: whether the first n squares can be connected for infinitely many n."
   },
   "triangles": {
-    "sha256": "11ebf4f956bc04d9cb73087b05fcc63ee75d15ed819a2b35086401ab7e3c2f87",
+    "sha256": "8d0909bce539dae0b1152f8b7674f388f160d21dd5773ce3de1a304dcc336a27",
     "level": "component",
     "evidence": "Lean: the theorems on equilateral triangles, if each of them points up or down, but not the explicit list of sides in Theorem 4. Written proof, not in Lean: the short step from other directions to these, and the theorem on two fixed radii, with four inequalities checked in exact arithmetic. Open: smaller r/R when corners may fall inside sides."
   },
@@ -116,11 +116,11 @@
   },
   "odd-upper-sets": {
     "sha256": "4516abf3fce795f1986be38cf86264aa38f270c5472f4f3725bb3a58262fc2f6",
-    "level": "component",
-    "evidence": "Lean: the theorem for families of sets, completely. Written proof, not in Lean: powers of other posets and the stricter count."
+    "level": "main-proved",
+    "evidence": "Lean: Theorems 1.1 and 1.3 for powers of every finite poset and for matrices, completely. Written proof, not in Lean: the remarks and small values."
   },
   "perfect-matchings": {
-    "sha256": "8ab0c6f0ceff996126930d9e1167e1531818395b36baae2e749bc53ac9342720",
+    "sha256": "6617405fba5233c43f39f93d7ab4d8bc376ac28e27f8f9ff1edceed644942997",
     "level": "main-proved",
     "evidence": "Lean: the theorem on hypergraphs of large minimum degree, in full and without further assumptions, by a different proof. Written proof, not in Lean: the other theorems, and the shorter proof in the paper, which uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend."
   },
@@ -131,8 +131,8 @@
   },
   "tangrams": {
     "sha256": "f1151966091baaa494024961bdd837a07b9b6dccea7b7d8032d8a9ac4f526ce0",
-    "level": "component",
-    "evidence": "Lean: no constant surplus is enough, and on four letters avoiding six cuts means avoiding every tangram, with at most 15 letters. Written proofs, not in Lean: the formula, the bounds, and six letters for k = 6, 7 and 8, the last with finite checks by a program. Open: whether five letters are enough for six cuts."
+    "level": "main-proved",
+    "evidence": "Lean: Theorem 1, completely, plus no constant surplus and four letters for six cuts. Written proofs, not in Lean: six letters for k = 6, 7 and 8, with finite checks by a program. Open: whether five letters are enough for six cuts."
   },
   "word-probabilities": {
     "sha256": "c7424bf0726170df685cc32ead12dbf37d5dac568f0b77da210e18ae07604504",
@@ -171,8 +171,8 @@
   },
   "pointwise": {
     "sha256": "49161a9e191170caaed0d1c69f60be495b0f8243940f83a56534f594c5006642",
-    "level": "component",
-    "evidence": "Written proofs, with exact computations for up to four groups and for the finite examples. Lean checks that six clashes are too many and the arithmetic of adding a group. The theorem for small shares of clashes is not in Lean."
+    "level": "main-proved",
+    "evidence": "Lean: Theorem 1.1 A for small shares of clashes, completely, plus six clashes and the arithmetic of adding a group. Written proofs, not in Lean: the remaining parts, with exact computations for up to four groups."
   },
   "hypertree-torsion": {
     "sha256": "c3bc1b82123b5922a8b1423006c8a0d9e230491dbaa04f25212112962f2a1e02",
@@ -181,28 +181,28 @@
   },
   "bandwidth": {
     "sha256": "88e2d119020b4c53dcc3f2da9439f274260e0dc7676cc1394cd50d45b9dd92cd",
-    "level": "component",
-    "evidence": "Written proofs, not in Lean: all theorems. Lean: two inequalities for comparing two laws. Open: the loss of stationary processes for b of at least 2."
+    "level": "main-proved",
+    "evidence": "Lean: Theorem One site on finite intervals, completely. Written proofs, not in Lean: the other theorems. Open: the loss of stationary processes for b of at least 2."
   },
   "hard-core": {
     "sha256": "ac09b07d1384c11a68cc86adc163003f74ea60ddc56bb80e3f05fe8971c1688e",
-    "level": "component",
-    "evidence": "Lean: both bounds on the supremum for k = 2, the exact maximum for independent gaps and parts of the proof for the second class. Written proofs, not in Lean: existence of a maximizer, the rank of the new process, both bounds for k = 3 and the full proofs for the other two classes. Open: the exact maximum for k = 2 and for k = 3."
+    "level": "main-proved",
+    "evidence": "Lean: Theorem 1, completely: existence of a maximizer, both bounds for k = 2 and both bounds for k = 3, plus the exact maximum for independent gaps. Written proofs, not in Lean: the other two classes and the rank of the new process. Open: the exact maximum for k = 2 and for k = 3."
   },
   "continuity": {
     "sha256": "92c228f4d6c14bba4fa572b4f841b6998893783ae89a88eaa352c23b807bab4b",
-    "level": "component",
-    "evidence": "Lean: the criterion for the past on the line with its rate and entropy bounds, complete, and steps for two other results. Written proofs, not in Lean: everything else. Computation: exact checks on finite windows. Open: a criterion for continuity at every past."
+    "level": "main-proved",
+    "evidence": "Lean: Theorem 1 for every dimension, completely, and the criterion for the past on the line. Written proofs, not in Lean: everything else. Computation: exact checks on finite windows. Open: a criterion for continuity at every past."
   },
   "one-dependent-memory": {
-    "sha256": "8a0610000f61ca4ae7487f4175ec848597a84aa27e578092471ff490410765b3",
+    "sha256": "df41e8051c1c89f099c9eceb59cc6fc9112690f005a84bd84da358d1f7d0affc",
     "level": "main-proved",
     "evidence": "Lean: the exact largest loss for any alphabet, any number of reads at each place and any weights, complete. Written proofs, not in Lean: everything else. Computation: the constant 0.3459 with exact bounds, and finite examples. Open: the best constant for all stationary one-dependent bits."
   },
   "descent-parity": {
-    "sha256": "8ea45069fd6f7d7819a14ec4fc9041e7e6f1d96a771b42117b222ba72fb692f2",
-    "level": "component",
-    "evidence": "Lean: the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. For fillings of several rows also the sign of the difference, columns of unequal heights and the generating function for two rows. Written proofs, not in Lean: the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs."
+    "sha256": "197cc2dbd0a9250612e50cc719c42360e3fb8fdcece72443d952346acd2ab0ff",
+    "level": "main-proved",
+    "evidence": "Lean: Theorem 1.1, completely, plus the counts for n = 14, the signed sums for chains and cycles of triangles, and the generating function for two rows. Written proofs, not in Lean: the other theorems. The table for remainders modulo four and the share for seven ones were computed by two independent programs."
   },
   "ring-sums": {
     "sha256": "0f8207db1ed0405cba2732bb47b41d77bd33708c76b7a7a2f8f9c6f6293657e0",
@@ -220,17 +220,17 @@
     "evidence": "Lean: the count with 4.71 and the bound on agreements for every weight and every parameter (Theorem 1), and the bound for groups that are too small with a weaker constant. Written proofs, not in Lean: the numbers for single d, the class with the sharp bound, the consequences for colourings, matchings and random variables, and the limit of the method. Computation: the numerical steps and the examples use exact arithmetic. Open: 2dⁿ."
   },
   "random-words": {
-    "sha256": "55f00b96cb457a04a659c603bc2ee81d372d6518954640a3195e7d892b79877b",
+    "sha256": "2bc83181c7acd1470e74928153c2ad52c46738ba8ce3f63c621cbabafc9b1d14",
     "level": "component",
     "evidence": "Lean: the covariances of the numbers of squares, cubes and higher powers in a random word, with sharp bounds for the variances, the leading term 2n(n!)ⁿ for the number of words without a repeated pair, and that almost every permutation of n numbers has between ec√n and e3√n longest increasing subsequences. Written proofs, not in Lean: the central limit theorem for powers, the second term and the exact formula for words without a repeated pair, the sharper upper bound for longest increasing subsequences, and the answers to the last two questions. Computation: two numerical bounds and one table, in integer arithmetic."
   },
   "making-orders": {
-    "sha256": "8c2e24435ca940e140b5afcf068a58314f1c4902b76856225e92d16da4f2ba8d",
+    "sha256": "df9b869c315d1b4980a59a6e82ffbd84f618d2f334154aeb00661f6aa42858b7",
     "level": "main-proved",
     "evidence": "Lean: the counterexamples, the number of rankings that are needed, the polynomials at explicit numbers, and the number of repetitions of the shuffle. Written proofs, not in Lean: the bounds for the degree of the polynomials, and the lists of all cycles of the shuffle. Computation: an exact search shows that eight candidates are not enough."
   },
   "bent-strips": {
-    "sha256": "d5fd6d6ccbbe03dda4e9daeb240f358b0d290826a05a67ecf85cc4e0b5950dfe",
+    "sha256": "460dfe3c27a6a38b5fbfa581ac62d65c72492e3295f812a73f90b0826c2be1d8",
     "level": "written",
     "evidence": "Written proofs, not in Lean: all theorems."
   },
@@ -250,17 +250,17 @@
     "evidence": "Written proofs, not in Lean: all theorems. Computation: the small areas and the description of four squares rest on an exhaustive computer search. A decision procedure, the area 46 and the lower bound for the minimum spanning tree were proved earlier in Lean on Left to Solve."
   },
   "markov-and-ruin": {
-    "sha256": "2f7f33ab22ae187ee952522981f43764ee49b388cc737b36bb8598464227ce1e",
+    "sha256": "5a2dffb824c171c173df4520c100e73b1a317ce56aaa7c02a2393666f2059f1e",
     "level": "written",
     "evidence": "Written proofs, not in Lean: all theorems. Computation: the example with four variables, exactly. The claim for two merged states and the certainty of ruin were proved earlier in Lean on Left to Solve. Open: whether the iteration converges from every positive starting point."
   },
   "two-copies": {
-    "sha256": "4cdd60da38998a64522ad2c36254f522189b0f8c293ac35d0e30cb776398b60c",
+    "sha256": "4b96491b511e41574f256e7ab62f9e3ffeac0ea2619740219c7cfbf669cb1a29",
     "level": "component",
     "evidence": "Lean: the example with four states, in discrete time. Written proofs, not in Lean: all theorems, that four states are necessary, and everything in continuous time."
   },
   "matchings-and-factors": {
-    "sha256": "1176e16ba6c68856f6b43b4a8485d5b70053d7af90003ed79bea762dd5dbb3f4",
+    "sha256": "5275ba555c176d4b7b2f0e63586334d3d7c484bb44bc60a33f15f8a91519968c",
     "level": "written",
     "evidence": "Written proofs, not in Lean: all theorems. Computation: Section 3 uses computations for the census, residue list and Coxeter rank. A note on Left to Solve found the failure of the displayed bound earlier, and it was then proved there in Lean. A graph with the cycle lengths 14, 14 and 30 also has an earlier Lean proof there."
   },

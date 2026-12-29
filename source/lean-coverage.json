@@ -47,7 +47,7 @@
   },
   "triangles": {
     "level": "partial",
-    "sha256": "11ebf4f956bc04d9cb73087b05fcc63ee75d15ed819a2b35086401ab7e3c2f87",
+    "sha256": "8d0909bce539dae0b1152f8b7674f388f160d21dd5773ce3de1a304dcc336a27",
     "source": "https://github.com/Sinity/tilings/blob/83eb2f5e2e949df6054a7fa3bba66f0f960b9d20/Check/TriangleRepeats.lean"
   },
   "fixed-size": {
@@ -73,11 +73,11 @@
   "odd-upper-sets": {
     "level": "partial",
     "sha256": "4516abf3fce795f1986be38cf86264aa38f270c5472f4f3725bb3a58262fc2f6",
-    "source": "https://github.com/Sinity/odd-upper-counts/blob/55aaa3df6f2f29911e438209c3a6d1b223fab857/odd-upper-sets/README.md#what-lean-proves"
+    "source": "https://github.com/Sinity/odd-upper-counts/tree/cf122623c849392a9fb603340e0ffaa74e6bea5a/odd-upper-sets/lean"
   },
   "perfect-matchings": {
     "level": "partial",
-    "sha256": "8ab0c6f0ceff996126930d9e1167e1531818395b36baae2e749bc53ac9342720",
+    "sha256": "6617405fba5233c43f39f93d7ab4d8bc376ac28e27f8f9ff1edceed644942997",
     "source": "https://github.com/Sinity/dense-matchings/blob/cd596861050ae333cc04536f67b04380f3490f28/perfect-matchings/README.md#what-lean-proves"
   },
   "words-lists": {
@@ -88,7 +88,7 @@
   "tangrams": {
     "level": "partial",
     "sha256": "f1151966091baaa494024961bdd837a07b9b6dccea7b7d8032d8a9ac4f526ce0",
-    "source": "https://github.com/Sinity/words-from-lists/blob/cc38d9f384c08bb5210d1b57bd913a46428be7cc/papers/tangrams/README.md#what-lean-checks"
+    "source": "https://github.com/Sinity/words-from-lists/tree/9d78fc334bf4b2a7f8ab8648a0dc5b20e61c1ec0/papers/tangrams/lean"
   },
   "word-probabilities": {
     "level": "partial",
@@ -113,32 +113,32 @@
   "pointwise": {
     "level": "partial",
     "sha256": "49161a9e191170caaed0d1c69f60be495b0f8243940f83a56534f594c5006642",
-    "source": "https://github.com/Sinity/independent-transversals/tree/066de9d91617d6bfdea6c3e43ef4b74140833d4d/lean-energy/OrderedLaws"
+    "source": "https://github.com/Sinity/independent-transversals/tree/44f69ff7d936b0041eed6610f4fdcfc7284e80c8/lean-pointwise"
   },
   "bandwidth": {
     "level": "partial",
     "sha256": "88e2d119020b4c53dcc3f2da9439f274260e0dc7676cc1394cd50d45b9dd92cd",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/bandwidth/README.md#proof-status"
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/633aa3eada2f1a9de7589d736ef7c1ce8734a76f/bandwidth/lean"
   },
   "hard-core": {
     "level": "partial",
     "sha256": "ac09b07d1384c11a68cc86adc163003f74ea60ddc56bb80e3f05fe8971c1688e",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/018f51d1470c29d68ec3c7c11b7953c93b4c80c0/hard-core/README.md#what-lean-proves"
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/633aa3eada2f1a9de7589d736ef7c1ce8734a76f/hard-core/lean-range3"
   },
   "continuity": {
     "level": "partial",
     "sha256": "92c228f4d6c14bba4fa572b4f841b6998893783ae89a88eaa352c23b807bab4b",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/continuity/README.md#what-lean-proves"
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/633aa3eada2f1a9de7589d736ef7c1ce8734a76f/continuity/lean-theorem1"
   },
   "one-dependent-memory": {
     "level": "partial",
-    "sha256": "8a0610000f61ca4ae7487f4175ec848597a84aa27e578092471ff490410765b3",
+    "sha256": "df41e8051c1c89f099c9eceb59cc6fc9112690f005a84bd84da358d1f7d0affc",
     "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/one-dependent/README.md#what-lean-proves"
   },
   "descent-parity": {
     "level": "partial",
-    "sha256": "8ea45069fd6f7d7819a14ec4fc9041e7e6f1d96a771b42117b222ba72fb692f2",
-    "source": "https://github.com/Sinity/odd-upper-counts/blob/db199bbd4ef22f80ff4fabe37fcf1f86b6c331c1/descent-parity/README.md#proof-status"
+    "sha256": "197cc2dbd0a9250612e50cc719c42360e3fb8fdcece72443d952346acd2ab0ff",
+    "source": "https://github.com/Sinity/odd-upper-counts/tree/cf122623c849392a9fb603340e0ffaa74e6bea5a/descent-parity/lean"
   },
   "ring-sums": {
     "level": "partial",
@@ -157,12 +157,12 @@
   },
   "pool": {
     "level": "partial",
-    "sha256": "e1642131e2ece8976184a86217fef5405a7203d8496663aebc4e0dd503aa7263",
+    "sha256": "616daa386be933b714bf69de54856ae20fca8b0eb31097390530c3407dcd84ff",
     "source": "https://github.com/Sinity/determinantal-entropy/tree/6cb349597d2857e29c163e039b32386d561f32d9/pool/lean"
   },
   "making-orders": {
     "level": "partial",
-    "sha256": "8c2e24435ca940e140b5afcf068a58314f1c4902b76856225e92d16da4f2ba8d",
+    "sha256": "df9b869c315d1b4980a59a6e82ffbd84f618d2f334154aeb00661f6aa42858b7",
     "source": "https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/making-orders/README.md#proof-status"
   },
   "transversals": {
@@ -182,7 +182,7 @@
   },
   "two-copies": {
     "level": "partial",
-    "sha256": "4cdd60da38998a64522ad2c36254f522189b0f8c293ac35d0e30cb776398b60c",
+    "sha256": "4b96491b511e41574f256e7ab62f9e3ffeac0ea2619740219c7cfbf669cb1a29",
     "source": "https://github.com/Sinity/determinantal-entropy/tree/7de2e55fadf046f5ba0f9ab94fefd1766cf7f2db/two-copies/lean"
   },
   "two-inequalities": {
@@ -237,7 +237,17 @@
   },
   "random-words": {
     "level": "partial",
-    "sha256": "55f00b96cb457a04a659c603bc2ee81d372d6518954640a3195e7d892b79877b",
+    "sha256": "2bc83181c7acd1470e74928153c2ad52c46738ba8ce3f63c621cbabafc9b1d14",
     "source": "https://github.com/Sinity/words-from-lists/tree/ed5927b611cf60927a5ff7788c157adf68325315/papers/random-words/lean"
+  },
+  "johnson": {
+    "level": "partial",
+    "sha256": "0268a817800506db512537ca398a2373a230fdd9247d537d7fad9880a30dbf7f",
+    "source": "https://github.com/Sinity/hamilton-cycles/tree/17ba2bccedcc658acc70c4e3f22d680ef364b793/johnson/lean"
+  },
+  "covers": {
+    "level": "partial",
+    "sha256": "7b02e8897ff89546e079037cff3874196da5c0939da47809d6161c76a0a137fa",
+    "source": "https://github.com/Sinity/hypertrees/tree/bf5de17b485930346ff7a3d5e2ead9badabf9984/lean-covers"
   }
 }
