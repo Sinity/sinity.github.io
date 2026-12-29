@@ -176,3 +176,4 @@ long-run-variance determinantal-entropy long-run-variance/variance.pdf
 cheap-dances odd-upper-counts cheap-dances/cheap-dances.pdf
 tripartite-submatrices dense-matchings tripartite-submatrices/tripartite-submatrices.pdf
 rooted-factorizations odd-upper-counts rooted-factorizations/rooted-factorizations.pdf
+edit-distance words-from-lists papers/edit-distance/edit-distance.pdf

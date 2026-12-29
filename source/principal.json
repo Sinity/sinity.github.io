@@ -105,9 +105,9 @@
     "evidence": "Lean: the conjecture for triangle-free graphs and the growth rate 2k/2, both completely. With two published estimates as hypotheses also graphs without four mutually adjacent vertices, up to a short written step. Written proof, not in Lean: all other results. The case without five mutually adjacent vertices uses recent preprints on Ramsey numbers."
   },
   "cube-cycles": {
-    "sha256": "147b51e9ce795261adc61fa72c8f7eece17483e7052bc8e1cb69a43e3e1e49f8",
-    "level": "component",
-    "evidence": "Lean: the inequality for unvisited neighbours in all finite graphs and the resulting bound for the loss. Also a finite counting step for the cube, with hypotheses. Written proof, not in Lean: the count for the cube and all statements on memory. The constant uses a short exact computation."
+    "sha256": "ae95f27e17b22287d6aadc570d4cd817e8ddb5eba16b61786b09a35e7d7add4c",
+    "level": "main-proved",
+    "evidence": "Lean: the bounds for the number of cycles, with the constant 0.2105. Also the inequality for unvisited neighbours in all finite graphs and the resulting bound for the loss. Written proofs, not in Lean: the share of Hamilton cycles among all 2-factors of the cube, and the statements on prediction and memory for the cube."
   },
   "product-cycles": {
     "sha256": "2cd12012366f3e022261ab391df338b98a61852c8e1600ab443bd4234d04bffa",
@@ -200,9 +200,9 @@
     "evidence": "Lean: the exact largest loss for any alphabet, any number of reads at each place and any weights, complete. Written proofs, not in Lean: everything else. Computation: the constant 0.3459 with exact bounds, and finite examples. Open: the best constant for all stationary one-dependent bits."
   },
   "descent-parity": {
-    "sha256": "b237e2a3cf0e10b35fa6d4d0880dc7e2f7d0961ed00a95ec673bc8d913bda8bd",
+    "sha256": "8ea45069fd6f7d7819a14ec4fc9041e7e6f1d96a771b42117b222ba72fb692f2",
     "level": "component",
-    "evidence": "Lean: the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, the signed sums for chains and cycles of triangles, and the sign of the difference for fillings of any number of rows. Written proofs, not in Lean: the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs."
+    "evidence": "Lean: the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. For fillings of several rows also the sign of the difference, columns of unequal heights and the generating function for two rows. Written proofs, not in Lean: the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs."
   },
   "ring-sums": {
     "sha256": "0f8207db1ed0405cba2732bb47b41d77bd33708c76b7a7a2f8f9c6f6293657e0",
@@ -220,9 +220,9 @@
     "evidence": "Lean: the count with 4.71 and the bound on agreements for every weight and every parameter (Theorem 1), and the bound for groups that are too small with a weaker constant. Written proofs, not in Lean: the numbers for single d, the class with the sharp bound, the consequences for colourings, matchings and random variables, and the limit of the method. Computation: the numerical steps and the examples use exact arithmetic. Open: 2dⁿ."
   },
   "random-words": {
-    "sha256": "bdd5c486d7601c0fd61a82e1e69716f42ec1239346f0ed296f37d3d63596047e",
-    "level": "written",
-    "evidence": "Written proofs, not in Lean: all theorems. Computation: two numerical bounds and one table, in integer arithmetic."
+    "sha256": "55f00b96cb457a04a659c603bc2ee81d372d6518954640a3195e7d892b79877b",
+    "level": "component",
+    "evidence": "Lean: the covariances of the numbers of squares, cubes and higher powers in a random word, with sharp bounds for the variances, the leading term 2n(n!)ⁿ for the number of words without a repeated pair, and that almost every permutation of n numbers has between ec√n and e3√n longest increasing subsequences. Written proofs, not in Lean: the central limit theorem for powers, the second term and the exact formula for words without a repeated pair, the sharper upper bound for longest increasing subsequences, and the answers to the last two questions. Computation: two numerical bounds and one table, in integer arithmetic."
   },
   "making-orders": {
     "sha256": "8c2e24435ca940e140b5afcf068a58314f1c4902b76856225e92d16da4f2ba8d",
@@ -325,8 +325,13 @@
     "evidence": "Lean: no test of single square submatrices is enough, the test with more rows is enough, and for every odd q ≥ 3 that many rows are needed. Written proofs, not in Lean: the remarks on linear programs, complexity and balanced matrices. Open: the paper does not settle the least number of rows for even q."
   },
   "rooted-factorizations": {
-    "sha256": "bc962b53fa8bda46787ee8bc95436e668cef08bccf9ba559d50aaa1d98aabd9a",
+    "sha256": "c00676897b4c6e8f11f32c9e1a32fcc8fed5d5a76b83e8fff678533bf940c85f",
     "level": "main-proved",
-    "evidence": "Lean: the criterion for existence. Written proofs, not in Lean: NP-completeness, the formula for one cycle of marked elements, and the numbers for at most three marked elements. Open: in the other cases the paper has only a sum over characters for the number."
+    "evidence": "Lean: the criterion for existence, and the formula for one cycle of marked elements. Written proofs, not in Lean: NP-completeness, and the numbers for at most three marked elements. Open: in the other cases the paper has only a sum over characters for the number."
+  },
+  "edit-distance": {
+    "sha256": "8869d78e19a7cf791cd3a62a08017782b09e7262bf26c228d7e6d08125fd1c14",
+    "level": "main-proved",
+    "evidence": "Lean: all theorems. Written proofs, not in Lean: the asymptotic form for two letters and the comparison with earlier formulas. Open: the exact greatest numbers for three or more edits, unless their number is close to the length."
   }
 }

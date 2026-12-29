@@ -62,8 +62,8 @@
   },
   "cube-cycles": {
     "level": "partial",
-    "sha256": "147b51e9ce795261adc61fa72c8f7eece17483e7052bc8e1cb69a43e3e1e49f8",
-    "source": "https://github.com/Sinity/hamilton-cycles/blob/f0137f90573fb7b2db990ef06f94f85c45e4fb8c/cube-cycles/README.md#what-lean-proves"
+    "sha256": "ae95f27e17b22287d6aadc570d4cd817e8ddb5eba16b61786b09a35e7d7add4c",
+    "source": "https://github.com/Sinity/hamilton-cycles/tree/2e9bfbadcf24da28314cd304ecdafec5dbddd1a8/cube-cycles/lean"
   },
   "product-cycles": {
     "level": "partial",
@@ -137,8 +137,8 @@
   },
   "descent-parity": {
     "level": "partial",
-    "sha256": "b237e2a3cf0e10b35fa6d4d0880dc7e2f7d0961ed00a95ec673bc8d913bda8bd",
-    "source": "https://github.com/Sinity/odd-upper-counts/blob/10ab67a90860c3267f9c2a63167c973dd887087e/descent-parity/README.md#proof-status"
+    "sha256": "8ea45069fd6f7d7819a14ec4fc9041e7e6f1d96a771b42117b222ba72fb692f2",
+    "source": "https://github.com/Sinity/odd-upper-counts/blob/db199bbd4ef22f80ff4fabe37fcf1f86b6c331c1/descent-parity/README.md#proof-status"
   },
   "ring-sums": {
     "level": "partial",
@@ -173,7 +173,7 @@
   "degree-two": {
     "level": "partial",
     "sha256": "39157a522717262d1433129082e21d9e741b851643545951d798a9c45b3d7696",
-    "source": "https://github.com/Sinity/independent-transversals/tree/6fbd16d08892226bf61f76ac5254aa4c47b4a2d5/lean-few-rows"
+    "source": "https://github.com/Sinity/independent-transversals/tree/357dc02dc51a1b75b7bd86ea021aa62d52927821/lean-few-rows"
   },
   "weighted-cuts-paper": {
     "level": "partial",
@@ -227,7 +227,17 @@
   },
   "rooted-factorizations": {
     "level": "partial",
-    "sha256": "bc962b53fa8bda46787ee8bc95436e668cef08bccf9ba559d50aaa1d98aabd9a",
-    "source": "https://github.com/Sinity/odd-upper-counts/tree/4e40e7b138bc74b6ca31793527e8c3cef60fcf08/rooted-factorizations/lean"
+    "sha256": "c00676897b4c6e8f11f32c9e1a32fcc8fed5d5a76b83e8fff678533bf940c85f",
+    "source": "https://github.com/Sinity/odd-upper-counts/tree/db199bbd4ef22f80ff4fabe37fcf1f86b6c331c1/rooted-factorizations/lean"
+  },
+  "edit-distance": {
+    "level": "partial",
+    "sha256": "8869d78e19a7cf791cd3a62a08017782b09e7262bf26c228d7e6d08125fd1c14",
+    "source": "https://github.com/Sinity/words-from-lists/tree/ed5927b611cf60927a5ff7788c157adf68325315/papers/edit-distance/lean"
+  },
+  "random-words": {
+    "level": "partial",
+    "sha256": "55f00b96cb457a04a659c603bc2ee81d372d6518954640a3195e7d892b79877b",
+    "source": "https://github.com/Sinity/words-from-lists/tree/ed5927b611cf60927a5ff7788c157adf68325315/papers/random-words/lean"
   }
 }

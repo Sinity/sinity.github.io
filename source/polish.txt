@@ -1503,8 +1503,8 @@ Na ile sposobów można odwiedzić wszystkie słowa d-bitowe, zmieniając za ka�
 Follow a random cycle and guess each next step. Remembering all visited words saves one nat per step, and the rest of the past is worth almost nothing. A memory much smaller than the number of words also saves almost nothing, even if it knows the current word and the time.
 Idźmy za losowym cyklem i zgadujmy każdy następny krok. Pamiętanie wszystkich odwiedzonych słów oszczędza jeden nat na krok, a reszta przeszłości nie daje prawie nic. Pamięć znacznie mniejsza niż liczba słów też nie daje prawie nic, nawet przy znajomości bieżącego słowa i czasu.
 
-<b>Lean:</b> the inequality for unvisited neighbours in all finite graphs and the resulting bound for the loss. Also a finite counting step for the cube, with hypotheses. <b>Written proof, not in Lean:</b> the count for the cube and all statements on memory. The constant uses a short exact computation.
-<b>Lean:</b> nierówność dla nieodwiedzonych sąsiadów we wszystkich grafach skończonych i wynikające z niej oszacowanie straty. Także skończony krok zliczania dla hipersześcianu, przy założeniach. <b>Dowód na piśmie, nie w Leanie:</b> liczba cykli w hipersześcianie i wszystkie twierdzenia o pamięci. Stała korzysta z krótkiego dokładnego obliczenia.
+<b>Lean:</b> the bounds for the number of cycles, with the constant 0.2105. Also the inequality for unvisited neighbours in all finite graphs and the resulting bound for the loss. <b>Written proofs, not in Lean:</b> the share of Hamilton cycles among all 2-factors of the cube, and the statements on prediction and memory for the cube.
+<b>Lean:</b> oszacowania liczby cykli ze stałą 0,2105. Także nierówność dla nieodwiedzonych sąsiadów we wszystkich grafach skończonych i wynikające z niej oszacowanie straty. <b>Dowody na piśmie, nie w Leanie:</b> udział cykli Hamiltona wśród wszystkich 2-faktorów hipersześcianu oraz twierdzenia o przewidywaniu i pamięci dla hipersześcianu.
 
 Source f0137f9
 Źródło f0137f9
@@ -1932,8 +1932,8 @@ Source 3378c8a
 The question is a special case of another one: when do exactly half of the induced subcomplexes of a simplicial complex have odd Euler characteristic? The paper answers it for several classes. A last part counts fillings of several rows by the parity of their number of descents. For an even number of rows even always wins, and a simple rule shows why.
 To pytanie jest szczególnym przypadkiem innego: kiedy dokładnie połowa podkompleksów indukowanych kompleksu symplicjalnego ma nieparzystą charakterystykę Eulera? Praca odpowiada na nie dla kilku klas. Ostatnia część liczy wypełnienia kilku wierszy według parzystości liczby spadków. Przy parzystej liczbie wierszy zawsze wygrywają parzyste, a prosta reguła pokazuje dlaczego.
 
-<b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, the signed sums for chains and cycles of triangles, and the sign of the difference for fillings of any number of rows. <b>Written proofs, not in Lean:</b> the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.
-<b>Lean:</b> sprowadzenie do liczby jedynek dla każdego n, liczby dla n = 14 z rekurencji, sumy ze znakami dla łańcuchów i cykli trójkątów oraz znak różnicy dla wypełnień o dowolnej liczbie wierszy. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe główne twierdzenia. Tabelę reszt modulo cztery obliczyły dwa programy, a udział dla siedmiu jedynek dwa niezależne programy.
+<b>Lean:</b> the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, and the signed sums for chains and cycles of triangles. For fillings of several rows also the sign of the difference, columns of unequal heights and the generating function for two rows. <b>Written proofs, not in Lean:</b> the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs.
+<b>Lean:</b> sprowadzenie do liczby jedynek dla każdego n, liczby dla n = 14 z rekurencji oraz sumy ze znakami dla łańcuchów i cykli trójkątów. Dla wypełnień kilku wierszy także znak różnicy, kolumny o różnych wysokościach i funkcja tworząca dla dwóch wierszy. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe główne twierdzenia. Tabelę reszt modulo cztery obliczyły dwa programy, a udział dla siedmiu jedynek dwa niezależne programy.
 
 Source 490decb
 Źródło 490decb
@@ -2181,11 +2181,8 @@ Pięć pytań o losowe słowa i permutacje. Jak bardzo wahają się liczby kwadr
 For the first two questions the paper gives exact formulas and limits. Almost every permutation of n numbers has at least e<sup>c√n</sup> longest increasing subsequences, with a constant c &gt; 0. The answer to the fourth question is no: the number is odd with probability close to 0.58. The permutations of the last question are counted by a short recursion, which gives their numbers up to n = 44; the OEIS already links to a table up to n = 63. The growth rate of these numbers lies between 2.273 and 3.
 Na dwa pierwsze pytania praca podaje dokładne wzory i granice. Prawie każda permutacja n liczb ma co najmniej e<sup>c√n</sup> najdłuższych podciągów rosnących, ze stałą c &gt; 0. Odpowiedź na czwarte pytanie brzmi: nie. Ta liczba jest nieparzysta z prawdopodobieństwem bliskim 0,58. Permutacje z ostatniego pytania zlicza krótka rekurencja, która daje ich liczby do n = 44; encyklopedia OEIS odsyła już do tabeli do n = 63. Tempo wzrostu tych liczb leży między 2,273 a 3.
 
-<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> two numerical bounds and one table, in integer arithmetic.
-<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> dwa oszacowania liczbowe i jedna tabela, w arytmetyce całkowitej.
-
-Source b3168f2
-Źródło b3168f2
+<b>Lean:</b> the covariances of the numbers of squares, cubes and higher powers in a random word, with sharp bounds for the variances, the leading term 2n(n!)ⁿ for the number of words without a repeated pair, and that almost every permutation of n numbers has between e<sup>c√n</sup> and e<sup>3√n</sup> longest increasing subsequences. <b>Written proofs, not in Lean:</b> the central limit theorem for powers, the second term and the exact formula for words without a repeated pair, the sharper upper bound for longest increasing subsequences, and the answers to the last two questions. <b>Computation:</b> two numerical bounds and one table, in integer arithmetic.
+<b>Lean:</b> kowariancje liczb kwadratów, sześcianów i wyższych potęg w losowym słowie wraz z dokładnymi oszacowaniami wariancji, główny wyraz 2n(n!)ⁿ dla liczby słów bez powtórzonej pary oraz to, że prawie każda permutacja n liczb ma od e<sup>c√n</sup> do e<sup>3√n</sup> najdłuższych podciągów rosnących. <b>Dowody na piśmie, nie w Leanie:</b> centralne twierdzenie graniczne dla potęg, drugi wyraz i dokładny wzór dla słów bez powtórzonej pary, mocniejsze górne oszacowanie dla najdłuższych podciągów rosnących oraz odpowiedzi na ostatnie dwa pytania. <b>Obliczenia:</b> dwa oszacowania liczbowe i jedna tabela, w arytmetyce całkowitej.
 
 @How many blocks can we make from the tesseract nets?
 Ile klocków można złożyć z siatek tesseraktu?
@@ -2487,11 +2484,8 @@ Odpowiedzią jest pewien problem podziału dla długości cykli: trzeba je podzi
 The formula contains one that Boccara found in 1980 for products of two long cycles. Factorizations of this kind occur when polynomials are averaged over all unitary matrices (Novaes).
 Wzór ten zawiera wynik Boccary z 1980 roku o iloczynach dwóch długich cykli. Rozkłady tego rodzaju pojawiają się przy uśrednianiu wielomianów po wszystkich macierzach unitarnych (Novaes).
 
-<b>Lean:</b> the criterion for existence. <b>Written proofs, not in Lean:</b> NP-completeness, the formula for one cycle of marked elements, and the numbers for at most three marked elements. <b>Open:</b> in the other cases the paper has only a sum over characters for the number.
-<b>Lean:</b> kryterium istnienia. <b>Dowody na piśmie, nie w Leanie:</b> NP-zupełność, wzór dla jednego cyklu elementów wyróżnionych oraz liczby dla co najwyżej trzech elementów wyróżnionych. <b>Otwarte:</b> w pozostałych przypadkach praca podaje dla tej liczby tylko sumę po charakterach.
-
-Source 4e40e7b
-Źródło 4e40e7b
+<b>Lean:</b> the criterion for existence, and the formula for one cycle of marked elements. <b>Written proofs, not in Lean:</b> NP-completeness, and the numbers for at most three marked elements. <b>Open:</b> in the other cases the paper has only a sum over characters for the number.
+<b>Lean:</b> kryterium istnienia oraz wzór dla jednego cyklu elementów wyróżnionych. <b>Dowody na piśmie, nie w Leanie:</b> NP-zupełność oraz liczby dla co najwyżej trzech elementów wyróżnionych. <b>Otwarte:</b> w pozostałych przypadkach praca podaje dla tej liczby tylko sumę po charakterach.
 
 Lean in one file
 Lean w jednym pliku
@@ -2504,3 +2498,39 @@ Lean dla trzech zaznaczonych wierszy
 
 Submission to Left to Solve
 Zgłoszenie w serwisie Left to Solve
+
+Source 2e9bfba
+Źródło 2e9bfba
+
+Lean for all finite graphs
+Lean dla wszystkich grafów skończonych
+
+Source ed5927b
+Źródło ed5927b
+
+@Counting words at a given edit distance
+Zliczanie słów w danej odległości edycyjnej
+
+Two rows of seven dots in three colours. Slanted lines join equal colours. One dot in each row has no line and a dashed ring around it.
+Dwa rzędy po siedem kropek w trzech kolorach. Ukośne linie łączą równe kolory. W każdym rzędzie jedna kropka nie ma linii i jest otoczona przerywanym okręgiem.
+
+Two edits lead from the upper word to the lower one: the second letter is removed, and one is added at the end. Compared place by place, the words differ in six of seven letters. Exactly 144 words of seven letters are two edits away from the upper word.
+Dwie zmiany prowadzą od górnego słowa do dolnego: znika druga litera, a na końcu dochodzi nowa. Porównywane miejsce po miejscu, słowa różnią się na sześciu z siedmiu pozycji. Dokładnie 144 słowa siedmioliterowe są o dwie zmiany od górnego słowa.
+
+The edit distance of two words is the least number of single letters that must be added, removed or replaced to turn one into the other. How many words of the same length can have distance exactly p from one word? In 2010 Rob Grey published a table of the greatest numbers on MathOverflow and asked for a formula.
+Odległość edycyjna dwóch słów to najmniejsza liczba pojedynczych liter, które trzeba dodać, usunąć lub zamienić, aby z jednego słowa otrzymać drugie. Ile słów tej samej długości może leżeć w odległości dokładnie p od jednego słowa? Pytanie z 2010 roku w serwisie MathOverflow, podpisane Rob Grey, zawiera tabelę największych takich liczb i dotyczy wzoru na nie.
+
+For two edits the paper gives the exact number for every word. With at least three letters in the alphabet, the greatest number belongs to the words in which any three consecutive letters are different. With only two letters, the best words of length L consist of about √(L/2) alternating blocks of almost equal lengths.
+Dla dwóch zmian praca podaje dokładną liczbę dla każdego słowa. Gdy alfabet ma co najmniej trzy litery, największą liczbę dają słowa, w których każde trzy kolejne litery są różne. Gdy litery są tylko dwie, najlepsze słowa długości L składają się z około √(L/2) naprzemiennych bloków prawie równej długości.
+
+For every fixed number of edits the leading term for long words is known, with explicit bounds. If the number of edits is close to the length, the simplest words win: one letter repeated, or one letter repeated and then another. The formula for two edits is equivalent to one by Sala and Dolecek. For the results on more edits we know no earlier source.
+Dla każdej ustalonej liczby zmian znany jest główny wyraz dla długich słów, z jawnymi oszacowaniami. Gdy liczba zmian jest bliska długości słowa, wygrywają słowa najprostsze: jedna litera powtórzona albo najpierw jedna, a potem druga. Wzór dla dwóch zmian jest równoważny wzorowi Sali i Doleceka. Dla wyników o większej liczbie zmian nie znamy wcześniejszego źródła.
+
+<b>Lean:</b> all theorems. <b>Written proofs, not in Lean:</b> the asymptotic form for two letters and the comparison with earlier formulas. <b>Open:</b> the exact greatest numbers for three or more edits, unless their number is close to the length.
+<b>Lean:</b> wszystkie twierdzenia. <b>Dowody na piśmie, nie w Leanie:</b> postać asymptotyczna dla dwóch liter i porównanie z wcześniejszymi wzorami. <b>Otwarte:</b> dokładne największe liczby dla trzech i więcej zmian, chyba że zmian jest prawie tyle, ile liter.
+
+Source db199bb
+Źródło db199bb
+
+Source 357dc02
+Źródło 357dc02

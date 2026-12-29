@@ -1378,6 +1378,21 @@ def rooted_cycles():
                 a, b = x + r * math.cos(t), y + r * math.sin(t); out += [dot(a, b, 10.5, "b" if e < 4 else "c"), num(a, b, 14, e, "t" if e < 4 else "u")]
     save("rooted-cycles", OCHRE, -118, -118, 236, 236, out)
 
+def two_edits():
+    """Two words of seven letters at edit distance two. The second letter of the upper word is removed and a letter is added at the end."""
+    x, y = "abcabca", "acabcab"; assert x[:1] + x[2:] + "b" == y and sum(p != q for p, q in zip(x, y)) == 6
+    def near(u, v):
+        row = list(range(len(v) + 1))
+        for i, a in enumerate(u, 1):
+            old, row = row, [i]
+            for j, b in enumerate(v, 1): row.append(old[j - 1] if a == b else 1 + min(old[j - 1], old[j], row[j - 1]))
+        return row[-1]
+    assert near(x, y) == 2 and sum(near(x, w) == 2 for w in product("abc", repeat=7)) == 144
+    at = lambda i, k: (-93 + 31 * i, -52 if k == 0 else 52); link = [(0, 0)] + [(i, i - 1) for i in range(2, 7)]; assert all(x[i] == y[j] for i, j in link)
+    out = [line(*at(i, 0), *at(j, 1), "k", 4) for i, j in link] + [dot(*at(i, k), 11, c) for k, w in ((0, x), (1, y)) for i, c in enumerate(w)]
+    for i, k in ((1, 0), (6, 1)): out.append('<circle cx="%s" cy="%s" r="17" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="5.4 5.28"/>' % tuple(map(f, at(i, k))))
+    save("two-edits", OXBLOOD, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1417,7 +1432,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods, deleted_bonds, cheapest_dance, cancelling_sums, three_edges, rooted_cycles): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin, pair_clocks, variance_falls, equal_cycles, net_block, flags, torus_graph, two_calls, placed_pieces, walk_segments, three_goods, deleted_bonds, cheapest_dance, cancelling_sums, three_edges, rooted_cycles, two_edits): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)
