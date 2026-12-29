@@ -1046,6 +1046,53 @@ def bent_strips():
             out.append(f'<rect class="{"a" if x == u else "c"}" x="{ox + x * s + 2}" y="{oy + y * s + 2}" width="{(u - x + 1) * s - 4}" height="{(v - y + 1) * s - 4}" rx="5"/>')
     save("bent-strips", OXBLOOD, -118, -118, 236, 236, out)
 
+def few_squares():
+    """Five squares with sides 4, 4, 3, 2, 1 repeat over the lattice of all (x, y) with x = 11 y modulo 46."""
+    at = ((4, 0), (4, 4), (3, 8), (2, 22), (1, 21))
+    assert sorted((r + i - 11 * j) % 46 for s, r in at for i, j in product(range(s), repeat=2)) == list(range(46)) and sum(s * s for s, _ in at) == 46
+    ways = [c for k in range(1, 5) for c in combinations(range(1, 8), k) if sum(x * x for x in c) == 46]
+    assert ways == [(1, 3, 6), (1, 2, 4, 5)] and not any(sum(x * x for x in c) == 46 for k in range(1, 5) for c in product(range(1, 8), repeat=k) if len(set(c)) < k)
+    k, out, near = 19, [], {}
+    spots = [(s, x, y) for s, r in at for x in range(-12, 13) for y in range(-12, 13) if (x - 11 * y - r) % 46 == 0]
+    mid = lambda t: math.hypot(t[1] + t[0] / 2, t[2] + t[0] / 2)
+    for s, r in at: near[r] = min((t for t in spots if (t[1] - 11 * t[2] - r) % 46 == 0), key=mid)
+    for t in spots:
+        s, x, y = t; c = {4: "a", 3: "c", 2: "b", 1: "d"}[s] if t in near.values() else "p"
+        out.append(sq(x * k, y * k, s * k, c, 2.5))
+        if c != "p": out.append(num((x + s / 2) * k, (y + s / 2) * k, s * 9 + 3, s, "t" if c == "a" else "u"))
+    save("few-squares", SEA, -118, -118, 236, 236, out)
+
+def detours():
+    """A minimum spanning tree of 70 random points. The red points are Delaunay neighbours, since the disc on their segment is empty."""
+    R = random.Random(17); P = [(R.uniform(-104, 104), R.uniform(-104, 104)) for _ in range(70)]; d = lambda a, b: math.dist(P[a], P[b])
+    root = list(range(70)); link = {i: [] for i in root}
+    def top(i):
+        while root[i] != i: i = root[i]
+        return i
+    for a, b in sorted(combinations(range(70), 2), key=lambda e: d(*e)):
+        if top(a) != top(b): root[top(a)] = top(b); link[a].append(b); link[b].append(a)
+    def path(a, b, last=None):
+        if a == b: return [a]
+        for c in link[a]:
+            if c != last and (q := path(c, b, a)): return [a] + q
+    empty = lambda a, b: all(math.dist(P[c], ((P[a][0] + P[b][0]) / 2, (P[a][1] + P[b][1]) / 2)) > d(a, b) / 2 for c in range(70) if c not in (a, b))
+    a, b = max((e for e in combinations(range(70), 2) if empty(*e)), key=lambda e: len(path(*e))); way = path(a, b); assert len(way) - 1 == 35
+    on = set(zip(way, way[1:])) | set(zip(way[1:], way))
+    out = [line(*P[i], *P[j], "k" if (i, j) in on else "q", 5 if (i, j) in on else 2.5) for i in link for j in link[i] if i < j]
+    out += [line(*P[a], *P[b], "r", 4, ' stroke-dasharray="1 8"')] + [dot(*P[i], 8 if i in (a, b) else 4.5, "b" if i in (a, b) else "a") for i in link]
+    save("detours", SKY, -118, -118, 236, 236, out)
+
+def ruin():
+    """A reserve with premium 2. A claim is 1 with probability 0.9, otherwise it has the tail 1/sqrt(y). One run of the generator."""
+    R = random.Random(1072); u, path, claims = 0, [0], []
+    while u >= 0: y = 1 if R.random() < .9 else R.random() ** -2; claims.append(y); u += 2 - y; path.append(u)
+    assert len(claims) == 33 and round(claims[-1]) == 32 and max(claims[:-1]) < 6 and sum(y > 1 for y in claims) == 4
+    X = lambda i: -100 + 6 * i; Y = lambda v: 48 - 6 * v
+    out = [line(-106, Y(0), 106, Y(0), "q", 2.5, ' stroke-dasharray="1 7"')]
+    out.append(f'<path class="k" d="M{" L".join(f"{f(float(X(i)))} {f(float(Y(v)))}" for i, v in enumerate(path[:-1]))}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>')
+    out += [line(X(32), Y(path[-2]), X(33), Y(path[-1]), "r", 5), dot(X(33), Y(path[-1]), 9, "b")]
+    save("ruin", OCHRE, -118, -118, 236, 236, out)
+
 def count_papers():
     """Check that the two public editions really list the same set of papers."""
     en,pl=((OUT.parent/p).read_text(encoding="utf-8") for p in ("math/index.html","pl/math/index.html"))
@@ -1085,7 +1132,7 @@ def merging():
 if __name__ == "__main__":
     count, polish = count_papers()
     tiles("square-112", MIXED, S112, 112, colour(S112, ["a", "b", "c", "p"], 4), .5, 6, dark="#182026")
-    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging): draw()
+    for draw in (one_square, more_tilings, triangles, connected, consecutive, odd, gcds, words, rings, dense, union, free_rows, clear_sets, soft, left_out, classes, known, table, family, collapse, local_limit, forests, energy_transversals, soft_ring, percolation, cubes, common_words, entropy_extremes, sine_variance, random_sampling, short_memory, dense_matchings, lorentzian_colourings, partial_counts, pair_information, finite_range, three_marked_rows, covers, one_out, transition, finite_groups, cocycles, torsion, four_rows, words_deletions, descent_sets, odd_powers, tangrams, three_odd_tiles, sparse_evens, binary, projection_laws, row_orders, seven_deletions, cacti, greedy_colours, fresh_reads, greedy_hypertrees, collapsible, exchange, bases, rates, variance, cube_cycles, product_cycles, random_words, making_orders, bent_strips, one_item, merging, few_squares, detours, ruin): draw()
     one_square("one-square-wide", True); connected("connected-wide", -64, -22.5, 103, 72)
     if len(sys.argv) > 1:
         preview("preview-math.png", sys.argv[1], "Tilings, words and choices", (f"{count} papers in mathematics,<br>most of them checked in Lean", 104), opening)

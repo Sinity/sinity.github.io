@@ -73,6 +73,18 @@ const catalogue = {
       "context": "Add the areas modulo two. For an odd outer side the number of odd tiles must be odd. This explains why a lower bound of eight automatically rises to nine in that case. The parity calculation alone would also allow one, three, five or seven."
     },
     {
+      "slug": "squares-and-detours",
+      "title": "Tiling a torus with few squares, and long detours in the minimum spanning tree",
+      "group": "squared",
+      "claim": "Two questions in geometry. Every number is a sum of four squares, but do four squares with integer sides and that total area always tile a torus, or at least a bounded number of squares? And in the minimum spanning tree of random points, how many edges separate a point from its Delaunay neighbours?",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> the small areas and the description of four squares rest on an exhaustive computer search. A decision procedure, the area 46 and the lower bound for the minimum spanning tree were proved earlier in Lean on Left to Solve.",
+      "source": "https://github.com/Sinity/tilings/blob/58f992a616a0723232759525e808c9b2dfccf4c9/papers/squares-and-detours/squares-and-detours.tex",
+      "lean": false,
+      "pdf": "../papers/squares-and-detours.pdf",
+      "record": "",
+      "context": "Squares with sides 1, 2 and 3 tile a torus of area 14. Put the two small ones side by side on top of the large one and repeat this shape. In general three squares work exactly if two sides are equal or one side is the sum of the other two."
+    },
+    {
       "slug": "words-lists",
       "title": "Constant lists leave the fewest power-free words",
       "group": "words",
@@ -245,8 +257,8 @@ const catalogue = {
       "title": "The ring minimizes weighted sums",
       "group": "choices",
       "claim": "Take one item from each group of 2d. Each item clashes with at most d others, and every clash multiplies the weight of a choice by 1 − u. When is the total weight of all choices smallest for the ring, in which each group clashes with its two neighbours? For three or more groups this holds for every u up to 0.72, and for larger u if groups may stay empty with a small weight.",
-      "status": "<b>Written proofs</b> with exact interval computations. <b>Lean</b> has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups.",
-      "source": "https://github.com/Sinity/independent-transversals/tree/c929e1343e940a5d09716e0cbbc9338d2bf02322/lean-soft-conflicts",
+      "status": "<b>Written proofs</b> with exact interval computations. <b>Lean</b> has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups. For the appendix <b>Lean</b> has only counting steps.",
+      "source": "https://github.com/Sinity/independent-transversals/tree/8a6793379a43424a58c67305944624f541796809/lean-soft-conflicts",
       "lean": true,
       "pdf": "../papers/ring-sums.pdf",
       "record": "",
@@ -414,7 +426,7 @@ const catalogue = {
       "group": "families",
       "claim": "A perfect matching splits the vertices of a graph or hypergraph into edges. If a random fraction p of all possible edges is present, the expected number of perfect matchings is a simple power of p times the largest possible number. How far can other graphs be from this value?",
       "status": "<b>Lean:</b> the theorem on hypergraphs of large minimum degree, in full and without further assumptions, by a different proof. <b>Written proof, not in Lean:</b> the other theorems, and the shorter proof in the paper, which uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend.",
-      "source": "https://github.com/Sinity/dense-matchings/blob/9fc3b24d53692c72f3a167355ba6325d762effb5/perfect-matchings/README.md#what-lean-proves",
+      "source": "https://github.com/Sinity/dense-matchings/blob/cd596861050ae333cc04536f67b04380f3490f28/perfect-matchings/README.md#what-lean-proves",
       "lean": true,
       "pdf": "../papers/perfect-matchings.pdf",
       "record": "",
@@ -541,6 +553,18 @@ const catalogue = {
       "context": "A guess that may use w reads owns the interval of w + 2 symbols that ends with it. Suppose that it loses something. Then this loss can be charged to all symbols of the interval, and no symbol ever pays more than its own entropy. Disjoint intervals therefore give the largest total."
     },
     {
+      "slug": "markov-and-ruin",
+      "title": "Merged Markov chains, a Markov-like system, moving averages and ruin",
+      "group": "entropy",
+      "claim": "Four questions about random processes. Does merging two states of a Markov chain lower its long-run cost in one of the two directions? Does a system of equations that resembles the equations of a stationary distribution have a unique solution? Is a moving average stationary only if its innovations are? And what does a reserve that survives for a long time pay on average, when the claims have infinite mean?",
+      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> the example with four variables, exactly. The claim for two merged states and the certainty of ruin were proved earlier in Lean on Left to Solve. <b>Open:</b> whether the iteration converges from every positive starting point.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/markov-and-ruin/markov-and-ruin.tex",
+      "lean": false,
+      "pdf": "../papers/markov-and-ruin.pdf",
+      "record": "",
+      "context": "A machine works for an hour and then fails. Half of the failures are small and cost 1 for one hour. The others are large and cost 4 per hour, and after each such hour the repair is finished with probability 1/2. In the long run this costs 9/5 per hour."
+    },
+    {
       "slug": "extraction",
       "title": "Which order statistics preserve a determinantal law?",
       "group": "entropy",
@@ -569,8 +593,8 @@ const catalogue = {
       "title": "How dense can a finitely dependent hard-core process be?",
       "group": "entropy",
       "claim": "Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.361275 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.",
-      "status": "<b>Lean:</b> the maximum for independent gaps, complete, and steps for the second class. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/README.md#what-lean-proves",
+      "status": "<b>Lean:</b> the maximum for independent gaps, complete, steps for the second class, and the finite certificate behind 0.3615, but not the step from processes to it. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.",
+      "source": "https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/README.md#what-lean-proves",
       "lean": true,
       "pdf": "../papers/hard-core.pdf",
       "record": "",

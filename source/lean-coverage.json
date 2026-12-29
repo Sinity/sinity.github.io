@@ -82,8 +82,8 @@
   },
   "perfect-matchings": {
     "level": "partial",
-    "sha256": "5348e8e3518bce6c6f3b5e0e241058b4ee4ea5d78d06233c45201de07c1711d6",
-    "source": "https://github.com/Sinity/dense-matchings/blob/9fc3b24d53692c72f3a167355ba6325d762effb5/perfect-matchings/README.md#what-lean-proves"
+    "sha256": "8ab0c6f0ceff996126930d9e1167e1531818395b36baae2e749bc53ac9342720",
+    "source": "https://github.com/Sinity/dense-matchings/blob/cd596861050ae333cc04536f67b04380f3490f28/perfect-matchings/README.md#what-lean-proves"
   },
   "words-lists": {
     "level": "partial",
@@ -128,7 +128,7 @@
   "hard-core": {
     "level": "partial",
     "sha256": "b8ad5b2dde37bc37634e4ece9aff80cf7778fe59988194138b2aa9192b40e32e",
-    "source": "https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/README.md#what-lean-proves"
+    "source": "https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/README.md#what-lean-proves"
   },
   "continuity": {
     "level": "partial",
@@ -147,8 +147,8 @@
   },
   "ring-sums": {
     "level": "partial",
-    "sha256": "c2c84a15ced333558d490d80265ab7788e7ab8ef733991197c97d6626d7fc26c",
-    "source": "https://github.com/Sinity/independent-transversals/tree/c929e1343e940a5d09716e0cbbc9338d2bf02322/lean-soft-conflicts"
+    "sha256": "b6ac110e210cb4a63628240ac334da49c22f880b13e6c04edf01200060c9ca9e",
+    "source": "https://github.com/Sinity/independent-transversals/tree/8a6793379a43424a58c67305944624f541796809/lean-soft-conflicts"
   },
   "half-load": {
     "level": "partial",

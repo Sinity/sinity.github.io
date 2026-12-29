@@ -1596,9 +1596,6 @@ Ile jest skojarzeń doskonałych? Porównanie z przypadkiem losowym
 A perfect matching splits the vertices of a graph or hypergraph into edges. If a random fraction p of all possible edges is present, the expected number of perfect matchings is a simple power of p times the largest possible number. How far can other graphs be from this value?
 Skojarzenie doskonałe dzieli wierzchołki grafu lub hipergrafu na krawędzie. Jeśli obecna jest losowa część p wszystkich możliwych krawędzi, oczekiwana liczba skojarzeń doskonałych jest prostą potęgą p razy największa możliwa liczba. Jak bardzo inne grafy mogą odbiegać od tej wartości?
 
-If every d vertices of a hypergraph with edges of size k lie in at least a fraction p of the possible edges, and p is at least 1 − 1/⌈k/d⌉, then the random value is the minimum, up to a factor that is subexponential. Graphs without a three-by-three biclique have at most as many perfect matchings as a random graph with the largest number of edges allowed, in the same sense.
-Jeśli w hipergrafie o krawędziach rozmiaru k każde d wierzchołków należy do co najmniej części p możliwych krawędzi, a p wynosi co najmniej 1 − 1/⌈k/d⌉, to wartość losowa jest minimum z dokładnością do czynnika podwykładniczego. Grafy bez pełnego grafu dwudzielnego trzy na trzy mają w tym samym sensie co najwyżej tyle skojarzeń doskonałych co graf losowy o największej dozwolonej liczbie krawędzi.
-
 In a random bipartite graph with a given number of edges, an isolated vertex is essentially the only way to have far fewer perfect matchings than expected. For random matrices of zeros and ones, the leading binary digits of the permanent keep a slow rhythm and have no limiting distribution.
 W losowym grafie dwudzielnym o danej liczbie krawędzi izolowany wierzchołek jest w zasadzie jedynym sposobem, by skojarzeń doskonałych było znacznie mniej niż oczekiwano. Dla losowych macierzy zer i jedynek początkowe cyfry dwójkowe permanentu zachowują powolny rytm i nie mają rozkładu granicznego.
 
@@ -1797,9 +1794,6 @@ Zaznaczamy losowo liczby całkowite, wszędzie według tego samego prawa, tak ż
 In three classes of processes for k = 2 the paper finds the exact maximum and the only law that attains it. If the gaps between marks are independent, it is 0.355293425804…, and in the law that attains it gaps of 6 and 7 never occur. Finite tests with whole numbers approach the general maximum from both sides, so it is computable.
 W trzech klasach procesów dla k = 2 praca podaje dokładne maksimum i jedyny rozkład, który je osiąga. Gdy odstępy między zaznaczonymi miejscami są niezależne, wynosi ono 0,355293425804…, a w rozkładzie, który je osiąga, odstępy 6 i 7 nigdy nie występują. Skończone testy na liczbach całkowitych zbliżają się do ogólnego maksimum z obu stron, więc jest ono obliczalne.
 
-<b>Lean:</b> the maximum for independent gaps, complete, and steps for the second class. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.
-<b>Lean:</b> maksimum dla niezależnych odstępów, w całości, oraz kroki dla drugiej klasy. <b>Dowody na piśmie, nie w Leanie:</b> oszacowania i dwie pozostałe klasy, z dokładnymi obliczeniami. <b>Otwarte:</b> dokładne maksimum dla k = 2 i dla k = 3.
-
 Hide one bit of a stationary determinantal process and observe the others. Does the guess settle down as you look farther out? On the line, prediction from the past does so for almost every past exactly when the symbol and its complement have positive geometric means. If all other bits are observed, in any dimension, a test with polynomials decides it.
 Ukrywamy jeden bit stacjonarnego procesu determinantalnego i obserwujemy pozostałe. Czy prognoza stabilizuje się, gdy patrzymy coraz dalej? Na prostej, gdy znamy przeszłość, dzieje się tak dla prawie każdej przeszłości dokładnie wtedy, gdy symbol i jego dopełnienie mają dodatnie średnie geometryczne. Gdy znamy wszystkie pozostałe bity, w dowolnym wymiarze rozstrzyga to test wielomianowy.
 
@@ -1863,9 +1857,6 @@ Z każdej grupy 2d elementów wybieramy jeden. Każdy element koliduje z co najw
 For forbidden clashes the ring also has the fewest choices that use exactly k groups, for every k from 3 to about 0.407 n and for k = 6. The bounds come with estimates of how far a system is from the ring. The conjecture of Buys, Kang and Ozeki is the case u = 1 without empty groups. It stays open.
 Dla zakazanych kolizji krąg ma też najmniej wyborów używających dokładnie k grup, dla każdego k od 3 do około 0,407 n oraz dla k = 6. Szacujemy też, jak bardzo układ różni się od kręgu. Hipoteza Buysa, Kanga i Ozekiego to przypadek u = 1 bez pustych grup. Pozostaje otwarta.
 
-<b>Written proofs</b> with exact interval computations. <b>Lean</b> has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups.
-<b>Dowody na piśmie</b> z dokładnymi obliczeniami przedziałowymi. <b>Lean</b> ma to oszacowanie dla każdego u, gdy puste grupy mają wagę co najmniej ud/2, dla zakazanych kolizji, gdy puste grupy mają wagę co najmniej d/3,0708, dla u do 1/220 bez pustych grup, dla k = 3 oraz dla k = 4 przy co najmniej pięciu grupach.
-
 Source c929e13
 Źródło c929e13
 
@@ -1922,9 +1913,6 @@ Source 675505a
 
 <b>Lean:</b> the theorem on hypergraphs of large minimum degree, in full and without further assumptions, by a different proof. <b>Written proof, not in Lean:</b> the other theorems, and the shorter proof in the paper, which uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend.
 <b>Lean:</b> twierdzenie o hipergrafach o dużym stopniu minimalnym, w całości i bez dodatkowych założeń, innym dowodem. <b>Dowód na piśmie, nie w Leanie:</b> pozostałe twierdzenia oraz krótszy dowód z pracy, który korzysta z opublikowanych twierdzeń Kwana, Safaviego i Wanga oraz Kühn, Osthusa i Townsenda.
-
-Source 9fc3b24
-Źródło 9fc3b24
 
 Four papers are now together in <a>The ring minimizes weighted sums</a>. They treat <a>weak conflicts</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>), <a>soft conflicts up to strength 18/25</a> (<a>first edition</a>), <a>choices that may skip groups</a> and <a>choices that use a fixed number of groups</a>.
 Cztery prace są teraz razem w pracy <a>Krąg minimalizuje sumy ważone</a>. Dotyczą one <a>słabych konfliktów</a> (<a>aiXiv</a>, <a>Hexagon</a>, <a>Diderot</a>), <a>miękkich konfliktów o sile do 18/25</a> (<a>pierwsze wydanie</a>), <a>wyborów, które mogą pomijać grupy</a>, i <a>wyborów używających ustalonej liczby grup</a>.
@@ -2087,3 +2075,75 @@ Wersje 1–3 dotyczyły <a>co najwyżej siedmiu wierszy</a>. Wersja 4 dodała <a
 
 The <a>working paper of 27 December on small cuts</a> (<a>TeX</a>), its <a>follow-up</a> and the <a>note on its lemma</a> are now part of <a>A weighted counting conjecture for independent transversals</a>.
 <a>Szkic o małych przekrojach z 27 grudnia</a> (<a>TeX</a>), jego <a>ciąg dalszy</a> i <a>notatka o lemacie</a> są teraz częścią pracy <a>Ważona hipoteza o liczbie transwersal niezależnych</a>.
+
+@Tiling a torus with few squares, and long detours in the minimum spanning tree
+Parkietaże torusa z niewielu kwadratów i długie objazdy w minimalnym drzewie rozpinającym
+
+Five squares with sides 4, 4, 3, 2 and 1 among paler copies of themselves.
+Pięć kwadratów o bokach 4, 4, 3, 2 i 1 wśród swoich bledszych kopii.
+
+Five squares of total area 46. Shifted copies of this group fill the plane. Four or fewer squares with integer sides and this total area cannot do that.
+Pięć kwadratów o łącznym polu 46. Przesunięte kopie tej grupy wypełniają płaszczyznę. Nie da się tego zrobić czterema ani mniejszą liczbą kwadratów o bokach całkowitych i takim łącznym polu.
+
+A tree on 70 points. A thick path makes a long loop between two red points that are close to each other.
+Drzewo na 70 punktach. Gruba ścieżka zatacza długą pętlę między dwoma bliskimi czerwonymi punktami.
+
+The minimum spanning tree of 70 random points. The two red points are Delaunay neighbours, but the path between them in the tree has 35 edges.
+Minimalne drzewo rozpinające 70 losowych punktów. Dwa czerwone punkty są sąsiadami w triangulacji Delaunaya, ale ścieżka między nimi w drzewie ma 35 krawędzi.
+
+Two questions in geometry. Every number is a sum of four squares, but do four squares with integer sides and that total area always tile a torus, or at least a bounded number of squares? And in the minimum spanning tree of random points, how many edges separate a point from its Delaunay neighbours?
+Dwa pytania z geometrii. Każda liczba jest sumą czterech kwadratów, ale czy cztery kwadraty o bokach całkowitych i takim łącznym polu zawsze tworzą parkietaż torusa, albo choćby ograniczona liczba kwadratów? I ile krawędzi minimalnego drzewa rozpinającego losowych punktów dzieli punkt od jego sąsiadów w triangulacji Delaunaya?
+
+No, and no bounded number suffices: almost all areas need more and more squares, the first areas that need more than four and more than five squares are 46 and 143, and a logarithmic number always suffices. In the tree the number of edges is so often large that already its mean is infinite, for every spanning tree of the Delaunay graph. A smaller quantity that motivated the question has an infinite second moment in the plane.
+Nie, i żadna ograniczona liczba nie wystarcza: prawie wszystkie pola wymagają coraz większej liczby kwadratów, pierwsze pola, które wymagają więcej niż czterech i więcej niż pięciu kwadratów, to 46 i 143, a liczba logarytmiczna zawsze wystarcza. W drzewie liczba krawędzi jest tak często duża, że już jej wartość oczekiwana jest nieskończona, dla każdego drzewa rozpinającego grafu Delaunaya. Mniejsza wielkość, od której wyszło pytanie, ma na płaszczyźnie nieskończony drugi moment.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> the small areas and the description of four squares rest on an exhaustive computer search. A decision procedure, the area 46 and the lower bound for the minimum spanning tree were proved earlier in Lean on Left to Solve.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> małe pola i opis czterech kwadratów opierają się na wyczerpującym przeszukiwaniu komputerowym. Procedurę rozstrzygania, pole 46 i dolne oszacowanie dla minimalnego drzewa rozpinającego udowodniono wcześniej w Leanie w serwisie Left to Solve.
+
+Source 58f992a
+Źródło 58f992a
+
+@Merged Markov chains, a Markov-like system, moving averages and ruin
+Scalone łańcuchy Markowa, układ podobny do łańcucha Markowa, średnie ruchome i ruina
+
+A line climbs in even steps with three small setbacks, then falls far below the dotted zero line.
+Linia pnie się równymi krokami z trzema małymi cofnięciami, po czym spada daleko poniżej kropkowanej linii zera.
+
+One simulated reserve. It gains 2 in each step and usually pays a claim of 1. In step 33 a claim of 32 ruins it.
+Jedna symulowana rezerwa. W każdym kroku zyskuje 2 i zwykle wypłaca roszczenie równe 1. W kroku 33 rujnuje ją roszczenie równe 32.
+
+Four questions about random processes. Does merging two states of a Markov chain lower its long-run cost in one of the two directions? Does a system of equations that resembles the equations of a stationary distribution have a unique solution? Is a moving average stationary only if its innovations are? And what does a reserve that survives for a long time pay on average, when the claims have infinite mean?
+Cztery pytania o procesy losowe. Czy scalenie dwóch stanów łańcucha Markowa w jednym z dwóch kierunków obniża jego koszt w długim okresie? Czy układ równań przypominający równania rozkładu stacjonarnego ma jednoznaczne rozwiązanie? Czy średnia ruchoma jest stacjonarna tylko wtedy, gdy jej innowacje są stacjonarne? I ile średnio wypłaca rezerwa, która długo przetrwała, gdy roszczenia mają nieskończoną wartość oczekiwaną?
+
+Merging never raises the cost in both directions: the cost of the chain lies between the costs of the merged chains, for any set of merged states. For three variables and positive coefficients the nonzero nonnegative solution is unique, and the proposed iteration converges near it. For four variables it need not be unique. A moving average of uncorrelated innovations is stationary exactly when the innovations are, without any invertibility.
+Scalanie nigdy nie podnosi kosztu w obu kierunkach: koszt łańcucha leży między kosztami łańcuchów scalonych, dla dowolnego zbioru scalanych stanów. Dla trzech zmiennych i dodatnich współczynników niezerowe nieujemne rozwiązanie jest jednoznaczne, a proponowana iteracja jest zbieżna w jego pobliżu. Dla czterech zmiennych nie musi być jednoznaczne. Średnia ruchoma nieskorelowanych innowacji jest stacjonarna dokładnie wtedy, gdy innowacje są stacjonarne, bez żadnego założenia odwracalności.
+
+Ruin is certain. Given long survival the average claim stays just below the premium, so the proposed conjecture determines no mean, and the ruin time has an explicit limit law when large claims are rare.
+Ruina jest pewna. Pod warunkiem długiego przetrwania średnie roszczenie pozostaje tuż poniżej składki, więc proponowana hipoteza nie wyznacza żadnej średniej, a czas ruiny ma jawny rozkład graniczny, gdy duże roszczenia są rzadkie.
+
+<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> the example with four variables, exactly. The claim for two merged states and the certainty of ruin were proved earlier in Lean on Left to Solve. <b>Open:</b> whether the iteration converges from every positive starting point.
+<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> przykład z czterema zmiennymi, dokładnie. Twierdzenie dla dwóch scalanych stanów i pewność ruiny udowodniono wcześniej w Leanie w serwisie Left to Solve. <b>Otwarte:</b> czy iteracja jest zbieżna z każdego dodatniego punktu startowego.
+
+Source f8f2a4c
+Źródło f8f2a4c
+
+If every d vertices of a hypergraph with edges of size k lie in at least a fraction p of the possible edges, and p is at least 1 − 1/⌈k/d⌉, then the random value is the minimum, up to a factor that is subexponential. Graphs without a three-by-three biclique have at most as many perfect matchings as a random graph with the largest number of edges allowed, in the same sense. Such graphs that come close to this number resemble random graphs: almost all vertices have nearly the same degree and nearly the same number of common neighbours with almost all others, and any two sets of vertices span about the expected number of edges, up to a small fraction of all edges.
+Jeśli w hipergrafie o krawędziach rozmiaru k każde d wierzchołków należy do co najmniej części p możliwych krawędzi, a p wynosi co najmniej 1 − 1/⌈k/d⌉, to wartość losowa jest minimum z dokładnością do czynnika podwykładniczego. Grafy bez pełnego grafu dwudzielnego trzy na trzy mają w tym samym sensie co najwyżej tyle skojarzeń doskonałych co graf losowy o największej dozwolonej liczbie krawędzi. Takie grafy, gdy zbliżają się do tej liczby, przypominają grafy losowe: prawie wszystkie wierzchołki mają prawie ten sam stopień i prawie tyle samo wspólnych sąsiadów z prawie wszystkimi pozostałymi, a każde dwa zbiory wierzchołków łączy mniej więcej oczekiwana liczba krawędzi, z dokładnością do małej części wszystkich krawędzi.
+
+Source cd59686
+Źródło cd59686
+
+The appendix asks what smaller experiments reveal about the number of choices without a clash. Let the groups form a cycle with clashes only between neighbours, and suppose that two systems agree whenever the clashes between at least one pair of neighbouring groups are ignored. Then their numbers differ by at most 4(d/2)<sup>n</sup>, and for d = 2 this difference occurs.
+Dodatek pyta, co mniejsze eksperymenty mówią o liczbie wyborów bez kolizji. Niech grupy tworzą cykl z kolizjami tylko między sąsiadami i niech dwa układy dają te same liczby zawsze, gdy pominiemy kolizje między co najmniej jedną parą sąsiednich grup. Wtedy ich pełne liczby różnią się najwyżej o 4(d/2)<sup>n</sup>, a dla d = 2 taka różnica występuje.
+
+<b>Written proofs</b> with exact interval computations. <b>Lean</b> has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups. For the appendix <b>Lean</b> has only counting steps.
+<b>Dowody na piśmie</b> z dokładnymi obliczeniami przedziałowymi. <b>Lean</b> ma to oszacowanie dla każdego u, gdy puste grupy mają wagę co najmniej ud/2, dla zakazanych kolizji, gdy puste grupy mają wagę co najmniej d/3,0708, dla u do 1/220 bez pustych grup, dla k = 3 oraz dla k = 4 przy co najmniej pięciu grupach. Do dodatku <b>Lean</b> ma tylko kroki zliczania.
+
+Source 8a67933
+Źródło 8a67933
+
+Lean for the appendix
+Lean do dodatku
+
+<b>Lean:</b> the maximum for independent gaps, complete, steps for the second class, and the finite certificate behind 0.3615, but not the step from processes to it. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.
+<b>Lean:</b> maksimum dla niezależnych odstępów, w całości, kroki dla drugiej klasy oraz skończony certyfikat, na którym opiera się liczba 0,3615, ale bez przejścia od procesów do certyfikatu. <b>Dowody na piśmie, nie w Leanie:</b> oszacowania i dwie pozostałe klasy, z dokładnymi obliczeniami. <b>Otwarte:</b> dokładne maksimum dla k = 2 i dla k = 3.

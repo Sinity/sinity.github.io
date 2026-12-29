@@ -157,3 +157,5 @@ bent-strips dense-matchings bent-strips/bent-strips.pdf
 weighted-counts independent-transversals paper/weighted-counts.pdf
 independent-transversals-v13 independent-transversals paper/independent-transversals-v13.pdf
 degree-two-or-seven-rows-v5 independent-transversals paper/degree-two-or-seven-rows-v5.pdf
+squares-and-detours tilings papers/squares-and-detours/squares-and-detours.pdf
+markov-and-ruin determinantal-entropy markov-and-ruin/markov-and-ruin.pdf

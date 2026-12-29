@@ -1,6 +1,7 @@
 Tiles of distinct sizes|Płytki różnych rozmiarów|one-square stacks|Which finite patches can grow into a tiling of the entire plane?|Które skończone układy można rozszerzyć do pokrycia całej płaszczyzny?
 Repetition in triangular tilings|Powtórzenia w pokryciach trójkątami|triangles|When must a side length occur twice?|Kiedy długość boku musi się powtórzyć?
 Parity and divisibility in square dissections|Parzystość i podzielność w podziałach kwadratu|odd-tiles odd-squares|How much divisibility can a primitive dissection sustain?|Jak wiele boków w podziale pierwotnym może mieć wspólny dzielnik?
+Few squares and random trees|Niewiele kwadratów i losowe drzewa|squares-and-detours|How many squares does a torus need, and how long are the detours in a random tree?|Ilu kwadratów potrzebuje torus i jak długie są objazdy w losowym drzewie?
 Avoiding powers under list constraints|Unikanie potęg przy wyborze z list|words-lists edits|Which guarantees survive adaptive choices and deletions?|Co można zagwarantować przy zmiennych listach i usuwaniu liter?
 Obstructions in words|Przeszkody w słowach|tangrams|How do local repetitions obstruct extending or cutting a word?|Jak lokalne powtórzenia utrudniają przedłużanie i cięcie słowa?
 Random words and permutations|Losowe słowa i permutacje|random-words|What is typical, and how far can a count be from its mean?|Co jest typowe i jak bardzo liczba może odbiegać od średniej?
@@ -22,6 +23,7 @@ Homology of random complexes|Homologie kompleksów losowych|sparse-homology hype
 Entropy of determinantal processes|Entropia procesów determinantalnych|word-probabilities pairs-entropy|What can correlations reveal about entropy rates?|Co korelacje mówią o tempie entropii?
 Sampling and determinantal laws|Próbkowanie i rozkłady determinantalne|extraction pool|Which discrete samples preserve a continuous law?|Które próbki dyskretne zachowują rozkład ciągły?
 Dependence, density and memory|Zależność, gęstość i pamięć|hard-core one-dependent-memory|Distinguish finite dependence from finite predictive memory.|Odróżnij zależność skończonego zasięgu od skończonej pamięci predykcyjnej.
+Markov chains and random sequences|Łańcuchy Markowa i ciągi losowe|markov-and-ruin|What does merging states change, and what does a long survival tell?|Co zmienia scalanie stanów i o czym świadczy długie przetrwanie?
 Determinantal prediction|Predykcja determinantalna|continuity cut-ranks bandwidth|Which conditions force the influence of distant observations to decay?|Kiedy wpływ odległych obserwacji musi zanikać?
 Fluctuations of independent sets|Fluktuacje zbiorów niezależnych|fluctuations|Pass from size to weighted statistics and identify the equality cases.|Przejdź od rozmiaru do statystyk ważonych i rozpoznaj przypadki równości.
 Extending independent sets|Rozszerzanie zbiorów niezależnych|fixed-size|One paper now covers maximum degree nine with explicit thresholds, and two close degrees at every order.|Jedna praca obejmuje teraz stopień dziewięć z jawnymi progami oraz dwa bliskie stopnie przy dowolnej liczbie wierzchołków.

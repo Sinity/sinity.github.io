@@ -125,7 +125,7 @@
     "evidence": "Lean: the theorem for families of sets, completely. Written proof, not in Lean: powers of other posets and the stricter count."
   },
   "perfect-matchings": {
-    "sha256": "5348e8e3518bce6c6f3b5e0e241058b4ee4ea5d78d06233c45201de07c1711d6",
+    "sha256": "8ab0c6f0ceff996126930d9e1167e1531818395b36baae2e749bc53ac9342720",
     "level": "main-proved",
     "evidence": "Lean: the theorem on hypergraphs of large minimum degree, in full and without further assumptions, by a different proof. Written proof, not in Lean: the other theorems, and the shorter proof in the paper, which uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend."
   },
@@ -192,7 +192,7 @@
   "hard-core": {
     "sha256": "b8ad5b2dde37bc37634e4ece9aff80cf7778fe59988194138b2aa9192b40e32e",
     "level": "component",
-    "evidence": "Lean: the maximum for independent gaps, complete, and steps for the second class. Written proofs, not in Lean: the bounds and the other two classes, with exact computation. Open: the exact maximum for k = 2 and for k = 3."
+    "evidence": "Lean: the maximum for independent gaps, complete, steps for the second class, and the finite certificate behind 0.3615, but not the step from processes to it. Written proofs, not in Lean: the bounds and the other two classes, with exact computation. Open: the exact maximum for k = 2 and for k = 3."
   },
   "continuity": {
     "sha256": "92c228f4d6c14bba4fa572b4f841b6998893783ae89a88eaa352c23b807bab4b",
@@ -210,9 +210,9 @@
     "evidence": "Lean: the reduction to the number of ones, for every n, the counts for n = 14 from the recurrence, the signed sums for chains and cycles of triangles, and the sign of the difference for fillings of any number of rows. Written proofs, not in Lean: the other main theorems. The table for remainders modulo four was computed by two programs, and the share for seven ones by two independent programs."
   },
   "ring-sums": {
-    "sha256": "c2c84a15ced333558d490d80265ab7788e7ab8ef733991197c97d6626d7fc26c",
+    "sha256": "b6ac110e210cb4a63628240ac334da49c22f880b13e6c04edf01200060c9ca9e",
     "level": "component",
-    "evidence": "Written proofs with exact interval computations. Lean has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups."
+    "evidence": "Written proofs with exact interval computations. Lean has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups. For the appendix Lean has only counting steps."
   },
   "half-load": {
     "sha256": "f97a51a2d0d8be02862746ca65620be43d36aab5f8c24c56bdb834371ce34b67",
@@ -248,5 +248,15 @@
     "sha256": "d936ce708f2e907a95e0537cf78980070bed351e0b0c8b7f41c5b01729e9d902",
     "level": "component",
     "evidence": "Lean: the weighted version for forests of groups and for five of the six kinds taken alone, and the bound for small bundles. Written proofs, not in Lean: the sixth kind, gluing different kinds, and everything about smallest counterexamples."
+  },
+  "squares-and-detours": {
+    "sha256": "76e78e95447be4424a512d63a7673919390c33a567c48bbcd1ac8ee16a9fcedd",
+    "level": "written",
+    "evidence": "Written proofs, not in Lean: all theorems. Computation: the small areas and the description of four squares rest on an exhaustive computer search. A decision procedure, the area 46 and the lower bound for the minimum spanning tree were proved earlier in Lean on Left to Solve."
+  },
+  "markov-and-ruin": {
+    "sha256": "2f7f33ab22ae187ee952522981f43764ee49b388cc737b36bb8598464227ce1e",
+    "level": "written",
+    "evidence": "Written proofs, not in Lean: all theorems. Computation: the example with four variables, exactly. The claim for two merged states and the certainty of ruin were proved earlier in Lean on Left to Solve. Open: whether the iteration converges from every positive starting point."
   }
 }

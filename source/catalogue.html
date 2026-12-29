@@ -137,6 +137,7 @@
       <li><a href="#triangles"><span class="plate sea"><img src="../figures/triangles.svg" alt=""></span><span>How different can the triangles of a tiling be?</span></a><span class="pdf"><a href="papers/triangles.pdf" aria-label="PDF: How different can the triangles of a tiling be?">PDF</a></span></li>
       <li><a href="#odd-squares"><span class="plate sea"><img src="../figures/three-odd-tiles.svg" alt=""></span><span>Odd squares among the even ones</span></a><span class="pdf"><a href="papers/odd-squares.pdf" aria-label="PDF: Odd squares among the even ones">PDF</a></span></li>
       <li><a href="#odd-tiles"><span class="plate oxblood"><img src="../figures/odd-tiles.svg" alt=""></span><span>Odd tiles and the gcd of a perfect squared square</span></a><span class="pdf"><a href="papers/tile-gcd.pdf" aria-label="PDF: Odd tiles and the gcd of a perfect squared square">PDF</a></span></li>
+      <li><a href="#squares-and-detours"><span class="plate sea"><img src="../figures/few-squares.svg" alt=""></span><span>Tiling a torus with few squares, and long detours in the minimum spanning tree</span></a><span class="pdf"><a href="papers/squares-and-detours.pdf" aria-label="PDF: Tiling a torus with few squares, and long detours in the minimum spanning tree">PDF</a></span></li>
       <li><a href="#words-lists"><span class="plate ochre"><img src="../figures/words-three.svg" alt=""></span><span>Constant lists leave the fewest power-free words</span></a><span class="pdf"><a href="papers/lists.pdf" aria-label="PDF: Constant lists leave the fewest power-free words">PDF</a></span></li>
       <li><a href="#edits"><span class="plate ochre"><img src="../figures/words-deletions.svg" alt=""></span><span>Deleting and restoring letters in square-free words</span></a><span class="pdf"><a href="papers/edits.pdf" aria-label="PDF: Deleting and restoring letters in square-free words">PDF</a></span></li>
       <li><a href="#races"><span class="plate ochre"><img src="../figures/best-reply.svg" alt=""></span><span>Races between order patterns</span></a><span class="pdf"><a href="papers/races.pdf" aria-label="PDF: Races between order patterns">PDF</a></span></li>
@@ -176,6 +177,7 @@
       <li><a href="#binary"><span class="plate sea"><img src="../figures/binary.svg" alt=""></span><span>The binary homology of determinantal hypertrees</span></a><span class="pdf"><a href="papers/binary.pdf" aria-label="PDF: The binary homology of determinantal hypertrees">PDF</a></span></li>
       <li><a href="#word-probabilities"><span class="plate sky"><img src="../figures/common-words.svg" alt=""></span><span>Word probabilities of determinantal processes</span></a><span class="pdf"><a href="papers/word-probabilities.pdf" aria-label="PDF: Word probabilities of determinantal processes">PDF</a></span></li>
       <li><a href="#one-dependent-memory"><span class="plate sky"><img src="../figures/fresh-reads.svg" alt=""></span><span>How much memory does a one-dependent sequence need?</span></a><span class="pdf"><a href="papers/one-dependent-memory.pdf" aria-label="PDF: How much memory does a one-dependent sequence need?">PDF</a></span></li>
+      <li><a href="#markov-and-ruin"><span class="plate ochre"><img src="../figures/ruin.svg" alt=""></span><span>Merged Markov chains, a Markov-like system, moving averages and ruin</span></a><span class="pdf"><a href="papers/markov-and-ruin.pdf" aria-label="PDF: Merged Markov chains, a Markov-like system, moving averages and ruin">PDF</a></span></li>
       <li><a href="#extraction"><span class="plate sea"><img src="../figures/extraction.svg" alt=""></span><span>Which order statistics preserve a determinantal law?</span></a><span class="pdf"><a href="papers/extraction.pdf" aria-label="PDF: Which order statistics preserve a determinantal law?">PDF</a></span></li>
       <li><a href="#pool"><span class="plate sky"><img src="../figures/pool.svg" alt=""></span><span>One discrete draw for a continuous determinantal process</span></a><span class="pdf"><a href="papers/pool.pdf" aria-label="PDF: One discrete draw for a continuous determinantal process">PDF</a></span></li>
       <li><a href="#hard-core"><span class="plate sky"><img src="../figures/density.svg" alt=""></span><span>How dense can a finitely dependent hard-core process be?</span></a><span class="pdf"><a href="papers/hard-core.pdf" aria-label="PDF: How dense can a finitely dependent hard-core process be?">PDF</a></span></li>
@@ -368,6 +370,22 @@
           <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000020&amp;version=2" aria-label="Palomar (version 5): Odd tiles and the gcd of a perfect squared square">Palomar (version 5)</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
+      </div>
+    </article>
+
+    <article id="squares-and-detours">
+      <figure><div class="plate sea"><img src="../figures/few-squares.svg" alt="Five squares with sides 4, 4, 3, 2 and 1 among paler copies of themselves."></div><figcaption>Five squares of total area 46. Shifted copies of this group fill the plane. Four or fewer squares with integer sides and this total area cannot do that.</figcaption>
+        <div class="plate sky"><img src="../figures/detours.svg" alt="A tree on 70 points. A thick path makes a long loop between two red points that are close to each other."></div><figcaption>The minimum spanning tree of 70 random points. The two red points are Delaunay neighbours, but the path between them in the tree has 35 edges.</figcaption></figure>
+      <div>
+        <h3>Tiling a torus with few squares, and long detours in the minimum spanning tree</h3>
+        <p class="claim">Two questions in geometry. Every number is a sum of four squares, but do four squares with integer sides and that total area always tile a torus, or at least a bounded number of squares? And in the minimum spanning tree of random points, how many edges separate a point from its Delaunay neighbours?</p>
+        <p class="more">No, and no bounded number suffices: almost all areas need more and more squares, the first areas that need more than four and more than five squares are 46 and 143, and a logarithmic number always suffices. In the tree the number of edges is so often large that already its mean is infinite, for every spanning tree of the Delaunay graph. A smaller quantity that motivated the question has an infinite second moment in the plane.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> the small areas and the description of four squares rest on an exhaustive computer search. A decision procedure, the area 46 and the lower bound for the minimum spanning tree were proved earlier in Lean on Left to Solve.</p>
+        <p class="links">
+          <a href="papers/squares-and-detours.pdf" aria-label="Paper (PDF): Tiling a torus with few squares, and long detours in the minimum spanning tree">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/tilings/blob/58f992a616a0723232759525e808c9b2dfccf4c9/papers/squares-and-detours/squares-and-detours.tex" aria-label="Source 58f992a: Tiling a torus with few squares, and long detours in the minimum spanning tree">Source 58f992a</a>
+          <a href="https://github.com/Sinity/tilings/tree/58f992a616a0723232759525e808c9b2dfccf4c9/papers/squares-and-detours/programs" aria-label="Exact checks: Tiling a torus with few squares, and long detours in the minimum spanning tree">Exact checks</a>
+        </p>
       </div>
     </article>
   </section>
@@ -638,14 +656,17 @@
         <h3>The ring minimizes weighted sums</h3>
         <p class="claim">Take one item from each group of 2d. Each item clashes with at most d others, and every clash multiplies the weight of a choice by 1 − u. When is the total weight of all choices smallest for the ring, in which each group clashes with its two neighbours? For three or more groups this holds for every u up to 0.72, and for larger u if groups may stay empty with a small weight.</p>
         <p class="more">For forbidden clashes the ring also has the fewest choices that use exactly k groups, for every k from 3 to about 0.407 n and for k = 6. The bounds come with estimates of how far a system is from the ring. The conjecture of Buys, Kang and Ozeki is the case u = 1 without empty groups. It stays open.</p>
-        <p class="status"><b>Written proofs</b> with exact interval computations. <b>Lean</b> has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups.</p>
+        <p class="more">The appendix asks what smaller experiments reveal about the number of choices without a clash. Let the groups form a cycle with clashes only between neighbours, and suppose that two systems agree whenever the clashes between at least one pair of neighbouring groups are ignored. Then their numbers differ by at most 4(d/2)<sup>n</sup>, and for d = 2 this difference occurs.</p>
+        <p class="status"><b>Written proofs</b> with exact interval computations. <b>Lean</b> has the bound for every u if empty groups have weight at least ud/2, for forbidden clashes if empty groups have weight at least d/3.0708, for u up to 1/220 without empty groups, for k = 3, and for k = 4 with at least five groups. For the appendix <b>Lean</b> has only counting steps.</p>
         <p class="links">
           <a href="papers/ring-sums.pdf" aria-label="Paper (PDF): The ring minimizes weighted sums">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/c929e1343e940a5d09716e0cbbc9338d2bf02322/paper/ring-sums.tex" aria-label="Source c929e13: The ring minimizes weighted sums">Source c929e13</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/c929e1343e940a5d09716e0cbbc9338d2bf02322/lean-soft-conflicts" aria-label="Lean code: The ring minimizes weighted sums">Lean code</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/c929e1343e940a5d09716e0cbbc9338d2bf02322/lean-two-inequalities/Activity/Activity.md" aria-label="Lean for forbidden clashes: The ring minimizes weighted sums">Lean for forbidden clashes</a>
-          <a href="https://github.com/Sinity/independent-transversals/tree/c929e1343e940a5d09716e0cbbc9338d2bf02322/lean-partial-counts" aria-label="Lean for k groups: The ring minimizes weighted sums">Lean for k groups</a>
-          <a href="https://github.com/Sinity/independent-transversals/blob/c929e1343e940a5d09716e0cbbc9338d2bf02322/computations/ring-sums/README.md" aria-label="Exact checks: The ring minimizes weighted sums">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/8a6793379a43424a58c67305944624f541796809/paper/ring-sums.tex" aria-label="Source 8a67933: The ring minimizes weighted sums">Source 8a67933</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/8a6793379a43424a58c67305944624f541796809/lean-soft-conflicts" aria-label="Lean code: The ring minimizes weighted sums">Lean code</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/8a6793379a43424a58c67305944624f541796809/lean-two-inequalities/Activity/Activity.md" aria-label="Lean for forbidden clashes: The ring minimizes weighted sums">Lean for forbidden clashes</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/8a6793379a43424a58c67305944624f541796809/lean-partial-counts" aria-label="Lean for k groups: The ring minimizes weighted sums">Lean for k groups</a>
+          <a href="https://github.com/Sinity/independent-transversals/tree/8a6793379a43424a58c67305944624f541796809/lean-parity-blocks" aria-label="Lean for the appendix: The ring minimizes weighted sums">Lean for the appendix</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/8a6793379a43424a58c67305944624f541796809/computations/ring-sums/README.md" aria-label="Exact checks: The ring minimizes weighted sums">Exact checks</a>
+          <a href="https://github.com/Sinity/independent-transversals/blob/490decb0972911a5b5d4e48c38121f4e76310745/paper/ring-sums.pdf?raw=true" aria-label="First edition: The ring minimizes weighted sums">First edition</a>
         </p>
       </div>
     </article>
@@ -875,14 +896,14 @@
       <div>
         <h3>How many perfect matchings? Comparison with the random count</h3>
         <p class="claim">A perfect matching splits the vertices of a graph or hypergraph into edges. If a random fraction p of all possible edges is present, the expected number of perfect matchings is a simple power of p times the largest possible number. How far can other graphs be from this value?</p>
-        <p class="more">If every d vertices of a hypergraph with edges of size k lie in at least a fraction p of the possible edges, and p is at least 1 − 1/⌈k/d⌉, then the random value is the minimum, up to a factor that is subexponential. Graphs without a three-by-three biclique have at most as many perfect matchings as a random graph with the largest number of edges allowed, in the same sense.</p>
+        <p class="more">If every d vertices of a hypergraph with edges of size k lie in at least a fraction p of the possible edges, and p is at least 1 − 1/⌈k/d⌉, then the random value is the minimum, up to a factor that is subexponential. Graphs without a three-by-three biclique have at most as many perfect matchings as a random graph with the largest number of edges allowed, in the same sense. Such graphs that come close to this number resemble random graphs: almost all vertices have nearly the same degree and nearly the same number of common neighbours with almost all others, and any two sets of vertices span about the expected number of edges, up to a small fraction of all edges.</p>
         <p class="more">In a random bipartite graph with a given number of edges, an isolated vertex is essentially the only way to have far fewer perfect matchings than expected. For random matrices of zeros and ones, the leading binary digits of the permanent keep a slow rhythm and have no limiting distribution.</p>
         <p class="status"><b>Lean:</b> the theorem on hypergraphs of large minimum degree, in full and without further assumptions, by a different proof. <b>Written proof, not in Lean:</b> the other theorems, and the shorter proof in the paper, which uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend.</p>
         <p class="links">
           <a href="papers/perfect-matchings.pdf" aria-label="Paper (PDF): How many perfect matchings? Comparison with the random count">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/dense-matchings/blob/9fc3b24d53692c72f3a167355ba6325d762effb5/perfect-matchings/perfect-matchings.tex" aria-label="Source 9fc3b24: How many perfect matchings? Comparison with the random count">Source 9fc3b24</a>
-          <a href="https://github.com/Sinity/dense-matchings/blob/9fc3b24d53692c72f3a167355ba6325d762effb5/perfect-matchings/README.md#what-lean-proves" aria-label="Lean code: How many perfect matchings? Comparison with the random count">Lean code</a>
-          <a href="https://github.com/Sinity/dense-matchings/tree/9fc3b24d53692c72f3a167355ba6325d762effb5/perfect-matchings/programs" aria-label="Exact checks: How many perfect matchings? Comparison with the random count">Exact checks</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/cd596861050ae333cc04536f67b04380f3490f28/perfect-matchings/perfect-matchings.tex" aria-label="Source cd59686: How many perfect matchings? Comparison with the random count">Source cd59686</a>
+          <a href="https://github.com/Sinity/dense-matchings/blob/cd596861050ae333cc04536f67b04380f3490f28/perfect-matchings/README.md#what-lean-proves" aria-label="Lean code: How many perfect matchings? Comparison with the random count">Lean code</a>
+          <a href="https://github.com/Sinity/dense-matchings/tree/cd596861050ae333cc04536f67b04380f3490f28/perfect-matchings/programs" aria-label="Exact checks: How many perfect matchings? Comparison with the random count">Exact checks</a>
         </p>
       </div>
     </article>
@@ -1061,6 +1082,22 @@
         </p>
       </div>
     </article>
+
+    <article id="markov-and-ruin">
+      <figure><div class="plate ochre"><img src="../figures/ruin.svg" alt="A line climbs in even steps with three small setbacks, then falls far below the dotted zero line."></div><figcaption>One simulated reserve. It gains 2 in each step and usually pays a claim of 1. In step 33 a claim of 32 ruins it.</figcaption></figure>
+      <div>
+        <h3>Merged Markov chains, a Markov-like system, moving averages and ruin</h3>
+        <p class="claim">Four questions about random processes. Does merging two states of a Markov chain lower its long-run cost in one of the two directions? Does a system of equations that resembles the equations of a stationary distribution have a unique solution? Is a moving average stationary only if its innovations are? And what does a reserve that survives for a long time pay on average, when the claims have infinite mean?</p>
+        <p class="more">Merging never raises the cost in both directions: the cost of the chain lies between the costs of the merged chains, for any set of merged states. For three variables and positive coefficients the nonzero nonnegative solution is unique, and the proposed iteration converges near it. For four variables it need not be unique. A moving average of uncorrelated innovations is stationary exactly when the innovations are, without any invertibility.</p>
+        <p class="more">Ruin is certain. Given long survival the average claim stays just below the premium, so the proposed conjecture determines no mean, and the ruin time has an explicit limit law when large claims are rare.</p>
+        <p class="status"><b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> the example with four variables, exactly. The claim for two merged states and the certainty of ruin were proved earlier in Lean on Left to Solve. <b>Open:</b> whether the iteration converges from every positive starting point.</p>
+        <p class="links">
+          <a href="papers/markov-and-ruin.pdf" aria-label="Paper (PDF): Merged Markov chains, a Markov-like system, moving averages and ruin">Paper (PDF)</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/markov-and-ruin/markov-and-ruin.tex" aria-label="Source f8f2a4c: Merged Markov chains, a Markov-like system, moving averages and ruin">Source f8f2a4c</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/tree/f8f2a4c34353a232eca007bd1516dd7e0505192e/markov-and-ruin/programs" aria-label="Exact checks: Merged Markov chains, a Markov-like system, moving averages and ruin">Exact checks</a>
+        </p>
+      </div>
+    </article>
     <article id="extraction">
       <figure><div class="plate sea"><img src="../figures/extraction.svg" alt="Six points in increasing order. The second, fourth and sixth are filled."></div><figcaption>Keeping the even ranks of six ordered eigenvalues destroys the determinantal structure in the Gaussian unitary ensemble.</figcaption></figure>
       <div>
@@ -1097,12 +1134,12 @@
         <h3>How dense can a finitely dependent hard-core process be?</h3>
         <p class="claim">Mark integers at random, with the same law everywhere, so that no two neighbours are marked and groups of sites more than k apart are independent. What share of the sites can be marked? For k = 2 the maximum lies between 0.361275 and 0.3615. For k = 3 it lies between 0.3817 and 0.4. Holroyd and Liggett had asked whether 1/3 is the maximum for k = 2.</p>
         <p class="more">In three classes of processes for k = 2 the paper finds the exact maximum and the only law that attains it. If the gaps between marks are independent, it is 0.355293425804…, and in the law that attains it gaps of 6 and 7 never occur. Finite tests with whole numbers approach the general maximum from both sides, so it is computable.</p>
-        <p class="status"><b>Lean:</b> the maximum for independent gaps, complete, and steps for the second class. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.</p>
+        <p class="status"><b>Lean:</b> the maximum for independent gaps, complete, steps for the second class, and the finite certificate behind 0.3615, but not the step from processes to it. <b>Written proofs, not in Lean:</b> the bounds and the other two classes, with exact computation. <b>Open:</b> the exact maximum for k = 2 and for k = 3.</p>
         <p class="links">
           <a href="papers/hard-core.pdf" aria-label="Paper (PDF): How dense can a finitely dependent hard-core process be?">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/hard-core.tex" aria-label="Source beaae9a: How dense can a finitely dependent hard-core process be?">Source beaae9a</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/README.md#what-lean-proves" aria-label="Lean code: How dense can a finitely dependent hard-core process be?">Lean code</a>
-          <a href="https://github.com/Sinity/determinantal-entropy/tree/beaae9a311db39e06457fbcba452c1a7b4f3f799/hard-core/programs" aria-label="Exact checks: How dense can a finitely dependent hard-core process be?">Exact checks</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/hard-core.tex" aria-label="Source f8f2a4c: How dense can a finitely dependent hard-core process be?">Source f8f2a4c</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/README.md#what-lean-proves" aria-label="Lean code: How dense can a finitely dependent hard-core process be?">Lean code</a>
+          <a href="https://github.com/Sinity/determinantal-entropy/tree/f8f2a4c34353a232eca007bd1516dd7e0505192e/hard-core/programs" aria-label="Exact checks: How dense can a finitely dependent hard-core process be?">Exact checks</a>
         </p>
       </div>
     </article>

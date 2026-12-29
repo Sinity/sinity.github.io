@@ -645,3 +645,27 @@ For three squares of side 2 the strip has 13 tilings and the L has 12, so the ra
 Dla trzech kwadratów o boku 2 pas ma 13 parkietaży, a litera L 12, więc iloraz wynosi około 0,92. Przy boku 2n maleje bardzo wolno. Dla n = 1280 wynosi wciąż około 0,61.
 Now put two different symbols in each cell of a square table, so that every symbol occurs exactly twice in each row and column. For order 3 one symbol is missing in each cell, and the missing symbols form a Latin square. So there are only 12 such tables, against 144 pairs of Latin squares. For large n the tables win, by a factor of about 2<sup>n²</sup>.
 Teraz w każdym polu kwadratowej tablicy umieśćmy dwa różne symbole tak, by każdy symbol wystąpił dokładnie dwa razy w każdym wierszu i w każdej kolumnie. W tablicy rzędu 3 w każdym polu brakuje jednego symbolu, a brakujące symbole tworzą kwadrat łaciński. Takich tablic jest więc tylko 12, a par kwadratów łacińskich 144. Dla dużych n tablic jest więcej, około 2<sup>n²</sup> razy.
+
+squares-and-detours
+Forty-six needs five
+Czterdzieści sześć wymaga pięciu
+36 + 9 + 1 = 25 + 16 + 4 + 1 = 16 + 16 + 9 + 4 + 1
+36 + 9 + 1 = 25 + 16 + 4 + 1 = 16 + 16 + 9 + 4 + 1
+Squares with sides 1, 2 and 3 tile a torus of area 14. Put the two small ones side by side on top of the large one and repeat this shape. In general three squares work exactly if two sides are equal or one side is the sum of the other two.
+Kwadraty o bokach 1, 2 i 3 tworzą parkietaż torusa o polu 14. Połóż dwa małe obok siebie na dużym i powtarzaj ten kształt. Ogólnie trzy kwadraty wystarczają dokładnie wtedy, gdy dwa boki są równe albo jeden bok jest sumą dwóch pozostałych.
+With at most four squares 46 is only 36 + 9 + 1 or 25 + 16 + 4 + 1. Neither the sides 6, 3, 1 nor the sides 5, 4, 2, 1 satisfy the conditions of the paper. With the sides 4, 4, 3, 2, 1 it works, as the drawing shows.
+Najwyżej czterema kwadratami 46 można zapisać tylko jako 36 + 9 + 1 albo 25 + 16 + 4 + 1. Ani boki 6, 3, 1, ani boki 5, 4, 2, 1 nie spełniają warunków z pracy. Boki 4, 4, 3, 2, 1 wystarczają, co pokazuje rysunek.
+The second part is about random points. In a simulation with 100,000 points about 30% of them had a neighbour at least 32 tree edges away, and about 2% had one at least 1024 edges away. The proof finds a point that cuts the tree into two large parts. Along the border between these parts neighbours are joined only through that point.
+Druga część dotyczy losowych punktów. W symulacji ze 100 000 punktów około 30% z nich miało sąsiada odległego o co najmniej 32 krawędzie drzewa, a około 2% o co najmniej 1024 krawędzie. Dowód znajduje punkt, który dzieli drzewo na dwie duże części. Wzdłuż granicy między nimi sąsiadów łączy tylko droga przez ten punkt.
+
+markov-and-ruin
+Small and large failures
+Małe i duże awarie
+1/2 ≤ 9/5 ≤ 8/3
+1/2 ≤ 9/5 ≤ 8/3
+A machine works for an hour and then fails. Half of the failures are small and cost 1 for one hour. The others are large and cost 4 per hour, and after each such hour the repair is finished with probability 1/2. In the long run this costs 9/5 per hour.
+Maszyna pracuje godzinę, po czym się psuje. Połowa awarii jest mała i kosztuje 1 przez jedną godzinę. Pozostałe są duże i kosztują 4 za godzinę, a po każdej takiej godzinie naprawa kończy się z prawdopodobieństwem 1/2. W długim okresie daje to koszt 9/5 na godzinę.
+Merging the two kinds means that every failure is small, which costs 1/2 per hour, or that every failure is large, which costs 8/3. The true cost lies between the two. The theorem says that this always holds, also if more than two states are merged.
+Scalenie obu rodzajów oznacza, że każda awaria jest mała, co kosztuje 1/2 na godzinę, albo że każda jest duża, co kosztuje 8/3. Prawdziwy koszt leży między nimi. Twierdzenie mówi, że jest tak zawsze, także przy scalaniu więcej niż dwóch stanów.
+In the last part large claims have infinite mean, so every reserve is ruined at some time. If it has survived for long, the average claim was probably just below the premium. That is an effect of the survival and not a property of a typical claim.
+W ostatniej części duże roszczenia mają nieskończoną wartość oczekiwaną, więc każda rezerwa kiedyś upada. Jeśli przetrwała długo, średnie roszczenie było prawdopodobnie tuż poniżej składki. To skutek samego przetrwania, a nie cecha typowego roszczenia.
