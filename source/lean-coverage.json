@@ -97,13 +97,13 @@
   },
   "uniform-hypertrees": {
     "level": "partial",
-    "sha256": "b701679bd29d9de7eab6492d001419a1b8e2fa6ae3e9935380df8185a381241c",
-    "source": "https://github.com/Sinity/hypertrees/blob/046b5a87bbffb4e5edd950e2d450e2f7b9de1b9e/README.md#proof-status"
+    "sha256": "4aa564faca0779818ab66d04f74ce1a6b8d3fed7f942f7a41f8ee8be0f3fa8b7",
+    "source": "https://github.com/Sinity/hypertrees/blob/f9e79c756a9879d6e264a2b892fd82e76d7d3e57/README.md#proof-status"
   },
   "collapsible-hypertrees": {
     "level": "partial",
-    "sha256": "e40a2299f6691f987a4bf1ebed60c7f4eb6205145065376916a9604f9f900d7e",
-    "source": "https://github.com/Sinity/hypertrees/blob/675505a9be089a4eb06df1be394381166e40ac7a/README.md#proof-status"
+    "sha256": "5b92968a97e4c4e90dcf1399fdeede4852bdf7413a11cf48b14c0130556694ad",
+    "source": "https://github.com/Sinity/hypertrees/blob/f9e79c756a9879d6e264a2b892fd82e76d7d3e57/README.md#proof-status"
   },
   "one-law": {
     "level": "partial",

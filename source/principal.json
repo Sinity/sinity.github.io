@@ -155,14 +155,14 @@
     "evidence": "Written proof, not in Lean: the whole result. Open: the critical window and upper bounds for the torsion above it."
   },
   "uniform-hypertrees": {
-    "sha256": "b701679bd29d9de7eab6492d001419a1b8e2fa6ae3e9935380df8185a381241c",
+    "sha256": "4aa564faca0779818ab66d04f74ce1a6b8d3fed7f942f7a41f8ee8be0f3fa8b7",
     "level": "component",
-    "evidence": "Lean: the lower bound for the number of hypertrees, the finite inequality behind the upper bound, and the rank of the boundary matrix. Written proofs, not in Lean: the upper bound as a limit, the local limits, the forests and the core. Open: the narrow window around the threshold density."
+    "evidence": "Lean: the growth rate of the number of hypertrees on n points in every fixed dimension d ≥ 2, and the rank of the boundary matrix. Written proofs, not in Lean: the local limits, the forests, the core, and the count for cubes. Open: the narrow window around the threshold density."
   },
   "collapsible-hypertrees": {
-    "sha256": "e40a2299f6691f987a4bf1ebed60c7f4eb6205145065376916a9604f9f900d7e",
+    "sha256": "5b92968a97e4c4e90dcf1399fdeede4852bdf7413a11cf48b14c0130556694ad",
     "level": "component",
-    "evidence": "Lean: the exponentially small probability in every fixed dimension d ≥ 2, a conjecture of Linial and Peled, the bound c ≤ 0.797, the exchanges for triangles and for at most d + 3 points, and the answer for triangles in any order. Written proofs, not in Lean: the other theorems, among them the existence of the constant and the results on cubes. Open: the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly."
+    "evidence": "Lean: for every fixed dimension d ≥ 2 the growth rates of the numbers of all hypertrees and of the collapsible ones, with bounds for the constant, and so the exponentially small probability, a conjecture of Linial and Peled. Also the exchanges for triangles and for at most d + 3 points, and the answer for triangles in any order. Written proofs, not in Lean: that the constant in Lean, a limit of finite problems, is the one defined in the paper, and the other theorems, among them the results on cubes. Open: the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly."
   },
   "one-law": {
     "sha256": "16807d3af0b59f523d102507a1c8f6a36fb670be5fbca1fce6d784d35df918b6",

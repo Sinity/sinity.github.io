@@ -1626,9 +1626,6 @@ Wypełnij trójkąty na n punktach tak, by żadna ich kombinacja nie miała zero
 The number of hypertrees made of triangles grows like cn to the power n²/2 with c = 0.841…. An edge lies in just one triangle with probability 16.1%. András Mészáros had asked for this local picture. Most hypertrees also contain a large core, with about 71.6% of all edges, in which no edge belongs to exactly one triangle. The count works for trees made of faces of a cube too.
 Liczba hiperdrzew z trójkątów rośnie jak cn do potęgi n²/2, gdzie c = 0,841…. Krawędź należy do dokładnie jednego trójkąta z prawdopodobieństwem 16,1%. O ten obraz lokalny pytał András Mészáros. Większość hiperdrzew zawiera też duży rdzeń z około 71,6% wszystkich krawędzi, w którym żadna krawędź nie należy do dokładnie jednego trójkąta. Zliczanie działa też dla drzew ze ścian kostki.
 
-<b>Lean:</b> the lower bound for the number of hypertrees, the finite inequality behind the upper bound, and the rank of the boundary matrix. <b>Written proofs, not in Lean:</b> the upper bound as a limit, the local limits, the forests and the core. <b>Open:</b> the narrow window around the threshold density.
-<b>Lean:</b> dolne ograniczenie liczby hiperdrzew, skończona nierówność potrzebna do górnego i rząd macierzy brzegu. <b>Dowody na piśmie, nie w Leanie:</b> przejście do granicy w górnym ograniczeniu, granice lokalne, lasy i rdzeń. <b>Otwarte:</b> wąskie okno wokół gęstości progowej.
-
 Source 046b5a8
 Źródło 046b5a8
 
@@ -1862,12 +1859,6 @@ Source 6cb3495
 
 Source 87a0c7c
 Źródło 87a0c7c
-
-<b>Lean:</b> the exponentially small probability in every fixed dimension d ≥ 2, a conjecture of Linial and Peled, the bound c ≤ 0.797, the exchanges for triangles and for at most d + 3 points, and the answer for triangles in any order. <b>Written proofs, not in Lean:</b> the other theorems, among them the existence of the constant and the results on cubes. <b>Open:</b> the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly.
-<b>Lean:</b> wykładniczo małe prawdopodobieństwo w każdym ustalonym wymiarze d ≥ 2, czyli hipoteza Liniala i Peleda, ograniczenie c ≤ 0,797, wymiany dla trójkątów oraz przy co najwyżej d + 3 punktach i wynik dla trójkątów w dowolnej kolejności. <b>Dowody na piśmie, nie w Leanie:</b> pozostałe twierdzenia, w tym istnienie stałej i wyniki o kostkach. <b>Otwarte:</b> dokładna wartość stałej, wymiany w wymiarze trzy i wyższych przy więcej niż d + 3 punktach oraz to, czy losowe wymiany szybko mieszają.
-
-Source 675505a
-Źródło 675505a
 
 <b>Lean:</b> the theorem on hypergraphs of large minimum degree, in full and without further assumptions, by a different proof. <b>Written proof, not in Lean:</b> the other theorems, and the shorter proof in the paper, which uses published theorems of Kwan, Safavi and Wang and of Kühn, Osthus and Townsend.
 <b>Lean:</b> twierdzenie o hipergrafach o dużym stopniu minimalnym, w całości i bez dodatkowych założeń, innym dowodem. <b>Dowód na piśmie, nie w Leanie:</b> pozostałe twierdzenia oraz krótszy dowód z pracy, który korzysta z opublikowanych twierdzeń Kwana, Safaviego i Wanga oraz Kühn, Osthusa i Townsenda.
@@ -2258,3 +2249,15 @@ Dowód korzysta z kwadratowej tablicy zer i jedynek. Jej permanent to liczba spo
 
 Source 24174ea
 Źródło 24174ea
+
+<b>Lean:</b> for every fixed dimension d ≥ 2 the growth rates of the numbers of all hypertrees and of the collapsible ones, with bounds for the constant, and so the exponentially small probability, a conjecture of Linial and Peled. Also the exchanges for triangles and for at most d + 3 points, and the answer for triangles in any order. <b>Written proofs, not in Lean:</b> that the constant in Lean, a limit of finite problems, is the one defined in the paper, and the other theorems, among them the results on cubes. <b>Open:</b> the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly.
+<b>Lean:</b> dla każdego ustalonego wymiaru d ≥ 2 tempo wzrostu liczby wszystkich hiperdrzew i liczby hiperdrzew zapadalnych, z oszacowaniami stałej, a więc także wykładniczo małe prawdopodobieństwo, czyli hipoteza Liniala i Peleda. Ponadto wymiany dla trójkątów oraz przy co najwyżej d + 3 punktach i wynik dla trójkątów w dowolnej kolejności. <b>Dowody na piśmie, nie w Leanie:</b> to, że stała w Leanie, czyli granica zadań skończonych, jest stałą zdefiniowaną w pracy, oraz pozostałe twierdzenia, w tym wyniki o kostkach. <b>Otwarte:</b> dokładna wartość stałej, wymiany w wymiarze trzy i wyższych przy więcej niż d + 3 punktach oraz to, czy losowe wymiany szybko mieszają.
+
+<b>Lean:</b> the growth rate of the number of hypertrees on n points in every fixed dimension d ≥ 2, and the rank of the boundary matrix. <b>Written proofs, not in Lean:</b> the local limits, the forests, the core, and the count for cubes. <b>Open:</b> the narrow window around the threshold density.
+<b>Lean:</b> tempo wzrostu liczby hiperdrzew na n punktach w każdym ustalonym wymiarze d ≥ 2 i rząd macierzy brzegu. <b>Dowody na piśmie, nie w Leanie:</b> granice lokalne, lasy, rdzeń i zliczanie dla kostek. <b>Otwarte:</b> wąskie okno wokół gęstości progowej.
+
+Source f9e79c7
+Źródło f9e79c7
+
+Lean for the growth rate
+Lean dla tempa wzrostu

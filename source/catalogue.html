@@ -964,13 +964,14 @@
         <h3>Collapsible hypertrees</h3>
         <p class="claim">A hypertree made of triangles is collapsible if it can be taken apart by always removing a triangle that has an edge of its own. How rare is that? The number of collapsible hypertrees on n points grows like cn to the power n²/2, with a constant c between 0.762 and 0.797. For all hypertrees this constant is about 0.841. So from dimension two on a random hypertree is collapsible with exponentially small probability.</p>
         <p class="more">The paper answers further questions of Linial and Peled. You can reach every collapsible hypertree made of triangles from every other one by exchanging one triangle at a time. If you go through all triangles in any order and accept those that keep the family collapsible, you end up with almost the maximum. In dimension three and higher some orders lose a fixed share. For trees made of faces of a cube the chance of collapse is exponentially small from dimension three on, but for squares it falls more slowly.</p>
-        <p class="status"><b>Lean:</b> the exponentially small probability in every fixed dimension d ≥ 2, a conjecture of Linial and Peled, the bound c ≤ 0.797, the exchanges for triangles and for at most d + 3 points, and the answer for triangles in any order. <b>Written proofs, not in Lean:</b> the other theorems, among them the existence of the constant and the results on cubes. <b>Open:</b> the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly.</p>
+        <p class="status"><b>Lean:</b> for every fixed dimension d ≥ 2 the growth rates of the numbers of all hypertrees and of the collapsible ones, with bounds for the constant, and so the exponentially small probability, a conjecture of Linial and Peled. Also the exchanges for triangles and for at most d + 3 points, and the answer for triangles in any order. <b>Written proofs, not in Lean:</b> that the constant in Lean, a limit of finite problems, is the one defined in the paper, and the other theorems, among them the results on cubes. <b>Open:</b> the exact constant, exchanges in dimension three and higher with more than d + 3 points, and whether random exchanges mix quickly.</p>
         <p class="links">
           <a href="papers/collapsible-hypertrees.pdf" aria-label="Paper (PDF): Collapsible hypertrees">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/675505a9be089a4eb06df1be394381166e40ac7a/collapsible-hypertrees.tex" aria-label="Source 675505a: Collapsible hypertrees">Source 675505a</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/675505a9be089a4eb06df1be394381166e40ac7a/README.md#proof-status" aria-label="Lean code: Collapsible hypertrees">Lean code</a>
-          <a href="https://github.com/Sinity/hypertrees/tree/675505a9be089a4eb06df1be394381166e40ac7a/computations/collapsible-hypertrees" aria-label="Exact checks: Collapsible hypertrees">Exact checks</a>
-          <a href="https://arxiv.org/abs/1801.02423v1">Linial and Peled</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/f9e79c756a9879d6e264a2b892fd82e76d7d3e57/collapsible-hypertrees.tex" aria-label="Source f9e79c7: Collapsible hypertrees">Source f9e79c7</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/f9e79c756a9879d6e264a2b892fd82e76d7d3e57/README.md#proof-status" aria-label="Lean code: Collapsible hypertrees">Lean code</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/f9e79c756a9879d6e264a2b892fd82e76d7d3e57/lean-rarity/README.md" aria-label="Lean for the growth rate: Collapsible hypertrees">Lean for the growth rate</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/f9e79c756a9879d6e264a2b892fd82e76d7d3e57/computations/collapsible-hypertrees" aria-label="Exact checks: Collapsible hypertrees">Exact checks</a>
+          <a href="https://arxiv.org/abs/1801.02423v1" aria-label="Linial and Peled: Collapsible hypertrees">Linial and Peled</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
@@ -996,13 +997,13 @@
         <h3>Uniform hypertrees and simplicial forests</h3>
         <p class="claim">Fill in triangles on n points so that no combination of them has zero boundary. Such a set is a forest, and a largest forest is a hypertree. How many are there, and what does a random one look like near a typical edge? The paper answers both questions for hypertrees, for forests with any number of triangles, and in every dimension.</p>
         <p class="more">The number of hypertrees made of triangles grows like cn to the power n²/2 with c = 0.841…. An edge lies in just one triangle with probability 16.1%. András Mészáros had asked for this local picture. Most hypertrees also contain a large core, with about 71.6% of all edges, in which no edge belongs to exactly one triangle. The count works for trees made of faces of a cube too.</p>
-        <p class="status"><b>Lean:</b> the lower bound for the number of hypertrees, the finite inequality behind the upper bound, and the rank of the boundary matrix. <b>Written proofs, not in Lean:</b> the upper bound as a limit, the local limits, the forests and the core. <b>Open:</b> the narrow window around the threshold density.</p>
+        <p class="status"><b>Lean:</b> the growth rate of the number of hypertrees on n points in every fixed dimension d ≥ 2, and the rank of the boundary matrix. <b>Written proofs, not in Lean:</b> the local limits, the forests, the core, and the count for cubes. <b>Open:</b> the narrow window around the threshold density.</p>
         <p class="links">
           <a href="papers/uniform-hypertrees.pdf" aria-label="Paper (PDF): Uniform hypertrees and simplicial forests">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/046b5a87bbffb4e5edd950e2d450e2f7b9de1b9e/uniform-hypertrees.tex" aria-label="Source 046b5a8: Uniform hypertrees and simplicial forests">Source 046b5a8</a>
-          <a href="https://github.com/Sinity/hypertrees/blob/046b5a87bbffb4e5edd950e2d450e2f7b9de1b9e/README.md#proof-status" aria-label="Lean code: Uniform hypertrees and simplicial forests">Lean code</a>
-          <a href="https://github.com/Sinity/hypertrees/tree/046b5a87bbffb4e5edd950e2d450e2f7b9de1b9e/computations/uniform-hypertrees" aria-label="Exact checks: Uniform hypertrees and simplicial forests">Exact checks</a>
-          <a href="https://arxiv.org/abs/2101.11504v3">Mészáros</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/f9e79c756a9879d6e264a2b892fd82e76d7d3e57/uniform-hypertrees.tex" aria-label="Source f9e79c7: Uniform hypertrees and simplicial forests">Source f9e79c7</a>
+          <a href="https://github.com/Sinity/hypertrees/blob/f9e79c756a9879d6e264a2b892fd82e76d7d3e57/README.md#proof-status" aria-label="Lean code: Uniform hypertrees and simplicial forests">Lean code</a>
+          <a href="https://github.com/Sinity/hypertrees/tree/f9e79c756a9879d6e264a2b892fd82e76d7d3e57/computations/uniform-hypertrees" aria-label="Exact checks: Uniform hypertrees and simplicial forests">Exact checks</a>
+          <a href="https://arxiv.org/abs/2101.11504v3" aria-label="Mészáros: Uniform hypertrees and simplicial forests">Mészáros</a>
         </p>
         <a class="back" href="#guide">↑ Six questions</a>
       </div>
