@@ -88,7 +88,7 @@
   "tangrams": {
     "level": "partial",
     "sha256": "f1151966091baaa494024961bdd837a07b9b6dccea7b7d8032d8a9ac4f526ce0",
-    "source": "https://github.com/Sinity/words-from-lists/tree/9d78fc334bf4b2a7f8ab8648a0dc5b20e61c1ec0/papers/tangrams/lean"
+    "source": "https://github.com/Sinity/words-from-lists/blob/17ff960253e7f2d30ec4709c905c711f96f4cb55/papers/tangrams/README.md#what-lean-checks"
   },
   "word-probabilities": {
     "level": "partial",
@@ -253,7 +253,7 @@
   "long-run-variance": {
     "level": "partial",
     "sha256": "adbaa3522243689b73dacc897883ca74a8cda51344802b7adc47d139cd3997f6",
-    "source": "https://github.com/Sinity/determinantal-entropy/tree/f5e36a1eba70f3342f01fa817852efcee137fef7/long-run-variance/lean"
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/71755e8765d1bc19ede11803a5f6c0461fa77aca/long-run-variance/lean"
   },
   "markov-and-ruin": {
     "level": "partial",
