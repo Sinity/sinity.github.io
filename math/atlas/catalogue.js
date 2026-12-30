@@ -653,9 +653,9 @@ const catalogue = {
       "title": "Merged Markov chains, a Markov-like system, moving averages and ruin",
       "group": "entropy",
       "claim": "Four questions about random processes. Does merging two states of a Markov chain lower its long-run cost in one of the two directions? Does a system of equations that resembles the equations of a stationary distribution have a unique solution? Is a moving average stationary only if its innovations are? And what does a reserve that survives for a long time pay on average, when the claims have infinite mean?",
-      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> the example with four variables, exactly. The claim for two merged states and the certainty of ruin were proved earlier in Lean on Left to Solve. <b>Open:</b> whether the iteration converges from every positive starting point.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/f8f2a4c34353a232eca007bd1516dd7e0505192e/markov-and-ruin/markov-and-ruin.tex",
-      "lean": false,
+      "status": "<b>Lean:</b> the core result in each section: both merged-chain bounds, existence and uniqueness of the positive three-variable fixed point with local convergence, strict and weak stationarity criteria with uniform recovery for moving averages, and the survival bound, certain ruin and a positive exponential moment. <b>Written proofs, not in Lean:</b> the four-variable example, the sharp ruin rates, conditional selection result and small-mixture limit. The two-state merging result and certainty of ruin were proved earlier in Lean on Left to Solve. <b>Open:</b> whether the iteration converges from every positive starting point.",
+      "source": "https://github.com/Sinity/determinantal-entropy/tree/7c2d201b9542ad4fb4d9baf52250881af2855117/markov-and-ruin/lean",
+      "lean": true,
       "pdf": "../papers/markov-and-ruin.pdf",
       "record": "",
       "context": "A machine works for an hour and then fails. Half of the failures are small and cost 1 for one hour. The others are large and cost 4 per hour, and after each such hour the repair is finished with probability 1/2. In the long run this costs 9/5 per hour."

@@ -251,8 +251,8 @@
   },
   "markov-and-ruin": {
     "sha256": "5a2dffb824c171c173df4520c100e73b1a317ce56aaa7c02a2393666f2059f1e",
-    "level": "written",
-    "evidence": "Written proofs, not in Lean: all theorems. Computation: the example with four variables, exactly. The claim for two merged states and the certainty of ruin were proved earlier in Lean on Left to Solve. Open: whether the iteration converges from every positive starting point."
+    "level": "main-proved",
+    "evidence": "Lean: the core result in each section: both merged-chain bounds, existence and uniqueness of the positive three-variable fixed point with local convergence, strict and weak stationarity criteria with uniform recovery for moving averages, and the survival bound, certain ruin and a positive exponential moment. Written proofs, not in Lean: the four-variable example, the sharp ruin rates, conditional selection result and small-mixture limit. The two-state merging result and certainty of ruin were proved earlier in Lean on Left to Solve. Open: whether the iteration converges from every positive starting point."
   },
   "two-copies": {
     "sha256": "4b96491b511e41574f256e7ab62f9e3ffeac0ea2619740219c7cfbf669cb1a29",

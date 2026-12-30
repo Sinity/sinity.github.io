@@ -254,5 +254,10 @@
     "level": "partial",
     "sha256": "adbaa3522243689b73dacc897883ca74a8cda51344802b7adc47d139cd3997f6",
     "source": "https://github.com/Sinity/determinantal-entropy/tree/d412526f21983587c767ac6f3c87f3f2da34ec94/long-run-variance/lean"
+  },
+  "markov-and-ruin": {
+    "level": "partial",
+    "sha256": "5a2dffb824c171c173df4520c100e73b1a317ce56aaa7c02a2393666f2059f1e",
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/7c2d201b9542ad4fb4d9baf52250881af2855117/markov-and-ruin/lean"
   }
 }

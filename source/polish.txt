@@ -2061,11 +2061,11 @@ Scalanie nigdy nie podnosi kosztu w obu kierunkach: koszt łańcucha leży międ
 Ruin is certain. Given long survival the average claim stays just below the premium, so the proposed conjecture determines no mean, and the ruin time has an explicit limit law when large claims are rare.
 Ruina jest pewna. Pod warunkiem długiego przetrwania średnie roszczenie pozostaje tuż poniżej składki, więc proponowana hipoteza nie wyznacza żadnej średniej, a czas ruiny ma jawny rozkład graniczny, gdy duże roszczenia są rzadkie.
 
-<b>Written proofs, not in Lean:</b> all theorems. <b>Computation:</b> the example with four variables, exactly. The claim for two merged states and the certainty of ruin were proved earlier in Lean on Left to Solve. <b>Open:</b> whether the iteration converges from every positive starting point.
-<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Obliczenia:</b> przykład z czterema zmiennymi, dokładnie. Twierdzenie dla dwóch scalanych stanów i pewność ruiny udowodniono wcześniej w Leanie w serwisie Left to Solve. <b>Otwarte:</b> czy iteracja jest zbieżna z każdego dodatniego punktu startowego.
+<b>Lean:</b> the core result in each section: both merged-chain bounds, existence and uniqueness of the positive three-variable fixed point with local convergence, strict and weak stationarity criteria with uniform recovery for moving averages, and the survival bound, certain ruin and a positive exponential moment. <b>Written proofs, not in Lean:</b> the four-variable example, the sharp ruin rates, conditional selection result and small-mixture limit. The two-state merging result and certainty of ruin were proved earlier in Lean on Left to Solve. <b>Open:</b> whether the iteration converges from every positive starting point.
+<b>Lean:</b> obie granice kosztu po scaleniu stanów, istnienie i jednoznaczność dodatniego punktu stałego dla trzech zmiennych oraz lokalna zbieżność iteracji, kryteria ścisłej i słabej stacjonarności średnich ruchomych wraz z jednostajnym odzyskiwaniem innowacji, a także oszacowanie prawdopodobieństwa przetrwania, pewność ruiny i istnienie momentu wykładniczego dla dodatniego parametru. <b>Dowody na piśmie, nie w Leanie:</b> przykład dla czterech zmiennych, dokładne tempa zaniku, wynik o selekcji warunkowej i granica przy zanikającym udziale dużych roszczeń. Twierdzenie dla dwóch scalanych stanów i pewność ruiny udowodniono wcześniej w Leanie w serwisie Left to Solve. <b>Otwarte:</b> czy iteracja jest zbieżna z każdego dodatniego punktu startowego.
 
-Source f8f2a4c
-Źródło f8f2a4c
+Source 7c2d201
+Źródło 7c2d201
 
 Source 018f51d
 Źródło 018f51d
