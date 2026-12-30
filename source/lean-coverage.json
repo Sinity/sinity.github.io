@@ -238,7 +238,7 @@
   "random-words": {
     "level": "partial",
     "sha256": "5c9b534f7a4ea3f5439e67878b0ffc3cfe498ae598494e64501d9227521aeb66",
-    "source": "https://github.com/Sinity/words-from-lists/blob/c9ae0d5ceed2bde7756547c133f3337cd5cd95b3/papers/random-words/README.md"
+    "source": "https://github.com/Sinity/words-from-lists/tree/c9ae0d5ceed2bde7756547c133f3337cd5cd95b3/papers/random-words/lean"
   },
   "johnson": {
     "level": "partial",
