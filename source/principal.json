@@ -222,7 +222,7 @@
   "random-words": {
     "sha256": "5c9b534f7a4ea3f5439e67878b0ffc3cfe498ae598494e64501d9227521aeb66",
     "level": "component",
-    "evidence": "Lean: Theorems 2.1, 2.2, 2.3, 3.1 and 4.1, completely. Written proofs, not in Lean: Theorem 4.2 and Sections 5 and 6."
+    "evidence": "Lean: Theorems 2.1–2.3, 3.1 (including the second term, the tail limit and all moments) and 4.1. Written proofs, not in Lean: the limits in Section 2.3, Theorems 3.2 and 4.2 and Sections 5 and 6."
   },
   "making-orders": {
     "sha256": "df9b869c315d1b4980a59a6e82ffbd84f618d2f334154aeb00661f6aa42858b7",

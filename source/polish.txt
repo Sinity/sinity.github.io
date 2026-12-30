@@ -2181,8 +2181,8 @@ Pięć pytań o losowe słowa i permutacje. Jak bardzo wahają się liczby kwadr
 For the first two questions the paper gives exact formulas and limits. Almost every permutation of n numbers has at least e<sup>c√n</sup> longest increasing subsequences, with a constant c &gt; 0. The answer to the fourth question is no: the number is odd with probability close to 0.58. The permutations of the last question are counted by a short recursion, which gives their numbers up to n = 44; the OEIS already links to a table up to n = 63. The growth rate of these numbers lies between 2.273 and 3.
 Na dwa pierwsze pytania praca podaje dokładne wzory i granice. Prawie każda permutacja n liczb ma co najmniej e<sup>c√n</sup> najdłuższych podciągów rosnących, ze stałą c &gt; 0. Odpowiedź na czwarte pytanie brzmi: nie. Ta liczba jest nieparzysta z prawdopodobieństwem bliskim 0,58. Permutacje z ostatniego pytania zlicza krótka rekurencja, która daje ich liczby do n = 44; encyklopedia OEIS odsyła już do tabeli do n = 63. Tempo wzrostu tych liczb leży między 2,273 a 3.
 
-<b>Lean:</b> Theorems 2.1, 2.2, 2.3, 3.1 and 4.1, completely. <b>Written proofs, not in Lean:</b> Theorem 4.2 and Sections 5 and 6.
-<b>Lean:</b> twierdzenia 2.1, 2.2, 2.3, 3.1 i 4.1, w całości. <b>Dowody na piśmie, nie w Leanie:</b> twierdzenie 4.2 oraz rozdziały 5 i 6.
+<b>Lean:</b> Theorems 2.1–2.3, 3.1 (including the second term, the tail limit and all moments) and 4.1. <b>Written proofs, not in Lean:</b> the limits in Section 2.3, Theorems 3.2 and 4.2 and Sections 5 and 6.
+<b>Lean:</b> twierdzenia 2.1–2.3, 3.1 (w tym drugi składnik, granica prawdopodobieństwa ogonowego i wszystkie momenty) oraz 4.1. <b>Dowody na piśmie, nie w Leanie:</b> granice w podrozdziale 2.3, twierdzenia 3.2 i 4.2 oraz rozdziały 5 i 6.
 
 @How many blocks can we make from the tesseract nets?
 Ile klocków można złożyć z siatek tesseraktu?
@@ -2534,3 +2534,6 @@ Source db199bb
 
 Source 357dc02
 Źródło 357dc02
+
+Source c9ae0d5
+Źródło c9ae0d5
