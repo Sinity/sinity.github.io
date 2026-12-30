@@ -2496,8 +2496,8 @@ Source 6fbd16d
 Lean for three marked rows
 Lean dla trzech zaznaczonych wierszy
 
-Submission to Left to Solve
-Zgłoszenie w serwisie Left to Solve
+Merged by Left to Solve
+Dowód przyjęty przez Left to Solve
 
 Source 2e9bfba
 Źródło 2e9bfba
