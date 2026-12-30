@@ -466,12 +466,12 @@
         <h3>Races between order patterns</h3>
         <p class="claim">Two players wait for order patterns in a stream of random numbers. To every pattern of length at least 4 the best reply is to move its last entry to the front, except for two patterns, or four if the length is odd.</p>
         <p class="more">This reply wins more often than it loses even if we know exactly when the race ended, provided it ran past the first window. For long patterns the exceptions are those against which this advantage is smallest. The paper answers questions of Elizalde and Lin and of Choudhury.</p>
-        <p class="status"><b>Written proofs, not in Lean:</b> both theorems, with exact computations for short patterns. <b>Lean:</b> steps of both proofs, among them the advantage at time k + 1, the overlaps one step apart and the final comparisons from given bounds.</p>
+        <p class="status"><b>Lean:</b> Theorem 1 proves that every opening pattern of length at least three has a unique best reply. It identifies exactly when rotation is best and gives every exceptional reply. <b>Written proof, not in Lean:</b> Theorem 2 on winning at each stopping time and its asymptotic corollary. Lean checks some special cases.</p>
         <p class="links">
           <a href="papers/races.pdf" aria-label="Paper (PDF): Races between order patterns">Paper (PDF)</a>
-          <a href="https://github.com/Sinity/words-from-lists/tree/3550bdcd9c1ed33f94a5c53908e5625fcfb969d3/papers/races/programs/lean" aria-label="Lean code: Races between order patterns">Lean code</a>
-          <a href="https://github.com/Sinity/words-from-lists/blob/3550bdcd9c1ed33f94a5c53908e5625fcfb969d3/papers/races/races.tex" aria-label="Source 3550bdc: Races between order patterns">Source 3550bdc</a>
-          <a href="https://github.com/Sinity/words-from-lists/tree/3550bdcd9c1ed33f94a5c53908e5625fcfb969d3/papers/races/programs" aria-label="Exact checks: Races between order patterns">Exact checks</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/d4ebdb625a297b5bb2b41627e05754dc06156e57/papers/races/lean-theorem1" aria-label="Lean code: Races between order patterns">Lean code</a>
+          <a href="https://github.com/Sinity/words-from-lists/blob/d4ebdb625a297b5bb2b41627e05754dc06156e57/papers/races/races.tex" aria-label="Source d4ebdb6: Races between order patterns">Source d4ebdb6</a>
+          <a href="https://github.com/Sinity/words-from-lists/tree/d4ebdb625a297b5bb2b41627e05754dc06156e57/papers/races/programs" aria-label="Exact checks: Races between order patterns">Exact checks</a>
         </p>
       </div>
     </article>

@@ -1128,11 +1128,11 @@ Dwóch graczy czeka na swoje wzorce porządkowe w ciągu liczb losowych. Na każ
 This reply wins more often than it loses even if we know exactly when the race ended, provided it ran past the first window. For long patterns the exceptions are those against which this advantage is smallest. The paper answers questions of Elizalde and Lin and of Choudhury.
 Ta odpowiedź częściej wygrywa, niż przegrywa, nawet gdy dokładnie wiemy, kiedy wyścig się skończył, o ile trwał dłużej niż pierwsze okno. Dla długich wzorców wyjątkami są te, przy których ta przewaga jest najmniejsza. Praca odpowiada na pytania Elizaldego i Lin oraz Choudhury’ego.
 
-<b>Written proofs, not in Lean:</b> both theorems, with exact computations for short patterns. <b>Lean:</b> steps of both proofs, among them the advantage at time k + 1, the overlaps one step apart and the final comparisons from given bounds.
-<b>Dowody na piśmie, nie w Leanie:</b> oba twierdzenia, z dokładnymi obliczeniami dla krótkich wzorców. <b>Lean:</b> kroki obu dowodów, między innymi przewaga w chwili k + 1, nakładanie się wzorców z przesunięciem o jeden i końcowe porównania przy danych oszacowaniach.
+<b>Lean:</b> Theorem 1 proves that every opening pattern of length at least three has a unique best reply. It identifies exactly when rotation is best and gives every exceptional reply. <b>Written proof, not in Lean:</b> Theorem 2 on winning at each stopping time and its asymptotic corollary. Lean checks some special cases.
+<b>Lean:</b> Twierdzenie 1 dowodzi, że każdy wzorzec początkowy długości co najmniej trzy ma dokładnie jedną najlepszą odpowiedź. Określa, kiedy najlepsza jest rotacja, i podaje odpowiedzi we wszystkich wyjątkowych przypadkach. <b>Dowód na piśmie, nie w Leanie:</b> twierdzenie 2 o wygranej w każdej chwili zatrzymania i jego wniosek asymptotyczny. Lean sprawdza niektóre przypadki szczególne.
 
-Source 3550bdc
-Źródło 3550bdc
+Source d4ebdb6
+Źródło d4ebdb6
 
 A row of sites with no adjacent occupied sites.
 Rząd miejsc bez sąsiadujących zajętych miejsc.

@@ -61,8 +61,8 @@
   },
   "races": {
     "sha256": "f0c27c6b600c030a25b9a2d528ccae4bf2687e16489935d5299dd7ccd25d2e33",
-    "level": "component",
-    "evidence": "Written proofs, not in Lean: both theorems, with exact computations for short patterns. Lean: steps of both proofs, among them the advantage at time k + 1, the overlaps one step apart and the final comparisons from given bounds."
+    "level": "main-proved",
+    "evidence": "Lean: Theorem 1 proves that every opening pattern of length at least three has a unique best reply. It identifies exactly when rotation is best and gives every exceptional reply. Written proof, not in Lean: Theorem 2 on winning at each stopping time and its asymptotic corollary. Lean checks some special cases."
   },
   "six-tests": {
     "sha256": "131fe28315248442cd0ff7406bbec64554f74b26e7245693c8dbc2ce0d9913c2",
