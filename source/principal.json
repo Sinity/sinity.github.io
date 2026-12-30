@@ -333,5 +333,35 @@
     "sha256": "8869d78e19a7cf791cd3a62a08017782b09e7262bf26c228d7e6d08125fd1c14",
     "level": "main-proved",
     "evidence": "Lean: all theorems. Written proofs, not in Lean: the asymptotic form for two letters and the comparison with earlier formulas. Open: the exact greatest numbers for three or more edits, unless their number is close to the length."
+  },
+  "odd-tiles": {
+    "sha256": "6dc6caa5e778055ca1419d0aa6ec3c7c4065b2bac05fac40c0933f91bee8d0ce",
+    "level": "main-proved",
+    "evidence": "Lean: all numbered theorems outside Section 9, and the examples for odd sides. The theorems give at least ten sides not divisible by 4, and at least ten not divisible by any given prime number from 5 on. Written proof, not in Lean: the numbers eleven and twelve, and the statement about removing nine squares (Section 9). This proof also needs computer searches."
+  },
+  "union": {
+    "sha256": "0982ce76ca1d8685b76c18de68a58dda1a0dce36eb28ffac819b8c46eafabaf1",
+    "level": "main-proved",
+    "evidence": "Lean: all theorems except Theorems 2.2, 3.6 and 5.6. Written proofs, not in Lean: these three. For three groups, Theorem 3.6 also uses a certificate that a program checked."
+  },
+  "free-rows": {
+    "sha256": "b709c9b31ff81ec000443c94d94f8ddc111a0d7ec1db4c8bfb4e1d4dde101755",
+    "level": "main-proved",
+    "evidence": "Lean: all theorems, corollaries and propositions outside Section 13. Written proofs, not in Lean: Section 13, on choices in only k groups. Computation: a counterexample with 1002 groups to a stronger inequality. Open: most smaller n for m from 5 on."
+  },
+  "percolation": {
+    "sha256": "c600c66c7d1d55895b145e260bd6454419e0c0ef96e92d700379713385cc05e9",
+    "level": "component",
+    "evidence": "Lean: parts of the proofs, among them the induction for forests and the counting lemma for families of sets. The step from graphs to these statements and the topological argument are written proofs. Open: general systems at a general probability."
+  },
+  "fair-coins": {
+    "sha256": "d19bdad28c238fd8026ad2a82d3c5ae147a6fa1d58b5e79e4a55da65cc389e56",
+    "level": "component",
+    "evidence": "Lean counts the coin strings giving each output for a general decision rule. The subset interpretation and limit theorems have written proofs."
+  },
+  "lorentzian-colourings": {
+    "sha256": "4a846bceac06c816360a8b33a6c4dfc2b5e4ba647dbf9fb94d3b5aad3692ea60",
+    "level": "main-proved",
+    "evidence": "Lean: the theorem for all connected graphs. Written proofs, not in Lean: the further conditions. Computation: the remaining graphs with at most twelve vertices. The list for eleven and twelve comes from the program geng. Open: regular graphs with such a pair and at least thirteen vertices."
   }
 }
