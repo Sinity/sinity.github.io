@@ -311,8 +311,8 @@
   },
   "long-run-variance": {
     "sha256": "adbaa3522243689b73dacc897883ca74a8cda51344802b7adc47d139cd3997f6",
-    "level": "written",
-    "evidence": "Written proofs, not in Lean: all theorems. Open: whether the logarithms are needed."
+    "level": "component",
+    "evidence": "Lean: Proposition 2 and the lower bound 1/(384B²) for every feasible rate."
   },
   "cheap-dances": {
     "sha256": "c1027227b5eb9b106b8d1083863dc60b1cc4184ed9761d9d69bb9f9aa7a4b38a",

@@ -2403,8 +2403,8 @@ Jeśli żadna wartość nie przekracza B co do modułu, najmniejszy wzrost leży
 An earlier paper by David Ganz proves that the growth is at least a constant divided by the variance of one value. The new paper gives the constant 1/384, and it constructs sequences which show that this power is right.
 Wcześniejsza praca Davida Ganza dowodzi, że wzrost jest nie mniejszy niż pewna stała podzielona przez wariancję jednej wartości. Nowa praca podaje stałą 1/384 i konstruuje ciągi, które pokazują, że ta potęga jest właściwa.
 
-<b>Written proofs, not in Lean:</b> all theorems. <b>Open:</b> whether the logarithms are needed.
-<b>Dowody na piśmie, nie w Leanie:</b> wszystkie twierdzenia. <b>Otwarte:</b> czy logarytmy są potrzebne.
+<b>Lean:</b> Proposition 2 and the lower bound 1/(384B²) for every feasible rate. The upper bounds and the sharp exponent have written proofs. Whether the logarithms are needed remains open.
+<b>Lean:</b> stwierdzenie 2 i dolne oszacowanie 1/(384B²) dla każdego osiągalnego tempa wzrostu wariancji. Górne oszacowania i optymalny wykładnik mają dowody na piśmie. Nadal nie wiadomo, czy logarytmy są potrzebne.
 
 Source 7377d2d
 Źródło 7377d2d

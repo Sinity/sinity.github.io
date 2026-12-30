@@ -249,5 +249,10 @@
     "level": "partial",
     "sha256": "7b02e8897ff89546e079037cff3874196da5c0939da47809d6161c76a0a137fa",
     "source": "https://github.com/Sinity/hypertrees/tree/bf5de17b485930346ff7a3d5e2ead9badabf9984/lean-covers"
+  },
+  "long-run-variance": {
+    "level": "partial",
+    "sha256": "adbaa3522243689b73dacc897883ca74a8cda51344802b7adc47d139cd3997f6",
+    "source": "https://github.com/Sinity/determinantal-entropy/tree/d412526f21983587c767ac6f3c87f3f2da34ec94/long-run-variance/lean"
   }
 }

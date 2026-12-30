@@ -641,9 +641,9 @@ const catalogue = {
       "title": "The sharp power for long-run variance on the half-integer lattice",
       "group": "entropy",
       "claim": "Take a random sequence of half-integers, such as −3/2 or 1/2, with mean zero and the same law everywhere. Groups of values with a gap between them are independent, but neighbours may influence each other. The variance of a long sum grows in proportion to the number of terms. How small can the growth per term be?",
-      "status": "<b>Written proofs, not in Lean:</b> all theorems. <b>Open:</b> whether the logarithms are needed.",
-      "source": "https://github.com/Sinity/determinantal-entropy/blob/7377d2d46a856f679d8b61aa1fc7664443456452/long-run-variance/variance.tex",
-      "lean": false,
+      "status": "<b>Lean:</b> Proposition 2 and the lower bound 1/(384B²) for every feasible rate. The upper bounds and the sharp exponent have written proofs. Whether the logarithms are needed remains open.",
+      "source": "https://github.com/Sinity/determinantal-entropy/tree/d412526f21983587c767ac6f3c87f3f2da34ec94/long-run-variance/lean",
+      "lean": true,
       "pdf": "../papers/long-run-variance.pdf",
       "record": "",
       "context": "Let every value be xᵢ = vᵢ + yᵢ − yᵢ₋₁, with a half-integer vᵢ and whole numbers yᵢ, all chosen independently. Neighbouring values share one y, and values further apart share nothing. In a long sum the y cancel, except for the first and the last. So the growth per term is the variance of a single vᵢ."
