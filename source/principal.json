@@ -51,8 +51,8 @@
   },
   "extraction": {
     "sha256": "f6b2f10d177b98ae2fb932d2da8e11a7e99c9a113aecf510534abea64f93e655",
-    "level": "written",
-    "evidence": "Written proof. Exact calculations cover all pairs of ranks for three points with constant weight on the unit interval. No Lean proof of this classification."
+    "level": "main-proved",
+    "evidence": "Lean proves the classification for every fixed choice of ranks in an orthogonal polynomial ensemble. A scalar determinantal kernel exists exactly when we keep no points, one point or all points."
   },
   "pool": {
     "sha256": "616daa386be933b714bf69de54856ae20fca8b0eb31097390530c3407dcd84ff",
@@ -62,7 +62,7 @@
   "races": {
     "sha256": "f0c27c6b600c030a25b9a2d528ccae4bf2687e16489935d5299dd7ccd25d2e33",
     "level": "main-proved",
-    "evidence": "Lean: Theorem 1 proves that every opening pattern of length at least three has a unique best reply. It identifies exactly when rotation is best and gives every exceptional reply. Written proof, not in Lean: Theorem 2 on winning at each stopping time and its asymptotic corollary. Lean checks some special cases."
+    "evidence": "Lean proves Theorems 1 and 2 and the asymptotic corollary. Every opening pattern has a unique best reply. The two win probabilities are equal at the first window. Rotation has a strict advantage at every later stopping time."
   },
   "six-tests": {
     "sha256": "131fe28315248442cd0ff7406bbec64554f74b26e7245693c8dbc2ce0d9913c2",
@@ -311,8 +311,8 @@
   },
   "long-run-variance": {
     "sha256": "adbaa3522243689b73dacc897883ca74a8cda51344802b7adc47d139cd3997f6",
-    "level": "component",
-    "evidence": "Lean: Proposition 2 and the lower bound 1/(384B²) for every feasible rate."
+    "level": "main-proved",
+    "evidence": "Lean proves Theorem 1 and Proposition 2, including attainment for all sufficiently large bounds, both estimates on the minimum and the sharp exponent −2. Whether the logarithms are needed remains open."
   },
   "cheap-dances": {
     "sha256": "c1027227b5eb9b106b8d1083863dc60b1cc4184ed9761d9d69bb9f9aa7a4b38a",
